@@ -1,0 +1,274 @@
+[
+  {
+    "species": "Apis mellifera",
+    "subfamily": "Apidae",
+    "assembly": "GCF_003254395.2",
+    "assembly_name": "Amel_HAv3.1",
+    "annotation": "104",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Apis_mellifera/104",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Nylanderia fulva",
+    "subfamily": "Formicinae",
+    "assembly": "GCF_048542155.1",
+    "assembly_name": "ASM4854215v1",
+    "annotation": "GCF_048542155.1-RS_2026_07",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Nylanderia_fulva/GCF_048542155.1-RS_2026_07.html",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Prenolepis imparis",
+    "subfamily": "Formicinae",
+    "assembly": "GCF_030444845.1",
+    "assembly_name": "iyPreImpa1.0",
+    "annotation": "GCF_030444845.1-RS_2026_05",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Prenolepis_imparis/GCF_030444845.1-RS_2026_05.html",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Pogonomyrmex barbatus",
+    "subfamily": "Myrmicinae",
+    "assembly": "GCF_055798465.1",
+    "assembly_name": "ASM5579846v1",
+    "annotation": "GCF_055798465.1-RS_2026_09",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Pogonomyrmex_barbatus/GCF_055798465.1-RS_2026_09.html",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Harpegnathos saltator",
+    "subfamily": "Ponerinae",
+    "assembly": "GCF_003227715.2",
+    "assembly_name": "Hsal_v8.6",
+    "annotation": "GCF_003227715.2-RS_2026_05",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Harpegnathos_saltator/GCF_003227715.2-RS_2026_05.html",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Linepithema humile",
+    "subfamily": "Dolichoderinae",
+    "assembly": "GCF_040581485.1",
+    "assembly_name": "Lhum_UNIL_v1.0",
+    "annotation": "GCF_040581485.1-RS_2024_08",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/83485/GCF_040581485.1-RS_2024_08",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Linepithema_humile/GCF_040581485.1-RS_2024_08.html",
+    "file_check": "verified listing",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/83485/GCF_040581485.1-RS_2024_08/GCF_040581485.1_Lhum_UNIL_v1.0_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/83485/GCF_040581485.1-RS_2024_08/GCF_040581485.1_Lhum_UNIL_v1.0_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/83485/GCF_040581485.1-RS_2024_08/GCF_040581485.1_Lhum_UNIL_v1.0_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/83485/GCF_040581485.1-RS_2024_08/GCF_040581485.1_Lhum_UNIL_v1.0_genomic.fna.gz"
+    },
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Cataglyphis hispanica",
+    "subfamily": "Formicinae",
+    "assembly": "GCF_021464435.1",
+    "assembly_name": "ULB_Chis1_1.0",
+    "annotation": "100",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Cataglyphis_hispanica/100",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Vespula vulgaris",
+    "subfamily": "Vespidae",
+    "assembly": "GCF_905475345.1",
+    "assembly_name": "iyVesVulg1.1",
+    "annotation": "100",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Vespula_vulgaris/100",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Odontomachus brunneus",
+    "subfamily": "Ponerinae",
+    "assembly": "GCF_010583005.1",
+    "assembly_name": "Obru_v1",
+    "annotation": "100",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Odontomachus_brunneus/100",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Monomorium pharaonis",
+    "subfamily": "Myrmicinae",
+    "assembly": "GCF_013373865.1",
+    "assembly_name": "ASM1337386v2",
+    "annotation": "102",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Monomorium_pharaonis/102",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Formica exsecta",
+    "subfamily": "Formicinae",
+    "assembly": "GCF_003651465.1",
+    "assembly_name": "ASM365146v1",
+    "annotation": "100",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Formica_exsecta/100",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Solenopsis invicta",
+    "subfamily": "Myrmicinae",
+    "assembly": "GCF_016802725.1",
+    "assembly_name": "UNIL_Sinv_3.0",
+    "annotation": "104",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Solenopsis_invicta/104",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Dinoponera quadriceps",
+    "subfamily": "Ponerinae",
+    "assembly": "GCF_001313825.1",
+    "assembly_name": "ASM131382v1",
+    "annotation": "100",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Dinoponera_quadriceps/100",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Pseudomyrmex gracilis",
+    "subfamily": "Pseudomyrmecinae",
+    "assembly": "GCF_002006095.1",
+    "assembly_name": "ASM200609v1",
+    "annotation": "100",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Pseudomyrmex_gracilis/100",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Wasmannia auropunctata",
+    "subfamily": "Myrmicinae",
+    "assembly": "GCF_000956235.1",
+    "assembly_name": "wasmannia.A_1.0",
+    "annotation": "100",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Wasmannia_auropunctata/100",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  },
+  {
+    "species": "Camponotus floridanus",
+    "subfamily": "Formicinae",
+    "assembly": "GCF_003227725.1",
+    "assembly_name": "Cflo_v7.5",
+    "annotation": "102",
+    "ftp": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Camponotus_floridanus/102",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_cds_from_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05"
+  }
+]

@@ -1,0 +1,17 @@
+# Local agent and credential directories
+.agents/
+.aws/
+.codex/
+
+# Downloaded datasets and generated analysis outputs
+data/raw/
+results/
+work/
+logs/
+
+# Local environments and secrets
+.env
+.env.*
+.venv/
+__pycache__/
+.DS_Store

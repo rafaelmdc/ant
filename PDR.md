@@ -90,6 +90,8 @@ The group has access to 16-core PCs. The working assessment is that 30–40 ants
 
 ## Items for review and next steps
 
+Inventory update, 5 November 2026: the [full metadata inventory](data/inventory/gaga_species_inventory.tsv) contains 163 study datasets, matched to the reference-tree and orthology IDs. A [38-ant sample](data/inventory/proposed_taxa.tsv) spanning all 12 available subfamilies and a [six-ant pilot](data/inventory/pilot_taxa.tsv) are proposed for group review. *Drosophila melanogaster* GCF_000001215.4, with the NCBI-hosted FlyBase Release 6.54 annotation, is the proposed pilot outgroup. See [inventory findings](docs/gaga_inventory.md) for quality exceptions and provenance. Original study annotation paths remain unverified because ERDA access timed out; the proposal does not constitute completed sequence recovery or final trait scoring.
+
 1. Confirm with the professor that the proposed species-tree and gene-family comparison meets the course requirements.
 2. Inspect the GAGA species list and annotation files, then propose a final 30–40-ant sample using the three criteria above.
 3. Check genome quality, reference-tree overlap and species-specific sting/venom information for that sample.

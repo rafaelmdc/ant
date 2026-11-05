@@ -1,0 +1,79 @@
+[
+  {
+    "path": "data/sources/gaga/genome_stats.xlsx",
+    "url": "https://raw.githubusercontent.com/schraderL/GAGA/2b6280c41a6600b69bbbbb87991b963811f9510e/01_Genome_assembly/GAGA_genome_stats.xlsx",
+    "version": "2b6280c41a6600b69bbbbb87991b963811f9510e",
+    "sha256": "cca260cec19e240a69739af2d765b96f06e54ca843a60995565eb07ccb419030",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/species_names.tsv",
+    "url": "https://raw.githubusercontent.com/schraderL/GAGA/2b6280c41a6600b69bbbbb87991b963811f9510e/04_Gene_re-annotation/Chemosensory_gene_families/GAGA_species_list.txt",
+    "version": "2b6280c41a6600b69bbbbb87991b963811f9510e",
+    "sha256": "aac8885e0791902bc0a364b054a11b17a5629c04c6b5e027061ceaf981a3e688",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/orthology_species.txt",
+    "url": "https://raw.githubusercontent.com/schraderL/GAGA/2b6280c41a6600b69bbbbb87991b963811f9510e/06_Analyses/Orthology/species_list_all.txt",
+    "version": "2b6280c41a6600b69bbbbb87991b963811f9510e",
+    "sha256": "223a63fc840c985d9502085504c81f353c3bf5f9e604874f078c54afb78b0c65",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/reference_tree.tre",
+    "url": "https://raw.githubusercontent.com/schraderL/GAGA/2b6280c41a6600b69bbbbb87991b963811f9510e/06_Analyses/Orthology/GAGA_dated_phylogeny_newick.tre",
+    "version": "2b6280c41a6600b69bbbbb87991b963811f9510e",
+    "sha256": "af432e21878323683f51a4ae2da65525b7a5b0f7b97ea346cb36936f3190ea42",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/subfamily_nodes.tsv",
+    "url": "https://raw.githubusercontent.com/schraderL/GAGA/2b6280c41a6600b69bbbbb87991b963811f9510e/06_Analyses/Trait_evolution/subfamilies_nodes.csv",
+    "version": "2b6280c41a6600b69bbbbb87991b963811f9510e",
+    "sha256": "dbd96d3df78b93e62592883d396f2676fdfd5997368202cd64df0ca655fb39fd",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/orthology_README.md",
+    "url": "https://raw.githubusercontent.com/schraderL/GAGA/2b6280c41a6600b69bbbbb87991b963811f9510e/06_Analyses/Orthology/README.md",
+    "version": "2b6280c41a6600b69bbbbb87991b963811f9510e",
+    "sha256": "1697ce47a38045db75d6c3588d0825cf74df58f98b1ffb3153f040d41a325a88",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/assembly_README.md",
+    "url": "https://raw.githubusercontent.com/schraderL/GAGA/2b6280c41a6600b69bbbbb87991b963811f9510e/01_Genome_assembly/README.md",
+    "version": "2b6280c41a6600b69bbbbb87991b963811f9510e",
+    "sha256": "2ed58f07632c784ff6fe14be913d256e9922d56d82d4efc6b268a1649278a557",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/ncbi_PRJNA1172379.json",
+    "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/bioproject/PRJNA1172379/dataset_report?page_size=1000",
+    "version": "live metadata snapshot 2026-11-05",
+    "sha256": "eb87aecaf8e45f1d9856f2cf554bb4e3ca2b01f3730856eb1eb11672a02566d4",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/ncbi_PRJNA1159026.json",
+    "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/bioproject/PRJNA1159026/dataset_report?page_size=1000",
+    "version": "live metadata snapshot 2026-11-05",
+    "sha256": "ea5547542c7554bdd89c18523440de2661d3e8d75c20eb48c862812cfeca97af",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/ncbi_Drosophila_melanogaster.json",
+    "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_000001215.4/dataset_report",
+    "version": "live metadata snapshot 2026-11-05",
+    "sha256": "9e1d4e9576e80362b8ae220d6137fb7bbc51b416dbb29eec9a69ddb57fc38519",
+    "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/archive_datacite.json",
+    "url": "https://api.datacite.org/dois/10.17894/ucph.79f0417a-4e15-44de-91db-3f150e59a5fc",
+    "version": "live metadata snapshot 2026-11-05",
+    "sha256": "bbc2d4a6c1c3e3fb545c5ef8d0fe299d97d90a497e973b86112c1de716aa5852",
+    "retrieved_on": "2026-11-05"
+  }
+]

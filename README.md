@@ -34,7 +34,7 @@ scripts/
   references/             Reference preparation and validation helper
 environments/             Environment/version documentation
 reports/                  Small, reviewed artifacts from completed analyses
-docs/                     Findings and original proposal
+docs/                     Findings and proposal documents
 workflow/                 Plan for the later modular Nextflow implementation
 ```
 
@@ -57,4 +57,4 @@ Inventory and reference preparation are complete. The proposed sample has 38 ant
 
 Track work in the [test-run issue tree](https://github.com/rafaelmdc/ant/issues/1). Link run notes, methods and reviewed outputs to the relevant issues.
 
-Further context: [GAGA inventory findings](docs/gaga_inventory.md), [original Ag5 proposal](docs/proposals/Ag5_ants_proposal.pdf), and the [later Nextflow plan](workflow/README.md).
+Further context: [GAGA inventory findings](docs/gaga_inventory.md), [updated proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), and the [later Nextflow plan](workflow/README.md). The v2 proposal describes a narrower RefSeq-only alternative; see the [proposal review note](docs/proposals/README.md) before changing the working sample or gene-family scope.

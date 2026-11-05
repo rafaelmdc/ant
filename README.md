@@ -15,7 +15,7 @@ We plan to infer a separate tree for each family and compare their histories wit
 - [GAGA inventory findings](docs/gaga_inventory.md): data sources, the 38-ant proposal and unresolved retrieval questions.
 - [Full GAGA inventory: 163 datasets](data/inventory/gaga_species_inventory.tsv), [proposed sample: 38 ants](data/inventory/proposed_taxa.tsv), and [six-ant pilot](data/inventory/pilot_taxa.tsv). See the [table guide](data/inventory/README.md) for the difference between these files.
 - [Project decision record](PDR.md): agreed scope, sampling criteria, workflow, limitations and outstanding decisions.
-- [Original Ag5 proposal](Ag5_ants_proposal.pdf): the starting proposal, before expansion to four gene families.
+- [Original Ag5 proposal](Ag5_ants_proposal_v2.pdf): the starting proposal, before expansion to four gene families.
 - [Provisional species table](data/candidate_taxa.tsv): earlier data-availability survey of 14 ants and two historical outgroup candidates. This is not the final sample.
 - [Download manifest](data/candidate_taxa.json): assembly versions and download links from that survey.
 

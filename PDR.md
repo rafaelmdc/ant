@@ -3,7 +3,7 @@
 Date: 5 November 2026  
 Status: Working scope agreed in discussion; pending classmate and professor review.
 
-This record captures the decisions made while discussing [the original proposal](Ag5_ants_proposal.pdf). It records the current project direction; it does not mean that the species list or analyses have already been completed.
+This record captures the decisions made while discussing [the original proposal](Ag5_ants_proposal_v2.pdf). It records the current project direction; it does not mean that the species list or analyses have already been completed.
 
 ## Project question
 
@@ -105,7 +105,7 @@ Inventory completion: #2's metadata and proposed-sample scope is complete. [Endp
 
 ## Sources
 
-- [Original project proposal](Ag5_ants_proposal.pdf).
+- [Original project proposal](Ag5_ants_proposal_v2.pdf).
 - [Vizueta et al. (2025), Adaptive radiation and social evolution of the ants](https://pubmed.ncbi.nlm.nih.gov/40527318/).
 - [GAGA code repository and link to deposited data](https://github.com/schraderL/GAGA).
 - [NCBI annotated eukaryotic genomes](https://www.ncbi.nlm.nih.gov/refseq/annotation_euk/all/).

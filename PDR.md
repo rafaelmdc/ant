@@ -3,7 +3,7 @@
 Date: 5 November 2026  
 Status: Working scope agreed in discussion; pending classmate and professor review.
 
-This record captures the decisions made while discussing [the original proposal](Ag5_ants_proposal.pdf). It records the current project direction; it does not mean that the species list or analyses have already been completed.
+This record captures the decisions made while discussing [the original proposal](docs/proposals/Ag5_ants_proposal.pdf). It records the current project direction; it does not mean that the species list or analyses have already been completed.
 
 ## Project question
 
@@ -43,9 +43,9 @@ The **Global Ant Genomics Alliance (GAGA)** is a research collaboration whose 20
 
 Prefer GAGA annotations for consistency, supplementing them with RefSeq when useful. Confirm the exact files and overlap with the reference tree before fixing the species list.
 
-**Drosophila is the proposed outgroup**, replacing the earlier wasp and bee outgroup plan. The species and assembly remain to be selected and checked. For the species analysis, recover the same orthologous markers in Drosophila. For the Ag5 tree, identify an appropriately related CAP-family homologue and assess alignment quality and rooting separately. Drosophila is evolutionarily distant from ants, so its suitability must be evaluated rather than assumed from its position outside Formicidae. A Drosophila homologue is not automatically a venom Ag5 orthologue.
+**Drosophila is the proposed outgroup**, replacing the earlier wasp and bee outgroup plan. Drosophila melanogaster GCF_000001215.4 has been selected as the pilot input candidate and its annotation-file listings checked; homologue/rooting suitability remains untested. For the species analysis, recover the same orthologous markers in Drosophila. For the Ag5 tree, identify an appropriately related CAP-family homologue and assess alignment quality and rooting separately. Drosophila is evolutionarily distant from ants, so its suitability must be evaluated rather than assumed from its position outside Formicidae. A Drosophila homologue is not automatically a venom Ag5 orthologue.
 
-The existing [candidate table](data/candidate_taxa.tsv) and [JSON download manifest](data/candidate_taxa.json) contain an earlier shortlist of **14 ants and two historical outgroup candidates (wasp and bee)**. Those two outgroups are superseded by the Drosophila proposal; the files are retained as an earlier data-availability survey. NCBI download listings were checked for protein, coding-sequence, annotation and genome files. This shortlist is provisional and must be expanded for broader representation; file availability does not confirm Ag5 presence or sequence quality.
+The archived [candidate table](data/archive/initial_candidates/candidate_taxa.tsv) and [JSON download manifest](data/archive/initial_candidates/candidate_taxa.json) contain an earlier shortlist of **14 ants and two historical outgroup candidates (wasp and bee)**. This shortlist has been superseded by the 38-ant proposal and Drosophila outgroup. The files remain as source metadata for alternative RefSeq downloads. File availability does not confirm Ag5 presence or sequence quality.
 
 ## Core work and optional extensions
 
@@ -90,6 +90,12 @@ The project remains informative if Ag5 is retained in stingless lineages. Explai
 
 The group has access to 16-core PCs. The working assessment is that 30–40 ants is a reasonable target for the proposed tree analyses. RAM, storage, orthologue recovery and manual curation also affect feasibility; no runtime or memory benchmark has yet been performed. Limit downstream analyses before reducing useful evolutionary coverage.
 
+## Implementation phases
+
+The first test run will be **ad hoc**. Run individual steps, inspect results and record exact commands, dataset versions, tool versions, parameters and decisions under [analysis/test_run](analysis/test_run/README.md). The repository scaffold does not launch searches or fix analysis parameters.
+
+After the pilot establishes working steps and file formats, implement a **modular Nextflow workflow** following the [migration plan](workflow/README.md). Nextflow implementation is deferred; no workflow code, profiles or analysis environment are being claimed as tested. Reuse successful pilot commands and preserve manual curation provenance.
+
 ## Items for review and next steps
 
 Inventory update, 5 November 2026: the [full metadata inventory](data/inventory/gaga_species_inventory.tsv) contains 163 study datasets, matched to the reference-tree and orthology IDs. A [38-ant sample](data/inventory/proposed_taxa.tsv) spanning all 12 available subfamilies and a [six-ant pilot](data/inventory/pilot_taxa.tsv) are proposed for group review. *Drosophila melanogaster* GCF_000001215.4, with the NCBI-hosted FlyBase Release 6.54 annotation, is the proposed pilot outgroup. See [inventory findings](docs/gaga_inventory.md) for quality exceptions and provenance. Original study annotation paths remain unverified because ERDA access timed out; the proposal does not constitute completed sequence recovery or final trait scoring.
@@ -97,15 +103,15 @@ Inventory update, 5 November 2026: the [full metadata inventory](data/inventory/
 Inventory completion: #2's metadata and proposed-sample scope is complete. [Endpoint checks](data/inventory/url_checks.tsv) confirm a genome route for all 38 proposed ants and annotated RefSeq alternatives for 13 ants plus Drosophila. Original annotation acquisition is tracked separately in [#19](https://github.com/rafaelmdc/ant/issues/19), under the pilot retrieval task; it must be resolved before assuming the pilot's protein inputs are ready.
 
 1. Confirm with the professor that the proposed species-tree and gene-family comparison meets the course requirements.
-2. Inspect the GAGA species list and annotation files, then propose a final 30–40-ant sample using the three criteria above.
-3. Check genome quality, reference-tree overlap and species-specific sting/venom information for that sample.
+2. Review the proposed 38-ant sample with classmates and finalise it using the three criteria above.
+3. Resolve annotation acquisition, verify dataset versions as downloaded and compile species-specific sting/venom information.
 4. Choose the single-copy marker panel and tree methods after a small sequence-recovery pilot.
-5. Validate reference sequences for all four venom-associated families; select and validate the Drosophila outgroup for each analysis.
+5. Use the validated reference sequences in the ad hoc pilot; assess Drosophila homologue/rooting suitability for each analysis.
 6. Finalise the workflow, responsibilities and timetable with classmates.
 
 ## Sources
 
-- [Original project proposal](Ag5_ants_proposal.pdf).
+- [Original project proposal](docs/proposals/Ag5_ants_proposal.pdf).
 - [Vizueta et al. (2025), Adaptive radiation and social evolution of the ants](https://pubmed.ncbi.nlm.nih.gov/40527318/).
 - [GAGA code repository and link to deposited data](https://github.com/schraderL/GAGA).
 - [NCBI annotated eukaryotic genomes](https://www.ncbi.nlm.nih.gov/refseq/annotation_euk/all/).

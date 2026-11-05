@@ -9,20 +9,52 @@ Course project investigating the evolution of four venom-associated gene familie
 
 We plan to infer a separate tree for each family and compare their histories with a multilocus ant species tree and a published reference phylogeny. Drosophila is the proposed outgroup, subject to validating suitable homologues for each analysis.
 
-## Project documents
+The first test run will be **ad hoc**: run and inspect individual steps, recording commands and decisions. Once the steps and file formats are established, we will implement a **modular Nextflow workflow**. No Nextflow pipeline or BLAST analysis has been run yet.
 
-- [Validated reference proteins](data/references/README.md): four default queries, four optional supporting references, provenance and validation findings. Reference retrieval is complete; no BLAST searches have been run.
-- [GAGA inventory findings](docs/gaga_inventory.md): data sources, the 38-ant proposal and unresolved retrieval questions.
-- [Full GAGA inventory: 163 datasets](data/inventory/gaga_species_inventory.tsv), [proposed sample: 38 ants](data/inventory/proposed_taxa.tsv), and [six-ant pilot](data/inventory/pilot_taxa.tsv). See the [table guide](data/inventory/README.md) for the difference between these files.
-- [Project decision record](PDR.md): agreed scope, sampling criteria, workflow, limitations and outstanding decisions.
-- [Original Ag5 proposal](Ag5_ants_proposal.pdf): the starting proposal, before expansion to four gene families.
-- [Provisional species table](data/candidate_taxa.tsv): earlier data-availability survey of 14 ants and two historical outgroup candidates. This is not the final sample.
-- [Download manifest](data/candidate_taxa.json): assembly versions and download links from that survey.
+## Start here
+
+1. Read the [project decision record](PDR.md).
+2. Review the [38-ant proposal](data/inventory/proposed_taxa.tsv) and [six-ant pilot](data/inventory/pilot_taxa.tsv). The [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 study datasets.
+3. Use the [four default reference queries](data/references/queries/all_queries.faa), one per family. Four [supporting references](data/references/supporting/all_supporting_queries.faa) are optional; see the [validation findings](data/references/README.md).
+4. Follow the [ad hoc test-run guide](analysis/test_run/README.md) and record each run with its notes template.
+
+## Repository layout
+
+```text
+PDR.md                    Project scope and decisions
+config/                   Taxon selection and reference-file mapping
+data/
+  inventory/              Full inventory, proposed sample and download manifest
+  references/             Reference FASTAs, curation decisions and validation
+  sources/                Small source snapshots with provenance/checksums
+  archive/                Earlier survey, retained for provenance
+analysis/test_run/        Ad hoc pilot guide, run notes and future pilot scripts
+scripts/
+  inventory/              Inventory preparation and URL-check helpers
+  references/             Reference preparation and validation helper
+environments/             Environment/version documentation
+reports/                  Small, reviewed artifacts from completed analyses
+docs/                     Findings and original proposal
+workflow/                 Plan for the later modular Nextflow implementation
+```
+
+Large downloads go in `data/raw/`, intermediate files in `data/interim/` or `work/`, and run outputs in `results/test_run/<run_id>/`. These generated locations are ignored by Git. Keep reviewed notes and small curation decisions in the repository. See the [data guide](data/README.md).
+
+## Preparation helpers
+
+From the repository root, rebuild the existing metadata and reference products:
+
+```sh
+python scripts/inventory/build_gaga_inventory.py
+python scripts/references/prepare_reference_sequences.py
+```
+
+Both use committed snapshots and Python's standard library. They do not run the biological analyses. The optional network check and helper details are in [scripts/README.md](scripts/README.md).
 
 ## Current status
 
-The metadata inventory is complete for all 163 study datasets, with a proposed 38-ant sample across 12 subfamilies. Endpoint checks confirm a genome route for every proposed ant and annotated RefSeq alternatives for 13 ants plus Drosophila. Original GAGA annotation retrieval remains tracked in [issue #19](https://github.com/rafaelmdc/ant/issues/19) because ERDA times out. Sequence recovery and phylogenetic analyses have not yet been run.
+Inventory and reference preparation are complete. The proposed sample has 38 ants across 12 subfamilies; the default query set has four proteins. [Original GAGA annotation retrieval (#19)](https://github.com/rafaelmdc/ant/issues/19) remains unresolved because ERDA times out. The proposed six-ant pilot's full protein inputs are not ready yet. Species-tree markers, search parameters and analysis environments remain to be chosen; proteomics is deferred.
 
-The immediate work is to resolve the original annotation download paths, review the proposed sample and pilot sequence recovery using the validated references before scaling up. Proteomics is deferred for a later decision.
+Track work in the [test-run issue tree](https://github.com/rafaelmdc/ant/issues/1). Link run notes, methods and reviewed outputs to the relevant issues.
 
-Use GitHub Issues and sub-issues to organise these tasks and record decisions. Link analysis outputs and methods back to the relevant issues.
+Further context: [GAGA inventory findings](docs/gaga_inventory.md), [original Ag5 proposal](docs/proposals/Ag5_ants_proposal.pdf), and the [later Nextflow plan](workflow/README.md).

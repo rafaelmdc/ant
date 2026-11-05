@@ -16,12 +16,12 @@ The source snapshots are in [../sources/gaga](../sources/gaga), with URLs, versi
 Rebuild the tables offline from the repository root:
 
 ```sh
-python scripts/build_gaga_inventory.py
+python scripts/inventory/build_gaga_inventory.py
 ```
 
-The script verifies source checksums, reference-tree/metadata agreement, sample size and pilot/subfamily coverage. The editable sampling decisions are in [../proposed_taxa_selection.tsv](../proposed_taxa_selection.tsv).
+The script verifies source checksums, reference-tree/metadata agreement, sample size and pilot/subfamily coverage. The editable sampling decisions are in [../../config/taxa_selection.tsv](../../config/taxa_selection.tsv).
 
-Recheck endpoint availability without downloading datasets with `python scripts/check_inventory_urls.py`. Availability does not establish sequence identity or equivalence between alternative gene models.
+Recheck endpoint availability without downloading datasets with `python scripts/inventory/check_inventory_urls.py`. Availability does not establish sequence identity or equivalence between alternative gene models.
 
 Important limitations:
 

@@ -41,7 +41,7 @@ The three agreed criteria remain: broad evolutionary coverage, usable annotated 
 
 The four living subfamilies absent from this GAGA sample are Agroecomyrmecinae, Aneuretinae, Apomyrminae and Martialinae, using the 16-subfamily classification in the project planning. The proposed sample is representative of the available GAGA lineages, not all ant diversity.
 
-The editable choices are in [proposed_taxa_selection.tsv](../data/proposed_taxa_selection.tsv). Their generated review table, with quality values and reasons for inclusion, is [proposed_taxa.tsv](../data/inventory/proposed_taxa.tsv). The proposal is ready for group review, not a claim of final biological character scoring.
+The editable choices are in [taxa_selection.tsv](../config/taxa_selection.tsv). Their generated review table, with quality values and reasons for inclusion, is [proposed_taxa.tsv](../data/inventory/proposed_taxa.tsv). The proposal is ready for group review, not a claim of final biological character scoring.
 
 ## Quality exceptions and identity checks
 
@@ -75,6 +75,6 @@ These observations do not validate every genomic relative as a venom protein. A 
 3. Resolve sample/accession details for records that do not match the two NCBI projects by isolate. Do not silently equate a newer assembly or a species-name match with the study sample.
 4. Review the proposed sample with classmates, including low-completeness representatives and provisional species names.
 
-Rebuild and validate the tables with `python scripts/build_gaga_inventory.py`. This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
+Rebuild and validate the tables with `python scripts/inventory/build_gaga_inventory.py`. This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
 
-Run `python scripts/check_inventory_urls.py` to refresh the endpoint checks. ERDA connection attempts, including an additional check on 5 November, still failed. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell; no replacement original-annotation archive was verified there. These access limitations are documented acquisition dependencies, not missing metadata-inventory work.
+Run `python scripts/inventory/check_inventory_urls.py` to refresh the endpoint checks. ERDA connection attempts, including an additional check on 5 November, still failed. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell; no replacement original-annotation archive was verified there. These access limitations are documented acquisition dependencies, not missing metadata-inventory work.

@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "data/sources/gaga"
 OUT = ROOT / "data/inventory"
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
@@ -155,7 +155,7 @@ def main():
         raise ValueError("Orthology species list differs from the quality table")
     write_tsv("gaga_species_inventory.tsv", rows, list(rows[0]))
 
-    selection = list(csv.DictReader((ROOT / "data/proposed_taxa_selection.tsv").open(), delimiter="\t"))
+    selection = list(csv.DictReader((ROOT / "config/taxa_selection.tsv").open(), delimiter="\t"))
     if not 30 <= len(selection) <= 40 or len({r["gaga_id"] for r in selection}) != len(selection):
         raise ValueError("Sample must contain 30–40 unique dataset IDs")
     selected = []
@@ -185,7 +185,7 @@ def main():
 
     # RefSeq records are explicit alternatives, not replacements for the study's
     # gene models. Their assembly versions can differ from the GAGA quality table.
-    historical = json.loads((ROOT / "data/candidate_taxa.json").read_text())
+    historical = json.loads((ROOT / "data/archive/initial_candidates/candidate_taxa.json").read_text())
     historical += json.loads((SOURCES / "additional_refseq_annotations.json").read_text())
     for record in historical:
         files = record.get("files", {})

@@ -4,10 +4,15 @@
 .codex/
 
 # Downloaded datasets and generated analysis outputs
-data/raw/
-results/
-work/
-logs/
+/data/raw/
+/data/interim/
+/results/
+/work/
+/logs/
+
+# Nextflow execution state, when the workflow is implemented
+.nextflow/
+.nextflow.*
 
 # Local environments and secrets
 .env

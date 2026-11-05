@@ -1,0 +1,34 @@
+[
+  {
+    "species": "Ooceraea biroi",
+    "assembly": "GCF_003672135.2",
+    "assembly_name": "Obir_v5.4",
+    "annotation": "GCF_003672135.2-RS_2026_03",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/003/672/135/GCF_003672135.2_Obir_v5.4/GCF_003672135.2_Obir_v5.4_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/003/672/135/GCF_003672135.2_Obir_v5.4/GCF_003672135.2_Obir_v5.4_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/003/672/135/GCF_003672135.2_Obir_v5.4/GCF_003672135.2_Obir_v5.4_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/003/672/135/GCF_003672135.2_Obir_v5.4/GCF_003672135.2_Obir_v5.4_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_003672135.2/",
+    "metadata_url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_003672135.2/dataset_report"
+  },
+  {
+    "species": "Acromyrmex echinatior",
+    "assembly": "GCF_024713525.1",
+    "assembly_name": "ASM2471352v2",
+    "annotation": "GCF_024713525.1-RS_2026_08",
+    "files": {
+      "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/024/713/525/GCF_024713525.1_ASM2471352v2/GCF_024713525.1_ASM2471352v2_protein.faa.gz",
+      "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/024/713/525/GCF_024713525.1_ASM2471352v2/GCF_024713525.1_ASM2471352v2_cds_from_genomic.fna.gz",
+      "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/024/713/525/GCF_024713525.1_ASM2471352v2/GCF_024713525.1_ASM2471352v2_genomic.gff.gz",
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/024/713/525/GCF_024713525.1_ASM2471352v2/GCF_024713525.1_ASM2471352v2_genomic.fna.gz"
+    },
+    "file_check": "verified listing",
+    "checked_on": "2026-11-05",
+    "annotation_report": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_024713525.1/",
+    "metadata_url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_024713525.1/dataset_report"
+  }
+]

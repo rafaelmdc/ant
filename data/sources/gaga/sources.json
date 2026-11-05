@@ -75,5 +75,15 @@
     "version": "live metadata snapshot 2026-11-05",
     "sha256": "bbc2d4a6c1c3e3fb545c5ef8d0fe299d97d90a497e973b86112c1de716aa5852",
     "retrieved_on": "2026-11-05"
+  },
+  {
+    "path": "data/sources/gaga/additional_refseq_annotations.json",
+    "urls": [
+      "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_003672135.2/dataset_report",
+      "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_024713525.1/dataset_report"
+    ],
+    "version": "NCBI metadata and FTP listings checked 2026-11-05",
+    "sha256": "0a21718b40f341548006acdadbd97b8cdc05e62962dea839698aae5d3df7785d",
+    "retrieved_on": "2026-11-05"
   }
 ]

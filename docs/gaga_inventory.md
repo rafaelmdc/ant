@@ -4,7 +4,11 @@ Checked on 5 November 2026 for issue #2 and its sub-issues #6–#8.
 
 The metadata inventory is complete: **163 study datasets**, each matched by identifier to the published reference tree and the orthology species list. The proposed sample contains **38 ants across all 12 available subfamilies**, with **six pilot ants from six subfamilies**, plus *Drosophila melanogaster* as a separate proposed outgroup.
 
-The original study annotation downloads are **not yet verified**. ERDA's share link and published archive landing page timed out. The source metadata and proposed sample can be reviewed now, but retrieving the original study protein/CDS/GFF files remains an open task under #6. Issue #2 should remain open until that task is resolved or the group explicitly chooses a documented alternative.
+The inventory and proposed-sample scope of #2 and #6–#8 is complete, with unavailable resources recorded as required by their completion criteria. The original study annotation downloads are **not yet verified**: ERDA's share link and published archive landing page timed out. Their retrieval is tracked explicitly in [#19](https://github.com/rafaelmdc/ant/issues/19), beneath pilot acquisition task #13. Closing the inventory does not mean the selected genomes or annotations have been downloaded.
+
+Additional endpoint checks verified **83 of 85 URLs**, including at least one genome endpoint for **all 38 proposed ants** and protein/CDS/GFF/genome endpoints for **13 alternative RefSeq ant datasets plus Drosophila**. The two failures are the original ERDA endpoints. Results, timestamps and URL provenance are in [url_checks.tsv](../data/inventory/url_checks.tsv). A successful HEAD request establishes endpoint availability, not file integrity, sample identity or gene-model equivalence.
+
+During verification, an earlier filename-suffix match was found to select CDS URLs for some genome fields: `_cds_from_genomic.fna.gz` also ends in `_genomic.fna.gz`. The historical candidate manifests and new alternative records were corrected, the builder now rejects transcript/CDS URLs in genome fields, and the 83 successful checks above were repeated against the corrected URLs. All successful endpoints reported `application/x-gzip`.
 
 ## Where to find the data
 
@@ -16,7 +20,7 @@ The original study annotation downloads are **not yet verified**. ERDA's share l
 | Orthology metadata and methods | [Orthology directory](https://github.com/schraderL/GAGA/tree/2b6280c41a6600b69bbbbb87991b963811f9510e/06_Analyses/Orthology) | Retrieved the 163-ID species list and methods README. Scripts are available, but the actual deposited orthogroup sequence files have not been located or downloaded. |
 | Original study assemblies and annotations | [ERDA share link](https://sid.erda.dk/sharelink/fU0yBp3NH5), [published archive](https://erda.ku.dk/archives/f31d56990b121c4a320b789d33e2810c/published-archive.html), [data DOI](https://doi.org/10.17894/ucph.79f0417a-4e15-44de-91db-3f150e59a5fc) | The DOI registry confirms the archive title and landing URL. The archive itself timed out; individual protein/CDS/GFF paths are unverified. |
 | Deposited NCBI assemblies | [PRJNA1172379](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1172379), [PRJNA1159026](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1159026) | Retrieved complete current Datasets metadata responses: 146 and 1 records respectively. Current database counts are not the study's sample count. No genome payloads downloaded. |
-| RefSeq alternatives | [Download manifest](../data/inventory/download_manifest.tsv) | Eleven selected ants have alternative annotated RefSeq datasets from the earlier verified listing survey. These can differ from the study assemblies and models. |
+| RefSeq alternatives | [Download manifest](../data/inventory/download_manifest.tsv) | Thirteen selected ants have alternative annotated RefSeq datasets with verified listings and HEAD checks, including newly checked Ooceraea biroi and Acromyrmex echinatior. These can differ from the study assemblies and models. |
 | Drosophila | [GCF_000001215.4](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001215.4/) | NCBI metadata and listings for protein, CDS, GFF and genome files verified. Annotation: NCBI-hosted FlyBase Release 6.54. This is a pinned available release, not a claim that it is the latest FlyBase release. |
 
 Small metadata snapshots, source URLs, versions and SHA-256 checksums are stored in [data/sources/gaga](../data/sources/gaga). The authors' repository is pinned at commit `2b6280c41a6600b69bbbbb87991b963811f9510e`. Source attribution and the upstream repository's GPL-3.0 license are available in the [original repository](https://github.com/schraderL/GAGA).
@@ -67,8 +71,10 @@ These observations do not validate every genomic relative as a venom protein. A 
 ## Remaining retrieval work
 
 1. Recheck ERDA access and record the exact original protein/CDS/GFF filenames and versions. Blank manifest fields are intentional; no paths were invented.
-2. If the archive remains inaccessible, document an alternative per taxon before the pilot. Existing RefSeq alternatives cover only part of the selected sample; mixing annotations requires explicit provenance and isoform handling.
+2. If the archive remains inaccessible, document an alternative per taxon before the pilot. The 13 RefSeq alternatives cover only part of the selected sample; mixing annotations requires explicit provenance and isoform handling.
 3. Resolve sample/accession details for records that do not match the two NCBI projects by isolate. Do not silently equate a newer assembly or a species-name match with the study sample.
 4. Review the proposed sample with classmates, including low-completeness representatives and provisional species names.
 
 Rebuild and validate the tables with `python scripts/build_gaga_inventory.py`. This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
+
+Run `python scripts/check_inventory_urls.py` to refresh the endpoint checks. ERDA connection attempts, including an additional check on 5 November, still failed. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell; no replacement original-annotation archive was verified there. These access limitations are documented acquisition dependencies, not missing metadata-inventory work.

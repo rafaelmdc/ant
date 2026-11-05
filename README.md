@@ -20,7 +20,7 @@ We plan to infer a separate tree for each family and compare their histories wit
 
 ## Current status
 
-The metadata inventory covers all 163 study datasets and a proposed 38-ant sample across 12 subfamilies. Original GAGA annotation download paths remain unverified because the ERDA archive timed out. Sequence recovery and phylogenetic analyses have not yet been run.
+The metadata inventory is complete for all 163 study datasets, with a proposed 38-ant sample across 12 subfamilies. Endpoint checks confirm a genome route for every proposed ant and annotated RefSeq alternatives for 13 ants plus Drosophila. Original GAGA annotation retrieval remains tracked in [issue #19](https://github.com/rafaelmdc/ant/issues/19) because ERDA times out. Sequence recovery and phylogenetic analyses have not yet been run.
 
 The immediate work is to resolve the original annotation download paths, review the proposed sample, validate reference sequences and pilot sequence recovery before scaling up. Proteomics is deferred for a later decision.
 

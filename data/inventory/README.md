@@ -8,7 +8,8 @@ These files describe different scopes. TSV row counts below exclude the header.
 | [proposed_taxa.tsv](proposed_taxa.tsv) | 38 | Proposed ant sample for group review, covering all 12 available subfamilies. |
 | [pilot_taxa.tsv](pilot_taxa.tsv) | 6 | Six proposed pilot ants from six different subfamilies. Drosophila is separate. |
 | [subfamily_summary.tsv](subfamily_summary.tsv) | 12 | Available and proposed dataset counts by subfamily. |
-| [download_manifest.tsv](download_manifest.tsv) | 50 | Resource choices, including the 38 study datasets, 11 RefSeq alternatives and one Drosophila outgroup. These are not 50 distinct species. |
+| [download_manifest.tsv](download_manifest.tsv) | 52 | Resource choices, including the 38 study datasets, 13 RefSeq alternatives and one Drosophila outgroup. These are not 52 distinct species. |
+| [url_checks.tsv](url_checks.tsv) | 85 | HEAD-request results: 83 endpoints available and two original ERDA archive endpoints timing out. At least one genome endpoint is available for each proposed ant. |
 
 The source snapshots are in [../sources/gaga](../sources/gaga), with URLs, versions and SHA-256 hashes in [sources.json](../sources/gaga/sources.json). The authors' GitHub commit is pinned to `2b6280c41a6600b69bbbbb87991b963811f9510e`.
 
@@ -20,6 +21,8 @@ python scripts/build_gaga_inventory.py
 
 The script verifies source checksums, reference-tree/metadata agreement, sample size and pilot/subfamily coverage. The editable sampling decisions are in [../proposed_taxa_selection.tsv](../proposed_taxa_selection.tsv).
 
+Recheck endpoint availability without downloading datasets with `python scripts/check_inventory_urls.py`. Availability does not establish sequence identity or equivalence between alternative gene models.
+
 Important limitations:
 
 - The full table is an inventory of study datasets, not downloaded genomes or completed gene searches. Dataset IDs are retained because some names are provisional and two datasets represent different karyotypes of the same named species, Myrmecia croslandi.
@@ -29,3 +32,5 @@ Important limitations:
 - Drosophila melanogaster `GCF_000001215.4`, with the NCBI-hosted FlyBase Release 6.54 annotation, is proposed for the pilot. Its gene-family homologues and rooting suitability have not been checked.
 
 Checked: 5 November 2026. No genome/protein payloads were downloaded for this inventory.
+
+Inventory issue [#2](https://github.com/rafaelmdc/ant/issues/2) is complete against its metadata and proposed-sample scope. Original annotation retrieval remains an explicit acquisition task in [#19](https://github.com/rafaelmdc/ant/issues/19), beneath pilot retrieval task #13.

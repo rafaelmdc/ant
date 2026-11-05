@@ -11,7 +11,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7460/104/GCF_003254395.2_Amel_HAv3.1/GCF_003254395.2_Amel_HAv3.1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -28,7 +28,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/613905/GCF_048542155.1-RS_2026_07/GCF_048542155.1_ASM4854215v1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -45,7 +45,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/262038/GCF_030444845.1-RS_2026_05/GCF_030444845.1_iyPreImpa1.0_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -62,7 +62,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/144034/GCF_055798465.1-RS_2026_09/GCF_055798465.1_ASM5579846v1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -79,7 +79,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/610380/GCF_003227715.2-RS_2026_05/GCF_003227715.2_Hsal_v8.6_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -113,7 +113,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/1086592/100/GCF_021464435.1_ULB_Chis1_1.0/GCF_021464435.1_ULB_Chis1_1.0_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -130,7 +130,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/7454/100/GCF_905475345.1_iyVesVulg1.1/GCF_905475345.1_iyVesVulg1.1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -147,7 +147,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/486640/100/GCF_010583005.1_Obru_v1/GCF_010583005.1_Obru_v1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -164,7 +164,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/307658/102/GCF_013373865.1_ASM1337386v2/GCF_013373865.1_ASM1337386v2_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -181,7 +181,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/72781/100/GCF_003651465.1_ASM365146v1/GCF_003651465.1_ASM365146v1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -198,7 +198,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/13686/104/GCF_016802725.1_UNIL_Sinv_3.0/GCF_016802725.1_UNIL_Sinv_3.0_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -215,7 +215,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/609295/100/GCF_001313825.1_ASM131382v1/GCF_001313825.1_ASM131382v1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -232,7 +232,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/219809/100/GCF_002006095.1_ASM200609v1/GCF_002006095.1_ASM200609v1_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -249,7 +249,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/64793/100/GCF_000956235.1_wasmannia.A_1.0/GCF_000956235.1_wasmannia.A_1.0_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"
@@ -266,7 +266,7 @@
       "_protein.faa.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_protein.faa.gz",
       "_cds_from_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_cds_from_genomic.fna.gz",
       "_genomic.gff.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_genomic.gff.gz",
-      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_cds_from_genomic.fna.gz"
+      "_genomic.fna.gz": "https://ftp.ncbi.nlm.nih.gov/genomes/all/annotation_releases/104421/102/GCF_003227725.1_Cflo_v7.5/GCF_003227725.1_Cflo_v7.5_genomic.fna.gz"
     },
     "file_check": "verified listing",
     "checked_on": "2026-11-05"

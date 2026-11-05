@@ -25,7 +25,7 @@ ARCHIVE = "https://erda.ku.dk/archives/f31d56990b121c4a320b789d33e2810c/publishe
 
 def write_tsv(name, records, fields):
     with (OUT / name).open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fields, delimiter="\t", extrasaction="ignore")
+        writer = csv.DictWriter(handle, fields, delimiter="\t", extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
@@ -186,6 +186,12 @@ def main():
     # RefSeq records are explicit alternatives, not replacements for the study's
     # gene models. Their assembly versions can differ from the GAGA quality table.
     historical = json.loads((ROOT / "data/candidate_taxa.json").read_text())
+    historical += json.loads((SOURCES / "additional_refseq_annotations.json").read_text())
+    for record in historical:
+        files = record.get("files", {})
+        genome_url = files.get("_genomic.fna.gz", "")
+        if "cds_from_genomic" in genome_url or "rna_from_genomic" in genome_url:
+            raise ValueError(f"Coding/transcript sequence used as genome: {record['species']}")
     alternatives = {r["species"]: r for r in historical if r.get("files")}
     manifest = []
     for r in selected:

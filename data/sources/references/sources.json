@@ -1,0 +1,86 @@
+[
+  {
+    "path": "data/sources/references/ncbi_candidates.xml",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_001291520.1%2CXP_014469499.1%2CXP_014477282.1%2CXP_014477391.1%2CXP_014479089.1&rettype=gb&retmode=xml",
+    "retrieved_on": "2026-11-05",
+    "sha256": "f4d77148ce5c515ddb95af2e4125a39ecaf10354d45c2e0abfe145a65b8a8ec4"
+  },
+  {
+    "path": "data/sources/references/ncbi_status.json",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=protein&id=752507723%2C951531328%2C951555502%2C951555709%2C951560016&retmode=json",
+    "retrieved_on": "2026-11-05",
+    "sha256": "1fc9a37d0ab35c0c47ced34a816a73760c380fd0107dae8da74ce37efd4a1771"
+  },
+  {
+    "path": "data/sources/references/P35778.json",
+    "url": "https://rest.uniprot.org/uniprotkb/P35778.json",
+    "retrieved_on": "2026-11-05",
+    "sha256": "f1636e7870bfdd2244fda3598fd01bb67d2855e95f78770edbfb79fb800d5a80"
+  },
+  {
+    "path": "data/sources/references/P35778.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/P35778.fasta",
+    "retrieved_on": "2026-11-05",
+    "sha256": "32c380e9a7a82eb33147f2a15f596b284a565d0935ce23374c45230b756ed275"
+  },
+  {
+    "path": "data/sources/references/Q68KK0.json",
+    "url": "https://rest.uniprot.org/uniprotkb/Q68KK0.json",
+    "retrieved_on": "2026-11-05",
+    "sha256": "a61f6820f3504e02b613a22ae6d28aa8f983e02706f7f89299e7a43bd8b517f6"
+  },
+  {
+    "path": "data/sources/references/Q68KK0.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/Q68KK0.fasta",
+    "retrieved_on": "2026-11-05",
+    "sha256": "60c6d35751976ac449e36d24d645035b6f21b1cf41cb228b51a044def60b89d6"
+  },
+  {
+    "path": "data/sources/references/P49369.json",
+    "url": "https://rest.uniprot.org/uniprotkb/P49369.json",
+    "retrieved_on": "2026-11-05",
+    "sha256": "2b3a579131040e3dc93294e508763fefd8e52a07933c375b37d84a77e615d9e0"
+  },
+  {
+    "path": "data/sources/references/P49369.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/P49369.fasta",
+    "retrieved_on": "2026-11-05",
+    "sha256": "0c0b68ee6a164e7a098a0e8cbf7ecaedfb358a2f0312e297ec9ed238d58c9f33"
+  },
+  {
+    "path": "data/sources/references/Q08169.json",
+    "url": "https://rest.uniprot.org/uniprotkb/Q08169.json",
+    "retrieved_on": "2026-11-05",
+    "sha256": "a08a3e2cadd0afa4ba75cacfaebcbf4418ebc05429c1adb5813cb6f1f58934d7"
+  },
+  {
+    "path": "data/sources/references/Q08169.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/Q08169.fasta",
+    "retrieved_on": "2026-11-05",
+    "sha256": "8f447541055307cf78eff4b9f1d06a0ca6004c51108947f965f7cae73e624111"
+  },
+  {
+    "path": "data/sources/references/P49370.json",
+    "url": "https://rest.uniprot.org/uniprotkb/P49370.json",
+    "retrieved_on": "2026-11-05",
+    "sha256": "8a58460a3958e36a8d75a6e65b9aaedba674b246a80e22309df102fd710eb8aa"
+  },
+  {
+    "path": "data/sources/references/P49370.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/P49370.fasta",
+    "retrieved_on": "2026-11-05",
+    "sha256": "b553bee9963fe0b0736981094cf789b1c294e85b7d7dd2422cc1c1a48886bd9d"
+  },
+  {
+    "path": "data/sources/references/B1A4F7.json",
+    "url": "https://rest.uniprot.org/uniprotkb/B1A4F7.json",
+    "retrieved_on": "2026-11-05",
+    "sha256": "cfe66be1935006702f4cc381a270888243a1318b22eafab6320703bd699bdab5"
+  },
+  {
+    "path": "data/sources/references/B1A4F7.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/B1A4F7.fasta",
+    "retrieved_on": "2026-11-05",
+    "sha256": "1934f017997d6b5d8600a7fa6355a2a10ff28d7252d9a82e1e28f92e37512e57"
+  }
+]

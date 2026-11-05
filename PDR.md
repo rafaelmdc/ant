@@ -49,6 +49,8 @@ The existing [candidate table](data/candidate_taxa.tsv) and [JSON download manif
 
 ## Core work and optional extensions
 
+Reference validation update, 5 November 2026: [reference retrieval and validation](data/references/README.md) produced **four default protein queries, one per family**, plus four optional supporting references kept separately. Default queries are Sol i 3 P35778, Sol i 1 Q68KK0, Api m 2 Q08169 and Ves v 3 B1A4F7. Additional examples do not increase the number of target gene families or change the selected taxa/outgroup. The partial Dinoponera PLA1 model and the hyaluronidase model with a length/domain conflict are excluded from the query sets and documented for pilot curation. No BLAST, alignment or new domain prediction was performed in this stage.
+
 The core project consists of selecting taxa, recovering and checking sequences, aligning independent species-tree markers and each venom-associated family separately, inferring supported trees, and comparing their histories. Candidate losses require a direct genome search before being interpreted as biological absence.
 
 Proposed workflow, repeated separately for each of the four families:

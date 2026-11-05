@@ -1,0 +1,101 @@
+accession	annotation_source	type	location	description	database_references
+P35778	UniProt existing cross-reference	InterPro		Allrgn_V5/Tpx1_CS	IPR018244
+P35778	UniProt existing cross-reference	InterPro		CAP_dom	IPR014044
+P35778	UniProt existing cross-reference	InterPro		CAP_sf	IPR035940
+P35778	UniProt existing cross-reference	InterPro		CRISP-related	IPR001283
+P35778	UniProt existing cross-reference	InterPro		P14a_insect	IPR034763
+P35778	UniProt existing cross-reference	InterPro		V5_allergen-like	IPR002413
+P35778	UniProt existing cross-reference	Pfam		CAP	PF00188
+P35778	UniProt existing cross-reference	PROSITE		CRISP_1	PS01009
+P35778	UniProt existing cross-reference	PROSITE		CRISP_2	PS01010
+P35778	UniProt existing feature	Signal	1..22		PubMed:2355158:ECO:0000269;PubMed:8423273:ECO:0000269
+P35778	UniProt existing feature	Chain	23..234	Venom allergen 3	PubMed:8423273:ECO:0000269
+P35778	UniProt existing feature	Domain	69..218	SCP	
+P35778	UniProt existing feature	Sequence conflict	183..183	in Ref. 3; AA sequence	::ECO:0000305
+P35778	UniProt existing feature	Sequence conflict	194..194	in Ref. 3; AA sequence	::ECO:0000305
+P35778	UniProt existing feature	Sequence conflict	199..199	in Ref. 3; AA sequence	::ECO:0000305
+NP_001291520.1	NCBI GenPept existing feature	Protein	1..234	venom allergen 3 precursor; sol i 3 antigen; Allergen Sol i III; Venom allergen III; Cysteine-rich venom protein; antigen 5; sol i 3.0101	
+NP_001291520.1	NCBI GenPept existing feature	sig_peptide	1..22		
+NP_001291520.1	NCBI GenPept existing feature	mat_peptide	23..234	Venom allergen 3. /evidence=ECO:0000269|PubMed:8423273. /id=PRO_0000006293; propagated from UniProtKB/Swiss-Prot (P35778.2)	
+NP_001291520.1	NCBI GenPept existing feature	Region	63..220	SCP; SCP / Tpx-1 / Ag5 / PR-1 / Sc7 family of extracellular domains; smart00198	CDD:214553
+NP_001291520.1	NCBI GenPept existing feature	Region	80..99	Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite; propagated from UniProtKB/Swiss-Prot (P35778.2)	
+NP_001291520.1	NCBI GenPept existing feature	CDS	1..234		GeneID:105199703
+XP_014469499.1	NCBI GenPept existing feature	Protein	1..231	venom allergen 3-like	
+XP_014469499.1	NCBI GenPept existing feature	Region	64..216	CAP_euk; Eukaryotic CAP (cysteine-rich secretory proteins, antigen 5, and pathogenesis-related 1 proteins) domain proteins; cd05380	CDD:349399
+XP_014469499.1	NCBI GenPept existing feature	CDS	1..231		GeneID:106741736
+Q68KK0	UniProt existing cross-reference	InterPro		AB_hydrolase_fold	IPR029058
+Q68KK0	UniProt existing cross-reference	InterPro		Lipase	IPR013818
+Q68KK0	UniProt existing cross-reference	InterPro		TAG_lipase	IPR000734
+Q68KK0	UniProt existing cross-reference	Pfam		Lipase	PF00151
+Q68KK0	UniProt existing cross-reference	PROSITE		LIPASE_SER	PS00120
+Q68KK0	UniProt existing feature	Signal	1..26		::ECO:0000255
+Q68KK0	UniProt existing feature	Propeptide	27..37		PubMed:15753912:ECO:0000305
+Q68KK0	UniProt existing feature	Chain	38..346	Phospholipase A1	PubMed:15753912:ECO:0000269
+Q68KK0	UniProt existing feature	Active site	167..167	Nucleophile	UniProtKB:A0A0M3KKW3:ECO:0000250
+Q68KK0	UniProt existing feature	Active site	195..195	Charge relay system	PROSITE-ProRule:PRU10037:ECO:0000255
+Q68KK0	UniProt existing feature	Active site	258..258	Charge relay system	PROSITE-ProRule:PRU10037:ECO:0000255
+Q68KK0	UniProt existing feature	Sequence conflict	130..130	in Ref. 2; AA sequence	::ECO:0000305
+Q68KK0	UniProt existing feature	Sequence conflict	133..133	in Ref. 2; AA sequence	::ECO:0000305
+Q68KK0	UniProt existing feature	Sequence conflict	145..145	in Ref. 4; EFZ21865	::ECO:0000305
+Q68KK0	UniProt existing feature	Sequence conflict	154..154	in Ref. 2; AA sequence	::ECO:0000305
+Q68KK0	UniProt existing feature	Sequence conflict	173..173	in Ref. 2; AA sequence	::ECO:0000305
+Q68KK0	UniProt existing feature	Sequence conflict	268..269	in Ref. 2; AA sequence	::ECO:0000305
+Q68KK0	UniProt existing feature	Sequence conflict	343..343	in Ref. 2; AA sequence	::ECO:0000305
+Q68KK0	UniProt existing feature	Sequence conflict	346..346	in Ref. 2; AA sequence	::ECO:0000305
+P49369	UniProt existing cross-reference	InterPro		AB_hydrolase_fold	IPR029058
+P49369	UniProt existing cross-reference	InterPro		Allerg_PlipaseA1	IPR002334
+P49369	UniProt existing cross-reference	InterPro		Lipase	IPR013818
+P49369	UniProt existing cross-reference	InterPro		Lipase_N	IPR033906
+P49369	UniProt existing cross-reference	InterPro		TAG_lipase	IPR000734
+P49369	UniProt existing cross-reference	Pfam		Lipase	PF00151
+P49369	UniProt existing cross-reference	PROSITE		LIPASE_SER	PS00120
+P49369	UniProt existing feature	Signal	1..27		::ECO:0000255
+P49369	UniProt existing feature	Propeptide	28..36		PubMed:8828537:ECO:0000269
+P49369	UniProt existing feature	Chain	37..336	Phospholipase A1	
+P49369	UniProt existing feature	Active site	173..173	Nucleophile	UniProtKB:A0A0M3KKW3:ECO:0000250
+P49369	UniProt existing feature	Active site	201..201	Charge relay system	PROSITE-ProRule:PRU10037:ECO:0000255
+P49369	UniProt existing feature	Active site	265..265	Charge relay system	PROSITE-ProRule:PRU10037:ECO:0000255
+P49369	UniProt existing feature	Sequence conflict	37..37	in Ref. 1; AA sequence	::ECO:0000305
+P49369	UniProt existing feature	Sequence conflict	140..140	in Ref. 2; KAF7392860	::ECO:0000305
+P49369	UniProt existing feature	Sequence conflict	287..287	in Ref. 2; KAF7392860	::ECO:0000305
+XP_014477282.1	NCBI GenPept existing feature	Protein	<1..353	phospholipase A1 2-like	
+XP_014477282.1	NCBI GenPept existing feature	Region	101..>334	alpha/beta hydrolases; A functionally diverse superfamily containing proteases, lipases, peroxidases, esterases, epoxide hydrolases and dehalogenases. The catalytic apparatus typically involves three residues (catalytic triad): a serine, a glutamate or aspartate and a...; cl21494	CDD:473884
+XP_014477282.1	NCBI GenPept existing feature	Site	250..254	nucleophilic elbow [active]	CDD:238362
+XP_014477282.1	NCBI GenPept existing feature	CDS	1..353		GeneID:106745833
+Q08169	UniProt existing cross-reference	InterPro		Aldolase_TIM	IPR013785
+Q08169	UniProt existing cross-reference	InterPro		GH_hydrolase_sf	IPR017853
+Q08169	UniProt existing cross-reference	InterPro		Hyaluronidase	IPR018155
+Q08169	UniProt existing cross-reference	InterPro		Venom_Hyaluronidase	IPR001329
+Q08169	UniProt existing cross-reference	Pfam		Glyco_hydro_56	PF01630
+Q08169	UniProt existing feature	Signal	1..28	Or 24	::ECO:0000255
+Q08169	UniProt existing feature	Propeptide	29..33		Reference:Ref.2:ECO:0000269
+Q08169	UniProt existing feature	Chain	34..382	Hyaluronidase Api m2	PubMed:7682712:ECO:0000305;Reference:Ref.2:ECO:0000305
+Q08169	UniProt existing feature	Active site	145..145	Proton donor	PubMed:11080624:ECO:0000305
+Q08169	UniProt existing feature	Sequence conflict	37..37	in Ref. 2; AA sequence	::ECO:0000305
+P49370	UniProt existing cross-reference	InterPro		Aldolase_TIM	IPR013785
+P49370	UniProt existing cross-reference	InterPro		GH_hydrolase_sf	IPR017853
+P49370	UniProt existing cross-reference	InterPro		Hyaluronidase	IPR018155
+P49370	UniProt existing cross-reference	InterPro		Venom_Hyaluronidase	IPR001329
+P49370	UniProt existing cross-reference	Pfam		Glyco_hydro_56	PF01630
+P49370	UniProt existing feature	Chain	1..331	Hyaluronidase A	PubMed:8828537:ECO:0000305
+P49370	UniProt existing feature	Active site	109..109	Proton donor	UniProtKB:Q08169:ECO:0000250
+P49370	UniProt existing feature	Sequence conflict	1..1	in Ref. 1; AA sequence	::ECO:0000305
+XP_014477391.1	NCBI GenPept existing feature	Protein	1..688	hyaluronidase-like	
+XP_014477391.1	NCBI GenPept existing feature	Region	35..356	Glyco_hydro_56; Hyaluronidase; pfam01630	CDD:460272
+XP_014477391.1	NCBI GenPept existing feature	Region	414..506	DAN; DAN domain; pfam03045	CDD:460786
+XP_014477391.1	NCBI GenPept existing feature	CDS	1..688		GeneID:106745903
+B1A4F7	UniProt existing cross-reference	InterPro		AB_hydrolase_fold	IPR029058
+B1A4F7	UniProt existing cross-reference	InterPro		Peptidase_S9_cat	IPR001375
+B1A4F7	UniProt existing cross-reference	InterPro		Peptidase_S9B_N	IPR002469
+B1A4F7	UniProt existing cross-reference	InterPro		Serine_Prot_S9B/DPPIV	IPR050278
+B1A4F7	UniProt existing cross-reference	Pfam		DPPIV_N	PF00930
+B1A4F7	UniProt existing cross-reference	Pfam		Peptidase_S9	PF00326
+B1A4F7	UniProt existing feature	Signal	1..25		::ECO:0000255
+B1A4F7	UniProt existing feature	Chain	26..776	Venom dipeptidyl peptidase 4	
+B1A4F7	UniProt existing feature	Active site	638..638	Charge relay system	PROSITE-ProRule:PRU10084:ECO:0000255
+B1A4F7	UniProt existing feature	Active site	717..717	Charge relay system	PROSITE-ProRule:PRU10084:ECO:0000255
+B1A4F7	UniProt existing feature	Active site	749..749	Charge relay system	PROSITE-ProRule:PRU10084:ECO:0000255
+XP_014479089.1	NCBI GenPept existing feature	Protein	1..773	venom dipeptidyl peptidase 4 isoform X2	
+XP_014479089.1	NCBI GenPept existing feature	Region	113..482	DPPIV_N; Dipeptidyl peptidase IV (DPP IV) N-terminal region; pfam00930	CDD:395744
+XP_014479089.1	NCBI GenPept existing feature	Region	565..770	Peptidase_S9; Prolyl oligopeptidase family; pfam00326	CDD:459761
+XP_014479089.1	NCBI GenPept existing feature	CDS	1..773		GeneID:106746725

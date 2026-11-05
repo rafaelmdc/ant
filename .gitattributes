@@ -1,2 +1,3 @@
 # Empty final TSV fields require trailing tab delimiters.
 data/inventory/*.tsv whitespace=-blank-at-eol
+data/references/*.tsv whitespace=-blank-at-eol

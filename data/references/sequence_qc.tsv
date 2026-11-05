@@ -1,0 +1,12 @@
+accession	family	decision	length_matches_record_and_expected	standard_amino_acids_only	stop_or_gap_characters	starts_with_methionine	required_existing_domains_present	sequence_context	annotated_site_residue_checks	source_annotation_caveats	new_similarity_search_or_prediction_run
+P35778	ag5	approved_primary	yes	yes	0	yes	yes	precursor	not_assessed	yes	no
+NP_001291520.1	ag5	duplicate_alias	yes	yes	0	yes	yes	precursor	not_assessed	yes	no
+XP_014469499.1	ag5	approved_secondary	yes	yes	0	yes	yes	predicted_precursor	not_assessed	yes	no
+Q68KK0	pla1	approved_primary	yes	yes	0	yes	yes	precursor	S167;D195;H258	yes	no
+P49369	pla1	approved_secondary	yes	yes	0	yes	yes	precursor	S173;D201;H265	yes	no
+XP_014477282.1	pla1	flagged_partial	yes	yes	0	no	yes	N_terminally_incomplete_model	not_assessed	yes	no
+Q08169	hyaluronidase	approved_primary	yes	yes	0	yes	yes	precursor	E145	yes	no
+P49370	hyaluronidase	approved_secondary	yes	yes	0	no	yes	mature_chain	E109	yes	no
+XP_014477391.1	hyaluronidase	held_model_conflict	yes	yes	0	yes	yes	full_length_model_with_conflicting_architecture	not_assessed	yes	no
+B1A4F7	dpp_iv	approved_primary	yes	yes	0	yes	yes	precursor	S638;D717;H749	none_recorded	no
+XP_014479089.1	dpp_iv	approved_secondary	yes	yes	0	yes	yes	predicted_precursor	not_assessed	yes	no

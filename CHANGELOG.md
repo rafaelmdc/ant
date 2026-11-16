@@ -4,6 +4,38 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-16
 
+### Added: software environments
+- **Software environments** ([docs/environments](docs/environments/README.md)): four conda environments, split by purpose, with exact versions agreed with João.
+
+  | Environment | Contents |
+  | --- | --- |
+  | `ant-phylo` | NCBI Datasets 18.41.1, SeqKit 2.14.0, BLAST+ 2.17.0, HMMER 3.4, MAFFT 7.525, trimAl 1.5.1, IQ-TREE 2.4.0, MrBayes 3.2.9, ASTRAL-III 5.7.8, PAL2NAL 14, GeneRax 2.1.3, miniprot 0.18, OpenJDK |
+  | `ant-busco` | BUSCO 6.1.0, used with `--datasets_version odb10` |
+  | `ant-r` | R 4.5.3, ape 5.8.1, phangorn 2.12.1, phytools 2.5.2 |
+  | `ant-signalp` | Python 3.10 base for a manual SignalP 6.0 install, which needs a licence |
+
+  - Linux only.
+  - Each environment has a `.yml` specification and an exact `linux-64` lock file.
+  - All packages come from conda-forge and bioconda.
+- `scripts/setup/fetch_notung.sh` downloads Notung 2.9.1.5 into `tools/notung/` and checks its SHA-256; `tools/` is ignored by Git.
+
+### Decided: software (with João)
+- IQ-TREE 2.4.0 rather than 3.x, and ASTRAL-III rather than ASTRAL-IV, to match the proposal's commands and citations.
+- BUSCO gene set `hymenoptera_odb10` (server version 2024-01-08), for comparability with GAGA's published values. BUSCO 6 would default to odb12.
+- SignalP 6.0 for the Step 3 secretion filter, installed by each user under their own academic licence.
+
+### Checked: software
+- Every tool reported its pinned version, and Notung ran on the environment's Java.
+- BUSCO 6.1.0 accepts `--datasets_version odb10`.
+- R loaded the three packages and computed a Robinson–Foulds distance.
+- All four environments rebuilt from their lock files; test copies were removed.
+- A fresh install took about 9 minutes and 4.6 GB.
+- No biological data analysed yet; SignalP not installed.
+- Found while testing: VS Code put another conda environment (`netsci`) first on the PATH of processes it starts, so BUSCO picked up the wrong Python. The fix is documented in the setup guide.
+
+### Fixed: docs
+- The README layout block now lists `environments/` and `reports/` under `docs/`, where they actually are.
+
 ### Decided
 All three group members agree on the following.
 
@@ -51,7 +83,7 @@ All three group members agree on the following.
 - No issue has an assignee yet. Each strand (species tree, gene trees, genome checks) needs an owner.
 - [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample (to change in Step 1, #13). The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/inventory/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
 - [download_manifest.tsv](data/inventory/download_manifest.tsv) still has blank original-annotation fields, and the generated `study_protein_cds_gff_download_status` column still reads "direct file paths unverified". Add the bundle paths and checksums at download time (Step 1).
-- Analysis status: no genomes downloaded, BUSCO not run, no environment set up, no searches run. In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
+- Analysis status: no genomes downloaded, BUSCO not run, no searches run (software environments are now set up). In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 
 ### Updated
 - Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and [analysis/test_run/README.md](analysis/test_run/README.md).

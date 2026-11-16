@@ -1,0 +1,9 @@
+# Annotation completeness and species-tree markers (proposal Steps 2, 7).
+# Lineage set: hymenoptera_odb10 (see README.md in this directory).
+# Create: CONDA_CHANNEL_PRIORITY=strict conda env create -f docs/environments/ant-busco.yml
+name: ant-busco
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - busco=6.1.0

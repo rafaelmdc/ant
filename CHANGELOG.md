@@ -62,6 +62,7 @@ All three group members agree on the following.
   - Re-scoped: #4 (Steps 1–2 stage), #13 (Step 1, downloads), #14 (Step 3, homologs), #15 (Steps 4–5), #5 (Step 7 stage), and #16, #17 and #18 (Step 7a–c).
   - New: #31 (Step 2), #23 (Steps 3–6 stage), #24 (Step 6), #25 (Steps 8–9 stage), #26 (Step 8), #27 (Step 9), #28 (Steps 10–11 stage), #29 (sting coding), #30 (Steps 10–11 analysis), #32 (report) and #33 (extension).
   - [PDR.md](PDR.md#work-tracking) maps each step to its issue; README, the test-run guide and the inventory docs point to the new issues.
+- [README.md](README.md#branches-and-pull-requests) gets a "Branches and pull requests" section: every PR starts from `main`, one topic per PR, and merged branches are deleted on GitHub and locally. GitHub's automatic branch deletion needs the repository owner to enable it.
 
 ## 2026-11-05
 

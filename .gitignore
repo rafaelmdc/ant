@@ -10,6 +10,9 @@
 /work/
 /logs/
 
+# Third-party tools fetched by scripts/setup/ (not on conda)
+/tools/
+
 # Nextflow execution state, when the workflow is implemented
 .nextflow/
 .nextflow.*

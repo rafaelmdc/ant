@@ -1,21 +1,18 @@
 # Ant venom-gene phylogenetics
 
-Course project investigating the evolution of four venom-associated gene families across 30–40 ant species:
+Course project on the duplication and loss of venom allergen genes across ants, and whether they track the loss or reduction of the sting. The plan is the [proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), with the changes in the [decision record](PDR.md):
 
-- Antigen 5 (Ag5)
-- Phospholipase A1 (PLA1)
-- Hyaluronidase
-- Dipeptidyl peptidase IV (DPP-IV)
+- **56 ants across 12 subfamilies.** 50 use GAGA study annotations and 6 use RefSeq. Four hymenopteran outgroups: *Vespula*, *Polistes*, *Apis* and *Nasonia*.
+- **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
+- **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-We plan to infer a separate tree for each family and compare their histories with a multilocus ant species tree and a published reference phylogeny. Drosophila is the proposed outgroup, subject to validating suitable homologues for each analysis.
-
-The first test run will be **ad hoc**: run and inspect individual steps, recording commands and decisions. Once the steps and file formats are established, we will implement a **modular Nextflow workflow**. No Nextflow pipeline or BLAST analysis has been run yet.
+The first steps will be run **ad hoc**, recording commands and decisions, before a **modular Nextflow workflow** is built. No download, BUSCO, BLAST or tree analysis has been run yet.
 
 ## Start here
 
 1. Read the [project decision record](PDR.md).
-2. Review the [38-ant proposal](data/inventory/proposed_taxa.tsv) and [six-ant pilot](data/inventory/pilot_taxa.tsv). The [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 study datasets.
-3. Use the [four default reference queries](data/references/queries/all_queries.faa), one per family. Four [supporting references](data/references/supporting/all_supporting_queries.faa) are optional; see the [validation findings](data/references/README.md).
+2. The 56-ant sample is listed in the [decision record](PDR.md#sampling). The inventory tables still hold Rafael's [38-ant GAGA sample](data/inventory/proposed_taxa.tsv); the [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 GAGA datasets.
+3. Use the [default reference queries](data/references/queries/all_queries.faa): Ag5 and PLA1 are core; hyaluronidase and DPP-IV are the extension ([config/families.tsv](config/families.tsv)). Four [supporting references](data/references/supporting/all_supporting_queries.faa) are optional; see the [validation findings](data/references/README.md).
 4. Follow the [ad hoc test-run guide](analysis/test_run/README.md) and record each run with its notes template.
 
 ## Repository layout
@@ -53,8 +50,12 @@ Both use committed snapshots and Python's standard library. They do not run the 
 
 ## Current status
 
-Inventory and reference preparation are complete. The proposed sample has 38 ants across 12 subfamilies; the default query set has four proteins. The original GAGA annotation archive (ERDA) became reachable again on 16 November 2026 ([#19](https://github.com/rafaelmdc/ant/issues/19)). All 38 proposed ants, including the six pilot ants, have a per-species bundle with protein, CDS, GFF3 and genome files. None has been downloaded yet; recording paths and checksums belongs to pilot retrieval ([#13](https://github.com/rafaelmdc/ant/issues/13)). Species-tree markers, search parameters and analysis environments remain to be chosen; proteomics is deferred.
+- **Done:** inventory and reference preparation.
+- **Agreed 16 November 2026:** the scope (see the [changelog](CHANGELOG.md)).
+- **Archive access:** the GAGA archive on ERDA is reachable again ([#19](https://github.com/rafaelmdc/ant/issues/19)), with per-species protein/CDS/GFF3/genome bundles.
+- **Not started:** proposal Step 1 (downloads and checksums) and Step 2 (BUSCO).
+- **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 
 Track work in the [test-run issue tree](https://github.com/rafaelmdc/ant/issues/1). Link run notes, methods and reviewed outputs to the relevant issues.
 
-Further context: [GAGA inventory findings](docs/gaga_inventory.md), [updated proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), and the [later Nextflow plan](workflow/README.md). The v2 proposal describes a narrower RefSeq-only alternative; see the [proposal review note](docs/proposals/README.md) before changing the working sample or gene-family scope.
+Further context: [GAGA inventory findings](docs/gaga_inventory.md), [updated proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), and the [later Nextflow plan](workflow/README.md).

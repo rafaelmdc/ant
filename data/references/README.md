@@ -1,5 +1,7 @@
 # Validated protein references
 
+> **Scope update, 16 November 2026:** the project now follows proposal v2 with 56 ants (GAGA annotations where available), hymenopteran outgroups (*Drosophila* dropped), and Ag5 and PLA1 as the core families. See the [decision record](../../PDR.md). The 38-ant sample, six-ant pilot and *Drosophila* records below are kept as the 5 November working record.
+
 Issue #3 covers reference retrieval and validation only. No BLAST search, new domain search, signal-peptide prediction, alignment or proteomics analysis was run.
 
 The default set contains **four protein queries: one per gene family**. Four additional validated references are kept separately as optional support. These are extra examples of the same four families, not four additional target genes.
@@ -15,7 +17,7 @@ The default set contains **four protein queries: one per gene family**. Four add
 
 The four defaults are reviewed UniProt proteins supported by published venom evidence. Their protein-existence status is evidence at protein level. The two retained Dinoponera references are full-length **predicted genomic models** associated with the published venom study; they are labelled accordingly rather than treated as independently characterised allergens or enzymes.
 
-The bee and wasp sequences are reference queries, not additions to the selected ant sample or replacements for the proposed Drosophila outgroup. Drosophila homologues will be investigated in the pilot.
+The bee and wasp sequences are reference queries, not additions to the selected ant sample. *Apis* and *Vespula* are also outgroup genomes in the agreed plan, so their venom references help with rooting.
 
 ## Files to use
 

@@ -1,5 +1,7 @@
 # GAGA data inventory and proposed sample
 
+> **Scope update, 16 November 2026:** the project now follows proposal v2 with 56 ants (GAGA annotations where available), hymenopteran outgroups (*Drosophila* dropped), and Ag5 and PLA1 as the core families. See the [decision record](../PDR.md). The 38-ant sample, six-ant pilot and *Drosophila* records below are kept as the 5 November working record.
+
 Checked on 5 November 2026 for issue #2 and its sub-issues #6–#8.
 
 The metadata inventory is complete: **163 study datasets**, each matched by identifier to the published reference tree and the orthology species list. The proposed sample contains **38 ants across all 12 available subfamilies**, with **six pilot ants from six subfamilies**, plus *Drosophila melanogaster* as a separate proposed outgroup.
@@ -90,7 +92,7 @@ The other 37 bundles' contents have not been listed. The bundle paths are not ye
 ## Remaining retrieval work
 
 1. Download the bundles needed for the pilot ([#13](https://github.com/rafaelmdc/ant/issues/13)). Record bundle paths, internal filenames and SHA-256 checksums, and check that annotation and genome identifiers match. Then fill in the manifest's original-annotation fields.
-2. Decide whether to use the full or the representative-isoform gene set. The analysis plan keeps one protein per gene. Note that the representative set's exclusion of partial copies and pseudogenes can hide exactly the absences Step 9 is meant to classify.
+2. Use the **full** gene set, not the representative-isoform files (decided 16 November 2026; see the [decision record](../PDR.md#data-and-annotation)). The representative set drops partial copies and pseudogenes of some families, which can hide exactly the absences Step 9 is meant to classify. In *Solenopsis invicta* (NCBI-0002) it also picked the wrong isoform for both core genes: a truncated 198-aa Ag5 model (`Sinv_g12585_i1`) and a 577-aa PLA1 model (`Sinv_g04017_i1`). The full set contains `Sinv_g12585_i2`, 234 aa and 98.3% identical to Sol i 3, and `Sinv_g04017_i3`, 346 aa and identical to Sol i 1 (EMBOSS `needle`). The NCBI-0002 annotation comes from GAGA's own pipeline (GeMoMa, StringTie and AUGUSTUS), not from RefSeq.
 3. Resolve sample/accession details for records that do not match the two NCBI projects by isolate. Do not silently equate a newer assembly or a species-name match with the study sample.
 4. Review the proposed sample with classmates, including low-completeness representatives and provisional species names.
 

@@ -6,12 +6,11 @@ No pilot search, alignment or tree has been run yet. The current work here is a 
 
 ## Inputs
 
-- [Six pilot ants](../../data/inventory/pilot_taxa.tsv), chosen from six subfamilies.
-- Drosophila melanogaster GCF_000001215.4, listed separately in the [download manifest](../../data/inventory/download_manifest.tsv).
-- [Four default protein queries](../../data/references/queries/all_queries.faa), with family-to-file mapping in [config/families.tsv](../../config/families.tsv).
+- The 56-ant sample and four RefSeq outgroups in the [decision record](../../PDR.md#sampling). Test each step on a small subset before the full run. The earlier [six-ant pilot](../../data/inventory/pilot_taxa.tsv) is one option; adding one RefSeq ant and one outgroup also tests the second annotation source.
+- [Default protein queries](../../data/references/queries/all_queries.faa), with family-to-file mapping and core/extension scope in [config/families.tsv](../../config/families.tsv).
 - [Reference validation findings](../../data/references/README.md), including excluded Dinoponera models.
 
-All six pilot ants have original GAGA protein/CDS/GFF3/genome bundles on ERDA ([#19](https://github.com/rafaelmdc/ant/issues/19); [paths](../../docs/gaga_inventory.md#original-study-annotations-on-erda)). Download them, record checksums and check that annotation and genome identifiers match before treating the six-ant input set as ready. Search thresholds, software versions and species-tree markers remain to be chosen.
+All 50 GAGA-annotated ants have protein/CDS/GFF3/genome bundles on ERDA ([#19](https://github.com/rafaelmdc/ant/issues/19); [paths](../../docs/gaga_inventory.md#original-study-annotations-on-erda)). Use the full gene sets, not the representative-isoform files. Download the bundles, record checksums and check that annotation and genome identifiers match. Methods follow proposal Steps 1–11; record the exact parameters used.
 
 ## Run record
 
@@ -28,12 +27,12 @@ Large inputs belong in `data/raw/`; working files in `data/interim/test_run/run_
 ## Work sequence
 
 1. Confirm and retrieve versioned datasets; check compatibility of proteins, CDS and genome annotations.
-2. Record tool versions and choose explicit search parameters. Search the four families separately; use the four default queries first, with supporting references only when justified and recorded.
+2. Record tool versions and choose explicit search parameters. Search Ag5 and PLA1 (core) separately; hyaluronidase and DPP-IV follow as the extension. Use the default queries first, with supporting references only when justified and recorded. Keep one isoform per gene, chosen by complete domain and match to the reference, and record the choice.
 3. Inspect and curate candidates. Preserve distinct gene copies and record uncertain or missing hits.
-4. Build and inspect one preliminary alignment per family; assess Drosophila homologues rather than assuming they are suitable roots.
+4. Build and inspect one preliminary alignment per family; root on the hymenopteran outgroups and check against midpoint rooting (proposal Step 5).
 5. Record what worked, unresolved problems, runtime/resource observations and the input/output files of each successful step. Document any justified exploratory tree analysis separately.
 
-Independent species-tree marker selection is a separate task in [#5](https://github.com/rafaelmdc/ant/issues/5). Do not combine the four venom families into a species-tree alignment.
+The species tree uses BUSCO single-copy orthologues (proposal Step 7; [#5](https://github.com/rafaelmdc/ant/issues/5)). Do not combine the venom families into a species-tree alignment.
 
 ## Handoff to Nextflow
 

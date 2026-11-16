@@ -16,7 +16,7 @@ Status: planned; no execution recorded. Replace RUN_ID and fill this record as w
 | Dataset/reference | Assembly and annotation/sequence version | Local path | Source URL | Checksum |
 | --- | --- | --- | --- | --- |
 
-Record which six ant datasets and Drosophila input were actually used. Record default versus optional supporting queries. Explain any substitutions; do not silently mix incompatible genome and annotation versions.
+Record which ant and outgroup datasets were actually used, and whether each annotation came from GAGA or RefSeq. Record default versus optional supporting queries. Explain any substitutions; do not silently mix incompatible genome and annotation versions.
 
 ## Parameters
 

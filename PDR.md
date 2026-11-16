@@ -1,123 +1,131 @@
-# Project decision record: Venom-gene evolution across ants
+# Project decision record: Antigen 5 and venom-gene evolution across ants
 
-Date: 5 November 2026  
-Status: Working scope agreed in discussion; pending classmate and professor review.
+Date: 16 November 2026 (revised from the 5 November record)  
+Status: Scope agreed by all three group members. Professor review pending.
 
-This record captures the decisions agreed in discussion. The [updated proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf) is available for group review; it outlines a narrower RefSeq-only alternative with different families/outgroups. Those differences need to be reconciled before changing the working plan recorded here. This record does not mean that the species list or analyses have already been completed.
+The plan is the [project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf) with the changes recorded below. Where this record and the PDF differ, this record applies. The [changelog](CHANGELOG.md) records when and why each decision was made. Nothing in this record means an analysis has already been run.
 
-## Project question
+## Changes to the proposal
 
-How do the evolutionary histories of four venom-associated gene families compare with a multilocus ant phylogeny and the published reference phylogeny, and what do those comparisons suggest about gene retention, duplication and possible loss across ants with different venom strategies?
+| Topic | Proposal v2 | Agreed |
+| --- | --- | --- |
+| Ant sample | 31 RefSeq ants, 6 subfamilies | **56 ants, 12 subfamilies**: the proposal's 31 plus Rafael's 38-ant GAGA sample (13 in both) |
+| Annotation source | RefSeq only | **GAGA study annotations for the 50 ants that have them**; RefSeq for the other 6 ants and the outgroups |
+| Gene families | Ag5; PLA1 optional | **Core: Ag5 and PLA1.** Extension, after the core: hyaluronidase and DPP-IV |
+| One protein per gene | Longest isoform per gene | **Choose by domain completeness and match to the reference**, using the full gene set (see below) |
+| Outgroups, methods, Steps 1–11 | As written | Unchanged |
 
-The agreed target families are **Antigen 5 (Ag5), phospholipase A1 (PLA1), hyaluronidase and dipeptidyl peptidase IV (DPP-IV)**. These are gene-family investigations: related genomic copies may have functions outside venom.
+## Questions
 
-We are interested in whether venom-associated genes persist when venom delivery changes. Gene presence, expression and biological activity are different observations, so the project must distinguish them.
+As in the proposal:
 
-## Agreed scope
+- Q1: How did Ag5 (and PLA1) duplicate and get lost across ants?
+- Q2: Are inferred losses real deletions, pseudogenes or annotation gaps?
+- Q3: Do gains and losses line up with sting loss in Formicinae and sting reduction in Dolichoderinae?
 
-- Target **30–40 ant species**, plus outgroups counted separately.
-- Aim for broad coverage of the **12 ant subfamilies represented in GAGA**, subject to usable data. All ants belong to the family Formicidae; these groups are subfamilies.
-- Build a **multilocus estimate of species relationships** using independent, reliable single-copy nuclear orthologues.
-- Build **four separate gene-family trees** for Ag5, PLA1, hyaluronidase and DPP-IV, retaining distinct gene copies within each species.
-- Compare the two trees and the published reference phylogeny to investigate retention, candidate duplications and possible losses.
-- Use existing published venom or expression evidence to help interpret results where available.
-- Use independent single-copy markers for the species tree, separately from the four venom-associated families. Both analyses are part of the agreed scope.
+The extension asks whether hyaluronidase and DPP-IV show the same pattern. These are gene-family investigations: related copies may have functions outside venom.
 
-A gene tree is a phylogenetic tree, but its history can differ from the species history. Multiple Ag5 copies do not replace the independent genes needed for the species-tree analysis.
+## Sampling
 
-## Three species-selection criteria
+The combined sample keeps the three selection criteria from the 5 November record:
 
-| Criterion | Application |
-| --- | --- |
-| Broad evolutionary coverage | Select 30–40 ants across the available GAGA subfamilies. Prefer different genera where practical and avoid concentrating the sample in a few groups. |
-| Usable sequence data | Require a reasonably complete genome with usable gene/protein annotations. Record the exact assembly and annotation versions. |
-| Relevance to the biological question | Include contrasting sting and venom strategies, with both stinging and stingless lineages. Retain *Solenopsis invicta* as a known Ag5 allergen reference. |
+- broad evolutionary coverage;
+- usable annotated genomes, with exact versions recorded;
+- contrasting sting and venom strategies, with *Solenopsis invicta* as the Sol i 3 reference.
 
-These are the initial selection criteria. Detailed assembly, annotation and alignment checks belong in the analysis workflow; a formal scoring system is unnecessary.
+A species is not required to have an initial Ag5 hit. A missing hit stays **not detected** until Step 9 classifies it.
 
-Do not require a pre-existing Ag5 annotation for inclusion. A species without an initial Ag5 hit may be informative, and should remain labelled **not detected** until investigated.
+| Subfamily | n | Ants |
+| --- | ---: | --- |
+| Myrmicinae | 20 | *Solenopsis invicta* (NCBI-0002) †, *Pogonomyrmex barbatus* (NCBI-0012) †, *Myrmica rubra* (GAGA-0028), *Tetramorium bicarinatum* (GAGA-0333), *Monomorium pharaonis* (GAGA-0245) †, *Wasmannia auropunctata* (NCBI-0014) †, *Pheidole pallidula* (GAGA-0080), *Acromyrmex echinatior* (GAGA-0014) †, *Atta cephalotes* (NCBI-0003) ‡, *Atta colombica* (NCBI-0004) ‡, *Trachymyrmex cornetzi* (NCBI-0017) ‡, *Trachymyrmex septentrionalis* (NCBI-0016) ‡, *Mycetomoellerius zeteki* (NCBI-0015) ‡, *Cyphomyrmex costatus* (NCBI-0006) ‡, *Cardiocondyla obscurior* (GAGA-0515) ‡, *Temnothorax americanus* (GAGA-0224) ‡, *Temnothorax longispinosus* (GAGA-0223) ‡, *Temnothorax nylanderi* (GAGA-0510) ‡, *Vollenhovia emeryi* (NCBI-0013) ‡, *Temnothorax curvispinosus* (RefSeq) ‡ |
+| Formicinae | 11 | *Camponotus floridanus* (NCBI-0005) †, *Lasius flavus s1* (GAGA-0024), *Formica exsecta* (NCBI-0008) †, *Nylanderia fulva* (GAGA-0341) †, *Oecophylla smaragdina* (GAGA-0336), *Cataglyphis aenescens* (GAGA-0354), *Anoplolepis gracilipes* (GAGA-0199) ‡, *Camponotus vicinus* (RefSeq) ‡, *Cataglyphis hispanica* (RefSeq) ‡, *Polyergus mexicanus* (RefSeq) ‡, *Prenolepis imparis* (RefSeq) ‡ |
+| Ponerinae | 5 | *Dinoponera quadriceps* (NCBI-0007) †, *Harpegnathos saltator* (NCBI-0009) †, *Odontomachus brunneus* (NCBI-0011) †, *Megaponera analis* (GAGA-0025), *Leptogenys diminuta* (GAGA-0352) |
+| Dolichoderinae | 4 | *Linepithema humile* (NCBI-0010) †, *Tapinoma melanocephalum* (GAGA-0337), *Iridomyrmex anceps* (GAGA-0363), *Liometopum microcephalum* (GAGA-0528) |
+| Dorylinae | 3 | *Cerapachys sulcinodis* (GAGA-0379), *Dorylus orientalis* (GAGA-0534), *Ooceraea biroi* (NCBI-0001) † |
+| Pseudomyrmecinae | 3 | *Pseudomyrmex spinicola* (GAGA-0343), *Tetraponera rufonigra* (GAGA-0365), *Pseudomyrmex gracilis* (RefSeq) ‡ |
+| Amblyoponinae | 2 | *Stigmatomma sp.* (GAGA-0391), *Mystrium camillae* (GAGA-0404) |
+| Ectatomminae | 2 | *Stictoponera bicolor* (GAGA-0306), *Typhlomyrmex rogenhoferi* (GAGA-0234) |
+| Myrmeciinae | 2 | *Myrmecia pilosula* (GAGA-0517), *Myrmecia croslandi 2n=4* (GAGA-0522) |
+| Proceratiinae | 2 | *Proceratium cf. bruelheidei* (GAGA-0537), *Probolomyrmex sp.* (GAGA-0580) |
+| Leptanillinae | 1 | *Leptanilla sp.* (GAGA-0392) |
+| Paraponerinae | 1 | *Paraponera clavata* (GAGA-0552) |
+| **Total** | **56** | |
 
-## Data sources and outgroups
+† in both the proposal and Rafael's 38-ant GAGA sample. ‡ from the proposal only. Unmarked: from the GAGA sample only. GAGA lists *Mycetomoellerius zeteki* as *Trachymyrmex zeteki*.
 
-The **Global Ant Genomics Alliance (GAGA)** is a research collaboration whose 2025 study analysed 163 ant genomes spanning 12 subfamilies. Its public data and published phylogeny are the preferred starting point. GAGA is a data source and collaboration, not a tree-building program.
+- **Outgroups (RefSeq):** *Vespula vulgaris* GCF_905475345.1, *Polistes canadensis* GCF_001313835.1, *Apis mellifera* GCF_003254395.2 and *Nasonia vitripennis* GCF_009193385.2. *Drosophila* is no longer used.
+- **Quality exceptions:** see [inventory findings](docs/gaga_inventory.md#quality-exceptions-and-identity-checks). These are the Proceratiinae (protein BUSCO 81–84%), the fragmented *Leptanilla* and *Typhlomyrmex*, and provisional names. They stay in the sample. The Step 2 rule (BUSCO below 90% means absences are unreliable until verified) applies to them.
+- **Effect on the proposal's limitations:**
+  - Myrmeciinae, Ectatomminae and the poneroid subfamilies are now represented.
+  - Dolichoderinae has 4 species instead of 1, which strengthens the Formicinae-vs-Dolichoderinae comparison in Q3.
+  - Pseudomyrmecinae has 3 species instead of 1, which reduces the long-branch risk the proposal noted for *Pseudomyrmex*.
+  - Myrmicinae is still the largest group, at 20 of 56.
 
-Prefer GAGA annotations for consistency, supplementing them with RefSeq when useful. Confirm the exact files and overlap with the reference tree before fixing the species list.
+## Data and annotation
 
-**Drosophila is the proposed outgroup**, replacing the earlier wasp and bee outgroup plan. Drosophila melanogaster GCF_000001215.4 has been selected as the pilot input candidate and its annotation-file listings checked; homologue/rooting suitability remains untested. For the species analysis, recover the same orthologous markers in Drosophila. For the Ag5 tree, identify an appropriately related CAP-family homologue and assess alignment quality and rooting separately. Drosophila is evolutionarily distant from ants, so its suitability must be evaluated rather than assumed from its position outside Formicidae. A Drosophila homologue is not automatically a venom Ag5 orthologue.
+- **GAGA (50 ants).** Per-species bundles in the study archive on ERDA ([access and layout](docs/gaga_inventory.md#original-study-annotations-on-erda)). Each bundle holds proteins, CDS, GFF3 and the soft-masked genome.
+  - GAGA re-annotated the NCBI-derived genomes with its own pipeline, so these 50 ants share one annotation method.
+  - Use each bundle's genome together with its own annotation, both in Step 9 and for gene positions.
+- **RefSeq (6 ants + 4 outgroups).** NCBI Datasets, as in proposal Step 1.
+  - Step 9 must keep this second annotation source in mind when classifying absences.
+  - The 13 ants in both sources also have RefSeq annotations. Their copy counts can be compared between the two sources to measure how much annotation method matters.
+- **Isoforms.** Use the **full** GAGA gene set, not GAGA's `*_noparpse_representative.*` files.
+  - In *S. invicta*, the representative file picked a truncated Ag5 model (198 aa) and an extended PLA1 model (577 aa). The full set also contains models matching Sol i 3 (234 aa, 98.3% identical) and Sol i 1 (346 aa, identical).
+  - The longest-isoform rule would also have picked the 577-aa PLA1 model.
+  - Step 3 therefore keeps one isoform per gene, chosen by complete target domain and best match to the reference, and records the choice.
+- **Reference queries** ([validated](data/references/README.md); family scope in [config/families.tsv](config/families.tsv)).
+  - Core: Sol i 3 P35778 (identical to the proposal's NP_001291520.1) and Sol i 1 Q68KK0 (identical to NP_001291510.1).
+  - Extension: Api m 2 Q08169 and Ves v 3 B1A4F7.
+  - Optional supporting references are kept separately.
 
-The archived [candidate table](data/archive/initial_candidates/candidate_taxa.tsv) and [JSON download manifest](data/archive/initial_candidates/candidate_taxa.json) contain an earlier shortlist of **14 ants and two historical outgroup candidates (wasp and bee)**. This shortlist has been superseded by the 38-ant proposal and Drosophila outgroup. The files remain as source metadata for alternative RefSeq downloads. File availability does not confirm Ag5 presence or sequence quality.
+## Gene-family scope
 
-## Core work and optional extensions
-
-Reference validation update, 5 November 2026: [reference retrieval and validation](data/references/README.md) produced **four default protein queries, one per family**, plus four optional supporting references kept separately. Default queries are Sol i 3 P35778, Sol i 1 Q68KK0, Api m 2 Q08169 and Ves v 3 B1A4F7. Additional examples do not increase the number of target gene families or change the selected taxa/outgroup. The partial Dinoponera PLA1 model and the hyaluronidase model with a length/domain conflict are excluded from the query sets and documented for pilot curation. No BLAST, alignment or new domain prediction was performed in this stage.
-
-The core project consists of selecting taxa, recovering and checking sequences, aligning independent species-tree markers and each venom-associated family separately, inferring supported trees, and comparing their histories. Candidate losses require a direct genome search before being interpreted as biological absence.
-
-Proposed workflow, repeated separately for each of the four families:
-
-1. Download the selected annotated genomes, proteins and coding sequences, including the chosen Drosophila data.
-2. Obtain protein references supported by published venom evidence for each family, including Sol i 3 for Ag5. Additional references can improve recovery of divergent copies.
-3. Search annotated proteins with BLASTp. Use tBLASTn against genome assemblies to investigate missing or incomplete candidates; reconstruct coding sequences across exons rather than treating individual BLAST fragments as full genes.
-4. Check candidate coverage, the expected domains for the target family and gene models. Distinguish PLA1 from other phospholipase families and DPP-IV from related peptidases. Remove redundant transcript isoforms while preserving distinct gene copies. A BLAST hit is a candidate homologue, not proof of venom function.
-5. Align the homologous protein sequences, inspect the alignment and exclude unreliable regions where justified.
-6. Infer each gene-family tree with branch support, assess the proposed Drosophila root separately for each family, and compare with the ant reference phylogeny and the multilocus estimate. Do not assume that a suitable Drosophila homologue is recoverable for every family.
-
-For the multilocus analysis, recover independent single-copy orthologues, align each gene separately and combine them using a suitable multilocus inference method. Do not concatenate different paralogues or the four venom families as though they were equivalent species-tree markers. The number and identities of independent species-tree markers remain to be selected after a recovery pilot.
-
-Published ant-venom evidence supports investigating all four families. A proteomics study of *Dinoponera quadriceps* reported Ag5-related allergen, PLA1, hyaluronidase-like and DPP-IV proteins. Its reported reference accessions are starting points to verify, not final validated seed choices: Ag5-related XP_014469499.1, PLA1 XP_014477282.1, hyaluronidase-like XP_014477391.1 and DPP-IV XP_014479089.1. This strengthens the case for retaining *D. quadriceps* in the sample. The cross-species recovery and orthology of these targets have not yet been tested.
-
-Expected outputs:
-
-- A species and data-source table with reasons for inclusion.
-- A multilocus tree compared with the published ant reference tree.
-- Four gene-family trees with support values and published venom references identified.
-- A table of copies, apparent absences and available published venom evidence for each family.
-- Reproducible commands or scripts and a report explaining findings and uncertainty.
-
-**Proteomics is deferred for a later decision.** New RNA-seq quantification, selection tests, formal ancestral-state analyses and extensive reconciliation comparisons are also optional extensions, rather than core commitments. A formal gene–species tree reconciliation may be added if time and tree quality permit. Exact marker numbers, software and inference methods remain to be chosen.
+- **Core: Ag5 and PLA1** go through proposal Steps 3–11 with every method comparison.
+  - Ag5 is confirmed with Pfam CAP PF00188; PLA1 with Lipase PF00151.
+  - Distinguish PLA1 from other lipases using the tree-defined clade, as Step 3 does for Ag5.
+- **Extension: hyaluronidase and DPP-IV**, taken up after the core is complete. Whether they get the full method comparisons is decided then.
+  - Hyaluronidase is confirmed with Glyco_hydro_56 PF01630; DPP-IV with DPPIV_N PF00930 plus Peptidase_S9 PF00326.
+  - DPP-IV belongs to a large peptidase family with non-venom members, so defining it by clade is essential.
+  - The *Dinoponera* hyaluronidase model with a length/domain conflict remains held out of the query sets.
 
 ## Interpretation limits
 
 - A retained gene is not proof that its protein is present or active in venom.
-- An initial missing hit is not proof of gene loss; annotation gaps and assembly gaps must be considered.
+- An initial missing hit is not proof of gene loss; annotation and assembly gaps must be considered (Step 9).
 - A disagreement between trees does not by itself demonstrate functional change or duplication/loss. Weak phylogenetic signal and other explanations must be assessed.
-- Multiple species sharing a trait do not necessarily represent independent evolutionary transitions.
-- Existing expression evidence can support a venom association. Claims of activation, deactivation or altered biological activity need the corresponding expression or functional evidence.
+- Multiple species sharing a trait do not necessarily represent independent evolutionary transitions. Sting loss and sting reduction each occur once in the sample (proposal Step 10).
+- Existing expression evidence can support a venom association. Claims of activation, deactivation or altered activity need expression or functional evidence.
 
-The project remains informative if Ag5 is retained in stingless lineages. Explaining what those copies do may require work beyond this project's scope.
+The project remains informative if Ag5 is retained in stingless lineages.
 
 ## Computing and feasibility
 
-The group has access to 16-core PCs. The working assessment is that 30–40 ants is a reasonable target for the proposed tree analyses. RAM, storage, orthologue recovery and manual curation also affect feasibility; no runtime or memory benchmark has yet been performed. Limit downstream analyses before reducing useful evolutionary coverage.
+- The group has 16-core PCs. No runtime or memory benchmark has been run yet.
+- The GAGA bundles total about 5.2 GB for the 38 originally proposed ants; the 12 added GAGA ants are not yet sized.
+- With 56 ants and 4 outgroups, the Ag5 and PLA1 alignments may exceed the roughly 200 sequences for which the proposal chose MAFFT L-INS-i. MrBayes run time also grows. Check both once Step 3 gives the real sequence counts.
 
 ## Implementation phases
 
-The first test run will be **ad hoc**. Run individual steps, inspect results and record exact commands, dataset versions, tool versions, parameters and decisions under [analysis/test_run](analysis/test_run/README.md). The repository scaffold does not launch searches or fix analysis parameters.
+- Run the first steps **ad hoc**, recording commands, dataset versions, tool versions, parameters and decisions under [analysis/test_run](analysis/test_run/README.md).
+- A small subset of ants can be used to test each step before the full run.
+- After the steps and file formats work, implement the **modular Nextflow workflow** in the [migration plan](workflow/README.md). Reuse the working commands and keep the manual curation provenance.
 
-After the pilot establishes working steps and file formats, implement a **modular Nextflow workflow** following the [migration plan](workflow/README.md). Nextflow implementation is deferred; no workflow code, profiles or analysis environment are being claimed as tested. Reuse successful pilot commands and preserve manual curation provenance.
+## Next steps
 
-## Items for review and next steps
-
-Inventory update, 5 November 2026: the [full metadata inventory](data/inventory/gaga_species_inventory.tsv) contains 163 study datasets, matched to the reference-tree and orthology IDs. A [38-ant sample](data/inventory/proposed_taxa.tsv) spanning all 12 available subfamilies and a [six-ant pilot](data/inventory/pilot_taxa.tsv) are proposed for group review. *Drosophila melanogaster* GCF_000001215.4, with the NCBI-hosted FlyBase Release 6.54 annotation, is the proposed pilot outgroup. See [inventory findings](docs/gaga_inventory.md) for quality exceptions and provenance. Original study annotation paths remain unverified because ERDA access timed out; the proposal does not constitute completed sequence recovery or final trait scoring.
-
-Inventory completion: #2's metadata and proposed-sample scope is complete. [Endpoint checks](data/inventory/url_checks.tsv) confirm a genome route for all 38 proposed ants and annotated RefSeq alternatives for 13 ants plus Drosophila. Original annotation acquisition is tracked separately in [#19](https://github.com/rafaelmdc/ant/issues/19), under the pilot retrieval task; it must be resolved before assuming the pilot's protein inputs are ready.
-
-Archive update, 16 November 2026: ERDA is reachable again, and all 38 proposed ants have a per-species bundle with protein, CDS, GFF3 and genome files. The acquisition route for #19 is confirmed; download, checksums and identifier checks belong to the pilot retrieval task #13. See [inventory findings](docs/gaga_inventory.md#original-study-annotations-on-erda). The scope changes agreed on 16 November are in the [changelog](CHANGELOG.md); this record has not yet been revised to match them.
-
-1. Confirm with the professor that the proposed species-tree and gene-family comparison meets the course requirements.
-2. Review the proposed 38-ant sample with classmates and finalise it using the three criteria above.
-3. Resolve annotation acquisition, verify dataset versions as downloaded and compile species-specific sting/venom information.
-4. Choose the single-copy marker panel and tree methods after a small sequence-recovery pilot.
-5. Use the validated reference sequences in the ad hoc pilot; assess Drosophila homologue/rooting suitability for each analysis.
-6. Finalise the workflow, responsibilities and timetable with classmates.
+1. Confirm the revised scope with the professor.
+2. Proposal Step 1:
+   - Build the accession and bundle list for the 56 ants and 4 outgroups.
+   - Download the files and record checksums, filling in the manifest's original-annotation fields.
+   - Update [config/taxa_selection.tsv](config/taxa_selection.tsv) and the inventory build script, which currently checks for the 38-ant sample.
+3. Proposal Step 2: BUSCO protein mode on all 60 proteomes.
+4. Compile species-level sting and venom states for Step 10. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
+5. Re-scope open issues (#1, #4, #5, #13–#18) to the proposal's steps and the three strands (species tree, gene trees, genome checks), with responsibilities.
 
 ## Sources
 
-- [Updated project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), pending reconciliation with this decision record.
-- [Vizueta et al. (2025), Adaptive radiation and social evolution of the ants](https://pubmed.ncbi.nlm.nih.gov/40527318/).
-- [GAGA code repository and link to deposited data](https://github.com/schraderL/GAGA).
+- [Project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf).
+- [Vizueta et al. (2025), Adaptive radiation and social evolution of the ants](https://pubmed.ncbi.nlm.nih.gov/40527318/), and its [code repository](https://github.com/schraderL/GAGA) and [data archive](https://doi.org/10.17894/ucph.79f0417a-4e15-44de-91db-3f150e59a5fc).
 - [NCBI annotated eukaryotic genomes](https://www.ncbi.nlm.nih.gov/refseq/annotation_euk/all/).
 - [AntWeb Formicidae classification](https://www.antweb.org/description.do?family=formicidae&museumCode=AFRC&rank=family).
-- [NCBI BLAST program selection](https://blast.ncbi.nlm.nih.gov/doc/blast-quick-start-guide/chooseblastprogram.html).
 - [Bottom-Up Proteomic Analysis of Polypeptide Venom Components of the Giant Ant Dinoponera quadriceps (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6722740/).
 - [Peptide toxins that target vertebrate voltage-gated sodium channels underly the painful stings of harvester ants (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10821600/).

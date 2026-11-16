@@ -1,5 +1,7 @@
 # GAGA inventory and proposed sample
 
+> **Scope update, 16 November 2026:** the project now follows proposal v2 with 56 ants (GAGA annotations where available), hymenopteran outgroups (*Drosophila* dropped), and Ag5 and PLA1 as the core families. See the [decision record](../../PDR.md). The 38-ant sample, six-ant pilot and *Drosophila* records below are kept as the 5 November working record.
+
 These files describe different scopes. TSV row counts below exclude the header.
 
 | File | Rows | Meaning |

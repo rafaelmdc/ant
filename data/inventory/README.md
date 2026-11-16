@@ -9,7 +9,7 @@ These files describe different scopes. TSV row counts below exclude the header.
 | [pilot_taxa.tsv](pilot_taxa.tsv) | 6 | Six proposed pilot ants from six different subfamilies. Drosophila is separate. |
 | [subfamily_summary.tsv](subfamily_summary.tsv) | 12 | Available and proposed dataset counts by subfamily. |
 | [download_manifest.tsv](download_manifest.tsv) | 52 | Resource choices, including the 38 study datasets, 13 RefSeq alternatives and one Drosophila outgroup. These are not 52 distinct species. |
-| [url_checks.tsv](url_checks.tsv) | 85 | HEAD-request results: 83 endpoints available and two original ERDA archive endpoints timing out. At least one genome endpoint is available for each proposed ant. |
+| [url_checks.tsv](url_checks.tsv) | 85 | HEAD-request results: all 85 endpoints available on 16 November 2026, including the two ERDA archive pages that timed out on 5 November. At least one genome endpoint is available for each proposed ant. |
 
 The source snapshots are in [../sources/gaga](../sources/gaga), with URLs, versions and SHA-256 hashes in [sources.json](../sources/gaga/sources.json). The authors' GitHub commit is pinned to `2b6280c41a6600b69bbbbb87991b963811f9510e`.
 
@@ -26,11 +26,11 @@ Recheck endpoint availability without downloading datasets with `python scripts/
 Important limitations:
 
 - The full table is an inventory of study datasets, not downloaded genomes or completed gene searches. Dataset IDs are retained because some names are provisional and two datasets represent different karyotypes of the same named species, Myrmecia croslandi.
-- The study's protein/CDS/GFF deposition is reported at the ERDA archive, but its landing/share pages timed out during this check. Direct sequence file paths remain unverified and are deliberately blank in the manifest.
+- The study's protein/CDS/GFF files are on the ERDA archive as one bundle per dataset; all 38 proposed ants have one (checked 16 November 2026, see [docs/gaga_inventory.md](../../docs/gaga_inventory.md#original-study-annotations-on-erda)). The manifest's original-annotation fields remain blank until the bundles are downloaded and checksummed during pilot retrieval.
 - RefSeq alternatives have verified NCBI listings but can use different assemblies or gene models. The study's quality measurements do not describe those alternatives.
 - Species-specific sting/venom character scoring remains pending. Selection reasons are not a scored trait matrix.
 - Drosophila melanogaster `GCF_000001215.4`, with the NCBI-hosted FlyBase Release 6.54 annotation, is proposed for the pilot. Its gene-family homologues and rooting suitability have not been checked.
 
-Checked: 5 November 2026. No genome/protein payloads were downloaded for this inventory.
+Checked: 5 November 2026; endpoints rechecked 16 November 2026. No genome/protein payloads were downloaded for this inventory.
 
-Inventory issue [#2](https://github.com/rafaelmdc/ant/issues/2) is complete against its metadata and proposed-sample scope. Original annotation retrieval remains an explicit acquisition task in [#19](https://github.com/rafaelmdc/ant/issues/19), beneath pilot retrieval task #13.
+Inventory issue [#2](https://github.com/rafaelmdc/ant/issues/2) is complete against its metadata and proposed-sample scope. The original annotation route ([#19](https://github.com/rafaelmdc/ant/issues/19)) is confirmed; downloading and checksumming the files belongs to pilot retrieval task [#13](https://github.com/rafaelmdc/ant/issues/13).

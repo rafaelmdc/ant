@@ -24,4 +24,4 @@ These directories are created when needed and are ignored by Git:
 
 Retain small, reviewed decisions and run summaries under [analysis/test_run/](../analysis/test_run/README.md). Put small alignments, trees, figures or candidate summaries selected for review under [reports/test_run/<run_id>/](../reports/README.md) and link them from the notes. Avoid committing a whole downloaded dataset or scratch directory.
 
-The original GAGA annotation routes are still unresolved in [#19](https://github.com/rafaelmdc/ant/issues/19). A listed or available genome is not evidence that its matching protein annotation has been retrieved.
+The original GAGA annotations are available as per-species bundles on ERDA (reachable since 16 November 2026, [#19](https://github.com/rafaelmdc/ant/issues/19)); see [docs/gaga_inventory.md](../docs/gaga_inventory.md#original-study-annotations-on-erda). None has been downloaded yet. A listed or available file is not evidence that it has been retrieved or checked.

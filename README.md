@@ -59,3 +59,19 @@ Both use committed snapshots and Python's standard library. They do not run the 
 Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link run notes, methods and reviewed outputs to the relevant issues.
 
 Further context: [GAGA inventory findings](docs/gaga_inventory.md), [updated proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), and the [later Nextflow plan](workflow/README.md).
+
+## Branches and pull requests
+
+- **Start every pull request from the latest `main`:** `git fetch` then `git switch -c <branch> origin/main`. Do not branch from another open PR's branch. If your work depends on an unmerged PR, wait for it to be merged.
+- **One topic per PR.** Once a PR is merged, do not push more commits to its branch. Open a new PR from `main` instead, otherwise the extra commits never reach `main`.
+- **Delete the branch once its PR is merged,** both on GitHub and locally:
+
+  ```sh
+  git switch main && git pull --ff-only
+  git branch -d <branch>             # local copy
+  git push origin --delete <branch>  # GitHub copy, unless already removed
+  git fetch --prune                  # drop stale remote-tracking refs
+  ```
+
+  The repository owner can enable GitHub's "Automatically delete head branches" setting (Settings → General → Pull Requests) so that the GitHub copy is removed on merge. The local copy still needs deleting by hand.
+- Record decisions and notable changes in [CHANGELOG.md](CHANGELOG.md).

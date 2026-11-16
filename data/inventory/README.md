@@ -35,4 +35,4 @@ Important limitations:
 
 Checked: 5 November 2026; endpoints rechecked 16 November 2026. No genome/protein payloads were downloaded for this inventory.
 
-Inventory issue [#2](https://github.com/rafaelmdc/ant/issues/2) is complete against its metadata and proposed-sample scope. The original annotation route ([#19](https://github.com/rafaelmdc/ant/issues/19)) is confirmed; downloading and checksumming the files belongs to pilot retrieval task [#13](https://github.com/rafaelmdc/ant/issues/13).
+Inventory issue [#2](https://github.com/rafaelmdc/ant/issues/2) is complete against its metadata and proposed-sample scope. The original annotation route ([#19](https://github.com/rafaelmdc/ant/issues/19)) is confirmed; downloading and checksumming the files belongs to Step 1, [#13](https://github.com/rafaelmdc/ant/issues/13).

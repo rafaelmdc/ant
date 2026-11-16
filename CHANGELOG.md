@@ -32,7 +32,7 @@ To decide: whether to adopt the union in full or only a subset. Also how to hand
 - None of the 25 GAGA-only ants in the 38-ant sample has a RefSeq-annotated genome. Checked with the NCBI Datasets API on 16 Nov, filtering for RefSeq genomes with annotation; positive controls returned the expected *Pseudomyrmex*, *Cataglyphis* and *Camponotus* records.
 - **The GAGA archive on ERDA is reachable again (#19).** On 16 Nov the share link, archive page and DOI all returned HTTP 200 in under 3 s; they had timed out on 5 Nov.
   - The archive's `01_Genome_and_annotations/` folder has one bundle per dataset (`<ID>_<species>.tar.gz`).
-  - **All 38 proposed ants have a bundle**, and each returned HTTP 200 to a HEAD request; together about 5.3 GB.
+  - **All 38 proposed ants have a bundle**, and each returned HTTP 200 to a HEAD request; together about 5.2 GB.
   - Streaming and listing the *Myrmecia pilosula* bundle (GAGA-0517) showed: protein, CDS and gene annotation files, both in full and with one representative isoform per gene (`*_noparpse_representative.*`); the soft-masked genome; and the repeat annotation.
   - Nothing was downloaded into the repository.
   - Reran `scripts/inventory/check_inventory_urls.py`: **all 85 links in [url_checks.tsv](data/inventory/url_checks.tsv) now work**, up from 83 on 5 Nov, and all 38 proposed ants have a genome download. The two ERDA rows changed from timed out to available; every other row changed only its check timestamp. The per-species bundles are not yet in the download manifest, so the script does not check them.
@@ -40,7 +40,10 @@ To decide: whether to adopt the union in full or only a subset. Also how to hand
 
 ### Still to update
 - [PDR.md](PDR.md), [README.md](README.md), the [proposal review note](docs/proposals/README.md) and open issues #4, #5 and #13–#19 still describe the earlier *Drosophila* outgroup, GAGA-first sampling and optional reconciliation. Their four-family scope and [config/families.tsv](config/families.tsv) already match the plan. Update them once the open question above is settled.
-- [README.md](README.md) and [docs/gaga_inventory.md](docs/gaga_inventory.md) still say ERDA times out. [download_manifest.tsv](data/inventory/download_manifest.tsv) still has blank original-annotation fields. Add the bundle paths there, and record checksums when the bundles are downloaded (pilot retrieval, #13).
+- [download_manifest.tsv](data/inventory/download_manifest.tsv) still has blank original-annotation fields, and the generated `study_protein_cds_gff_download_status` column still reads "direct file paths unverified". Add the bundle paths and record checksums when the bundles are downloaded (pilot retrieval, #13).
+
+### Updated
+- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and [analysis/test_run/README.md](analysis/test_run/README.md). [PDR.md](PDR.md) gets a dated 16 Nov note; its 5 Nov entries are left as history.
 - Analysis status: no genomes downloaded, BUSCO not run, no environment set up, no searches run. In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 
 ## 2026-11-05

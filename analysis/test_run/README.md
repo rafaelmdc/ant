@@ -11,7 +11,7 @@ No pilot search, alignment or tree has been run yet. The current work here is a 
 - [Four default protein queries](../../data/references/queries/all_queries.faa), with family-to-file mapping in [config/families.tsv](../../config/families.tsv).
 - [Reference validation findings](../../data/references/README.md), including excluded Dinoponera models.
 
-Resolve matching protein/annotation inputs through [#19](https://github.com/rafaelmdc/ant/issues/19) before treating the six-ant input set as ready. Search thresholds, software versions and species-tree markers remain to be chosen.
+All six pilot ants have original GAGA protein/CDS/GFF3/genome bundles on ERDA ([#19](https://github.com/rafaelmdc/ant/issues/19); [paths](../../docs/gaga_inventory.md#original-study-annotations-on-erda)). Download them, record checksums and check that annotation and genome identifiers match before treating the six-ant input set as ready. Search thresholds, software versions and species-tree markers remain to be chosen.
 
 ## Run record
 

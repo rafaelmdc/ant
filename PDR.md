@@ -102,6 +102,8 @@ Inventory update, 5 November 2026: the [full metadata inventory](data/inventory/
 
 Inventory completion: #2's metadata and proposed-sample scope is complete. [Endpoint checks](data/inventory/url_checks.tsv) confirm a genome route for all 38 proposed ants and annotated RefSeq alternatives for 13 ants plus Drosophila. Original annotation acquisition is tracked separately in [#19](https://github.com/rafaelmdc/ant/issues/19), under the pilot retrieval task; it must be resolved before assuming the pilot's protein inputs are ready.
 
+Archive update, 16 November 2026: ERDA is reachable again, and all 38 proposed ants have a per-species bundle with protein, CDS, GFF3 and genome files. The acquisition route for #19 is confirmed; download, checksums and identifier checks belong to the pilot retrieval task #13. See [inventory findings](docs/gaga_inventory.md#original-study-annotations-on-erda). The scope changes agreed on 16 November are in the [changelog](CHANGELOG.md); this record has not yet been revised to match them.
+
 1. Confirm with the professor that the proposed species-tree and gene-family comparison meets the course requirements.
 2. Review the proposed 38-ant sample with classmates and finalise it using the three criteria above.
 3. Resolve annotation acquisition, verify dataset versions as downloaded and compile species-specific sting/venom information.

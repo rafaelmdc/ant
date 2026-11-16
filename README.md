@@ -53,7 +53,7 @@ Both use committed snapshots and Python's standard library. They do not run the 
 
 ## Current status
 
-Inventory and reference preparation are complete. The proposed sample has 38 ants across 12 subfamilies; the default query set has four proteins. [Original GAGA annotation retrieval (#19)](https://github.com/rafaelmdc/ant/issues/19) remains unresolved because ERDA times out. The proposed six-ant pilot's full protein inputs are not ready yet. Species-tree markers, search parameters and analysis environments remain to be chosen; proteomics is deferred.
+Inventory and reference preparation are complete. The proposed sample has 38 ants across 12 subfamilies; the default query set has four proteins. The original GAGA annotation archive (ERDA) became reachable again on 16 November 2026 ([#19](https://github.com/rafaelmdc/ant/issues/19)). All 38 proposed ants, including the six pilot ants, have a per-species bundle with protein, CDS, GFF3 and genome files. None has been downloaded yet; recording paths and checksums belongs to pilot retrieval ([#13](https://github.com/rafaelmdc/ant/issues/13)). Species-tree markers, search parameters and analysis environments remain to be chosen; proteomics is deferred.
 
 Track work in the [test-run issue tree](https://github.com/rafaelmdc/ant/issues/1). Link run notes, methods and reviewed outputs to the relevant issues.
 

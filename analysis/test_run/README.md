@@ -1,8 +1,8 @@
 # Ad hoc test run
 
-This is the working area for [test-run #1](https://github.com/rafaelmdc/ant/issues/1). Run the first pilot step by step and inspect its outputs. Capture working commands before turning them into reusable scripts or Nextflow modules.
+This is the working area for the ad hoc first run of the plan; the work is tracked in the [project tracker #1](https://github.com/rafaelmdc/ant/issues/1). Run each step and inspect its outputs. Capture working commands before turning them into reusable scripts or Nextflow modules.
 
-No pilot search, alignment or tree has been run yet. The current work here is a scaffold, not an executable pipeline.
+No download, search, alignment or tree has been run yet. The current work here is a scaffold, not an executable pipeline.
 
 ## Inputs
 
@@ -26,10 +26,12 @@ Large inputs belong in `data/raw/`; working files in `data/interim/test_run/run_
 
 ## Work sequence
 
-1. Confirm and retrieve versioned datasets; check compatibility of proteins, CDS and genome annotations.
-2. Record tool versions and choose explicit search parameters. Search Ag5 and PLA1 (core) separately; hyaluronidase and DPP-IV follow as the extension. Use the default queries first, with supporting references only when justified and recorded. Keep one isoform per gene, chosen by complete domain and match to the reference, and record the choice.
+The steps below are the start of the plan; the [decision record](../../PDR.md#work-tracking) maps every step to its issue.
+
+1. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)): retrieve versioned datasets and check that proteins, CDS and genome annotations are compatible. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)): BUSCO completeness.
+2. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)): record tool versions and choose explicit search parameters. Search Ag5 and PLA1 (core) separately; hyaluronidase and DPP-IV follow as the extension. Use the default queries first, with supporting references only when justified and recorded. Keep one isoform per gene, chosen by complete domain and match to the reference, and record the choice.
 3. Inspect and curate candidates. Preserve distinct gene copies and record uncertain or missing hits.
-4. Build and inspect one preliminary alignment per family; root on the hymenopteran outgroups and check against midpoint rooting (proposal Step 5).
+4. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)): build and inspect one preliminary alignment per family; root on the hymenopteran outgroups and check against midpoint rooting (proposal Step 5).
 5. Record what worked, unresolved problems, runtime/resource observations and the input/output files of each successful step. Document any justified exploratory tree analysis separately.
 
 The species tree uses BUSCO single-copy orthologues (proposal Step 7; [#5](https://github.com/rafaelmdc/ant/issues/5)). Do not combine the venom families into a species-tree alignment.

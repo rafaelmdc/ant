@@ -48,8 +48,8 @@ All three group members agree on the following.
   - One species was checked; the others are not yet.
 
 ### Still to update
-- Open issues #1, #4, #5 and #13–#18 still describe the earlier scope: a six-ant pilot, four equal families, the *Drosophila* outgroup and markers to be chosen later. Re-scope them to the proposal's steps.
-- [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample. The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/inventory/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
+- No issue has an assignee yet. Each strand (species tree, gene trees, genome checks) needs an owner.
+- [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample (to change in Step 1, #13). The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/inventory/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
 - [download_manifest.tsv](data/inventory/download_manifest.tsv) still has blank original-annotation fields, and the generated `study_protein_cds_gff_download_status` column still reads "direct file paths unverified". Add the bundle paths and checksums at download time (Step 1).
 - Analysis status: no genomes downloaded, BUSCO not run, no environment set up, no searches run. In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 
@@ -57,6 +57,11 @@ All three group members agree on the following.
 - Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and [analysis/test_run/README.md](analysis/test_run/README.md).
 - [PDR.md](PDR.md), [README.md](README.md), the [proposal note](docs/proposals/README.md) and [config/families.tsv](config/families.tsv) now describe the agreed scope: proposal v2, 56 ants with GAGA annotations where available, hymenopteran outgroups, and Ag5 and PLA1 as the core.
 - The test-run guide and template, the workflow plan and the archived-candidates note give updated instructions. [data/inventory/README.md](data/inventory/README.md), [data/references/README.md](data/references/README.md) and [docs/gaga_inventory.md](docs/gaga_inventory.md) get a dated scope note; their 5 Nov records of the 38-ant sample, six-ant pilot and *Drosophila* checks are kept as history.
+- **Issue tree restructured around the proposal's Steps 1–11** (summary comment on #1):
+  - #1 is now the project tracker.
+  - Re-scoped: #4 (Steps 1–2 stage), #13 (Step 1, downloads), #14 (Step 3, homologs), #15 (Steps 4–5), #5 (Step 7 stage), and #16, #17 and #18 (Step 7a–c).
+  - New: #31 (Step 2), #23 (Steps 3–6 stage), #24 (Step 6), #25 (Steps 8–9 stage), #26 (Step 8), #27 (Step 9), #28 (Steps 10–11 stage), #29 (sting coding), #30 (Steps 10–11 analysis), #32 (report) and #33 (extension).
+  - [PDR.md](PDR.md#work-tracking) maps each step to its issue; README, the test-run guide and the inventory docs point to the new issues.
 
 ## 2026-11-05
 

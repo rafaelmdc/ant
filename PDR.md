@@ -110,16 +110,32 @@ The project remains informative if Ag5 is retained in stingless lineages.
 - A small subset of ants can be used to test each step before the full run.
 - After the steps and file formats work, implement the **modular Nextflow workflow** in the [migration plan](workflow/README.md). Reuse the working commands and keep the manual curation provenance.
 
+## Work tracking
+
+The issue tree follows the proposal's steps; the root is the project tracker [#1](https://github.com/rafaelmdc/ant/issues/1). Weeks are the proposal's timeline.
+
+| Proposal step | Strand | Week | Issue |
+| --- | --- | --- | --- |
+| Steps 1–2: download and BUSCO | data | 1 | stage [#4](https://github.com/rafaelmdc/ant/issues/4): Step 1 [#13](https://github.com/rafaelmdc/ant/issues/13), Step 2 [#31](https://github.com/rafaelmdc/ant/issues/31) |
+| Steps 3–6: Ag5 and PLA1 gene trees | gene trees | 2–3 | stage [#23](https://github.com/rafaelmdc/ant/issues/23): Step 3 [#14](https://github.com/rafaelmdc/ant/issues/14), Steps 4–5 [#15](https://github.com/rafaelmdc/ant/issues/15), Step 6 [#24](https://github.com/rafaelmdc/ant/issues/24) |
+| Step 7: BUSCO species tree | species tree | 4 | stage [#5](https://github.com/rafaelmdc/ant/issues/5): [#16](https://github.com/rafaelmdc/ant/issues/16), [#17](https://github.com/rafaelmdc/ant/issues/17), [#18](https://github.com/rafaelmdc/ant/issues/18) |
+| Steps 8–9: reconciliation and genome checks | integration, genome checks | 5 | stage [#25](https://github.com/rafaelmdc/ant/issues/25): Step 8 [#26](https://github.com/rafaelmdc/ant/issues/26), Step 9 [#27](https://github.com/rafaelmdc/ant/issues/27) |
+| Steps 10–11: sting evolution and synthesis | integration | 6 | stage [#28](https://github.com/rafaelmdc/ant/issues/28): sting coding [#29](https://github.com/rafaelmdc/ant/issues/29), analysis [#30](https://github.com/rafaelmdc/ant/issues/30) |
+| Figures, report and presentation | all | 7–8 | [#32](https://github.com/rafaelmdc/ant/issues/32) |
+| Extension: hyaluronidase and DPP-IV | gene trees | after core | [#33](https://github.com/rafaelmdc/ant/issues/33) |
+
+Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2), references [#3](https://github.com/rafaelmdc/ant/issues/3) and archive access [#19](https://github.com/rafaelmdc/ant/issues/19).
+
 ## Next steps
 
 1. Confirm the revised scope with the professor.
-2. Proposal Step 1:
+2. Assign an owner to each strand (species tree, gene trees, genome checks).
+3. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)):
    - Build the accession and bundle list for the 56 ants and 4 outgroups.
    - Download the files and record checksums, filling in the manifest's original-annotation fields.
    - Update [config/taxa_selection.tsv](config/taxa_selection.tsv) and the inventory build script, which currently checks for the 38-ant sample.
-3. Proposal Step 2: BUSCO protein mode on all 60 proteomes.
-4. Compile species-level sting and venom states for Step 10. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
-5. Re-scope open issues (#1, #4, #5, #13–#18) to the proposal's steps and the three strands (species tree, gene trees, genome checks), with responsibilities.
+4. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)): BUSCO protein mode on all 60 proteomes.
+5. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources
 

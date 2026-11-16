@@ -53,9 +53,9 @@ Both use committed snapshots and Python's standard library. They do not run the 
 - **Done:** inventory and reference preparation.
 - **Agreed 16 November 2026:** the scope (see the [changelog](CHANGELOG.md)).
 - **Archive access:** the GAGA archive on ERDA is reachable again ([#19](https://github.com/rafaelmdc/ant/issues/19)), with per-species protein/CDS/GFF3/genome bundles.
-- **Not started:** proposal Step 1 (downloads and checksums) and Step 2 (BUSCO).
+- **Not started:** proposal Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13), downloads and checksums) and Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31), BUSCO).
 - **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 
-Track work in the [test-run issue tree](https://github.com/rafaelmdc/ant/issues/1). Link run notes, methods and reviewed outputs to the relevant issues.
+Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link run notes, methods and reviewed outputs to the relevant issues.
 
 Further context: [GAGA inventory findings](docs/gaga_inventory.md), [updated proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), and the [later Nextflow plan](workflow/README.md).

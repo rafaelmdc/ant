@@ -14,14 +14,16 @@ env_prefix() {
   local base
   base="${ANT_CONDA_ENVS:-$(conda info --base)/envs}"
   if [[ ! -d "${base}/$1" ]]; then
-    echo "conda environment not found: ${base}/$1 (see docs/environments.md)" >&2
+    echo "conda environment not found: ${base}/$1. Install it (make envs), or set" \
+      "ANT_CONDA_ENVS to the folder holding your environments (docs/environments.md)." >&2
     return 1
   fi
   echo "${base}/$1"
 }
 
-# in_env <name> <command...>: run a command with that environment first on PATH.
-# Records the environment in $RUN_DIR/envs_used.txt for provenance.
+# in_env <name> <command...>: run a command as if the environment were activated: its bin/ first
+# on PATH, CONDA_PREFIX set, and its etc/conda/activate.d hooks sourced (BUSCO, Java and R set
+# variables there). Runs in a subshell; records the environment in $RUN_DIR/envs_used.txt.
 in_env() {
   local name="$1" prefix
   shift
@@ -29,7 +31,16 @@ in_env() {
   if [[ -n "${RUN_DIR:-}" ]] && ! grep -qx "${name}" "${RUN_DIR}/envs_used.txt" 2>/dev/null; then
     echo "${name}" >>"${RUN_DIR}/envs_used.txt"
   fi
-  PATH="${prefix}/bin:${PATH}" CONDA_PREFIX="${prefix}" "$@"
+  (
+    export PATH="${prefix}/bin:${PATH}" CONDA_PREFIX="${prefix}"
+    set +u # activation hooks often read unset variables
+    for hook in "${prefix}"/etc/conda/activate.d/*.sh; do
+      # shellcheck source=/dev/null
+      [[ -f "${hook}" ]] && source "${hook}"
+    done
+    set -u
+    "$@"
+  )
 }
 
 # ant_py <args...>: run the ant-py Python interpreter.
@@ -39,9 +50,16 @@ ant_py() {
   "${prefix}/bin/python" "$@"
 }
 
-# param <dotted.key>: print one value from config/params.toml; fail on an unknown key.
+# param <dotted.key>: print one value from config/params.toml. An unknown key stops the whole
+# step, even when used inline as "$(param key)", where set -e alone would pass an empty value on.
 param() {
-  ant_py -m antpipe.params get "$1"
+  local value
+  if ! value="$(ant_py -m antpipe.params get "$1")"; then
+    echo "stopping: unknown parameter $1" >&2
+    [[ $- == *i* ]] || kill -s TERM "$$"
+    return 1
+  fi
+  printf '%s\n' "${value}"
 }
 
 # _declare <file> <paths...>: append paths, relative to ANT_ROOT, to a run declaration file.

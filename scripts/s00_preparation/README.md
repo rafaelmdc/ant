@@ -29,4 +29,4 @@ Both scripts use only the Python standard library and ran in `ant-py`. `check_in
 These tables are committed. A rebuild must be byte-identical (`tests/test_s00_reproducible.py`).
 
 ## Run
-`make s00` (rerun with `FORCE=1 make s00`). URL check, which needs the network: `source scripts/lib/common.sh && in_env ant-py python scripts/s00_preparation/check_inventory_urls.py`.
+`make s00` (rerun with `FORCE=1 make s00`). URL check, which needs the network: `bash -c 'source scripts/lib/common.sh && in_env ant-py python scripts/s00_preparation/check_inventory_urls.py'` (in a subshell, so `common.sh`'s strict mode does not affect your terminal).

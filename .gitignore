@@ -12,7 +12,7 @@
 !/logs/**/
 !/logs/**/provenance.json
 
-# Third-party tools fetched by scripts/setup/ (not on conda)
+# Third-party tools fetched by envs/fetch_notung.sh (not on conda)
 /tools/
 
 # Nextflow execution state, when the workflow is implemented

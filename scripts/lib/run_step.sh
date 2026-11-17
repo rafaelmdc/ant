@@ -28,18 +28,34 @@ if [[ -f "${OUT_DIR}/.done" && "${FORCE:-0}" != "1" ]]; then
   exit 0
 fi
 
-rm -f "${OUT_DIR}/.done"
+# Start from empty output folders, so files from an earlier run are never recorded as this run's.
+rm -rf "${OUT_DIR}" "${INTERIM_DIR}"
 mkdir -p "${OUT_DIR}" "${INTERIM_DIR}"
 RUN_DIR="$(ant_py -m antpipe.provenance start "${STEP}" -- bash "${script#"${ANT_ROOT}"/}")"
 echo "ant-py" >"${RUN_DIR}/envs_used.txt"
 export STEP RUN_DIR OUT_DIR INTERIM_DIR
 
+# An interrupted run (Ctrl-C, kill) still gets a finished, failed provenance record.
+# shellcheck disable=SC2329 # invoked by the traps below
+on_signal() {
+  trap - INT TERM
+  ant_py -m antpipe.provenance finish "${RUN_DIR}" "$1" || true
+  echo "interrupted: ${STEP} (exit $1); see ${RUN_DIR}/run.log" >&2
+  exit "$1"
+}
+trap 'on_signal 130' INT
+trap 'on_signal 143' TERM
+
 set +e
 (cd "${ANT_ROOT}" && in_env ant-py bash "${script}") 2>&1 | tee "${RUN_DIR}/run.log"
 status="${PIPESTATUS[0]}"
-set -e
-
 ant_py -m antpipe.provenance finish "${RUN_DIR}" "${status}"
+final=$?
+set -e
+# finish fails a step that exited 0 without creating a declared output.
+if [[ "${final}" -ne 0 && "${status}" -eq 0 ]]; then
+  status="${final}"
+fi
 if [[ "${status}" -eq 0 ]]; then
   basename "${RUN_DIR}" >"${OUT_DIR}/.done"
   echo "done: ${STEP} (run_id $(basename "${RUN_DIR}"))"

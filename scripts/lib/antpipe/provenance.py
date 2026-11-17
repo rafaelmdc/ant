@@ -42,7 +42,8 @@ def start(step: str, command: list[str], root: Path = ROOT) -> Path:
     params_path = root / "config" / "params.toml"
     params = load(params_path)
     commit = _git(root, "rev-parse", "HEAD")
-    status = _git(root, "status", "--porcelain")
+    # logs/ is excluded: earlier runs' provenance records are untracked until committed.
+    status = _git(root, "status", "--porcelain", "--", ".", ":(exclude)logs")
     record = {
         "step": step,
         "run_id": run_dir.name,
@@ -65,10 +66,19 @@ def _declared(run_dir: Path, name: str) -> list[str]:
     return list(dict.fromkeys(line for line in lines if line))
 
 
-def _hashed(root: Path, paths: list[str]) -> list[dict]:
-    files = expand([root / p for p in paths])
+def _hashed(root: Path, paths: list[str]) -> tuple[list[dict], list[str]]:
+    """Hash declared paths; a missing path is recorded with sha256 None, never raised."""
     base = root.resolve()
-    return [{"path": str(f.resolve().relative_to(base)), "sha256": sha256(f)} for f in files]
+    entries, missing = [], []
+    for declared in paths:
+        target = root / declared
+        if not target.exists():
+            entries.append({"path": declared, "sha256": None})
+            missing.append(declared)
+            continue
+        for f in expand([target]):
+            entries.append({"path": str(f.resolve().relative_to(base)), "sha256": sha256(f)})
+    return entries, missing
 
 
 def installed_matches_lock(env_prefix: Path, lock: Path) -> bool:
@@ -108,18 +118,28 @@ def _env_prefix(name: str) -> Path | None:
     return prefix if prefix.is_dir() else None
 
 
-def finish(run_dir: Path, status: int, root: Path = ROOT) -> None:
+def finish(run_dir: Path, status: int, root: Path = ROOT) -> int:
+    """Complete the record and return the final exit code.
+
+    A step that exited 0 but did not create a declared output is recorded as failed (code 1).
+    """
     run_dir, root = Path(run_dir), Path(root)
     record = json.loads((run_dir / RECORD).read_text())
+    inputs, missing_inputs = _hashed(root, _declared(run_dir, "inputs.txt"))
+    outputs, missing_outputs = _hashed(root, _declared(run_dir, "outputs.txt"))
+    final = 1 if status == 0 and missing_outputs else status
     record.update(
         finished_utc=_now().isoformat(),
-        status="success" if status == 0 else "failed",
-        exit_code=status,
-        inputs=_hashed(root, _declared(run_dir, "inputs.txt")),
-        outputs=_hashed(root, _declared(run_dir, "outputs.txt")),
+        status="success" if final == 0 else "failed",
+        exit_code=final,
+        inputs=inputs,
+        outputs=outputs,
+        missing_inputs=missing_inputs,
+        missing_outputs=missing_outputs,
         environments=_environments(run_dir, root),
     )
     (run_dir / RECORD).write_text(json.dumps(record, indent=2) + "\n")
+    return final
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -137,8 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     finish_cmd.add_argument("run_dir")
     finish_cmd.add_argument("status", type=int)
     args = parser.parse_args(argv)
-    finish(Path(args.run_dir), args.status)
-    return 0
+    return finish(Path(args.run_dir), args.status)
 
 
 if __name__ == "__main__":

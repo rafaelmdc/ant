@@ -6,7 +6,7 @@ Course project on the duplication and loss of venom allergen genes across ants, 
 - **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-The first steps will be run **ad hoc**, recording commands and decisions, before a **modular Nextflow workflow** is built. No download, BUSCO, BLAST or tree analysis has been run yet.
+Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. No download, BUSCO, BLAST or tree analysis has been run yet.
 
 ## Start here
 

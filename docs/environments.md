@@ -35,6 +35,8 @@ done
 
 A fresh install took about 9 minutes on 16 November 2026. Together the environments use about 4.6 GB (BUSCO 2.5 GB, R 1.3 GB, phylo 0.8 GB, SignalP base 0.1 GB), plus conda's package cache.
 
+Step scripts find environments under `$(conda info --base)/envs/`. If yours are installed elsewhere (for example `~/.conda/envs` or a micromamba root), set `ANT_CONDA_ENVS` to that folder before running `make`, for example `export ANT_CONDA_ENVS=~/.conda/envs`.
+
 Activate an environment with `conda activate ant-phylo` (or another name) before running its tools. If the Python a tool finds belongs to a different environment, check `which python3`. VS Code can put a selected interpreter's environment ahead of the activated one, and BUSCO then fails with "There was a problem installing BUSCO". Use a plain terminal, or select the matching interpreter.
 
 ## Tool-specific notes
@@ -74,7 +76,7 @@ bash envs/fetch_notung.sh
 
 3. Run with `signalp6 --fastafile candidates.faa --organism eukarya --output_dir signalp_out --format none --mode fast`.
 
-Record the SignalP version (for example 6.0h) in the run notes; the lock file does not cover it.
+Record the SignalP version (for example 6.0h) in the `s03_homologs` README Method section; the lock file does not cover it.
 
 ## What was tested
 
@@ -99,4 +101,4 @@ Smaller analyses run on this machine. The concatenated species tree (Step 7b) an
 4. Regenerate the lock file: `conda list -n <env> --explicit --md5 > envs/<env>.linux-64.lock.txt`. Keep its two header comment lines.
 5. Record the change in [CHANGELOG.md](../CHANGELOG.md).
 
-Environment versions do not replace input-data provenance, which stays in `data/sources/` and the run notes.
+Environment versions do not replace input-data provenance, which stays in `data/sources/`, `data/checksums/` and each run's `provenance.json`.

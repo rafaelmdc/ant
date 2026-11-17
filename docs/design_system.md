@@ -49,7 +49,8 @@ Each step:
 - **Must** declare what it reads and writes, with `step_input <paths>` and `step_output <paths>`.
 - **Must** write only to `$OUT_DIR` (`results/<step>/`), `$INTERIM_DIR` (`data/interim/<step>/`) and `$RUN_DIR`. `s00` is the one exception: it writes the committed tables in `data/inventory/` and `data/references/`.
 - **Never** modifies `data/raw/` after `s01` has written it.
-- **Is idempotent.** `run_step.sh` skips a step whose `results/<step>/.done` exists. `FORCE=1 make sNN` reruns it, and the rerun gets a new provenance record.
+- **Is idempotent.** `run_step.sh` skips a step whose `results/<step>/.done` exists. `FORCE=1 make sNN` reruns it, and the rerun gets a new provenance record. Whenever a step actually runs, `run_step.sh` first empties `results/<step>/` and `data/interim/<step>/`, so files from an earlier run are never recorded as this run's.
+- **Fails visibly.** A failed or interrupted run (Ctrl-C) gets a provenance record with `status: "failed"` and no `.done` marker. A step that exits 0 without creating a declared output is recorded as failed, and missing paths are listed under `missing_inputs` and `missing_outputs`.
 
 ## 4. Step README format
 
@@ -69,7 +70,7 @@ Keep it short. No run logs, no results narrative and no repetition of this docum
 ## 5. Parameters and seeds
 
 - **One file.** Every threshold, option, model and seed lives in `config/params.toml`, in a table named after the step folder. Read values with `param <step.key>` in Bash or `antpipe.params.get("step.key")` in Python.
-- **No hard-coded values.** A value in a script that changes results is a defect. Unknown keys fail loudly.
+- **No hard-coded values.** A value in a script that changes results is a defect. An unknown key stops the whole step, including inline use such as `--threads "$(param global.threads)"`.
 - **Seeds.** Every stochastic tool takes `global.seed`:
 
   | Tool | How the seed is passed |
@@ -85,9 +86,9 @@ Keep it short. No run logs, no results narrative and no repetition of this docum
 `run_step.sh` writes `logs/<step>/<run_id>/provenance.json` for every run, whether it succeeds or fails. The record contains:
 
 - `step`, `run_id`, `command`, `started_utc`, `finished_utc`, `status` and `exit_code`;
-- `git_commit` and `git_dirty`. A reported result must come from a run with `git_dirty: false`.
+- `git_commit` and `git_dirty`. `logs/` is ignored when computing `git_dirty`, so earlier runs' uncommitted records don't count. A reported result must come from a run with `git_dirty: false`.
 - `params_sha256`, plus the step's own parameters and the `global` parameters;
-- `inputs` and `outputs`, each a list of `{path, sha256}`;
+- `inputs` and `outputs`, each a list of `{path, sha256}`, plus `missing_inputs` and `missing_outputs`. A declared path that does not exist gets `sha256: null`.
 - `environments`: each environment used, with the SHA-256 of its lock file and whether the installed environment matches that lock (`matches_lock`).
 
 Commit the provenance record of every run whose outputs are used. Cite a result by step and `run_id`, for example `s05_gene_trees/20261201T101500Z`.
@@ -109,7 +110,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 | `ant-r` | `s04` (Robinson–Foulds distances), `s06`, `s10` |
 | `ant-signalp` | `s03` (secretion filter) |
 
-Specifications, lock files and the Notung fetcher are in `envs/`; installation and the update procedure are in [docs/environments.md](environments.md). Install with `make envs`. Change an environment only by that procedure: edit the `.yml`, recreate it, retest it, re-export its lock file, and record the change in the changelog.
+`in_env` runs a command as if the environment were activated: `bin/` first on PATH, `CONDA_PREFIX` set, and the environment's `etc/conda/activate.d` hooks sourced. Environments are looked up in `$(conda info --base)/envs/`, or in `ANT_CONDA_ENVS` if set. Specifications, lock files and the Notung fetcher are in `envs/`; installation and the update procedure are in [docs/environments.md](environments.md). Install with `make envs`. Change an environment only by that procedure: edit the `.yml`, recreate it, retest it, re-export its lock file, and record the change in the changelog.
 
 ## 9. Languages and style
 
@@ -117,6 +118,7 @@ Specifications, lock files and the Notung fetcher are in `envs/`; installation a
 - **Python 3.13** in `ant-py` for logic: parsing, filtering and building tables. ruff lints and formats it (configuration in `pyproject.toml`).
 - **R** only in `s06` and `s10`, run as scripts from `run.sh` with `in_env ant-r Rscript …`.
 - Paths in scripts are relative to the repository root (`$ANT_ROOT`); never absolute or user-specific.
+- Never `source scripts/lib/common.sh` in an interactive terminal: it sets strict mode (`set -euo pipefail`). Use `bash -c 'source scripts/lib/common.sh && …'`.
 
 ## 10. Quality gates
 

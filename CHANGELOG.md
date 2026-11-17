@@ -14,11 +14,15 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - tools always run through `in_env`.
 - **Step runner:**
   - `make sNN` runs a step through `scripts/lib/run_step.sh`, and skips finished steps unless `FORCE=1`;
+  - every failed, interrupted or incomplete run (a declared output never written) still gets a finished provenance record marked `failed`, and no `.done`;
+  - before running, a step's `results/` and `data/interim/` folders are emptied;
+  - an unknown `param` key stops the step even when used inline;
+  - `in_env` sources each environment's activation hooks; `ANT_CONDA_ENVS` points to environments installed outside the conda base;
   - helpers are in `scripts/lib/common.sh` and `scripts/lib/antpipe/` (Python standard library);
   - `scripts/_template/` is the starting point for a new step.
 - **`s00_preparation`:** Rafael's inventory, reference and URL-check scripts, moved from `scripts/inventory/` and `scripts/references/`. Its first provenance record is committed (`logs/s00_preparation/20261117T173335Z`).
 - **Quality gates:**
-  - a pytest suite of 27 tests, covering the helpers, the runner, the step layout, the byte-identical `s00` rebuild and Markdown links;
+  - a pytest suite of 35 tests, covering the helpers, the runner (including failed, interrupted and incomplete runs), the step layout, the byte-identical `s00` rebuild and Markdown links;
   - pre-commit hooks (ruff, ShellCheck, whitespace, YAML/TOML, a 2 MB file limit);
   - `make check` and GitHub Actions CI;
   - a PR checklist template and [CONTRIBUTING.md](CONTRIBUTING.md).

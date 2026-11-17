@@ -1,0 +1,12 @@
+# Tool configuration only; this repository is not an installable package.
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts/lib", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

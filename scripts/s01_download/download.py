@@ -43,6 +43,7 @@ class Dataset:
     urls: tuple[str, ...]
     bundle_size: int | None
     annotation: str
+    md5: str = ""  # published MD5 of the bundle (BUSCO lineages)
 
 
 class AnnotationChanged(Exception):
@@ -57,6 +58,20 @@ def load_manifest(path: Path) -> list[Dataset]:
     datasets, accessions = [], set()
     with Path(path).open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
+            if row["source"].startswith("BUSCO"):
+                datasets.append(
+                    Dataset(
+                        row["dataset_id"],
+                        row["role"],
+                        "busco",
+                        f"{row['dataset_id']}.{row['annotation']}",
+                        (row["bundle_url"],),
+                        None,
+                        row["annotation"],
+                        row["md5"],
+                    )  # fmt: skip
+                )
+                continue
             if row["source"].startswith("GAGA"):
                 datasets.append(
                     Dataset(
@@ -174,6 +189,29 @@ def verify_gaga(path: Path, d: Dataset, unpack: bool) -> None:
             verify.check_gzip(member)
 
 
+def verify_busco(path: Path, d: Dataset, unpack: bool) -> None:
+    """Check a BUSCO lineage tarball against its published MD5, then like a GAGA bundle."""
+    bundle = path / d.urls[0].rsplit("/", 1)[1]
+    if verify.md5(bundle) != d.md5:
+        raise verify.VerifyError(f"md5: {bundle.name} does not match the published checksum")
+    verify.check_bundle(bundle, None)
+    if unpack:
+        verify.unpack_bundle(bundle, path)
+    else:
+        verify.check_unpacked(bundle, path, ignore={bundle.name})
+
+
+def verify_dataset(path: Path, d: Dataset, unpack: bool) -> str:
+    """Verify one dataset directory by its source; return the GFF annotation line (RefSeq)."""
+    if d.source == "refseq":
+        return verify_refseq(path, d)
+    if d.source == "busco":
+        verify_busco(path, d, unpack)
+    else:
+        verify_gaga(path, d, unpack)
+    return ""
+
+
 def _reason(error: Exception) -> str:
     if isinstance(error, ConnectionError):
         return "failed:http"
@@ -203,10 +241,7 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
                     gff = target / d.urls[REFSEQ_FIELDS.index("gff_url")].rsplit("/", 1)[1]
                     row["annotation_source"] = verify.annotation_source(gff)
             else:
-                if d.source == "refseq":
-                    row["annotation_source"] = verify_refseq(target, d)
-                else:
-                    verify_gaga(target, d, unpack=False)
+                row["annotation_source"] = verify_dataset(target, d, unpack=False)
                 row["detail"] = "not in raw.sha256; re-verified from source information"
             lock(target)
             row["status"] = "skipped_verified"
@@ -219,10 +254,7 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
             for url in d.urls:
                 name = url.rsplit("/", 1)[1]
                 fetch(url, partial / name, ctx["retries"], ctx["timeout"], name in OPTIONAL)
-            if d.source == "refseq":
-                row["annotation_source"] = verify_refseq(partial, d)
-            else:
-                verify_gaga(partial, d, unpack=True)
+            row["annotation_source"] = verify_dataset(partial, d, unpack=True)
             target.parent.mkdir(parents=True, exist_ok=True)
             os.rename(partial, target)
             lock(target)
@@ -248,6 +280,8 @@ def required_bytes(datasets: list[Dataset], raw: Path, url_sizes: dict[str, int]
         if not dataset_dir(raw, d).exists():
             if d.source == "gaga":
                 need += 2 * d.bundle_size
+            elif d.source == "busco":
+                need += 2 * url_sizes.get(d.urls[0], 0)
             else:
                 need += sum(url_sizes.get(u, 0) for u in d.urls)
     return need
@@ -301,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = [row for row, _ in results]
     keys = {(d.source, d.key) for d in datasets}
-    for source in ("gaga", "refseq"):
+    for source in ("gaga", "refseq", "busco"):
         for child in sorted((raw / source).glob("*")) if (raw / source).is_dir() else []:
             if (source, child.name) not in keys:
                 rows.append(

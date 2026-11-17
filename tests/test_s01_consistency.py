@@ -169,3 +169,24 @@ def test_accepted_column_is_explicit(tmp_path):
     with (out / "consistency.tsv").open() as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
     assert rows[0]["accepted"] == "no"
+
+
+def test_busco_lineage_is_not_checked(tmp_path):
+    root, out = _root(tmp_path, ["GAGA-0001"])
+    manifest = root / "data/inventory/download_manifest.tsv"
+    with manifest.open("a", newline="") as handle:
+        csv.DictWriter(handle, MANIFEST_FIELDS, delimiter="\t", lineterminator="\n").writerow(
+            {
+                "dataset_id": "hymenoptera_odb10",
+                "role": "busco_lineage",
+                "source": "BUSCO (ezlab)",
+                "annotation": "2024-01-08",
+                "bundle_url": "http://x/hymenoptera_odb10.2024-01-08.tar.gz",
+                "md5": "0" * 32,
+            }  # fmt: skip
+        )
+    with (out / "download_report.tsv").open("a") as handle:
+        handle.write("hymenoptera_odb10\tbusco\tdownloaded\n")
+    assert consistency.main(["--root", str(root), "--out-dir", str(out)]) == 0
+    with (out / "consistency.tsv").open() as handle:
+        assert [r["dataset_id"] for r in csv.DictReader(handle, delimiter="\t")] == ["GAGA-0001"]

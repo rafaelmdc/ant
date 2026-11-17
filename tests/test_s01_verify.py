@@ -167,3 +167,8 @@ def test_check_unpacked_rejects_missing_member(tmp_path):
     (dest / "d/b.txt").unlink()
     with pytest.raises(verify.VerifyError, match="missing"):
         verify.check_unpacked(tar, dest)
+
+
+def test_check_bundle_without_expected_size(tmp_path):
+    tar = _tar(tmp_path / "b.tar.gz", [("a.txt", b"x")])
+    verify.check_bundle(tar, None)

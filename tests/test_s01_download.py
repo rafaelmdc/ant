@@ -39,6 +39,7 @@ ACCESSION = "GCF_000000001.1"
 ANNOTATION = f"{ACCESSION}-RS_2026_01"
 STEM = f"{ACCESSION}_Test"
 FTP_DIR = f"genomes/all/GCF/000/000/001/{STEM}"
+LINEAGE = "hymenoptera_odb10.2024-01-08"
 
 
 def gz(text: str) -> bytes:
@@ -127,6 +128,21 @@ class Site:
             "--interim-dir", str(self.interim),
         ]  # fmt: skip
 
+    def add_busco(self, md5: str | None = None) -> None:
+        """Serve a small BUSCO lineage tarball and list it in the manifest."""
+        self.lineage = self.served / "busco" / f"{LINEAGE}.tar.gz"
+        self.lineage.parent.mkdir(parents=True)
+        with tarfile.open(self.lineage, "w:gz") as tar:
+            for name, data in [
+                ("hymenoptera_odb10/dataset.cfg", b"name=hymenoptera_odb10\n"),
+                ("hymenoptera_odb10/hmms/1at7399.hmm", b"HMMER3/f\n"),
+            ]:
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        self.busco_md5 = md5 or hashlib.md5(self.lineage.read_bytes()).hexdigest()
+        self.write_manifest()
+
     def write_manifest(self, annotation: str = ANNOTATION, bundle_size: int | None = None) -> None:
         ftp = f"{self.url}/{FTP_DIR}/{STEM}"
         rows = [
@@ -146,6 +162,17 @@ class Site:
                 "gff_url": f"{ftp}_genomic.gff.gz", "genome_url": f"{ftp}_genomic.fna.gz",
             },
         ]  # fmt: skip
+        if getattr(self, "lineage", None):
+            rows.append(
+                {
+                    "dataset_id": "hymenoptera_odb10",
+                    "role": "busco_lineage",
+                    "source": "BUSCO (ezlab)",
+                    "annotation": "2024-01-08",
+                    "bundle_url": f"{self.url}/busco/{self.lineage.name}",
+                    "md5": self.busco_md5,
+                }  # fmt: skip
+            )
         path = self.root / "data/inventory/download_manifest.tsv"
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", newline="") as handle:
@@ -363,3 +390,37 @@ def test_skipped_refseq_still_reports_annotation_source(site):
     assert download.main(site.args) == 0
     assert download.main(site.args) == 0
     assert site.report()[ACCESSION]["annotation_source"] == f"NCBI RefSeq {ANNOTATION}"
+
+
+def test_busco_lineage_downloads_and_locks(site):
+    site.add_busco()
+    assert download.main(site.args) == 0
+    lineage = raw(site, "busco", LINEAGE)
+    assert site.status("hymenoptera_odb10") == "downloaded"
+    assert (lineage / f"{LINEAGE}.tar.gz").is_file()
+    assert (lineage / "hymenoptera_odb10/dataset.cfg").is_file()
+    assert not os.access(lineage, os.W_OK)
+    assert download.main(site.args) == 0
+    assert site.status("hymenoptera_odb10") == "skipped_verified"
+
+
+def test_busco_wrong_md5_fails(site):
+    site.add_busco(md5="0" * 32)
+    assert download.main(site.args) == 1
+    assert site.status("hymenoptera_odb10") == "failed:md5"
+    assert not raw(site, "busco", LINEAGE).exists()
+
+
+def test_unlisted_busco_dir_with_substituted_file_is_rejected(site):
+    site.add_busco()
+    assert download.main(site.args) == 0
+    (site.root / "data/checksums/raw.sha256").unlink()
+    _replace(raw(site, "busco", LINEAGE, "hymenoptera_odb10/dataset.cfg"), b"name=other\n")
+    assert download.main(site.args) == 1
+    assert site.status("hymenoptera_odb10").startswith("failed:")
+
+
+def test_unexpected_busco_directory_fails(site):
+    raw(site, "busco", "insecta_odb10.2024-01-08").mkdir(parents=True)
+    assert download.main(site.args) == 1
+    assert site.status("insecta_odb10.2024-01-08") == "unexpected_in_raw"

@@ -62,10 +62,10 @@ def _unsafe(member: tarfile.TarInfo) -> bool:
     return path.is_absolute() or ".." in path.parts or not (member.isfile() or member.isdir())
 
 
-def check_bundle(tar_path: Path, expected_size: int) -> None:
-    """Check a .tar.gz bundle's size, compression integrity and member paths."""
+def check_bundle(tar_path: Path, expected_size: int | None) -> None:
+    """Check a .tar.gz bundle's size (unless None), compression integrity and member paths."""
     size = Path(tar_path).stat().st_size
-    if size != expected_size:
+    if expected_size is not None and size != expected_size:
         raise VerifyError(f"size {size} differs from the listed {expected_size} bytes")
     try:
         check_gzip(tar_path)

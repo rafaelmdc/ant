@@ -206,7 +206,11 @@ def main(argv: list[str] | None = None) -> int:
             (r["source"], r["dataset_id"]): r["status"]
             for r in csv.DictReader(handle, delimiter="\t")
         }
-    ready = [d for d in datasets if status.get((d.source, d.dataset_id)) in OK]
+    # Only genome datasets are checked; the BUSCO lineage has no annotation to compare.
+    ready = [
+        d for d in datasets
+        if d.source != "busco" and status.get((d.source, d.dataset_id)) in OK
+    ]  # fmt: skip
 
     results = _run(_check, [(dataset_dir(raw, d), d.source) for d in ready], workers)
     rows = []

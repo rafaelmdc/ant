@@ -13,7 +13,7 @@ Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and r
 1. Read the [project decision record](PDR.md).
 2. The 56-ant sample is listed in the [decision record](PDR.md#sampling). The inventory tables still hold Rafael's [38-ant GAGA sample](data/inventory/proposed_taxa.tsv); the [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 GAGA datasets.
 3. Use the [default reference queries](data/references/queries/all_queries.faa): Ag5 and PLA1 are core; hyaluronidase and DPP-IV are the extension ([config/families.tsv](config/families.tsv)). Four [supporting references](data/references/supporting/all_supporting_queries.faa) are optional; see the [validation findings](data/references/README.md).
-4. Install the software: five conda environments (in [envs/](envs/)) and Notung ([setup guide](docs/environments.md)). SignalP 6.0 needs a personal academic licence.
+4. Install the software with `make envs`: five conda environments (in [envs/](envs/)) and Notung ([setup guide](docs/environments.md)). SignalP 6.0 needs a personal academic licence.
 5. Read the [design system](docs/design_system.md) (how steps are written, run and recorded) and [CONTRIBUTING.md](CONTRIBUTING.md) (branches and PRs).
 
 ## Repository layout

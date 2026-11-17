@@ -16,6 +16,8 @@ Outside conda: **Notung 2.9.1.5** (Step 8), fetched by a script (below).
 
 Use conda with the libmamba solver, which is the default in recent conda. Install from the repository root.
 
+**One command:** `make envs` creates every missing environment from its lock file and fetches Notung. The loop below does the same by hand.
+
 **Exact rebuild (recommended).** These are the package builds that were tested, so everyone gets identical versions:
 
 ```sh

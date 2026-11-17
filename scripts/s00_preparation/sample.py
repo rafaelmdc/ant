@@ -59,7 +59,9 @@ def parse_erda_listing(page: str) -> list[dict]:
     files = []
     for path, details in _LISTING_ROW.findall(page):
         size, modified = html.unescape(details).replace("\xa0", " ").split(maxsplit=1)
-        files.append({"path": path, "size_bytes": int(size), "modified": " ".join(modified.split())})
+        files.append(
+            {"path": path, "size_bytes": int(size), "modified": " ".join(modified.split())}
+        )
     return files
 
 
@@ -68,10 +70,13 @@ def bundle_for(dataset_id: str, files: list[dict]) -> dict:
     hits = [
         f
         for f in files
-        if f["path"].rsplit("/", 1)[-1].startswith(dataset_id + "_") and f["path"].endswith(".tar.gz")
+        if f["path"].rsplit("/", 1)[-1].startswith(dataset_id + "_")
+        and f["path"].endswith(".tar.gz")
     ]
     if len(hits) != 1:
-        raise ValueError(f"{dataset_id}: expected one bundle in the ERDA listing, found {len(hits)}")
+        raise ValueError(
+            f"{dataset_id}: expected one bundle in the ERDA listing, found {len(hits)}"
+        )
     return hits[0]
 
 

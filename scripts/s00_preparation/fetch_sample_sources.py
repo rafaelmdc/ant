@@ -81,8 +81,12 @@ def main() -> None:
             taxon = urllib.parse.quote(r["species"])
             lookup[r["species"]] = ncbi_json(f"{NCBI_API}/taxon/{taxon}/dataset_report?{query}")
     sources.append(
-        save("ncbi_reference_lookup.json", f"{NCBI_API}/taxon/<species>/dataset_report?{query}",
-             lookup, retrieved)
+        save(
+            "ncbi_reference_lookup.json",
+            f"{NCBI_API}/taxon/<species>/dataset_report?{query}",
+            lookup,
+            retrieved,
+        )
     )
 
     (OUT / "sources.json").write_text(json.dumps(sources, indent=1) + "\n", encoding="utf-8")

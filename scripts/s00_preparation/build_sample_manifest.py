@@ -125,12 +125,11 @@ def main() -> None:
         if accession:
             record = refseq_record(row, "refseq_comparison", reports[accession])
             manifest.append(record)
-            gaga_size, gaga_n50 = int(study["study_genome_size_bp"]), int(
-                study["study_scaffold_n50_bp"]
+            gaga_size, gaga_n50 = (
+                int(study["study_genome_size_bp"]),
+                int(study["study_scaffold_n50_bp"]),
             )
-            refseq_size, refseq_n50 = int(record["genome_size_bp"]), int(
-                record["scaffold_n50_bp"]
-            )
+            refseq_size, refseq_n50 = int(record["genome_size_bp"]), int(record["scaffold_n50_bp"])
             comparison.append(
                 {
                     "dataset_id": row["dataset_id"],
@@ -159,7 +158,9 @@ def main() -> None:
                 "datasets": len(manifest),
                 **roles,
                 "gaga_bundles_gb": round(gaga_bytes / 1e9, 2),
-                "same_scaffold_n50": sum(c["assessment"] == "same scaffold N50" for c in comparison),
+                "same_scaffold_n50": sum(
+                    c["assessment"] == "same scaffold N50" for c in comparison
+                ),
                 "different_scaffold_n50": sum(
                     c["assessment"] == "different scaffold N50" for c in comparison
                 ),

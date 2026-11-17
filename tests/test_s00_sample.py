@@ -74,14 +74,18 @@ def test_invalid_selection_is_rejected(mutate, message):
         sample.validate_selection(rows)
 
 
-LISTING = """
-<input type='checkbox' name='path' value='01_Genome_and_annotations/GAGA-0392_Leptanilla_sp..tar.gz' />
-</td>
-<td class="file_details"><tt>&nbsp;&nbsp;123456789&nbsp;&nbsp;Mon&nbsp;Oct&nbsp;14&nbsp;15:26:20&nbsp;2024</tt></td>
-<input type='checkbox' name='path' value='01_Genome_and_annotations/README.txt' />
-</td>
-<td class="file_details"><tt>&nbsp;&nbsp;42&nbsp;&nbsp;Tue&nbsp;Oct&nbsp;1&nbsp;09:00:00&nbsp;2024</tt></td>
-"""
+def _listing_row(path: str, details: str) -> str:
+    """One file row as ERDA's ls.py prints it: a checkbox, then size and date in <tt>."""
+    return (
+        f"<input type='checkbox' name='path' value='{path}' />\n</td>\n"
+        f'<td class="file_details"><tt>{details.replace(" ", "&nbsp;")}</tt></td>\n'
+    )
+
+
+LISTING = _listing_row(
+    "01_Genome_and_annotations/GAGA-0392_Leptanilla_sp..tar.gz",
+    "  123456789  Mon Oct 14 15:26:20 2024",
+) + _listing_row("01_Genome_and_annotations/README.txt", "  42  Tue Oct 1 09:00:00 2024")
 
 
 def test_parse_erda_listing_reads_path_size_and_date():
@@ -135,9 +139,10 @@ def test_refseq_file_urls_follow_the_ncbi_ftp_layout():
 
 
 def test_refseq_file_urls_replace_spaces_in_assembly_names():
-    assert "GCF_000001215.4_Release_6_plus_ISO1_MT_" in sample.refseq_file_urls(
-        "GCF_000001215.4", "Release 6 plus ISO1 MT"
-    )["genome_url"]
+    assert (
+        "GCF_000001215.4_Release_6_plus_ISO1_MT_"
+        in sample.refseq_file_urls("GCF_000001215.4", "Release 6 plus ISO1 MT")["genome_url"]
+    )
 
 
 def test_compare_assemblies_same_n50():

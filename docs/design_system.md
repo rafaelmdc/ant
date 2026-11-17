@@ -48,7 +48,7 @@ Each step:
 - **Must** have one entry point, `run.sh`, which sources `scripts/lib/common.sh`. Logic beyond calling tools goes in Python modules in the same folder.
 - **Must** run every external tool through `in_env <environment> <command>`. It never relies on the caller's PATH or on `conda run`.
 - **Must** declare what it reads and writes, with `step_input <paths>` and `step_output <paths>`.
-- **Must** write only to `$OUT_DIR` (`results/<step>/`), `$INTERIM_DIR` (`data/interim/<step>/`) and `$RUN_DIR`. `s00` is the one exception: it writes the committed tables in `data/inventory/` and `data/references/`.
+- **Must** write only to `$OUT_DIR` (`results/<step>/`), `$INTERIM_DIR` (`data/interim/<step>/`) and `$RUN_DIR`. Two steps are exceptions: `s00` writes the committed tables in `data/inventory/` and `data/references/`, and `s01` writes `data/raw/` and `data/checksums/raw.sha256`.
 - **Never** modifies `data/raw/` after `s01` has written it.
 - **Is idempotent.** `run_step.sh` skips a step whose `results/<step>/.done` exists. `FORCE=1 make sNN` reruns it, and the rerun gets a new provenance record. Whenever a step actually runs, `run_step.sh` first empties `results/<step>/` and `data/interim/<step>/`, so files from an earlier run are never recorded as this run's.
 - **Fails visibly.** A failed or interrupted run (Ctrl-C) gets a provenance record with `status: "failed"` and no `.done` marker. A step that exits 0 without creating a declared output is recorded as failed, and missing paths are listed under `missing_inputs` and `missing_outputs`.

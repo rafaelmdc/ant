@@ -66,10 +66,10 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 - **GAGA (50 ants).** Per-species bundles in the study archive on ERDA ([access and layout](docs/gaga_inventory.md#original-study-annotations-on-erda)). Each bundle holds proteins, CDS, GFF3 and the soft-masked genome.
   - GAGA re-annotated the NCBI-derived genomes with its own pipeline, so these 50 ants share one annotation method.
   - Use each bundle's genome together with its own annotation, both in Step 9 and for gene positions.
-- **RefSeq (6 ants + 4 outgroups).** NCBI Datasets, as in proposal Step 1.
+- **RefSeq (6 ants + 4 outgroups).** From the NCBI FTP server, with NCBI's original filenames and MD5 checksums (decided 17 November 2026, instead of the proposal's NCBI Datasets tool, which renames files; see the [s01 README](scripts/s01_download/README.md)).
   - Step 9 must keep this second annotation source in mind when classifying absences.
   - **Accessions are pinned** in [config/taxa_selection.tsv](config/taxa_selection.tsv) (decided 17 November 2026). The proposal names the six RefSeq ants by species only. A download by species name gets whatever NCBI lists as the reference that day, which changes without notice, so each species was pinned to NCBI's reference assembly on 17 November 2026. An accession pins the assembly but not its annotation, which NCBI can update in place, so the manifest also records the annotation release and date, and the downloaded files' checksums are the lasting record.
-- **RefSeq comparison set (13 ants, decided 17 November 2026).** The 13 ants in both sources also get their RefSeq annotation downloaded, only to measure how much the annotation method changes Ag5 and PLA1 copy counts. GAGA's annotation stays the one used in the analysis. Eight of the 13 share the RefSeq assembly (identical scaffold N50), so for them a difference measures the annotation method alone; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous RefSeq assembly. See the [sample datasets report](docs/reports/s00_preparation/sample_datasets.md).
+- **RefSeq comparison set (13 ants, decided 17 November 2026).** The 13 ants in both sources also get their RefSeq annotation downloaded, only to measure how much the annotation method changes Ag5 and PLA1 copy counts. GAGA's annotation stays the one used in the analysis. After download, a sequence-by-sequence comparison showed that ten of the 13 share the RefSeq assembly (93.6–100% of the GAGA genome in identical sequences), so for them a difference measures the annotation method alone; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous RefSeq assembly. See the [sample datasets](docs/reports/s00_preparation/sample_datasets.md) and [download](docs/reports/s01_download/download_and_consistency.md) reports.
 - **Datasets:** 73 in total (50 GAGA bundles, 23 RefSeq assemblies), listed with URLs in the [download manifest](data/inventory/download_manifest.tsv).
 - **Isoforms.** Use the **full** GAGA gene set, not GAGA's `*_noparpse_representative.*` files.
   - In *S. invicta*, the representative file picked a truncated Ag5 model (198 aa) and an extended PLA1 model (577 aa). The full set also contains models matching Sol i 3 (234 aa, 98.3% identical) and Sol i 1 (346 aa, identical).
@@ -131,10 +131,7 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 ## Next steps
 
 1. Confirm the revised scope with the professor.
-2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)), as `scripts/s01_download/` under the [design system](docs/design_system.md):
-   - Download the 73 datasets in the [download manifest](data/inventory/download_manifest.tsv), write `data/checksums/raw.sha256` and make the raw data read-only.
-   - Check that annotation and genome sequence IDs match within each dataset. For *F. exsecta* and *W. auropunctata*, compare the GAGA and RefSeq genome sequences.
-   - The accession and bundle list is done (17 November 2026, `s00_preparation`).
+2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)) is done: all 73 datasets are in `data/raw/`, verified, read-only and pinned in `data/checksums/raw.sha256`, and pass the ID consistency checks (`s01_download/20261117T212152Z`; [report](docs/reports/s01_download/download_and_consistency.md)).
 3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)), as `scripts/s02_busco_qc/`: BUSCO protein mode with `hymenoptera_odb10` on the 60 sample proteomes, and on the 13 comparison proteomes.
 4. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 

@@ -1,0 +1,40 @@
+# Download, integrity and consistency of the 73 datasets
+
+Produced by three runs: `s01_download/20261117T203331Z` downloaded 71 datasets and stopped two on an annotation-header style (below); `20261117T210924Z` downloaded those two and ran the checks; `20261117T212152Z`, after the code review's fixes, re-verified all 73 against `raw.sha256` and reran the checks with the same results. The tables are from the last run: [download_report.tsv](download_report.tsv) (status and annotation line per dataset), [consistency.tsv](consistency.tsv), [genome_comparison.tsv](genome_comparison.tsv); checksums: [raw.sha256](../../../data/checksums/raw.sha256). Method and decisions: [s01 README](../../../scripts/s01_download/README.md).
+
+## Methods
+
+The 73 datasets of the [download manifest](../../../data/inventory/download_manifest.tsv) were downloaded on 17 November 2026: 50 GAGA bundles from the ERDA archive and 23 RefSeq assemblies from the NCBI FTP server. GAGA bundles were verified by the size in the ERDA listing, a full archive read, safe member paths and the gzip CRC of each member, then unpacked next to the unchanged bundle. RefSeq files were verified against NCBI's `md5checksums.txt`, and the GFF `#!annotation-source` line had to name the annotation release recorded in the manifest. Verified datasets were moved into `data/raw/` and made read-only, and every file's SHA-256 was recorded.
+
+For every dataset, each GFF sequence ID was required to be in the genome FASTA, and each protein to have a CDS. For the 13 ants with both a GAGA and a RefSeq dataset, the two genomes were compared sequence by sequence (MD5 of the upper-cased sequence, so soft-masking was ignored). All code ran in `ant-py` (Python 3.13, standard library only).
+
+## Results
+
+**Downloads.** All 73 datasets passed verification: 588 files, 16.3 GB on disk (GAGA 13.7 GB including the unpacked bundles, RefSeq 2.5 GB). The first run took 34 minutes. Two RefSeq datasets, *Cataglyphis hispanica* and *Vespula vulgaris*, were first stopped as `annotation_changed`. Their GFF names the release "NCBI RefSeq *species* Annotation Release 100", where NCBI's assembly report says "NCBI *species* Annotation Release 100": the same release, written differently. The check was extended to this style, keeping the release number exact, and the second run downloaded them. No dataset had a different annotation from the one recorded on 17 November.
+
+**Consistency.** All 73 datasets passed: every GFF sequence ID is in its genome, and every protein has a CDS. GAGA datasets have 16,799–53,952 protein models (isoforms included) on 133–49,885 genome sequences; RefSeq datasets have 19,297–34,173 proteins on 15–77,788 sequences. No mismatch needed to be accepted.
+
+**GAGA vs RefSeq genomes (13 ants).**
+
+| Species | GAGA sequences | RefSeq sequences | GAGA bp in identical sequences |
+| --- | ---: | ---: | ---: |
+| *Dinoponera quadriceps* | 11,136 | 14,123 | 100.0% |
+| *Odontomachus brunneus* | 953 | 960 | 100.0% |
+| *Ooceraea biroi* | 136 | 140 | 100.0% |
+| *Camponotus floridanus* | 657 | 657 | 100.0% |
+| *Formica exsecta* | 6,013 | 14,521 | 100.0% |
+| *Wasmannia auropunctata* | 31,297 | 77,788 | 100.0% |
+| *Acromyrmex echinatior* | 148 | 148 | 100.0% |
+| *Harpegnathos saltator* | 856 | 850 | 99.9% |
+| *Nylanderia fulva* | 1,947 | 1,943 | 98.7% |
+| *Monomorium pharaonis* | 726 | 725 | 93.6% |
+| *Solenopsis invicta* | 1,690 | 219 | 0.0% |
+| *Linepithema humile* | 2,973 | 15 | 0.0% |
+| *Pogonomyrmex barbatus* | 4,615 | 106 | 0.0% |
+
+## Interpretation
+
+- **Ten ants share the RefSeq assembly.** In these, 93.6–100% of the GAGA genome is in sequences identical to RefSeq sequences. This settles *F. exsecta* and *W. auropunctata*, which the s00 N50 comparison left open: every GAGA sequence is in RefSeq, and RefSeq has more, shorter sequences, consistent with GAGA removing short scaffolds. In *M. pharaonis* two sequences (6.4% of the genome) differ and in *N. fulva* nine (1.3%); a few edited sequences, not different assemblies.
+- **Three ants have a different RefSeq assembly.** *S. invicta*, *L. humile* and *P. barbatus* share no identical sequence, confirming the s00 result. RefSeq's assemblies are far more contiguous (15–219 sequences against 1,690–4,615).
+- **For Step 3 onwards.** In the eight ants where at least 99.9% of the GAGA genome is identical to RefSeq, a GAGA vs RefSeq difference in Ag5 or PLA1 copy number reflects the annotation method. In *M. pharaonis* and *N. fulva* it does too, unless the gene lies in one of the differing sequences (6.4% and 1.3% of the genome); check gene positions against `genome_comparison` before attributing a difference. In the other three ants it combines assembly and annotation.
+- **Integrity.** Every raw file is now pinned by SHA-256 in `raw.sha256`; later steps verify it before reading (design system §7).

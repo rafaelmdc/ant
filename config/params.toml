@@ -6,6 +6,12 @@
 seed = 20261117          # every stochastic tool uses this seed
 threads = 8              # default CPU threads per tool
 
+[s01_download]           # proposal Step 1; run time only, except accepted_id_mismatches
+parallel = 4             # datasets downloaded at the same time
+retries = 3              # attempts per file
+timeout_s = 300          # seconds per request
+accepted_id_mismatches = []  # dataset IDs whose ID mismatch a person accepted (README Decisions)
+
 [s02_busco_qc]           # proposal Step 2
 lineage = "hymenoptera_odb10"
 datasets_version = "odb10"   # comparable with GAGA's published BUSCO values

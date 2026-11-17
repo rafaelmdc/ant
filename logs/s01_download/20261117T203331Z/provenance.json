@@ -1,0 +1,59 @@
+{
+  "step": "s01_download",
+  "run_id": "20261117T203331Z",
+  "started_utc": "2026-11-17T20:33:31.181432+00:00",
+  "command": [
+    "bash",
+    "scripts/s01_download/run.sh"
+  ],
+  "git_commit": "97590cef653ea7ca4a805da829fa14f2ffb826bc",
+  "git_dirty": false,
+  "params_sha256": "5601c4dd0c44def1af6ea2e70325f4aa98aaa3497bd7c4d69661c61bf2da2a97",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s01_download": {
+      "parallel": 4,
+      "retries": 3,
+      "timeout_s": 300,
+      "accepted_id_mismatches": []
+    }
+  },
+  "finished_utc": "2026-11-17T21:07:46.351777+00:00",
+  "status": "failed",
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "a4d64e6d61cc50341d6ab6fa22a02b578181c7df3a394375fe7893b8a8d3f9ff"
+    },
+    {
+      "path": "data/sources/sample/erda_genome_bundles.json",
+      "sha256": "8de2277e5342b1c4850ac894a73328857f81816f4670774ee00adf26673df229"
+    },
+    {
+      "path": "data/sources/sample/ncbi_reference_lookup.json",
+      "sha256": "6da554f4b67ddb67f4d13d13e0d9dac2f03caba205d36118e46cf621523c228a"
+    },
+    {
+      "path": "data/sources/sample/ncbi_refseq_assemblies.json",
+      "sha256": "8246eeaebcf7b311f41deec97576d5ecfdb3a5bea28f1483e7a3f7f2a085f237"
+    },
+    {
+      "path": "data/sources/sample/sources.json",
+      "sha256": "f654361e7c8db1cbe494ce59c477b183e0bd619aa6839e2eec17c5ae83218b18"
+    }
+  ],
+  "outputs": [],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    }
+  ]
+}

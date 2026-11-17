@@ -4,6 +4,18 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-17
 
+### Added: `s01_download` (Step 1, #13)
+- **[scripts/s01_download/](scripts/s01_download/README.md):** a resumable downloader for the 73 manifest datasets. It checks GAGA bundles by size, a full archive read and gzip CRCs (ERDA publishes no checksums), and RefSeq files against NCBI's MD5s and the annotation release in the manifest. Each dataset goes into `data/raw/` by a rename, read-only, and is never overwritten. ID consistency checks and a GAGA vs RefSeq genome comparison follow. Parameters are in `[s01_download]`. There are 53 tests, 20 of them end to end against a local HTTP server.
+- **Run:** all 73 datasets were downloaded and verified (16.3 GB, 588 files), and [data/checksums/raw.sha256](data/checksums/raw.sha256) is committed. Run records: `s01_download/20261117T203331Z` (71 downloaded; *C. hispanica* and *V. vulgaris* stopped on a GFF header style naming the same release) `20261117T210924Z` (the remaining 2, plus the checks) and `20261117T212152Z` (all 73 re-verified after the review fixes).
+- **Findings ([report](docs/reports/s01_download/download_and_consistency.md)):**
+  - all 73 datasets pass the ID checks;
+  - ten of the 13 comparison ants share the RefSeq assembly, which settles *F. exsecta* and *W. auropunctata*;
+  - *S. invicta*, *L. humile* and *P. barbatus* have different assemblies.
+- **Review fixes:**
+  - a dataset that fails keeps its `raw.sha256` entries, so altered data stays failed instead of being re-verified and accepted next run;
+  - re-verification now compares every unpacked GAGA file with its bundle member, and requires every RefSeq file to be present.
+- **Design system §3:** `s01` is named as the second step that writes outside its own folders (`data/raw/`, `data/checksums/`).
+
 ### Decided
 - **RefSeq accessions are pinned.** The proposal names the six RefSeq ants by species only, and NCBI's reference for a species changes without notice. Each is pinned in [config/taxa_selection.tsv](config/taxa_selection.tsv) to NCBI's reference assembly on 17 November 2026; the manifest also records the annotation release and date, because NCBI can re-annotate under the same accession.
 - **RefSeq comparison set.** The 13 ants in both sources also get their RefSeq annotation downloaded, only to measure how annotation method changes Ag5 and PLA1 copy counts. The sample is now 73 datasets: 50 GAGA, 23 RefSeq.

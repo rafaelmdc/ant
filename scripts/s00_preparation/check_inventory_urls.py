@@ -2,7 +2,7 @@
 """Check inventory download endpoints with HEAD requests; never download genomes.
 
 Writes an explicit status per URL, including failures. Run after rebuilding the
-inventory. These checks establish endpoint availability, not sequence identity or
+inventory (make s00). These checks establish endpoint availability, not sequence identity or
 the equivalence of RefSeq alternatives to GAGA study annotations.
 """
 
@@ -21,7 +21,7 @@ def check(item):
     record = dict(item, checked_at_utc=datetime.datetime.now(datetime.UTC).isoformat())
     try:
         request = urllib.request.Request(item["url"], method="HEAD")
-        with urllib.request.urlopen(request, timeout=10) as response:
+        with urllib.request.urlopen(request, timeout=60) as response:
             record.update(
                 status="available" if response.status == 200 else "review_http_status",
                 http_status=response.status,
@@ -49,17 +49,19 @@ def main():
             for url in filter(None, row["ncbi_genome_url_candidates"].split(";")):
                 checks.append(
                     dict(
-                        dataset_id=row["gaga_id"], resource="NCBI_project_genome_candidate", url=url
+                        dataset_id=row["dataset_id"],
+                        resource="NCBI_project_genome_candidate",
+                        url=url,
                     )
                 )
     with (OUT / "download_manifest.tsv").open() as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
-            for field in ("protein_url", "cds_url", "gff_url", "genome_url"):
+            for field in ("bundle_url", "protein_url", "cds_url", "gff_url", "genome_url"):
                 if row[field]:
                     checks.append(
                         dict(
                             dataset_id=row["dataset_id"],
-                            resource=row["source"] + ":" + field,
+                            resource=f"{row['role']}:{row['source']}:{field}",
                             url=row[field],
                         )
                     )
@@ -93,17 +95,14 @@ def main():
     for row in results:
         if row["status"] != "available":
             print(row["dataset_id"], row["url"], row["detail"])
-    proposed = {r["dataset_id"] for r in checks if r["dataset_id"] not in ("Dmel", "GAGA_archive")}
+    manifest = [r for r in checks if ":" in r["resource"]]
+    datasets = {(r["dataset_id"], r["resource"].split(":")[0]) for r in manifest}
     covered = {
-        r["dataset_id"]
+        (r["dataset_id"], r["resource"].split(":")[0])
         for r in available
-        if r["url"].endswith("_genomic.fna.gz")
-        and "cds_from_genomic" not in r["url"]
-        and "rna_from_genomic" not in r["url"]
+        if ":" in r["resource"] and r["resource"].endswith(("bundle_url", "genome_url"))
     }
-    print(
-        f"Proposed ants with an available genome endpoint: {len(proposed & covered)}/{len(proposed)}"
-    )
+    print(f"Manifest datasets with an available bundle or genome: {len(covered)}/{len(datasets)}")
 
 
 if __name__ == "__main__":

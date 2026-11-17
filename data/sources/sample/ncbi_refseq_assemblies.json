@@ -1,0 +1,4214 @@
+{
+ "reports": [
+  {
+   "accession": "GCF_003254395.2",
+   "additional_submitters": [
+    {
+     "chr_name": "MT",
+     "genbank_accession": "L06178.1",
+     "molecule_type": "Mitochondrion",
+     "refseq_accession": "NC_001566.1"
+    }
+   ],
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.9878151,
+     "duplicated": 0.0015022533,
+     "fragmented": 0.003338341,
+     "missing": 0.008846603,
+     "single_copy": 0.9863128,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Apis mellifera Annotation Release 104",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2018-09-13",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Apis_mellifera/104",
+    "software_version": "8.1",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 2421,
+      "protein_coding": 9935,
+      "pseudogene": 42,
+      "total": 12398
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "FALCON v. 0.5.0; Arcs v. 1.0.1; Links v. 1.8.5; BioNano Solve v. 3.1",
+    "assembly_name": "Amel_HAv3.1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA471592",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA471592",
+        "title": "Apis mellifera genome sequencing and assembly using long-read technologies"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN09259743",
+     "attributes": [
+      {
+       "name": "strain",
+       "value": "DH4"
+      },
+      {
+       "name": "breed",
+       "value": "missing"
+      },
+      {
+       "name": "isolation_source",
+       "value": "bee hive"
+      },
+      {
+       "name": "collection_date",
+       "value": "2003"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA"
+      },
+      {
+       "name": "tissue",
+       "value": "whole body"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA471592"
+      }
+     ],
+     "breed": "missing",
+     "collection_date": "2003",
+     "description": {
+      "organism": {
+       "organism_name": "Apis mellifera",
+       "tax_id": 7460
+      },
+      "title": "Sample from Apis mellifera, DH4 line"
+     },
+     "geo_loc_name": "USA",
+     "isolation_source": "bee hive",
+     "last_updated": "2019-11-26T11:36:08.284",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Uppsala University"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2018-05-25T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Honeybee drone from DH4 line"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS4805960"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2018-05-25T10:18:11.792"
+     },
+     "strain": "DH4",
+     "submission_date": "2018-05-25T10:18:11.790",
+     "tissue": "whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_003254395.2",
+    "comments": "Assembly name: Amel_HAv3.1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the Uppsala University on 2018/09/10. The original whole-genome shotgun project has the accession QIUM00000000.2.",
+    "paired_assembly": {
+     "accession": "GCA_003254395.2",
+     "changed": "chromosome MT",
+     "differences": "Changed chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2018-09-10",
+    "sequencing_tech": "PacBio; 10X Chromium; Phase Genomics HiC; Bionano",
+    "submitter": "Uppsala University"
+   },
+   "assembly_stats": {
+    "atgc_count": "223920927",
+    "contig_l50": 13,
+    "contig_n50": 5382476,
+    "gc_count": "72834563",
+    "gc_percent": 32.5,
+    "genome_coverage": "192",
+    "number_of_component_sequences": 227,
+    "number_of_contigs": 227,
+    "number_of_organelles": 1,
+    "number_of_scaffolds": 176,
+    "scaffold_l50": 7,
+    "scaffold_n50": 13619445,
+    "total_number_of_chromosomes": 16,
+    "total_sequence_length": "225234541",
+    "total_ungapped_length": "223920927"
+   },
+   "current_accession": "GCF_003254395.2",
+   "organelle_info": [
+    {
+     "description": "Mitochondrion",
+     "submitter": "Human Genome Sequencing Center",
+     "total_seq_length": "16343"
+    }
+   ],
+   "organism": {
+    "common_name": "honey bee",
+    "infraspecific_names": {
+     "sex": "male",
+     "strain": "DH4"
+    },
+    "organism_name": "Apis mellifera",
+    "tax_id": 7460
+   },
+   "paired_accession": "GCA_003254395.2",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/QIUM00000000.2",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/QIUM02",
+    "wgs_project_accession": "QIUM02"
+   }
+  },
+  {
+   "accession": "GCF_009193385.2",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.95309633,
+     "duplicated": 0.011183442,
+     "fragmented": 0.0058420966,
+     "missing": 0.04106159,
+     "single_copy": 0.9419129,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Nasonia vitripennis Annotation Release 104",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2020-02-12",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Nasonia_vitripennis/104",
+    "software_version": "8.3",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1657,
+      "protein_coding": 13602,
+      "pseudogene": 242,
+      "total": 15501
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "canu v. 1.6; pScarf v. 1.7-05b",
+    "assembly_name": "Nvit_psr_1.1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA575073",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA575073",
+        "title": "Nasonia vitripennis strain:AsymCx Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN12877551",
+     "attributes": [
+      {
+       "name": "strain",
+       "value": "AsymCx"
+      },
+      {
+       "name": "dev_stage",
+       "value": "adult"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      },
+      {
+       "name": "tissue",
+       "value": "whole animal"
+      },
+      {
+       "name": "genotype",
+       "value": "PSR+"
+      }
+     ],
+     "description": {
+      "organism": {
+       "organism_name": "Nasonia vitripennis",
+       "tax_id": 7425
+      },
+      "title": "Model organism or animal sample from Nasonia vitripennis"
+     },
+     "dev_stage": "adult",
+     "last_updated": "2019-10-23T06:38:35.693",
+     "models": [
+      "Model organism or animal"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Caltech"
+     },
+     "package": "Model.organism.animal.1.0",
+     "publication_date": "2019-10-23T06:38:35.693",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Nasonia vitripennis AsymCx strain carrying PSR (Paternal Sex Ratio) chromosome"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS5468325"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2019-10-23T06:38:35.693"
+     },
+     "strain": "AsymCx",
+     "submission_date": "2019-09-30T21:53:13.410",
+     "tissue": "whole animal"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_009193385.2",
+    "comments": "Assembly name: Nvit_psr_1.1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the Caltech on 2020/01/30. The original whole-genome shotgun project has the accession WELF00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_009193385.2",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2020-01-30",
+    "sequencing_tech": "PacBio RSII; Oxford Nanopore MinION",
+    "submitter": "Caltech"
+   },
+   "assembly_stats": {
+    "atgc_count": "297308892",
+    "contig_l50": 11,
+    "contig_n50": 7180486,
+    "gaps_between_scaffolds_count": 8,
+    "gc_count": "122304815",
+    "gc_percent": 41,
+    "genome_coverage": "142",
+    "number_of_component_sequences": 444,
+    "number_of_contigs": 444,
+    "number_of_scaffolds": 444,
+    "scaffold_l50": 11,
+    "scaffold_n50": 7180486,
+    "total_number_of_chromosomes": 6,
+    "total_sequence_length": "297309692",
+    "total_ungapped_length": "297308892"
+   },
+   "current_accession": "GCF_009193385.2",
+   "organism": {
+    "common_name": "jewel wasp",
+    "infraspecific_names": {
+     "sex": "male",
+     "strain": "AsymCx"
+    },
+    "organism_name": "Nasonia vitripennis",
+    "tax_id": 7425
+   },
+   "paired_accession": "GCA_009193385.2",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/WELF00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/WELF01",
+    "wgs_project_accession": "WELF01"
+   }
+  },
+  {
+   "accession": "GCF_016802725.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.99098647,
+     "duplicated": 0.007511267,
+     "fragmented": 0.0018360874,
+     "missing": 0.007177433,
+     "single_copy": 0.9834752,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Solenopsis invicta Annotation Release 104",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2021-02-09",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Solenopsis_invicta/104",
+    "software_version": "8.5",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1819,
+      "protein_coding": 14790,
+      "pseudogene": 387,
+      "total": 16996
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "Flye v. 2.8-b1674; Bionano Solve v. 3.5; Salsa v. 2.2; Allmaps v. 1.0.1",
+    "assembly_name": "UNIL_Sinv_3.0",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA691522",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA691522",
+        "title": "Solenopsis invicta isolate:M01_SB Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN17294113",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "M01_SB"
+      },
+      {
+       "name": "isolation_source",
+       "value": "polygyne colony"
+      },
+      {
+       "name": "collection_date",
+       "value": "2018-10-01"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA: Florida, Gainesville"
+      },
+      {
+       "name": "tissue",
+       "value": "whole-body"
+      },
+      {
+       "name": "dev_stage",
+       "value": "pupa"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA691522"
+      }
+     ],
+     "collection_date": "2018-10-01",
+     "description": {
+      "organism": {
+       "organism_name": "Solenopsis invicta",
+       "tax_id": 13686
+      },
+      "title": "Invertebrate sample from Solenopsis invicta"
+     },
+     "dev_stage": "pupa",
+     "geo_loc_name": "USA: Florida, Gainesville",
+     "isolate": "M01_SB",
+     "isolation_source": "polygyne colony",
+     "last_updated": "2021-02-02T12:37:18.404",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "University of Lausanne"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2021-01-12T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Solenopsis_invicta_SB3.0"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS8173277"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2021-01-12T11:11:06.002"
+     },
+     "submission_date": "2021-01-12T11:11:06.000",
+     "tissue": "whole-body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_016802725.1",
+    "comments": "Assembly name: UNIL_Sinv_3.0\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the University of Lausanne on 2021/02/03. The original whole-genome shotgun project has the accession JAEQMK000000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_016802725.1",
+     "differences": "Removed chromosome MT",
+     "only_genbank": "chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2021-02-03",
+    "sequencing_tech": "PacBio RSII; Oxford Nanopore MinION",
+    "submitter": "University of Lausanne"
+   },
+   "assembly_stats": {
+    "atgc_count": "374244835",
+    "contig_l50": 13,
+    "contig_n50": 9421447,
+    "gc_count": "135637067",
+    "gc_percent": 36,
+    "genome_coverage": "245",
+    "number_of_component_sequences": 219,
+    "number_of_contigs": 317,
+    "number_of_scaffolds": 219,
+    "scaffold_l50": 7,
+    "scaffold_n50": 26227205,
+    "total_number_of_chromosomes": 16,
+    "total_sequence_length": "378101515",
+    "total_ungapped_length": "374244835"
+   },
+   "current_accession": "GCF_016802725.1",
+   "organism": {
+    "common_name": "red fire ant",
+    "infraspecific_names": {
+     "isolate": "M01_SB",
+     "sex": "male"
+    },
+    "organism_name": "Solenopsis invicta",
+    "tax_id": 13686
+   },
+   "paired_accession": "GCA_016802725.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JAEQMK000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JAEQMK01",
+    "wgs_project_accession": "JAEQMK01"
+   }
+  },
+  {
+   "accession": "GCF_013373865.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.9906526,
+     "duplicated": 0.029210482,
+     "fragmented": 0.0030045067,
+     "missing": 0.006342848,
+     "single_copy": 0.9614422,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Monomorium pharaonis Annotation Release 102",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2020-09-21",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Monomorium_pharaonis/102",
+    "software_version": "8.5",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 2687,
+      "protein_coding": 14019,
+      "pseudogene": 377,
+      "total": 17083
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "Canu v. 1.5; 3D-DNA v. 180922",
+    "assembly_name": "ASM1337386v2",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA634441",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA634441",
+        "parent_accessions": [
+         "PRJNA533106"
+        ],
+        "title": "Monomorium pharaonis Genome sequencing and assembly"
+       },
+       {
+        "accession": "PRJNA533106",
+        "title": "Earth BioGenome Project (EBP)"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN15097795",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "MP-MQ-018"
+      },
+      {
+       "name": "note",
+       "value": "inbreeding"
+      },
+      {
+       "name": "dev_stage",
+       "value": "adult"
+      },
+      {
+       "name": "sex",
+       "value": "female"
+      },
+      {
+       "name": "tissue",
+       "value": "whole body"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA634441"
+      }
+     ],
+     "description": {
+      "organism": {
+       "organism_name": "Monomorium pharaonis",
+       "tax_id": 307658
+      },
+      "title": "Model organism or animal sample from Monomorium pharaonis"
+     },
+     "dev_stage": "adult",
+     "isolate": "MP-MQ-018",
+     "last_updated": "2020-06-11T14:31:53.329",
+     "models": [
+      "Model organism or animal"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "BGI"
+     },
+     "package": "Model.organism.animal.1.0",
+     "publication_date": "2020-06-08T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "KIZ_Mpha_w"
+      }
+     ],
+     "sex": "female",
+     "status": {
+      "status": "live",
+      "when": "2020-06-08T07:34:04.693"
+     },
+     "submission_date": "2020-06-04T00:27:05.076",
+     "tissue": "whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_013373865.1",
+    "comments": "Assembly name: ASM1337386v2\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the BGI on 2020/08/14. The original whole-genome shotgun project has the accession JABXFI000000000.2.",
+    "paired_assembly": {
+     "accession": "GCA_013373865.2",
+     "differences": "Removed chromosome MT",
+     "only_genbank": "chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2020-08-14",
+    "sequencing_tech": "PacBio Sequel",
+    "submitter": "BGI"
+   },
+   "assembly_stats": {
+    "atgc_count": "325063464",
+    "contig_l50": 48,
+    "contig_n50": 1861574,
+    "gc_count": "118127326",
+    "gc_percent": 36.5,
+    "genome_coverage": "96",
+    "number_of_component_sequences": 725,
+    "number_of_contigs": 1172,
+    "number_of_scaffolds": 725,
+    "scaffold_l50": 5,
+    "scaffold_n50": 29663535,
+    "total_number_of_chromosomes": 11,
+    "total_sequence_length": "325506644",
+    "total_ungapped_length": "325063464"
+   },
+   "current_accession": "GCF_013373865.1",
+   "organism": {
+    "common_name": "pharaoh ant",
+    "infraspecific_names": {
+     "isolate": "MP-MQ-018",
+     "sex": "female"
+    },
+    "organism_name": "Monomorium pharaonis",
+    "tax_id": 307658
+   },
+   "paired_accession": "GCA_013373865.2",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JABXFI000000000.2",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JABXFI02",
+    "wgs_project_accession": "JABXFI02"
+   }
+  },
+  {
+   "accession": "GCF_003672135.2",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.9794692,
+     "duplicated": 0.019362377,
+     "fragmented": 0.009514271,
+     "missing": 0.011016524,
+     "single_copy": 0.96010685,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_003672135.2-RS_2026_03",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2026-03-13",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Ooceraea_biroi/GCF_003672135.2-RS_2026_03.html",
+    "software_version": "10.5",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1826,
+      "protein_coding": 11957,
+      "pseudogene": 358,
+      "total": 14141
+     }
+    },
+    "status": "Updated annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "Canu v. 1.1; Quickmerge v. APRIL-2017; Lachesis v. JAN-2018",
+    "assembly_name": "Obir_v5.4",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA420369",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA420369",
+        "title": "Long read sequencing of the clonal raider ant genome"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN09281275",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "clonal line C1"
+      },
+      {
+       "name": "collection_date",
+       "value": "2016-08"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "missing"
+      },
+      {
+       "name": "env_broad_scale",
+       "value": "missing"
+      },
+      {
+       "name": "env_local_scale",
+       "value": "missing"
+      },
+      {
+       "name": "env_medium",
+       "value": "missing"
+      },
+      {
+       "name": "estimated_size",
+       "value": "230Mbp"
+      },
+      {
+       "name": "isol_growth_condt",
+       "value": "missing"
+      },
+      {
+       "name": "lat_lon",
+       "value": "missing"
+      },
+      {
+       "name": "num_replicons",
+       "value": "missing"
+      },
+      {
+       "name": "ploidy",
+       "value": "Haploid consensus of diploid genome"
+      },
+      {
+       "name": "propagation",
+       "value": "asexual"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA420369"
+      }
+     ],
+     "collection_date": "2016-08",
+     "description": {
+      "comment": "Keywords: GSC:MIxS;MIGS:6.0",
+      "organism": {
+       "organism_name": "Ooceraea biroi",
+       "tax_id": 2015173
+      },
+      "title": "Genome of the clonal raider ant Ooceraea biroi"
+     },
+     "geo_loc_name": "missing",
+     "isolate": "clonal line C1",
+     "last_updated": "2018-10-24T12:37:47.090",
+     "lat_lon": "missing",
+     "models": [
+      "MIGS.eu"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "The Rockefeller University"
+     },
+     "package": "MIGS.eu.6.0",
+     "publication_date": "2018-10-24T12:37:47.090",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Clonal raider ant long-read genome"
+      }
+     ],
+     "status": {
+      "status": "live",
+      "when": "2018-10-24T12:37:47.090"
+     },
+     "submission_date": "2018-05-30T10:36:11.017"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_003672135.2",
+    "comments": "Assembly name: Obir_v5.4\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by The Rockefeller University on 2018/10/23. The original whole-genome shotgun project has the accession QOIP00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_003672135.1",
+     "annotation_name": "Annotation submitted by The Rockefeller University",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2018-10-23",
+    "sequencing_tech": "PacBio; Oxford Nanopore; Illumina NextSeq",
+    "submitter": "The Rockefeller University"
+   },
+   "assembly_stats": {
+    "atgc_count": "223836865",
+    "contig_l50": 19,
+    "contig_n50": 3735272,
+    "gc_count": "92474558",
+    "gc_percent": 41.5,
+    "genome_coverage": "100",
+    "number_of_component_sequences": 139,
+    "number_of_contigs": 535,
+    "number_of_organelles": 1,
+    "number_of_scaffolds": 139,
+    "scaffold_l50": 6,
+    "scaffold_n50": 16888278,
+    "total_number_of_chromosomes": 14,
+    "total_sequence_length": "223876465",
+    "total_ungapped_length": "223836865"
+   },
+   "current_accession": "GCF_003672135.2",
+   "organelle_info": [
+    {
+     "description": "Mitochondrion",
+     "submitter": "The Rockefeller University",
+     "total_seq_length": "17349"
+    }
+   ],
+   "organism": {
+    "common_name": "clonal raider ant",
+    "infraspecific_names": {
+     "isolate": "clonal line C1"
+    },
+    "organism_name": "Ooceraea biroi",
+    "tax_id": 2015173
+   },
+   "paired_accession": "GCA_003672135.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/QOIP00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/QOIP01",
+    "wgs_project_accession": "QOIP01"
+   }
+  },
+  {
+   "accession": "GCF_040581485.1",
+   "additional_submitters": [
+    {
+     "chr_name": "MT",
+     "genbank_accession": "KX146468.1",
+     "molecule_type": "Mitochondrion",
+     "refseq_accession": "NC_045057.1",
+     "submitter": "College of Life Sciences, Shaanxi Normal University"
+    }
+   ],
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.9853113,
+     "duplicated": 0.0050075115,
+     "fragmented": 0.006676682,
+     "missing": 0.008012018,
+     "single_copy": 0.98030376,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_040581485.1-RS_2024_08",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2024-08-14",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Linepithema_humile/GCF_040581485.1-RS_2024_08.html",
+    "software_version": "10.3",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 2578,
+      "protein_coding": 13534,
+      "pseudogene": 545,
+      "total": 16657
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "Flye v. 2.9; 3D-DNA v. 1",
+    "assembly_name": "Lhum_UNIL_v1.0",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA1038699",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA1038699",
+        "title": "Complementary sex determination locus of Argentine ants"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN40723491",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "Giens D197"
+      },
+      {
+       "name": "isolation_source",
+       "value": "Wild-caught"
+      },
+      {
+       "name": "collection_date",
+       "value": "2021"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "France"
+      },
+      {
+       "name": "tissue",
+       "value": "Whole body"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA1038699"
+      }
+     ],
+     "collection_date": "2021",
+     "description": {
+      "organism": {
+       "organism_name": "Linepithema humile",
+       "tax_id": 83485
+      },
+      "title": "Invertebrate sample from Linepithema humile"
+     },
+     "geo_loc_name": "France",
+     "isolate": "Giens D197",
+     "isolation_source": "Wild-caught",
+     "last_updated": "2024-06-25T10:50:10.761",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Johannes Gutenberg-Universitat Mainz"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2024-06-25T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Lhum_v1.0 Genome FRANCE"
+      }
+     ],
+     "status": {
+      "status": "live",
+      "when": "2024-06-25T10:50:10.761"
+     },
+     "submission_date": "2024-04-02T11:42:05.263",
+     "tissue": "Whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_040581485.1",
+    "comments": "Assembly name: Lhum_UNIL_v1.0\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the University of Lausanne on 2024/07/11. The original whole-genome shotgun project has the accession JBCDQB000000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_040581485.1",
+     "differences": "Added chromosome MT",
+     "only_refseq": "chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2024-07-11",
+    "sequencing_tech": "Nanopore; Illumina; Hi-C",
+    "submitter": "University of Lausanne"
+   },
+   "assembly_stats": {
+    "atgc_count": "244398154",
+    "contig_l50": 7,
+    "contig_n50": 13948542,
+    "gc_count": "90964911",
+    "gc_percent": 37,
+    "genome_coverage": "58",
+    "number_of_component_sequences": 14,
+    "number_of_contigs": 83,
+    "number_of_organelles": 1,
+    "number_of_scaffolds": 14,
+    "scaffold_l50": 4,
+    "scaffold_n50": 31389073,
+    "total_number_of_chromosomes": 8,
+    "total_sequence_length": "244426654",
+    "total_ungapped_length": "244398154"
+   },
+   "current_accession": "GCF_040581485.1",
+   "organelle_info": [
+    {
+     "description": "Mitochondrion",
+     "submitter": "University of Lausanne",
+     "total_seq_length": "15929"
+    }
+   ],
+   "organism": {
+    "common_name": "Argentine ant",
+    "infraspecific_names": {
+     "isolate": "Giens D197"
+    },
+    "organism_name": "Linepithema humile",
+    "tax_id": 83485
+   },
+   "paired_accession": "GCA_040581485.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JBCDQB000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JBCDQB01",
+    "wgs_project_accession": "JBCDQB01"
+   }
+  },
+  {
+   "accession": "GCF_024713525.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.98881656,
+     "duplicated": 0.003171424,
+     "fragmented": 0.007177433,
+     "missing": 0.004006009,
+     "single_copy": 0.9856451,
+     "total_count": "5991"
+    },
+    "method": "Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_024713525.1-RS_2026_08",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2026-08-12",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Acromyrmex_echinatior/GCF_024713525.1-RS_2026_08.html",
+    "software_version": "10.6",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 2607,
+      "protein_coding": 11947,
+      "pseudogene": 1061,
+      "total": 15615
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "Wtdbg2 v. 2.5; SSPACE-LongRead v. 1-1; NextPolish v. 1.3.0; ALLHiC v. 0.9.8",
+    "assembly_name": "ASM2471352v2",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA1172379",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA1172379",
+        "parent_accessions": [
+         "PRJNA533106"
+        ],
+        "title": "Global Ant Genomics Alliance (GAGA)"
+       },
+       {
+        "accession": "PRJNA533106",
+        "title": "Earth BioGenome Project (EBP)"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN29641506",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "Ae372"
+      },
+      {
+       "name": "isolation_source",
+       "value": "ant colony"
+      },
+      {
+       "name": "collection_date",
+       "value": "2017-08-22"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "Panama"
+      },
+      {
+       "name": "tissue",
+       "value": "Whole body"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA767561"
+      }
+     ],
+     "collection_date": "2017-08-22",
+     "description": {
+      "organism": {
+       "organism_name": "Acromyrmex echinatior",
+       "tax_id": 103372
+      },
+      "title": "Invertebrate sample from Acromyrmex echinatior"
+     },
+     "geo_loc_name": "Panama",
+     "isolate": "Ae372",
+     "isolation_source": "ant colony",
+     "last_updated": "2025-02-25T10:13:22.646",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Global Ant Genomics Alliance"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2022-07-12T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Ae372"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS22948522"
+      }
+     ],
+     "status": {
+      "status": "live",
+      "when": "2022-07-12T05:15:08.435"
+     },
+     "submission_date": "2022-07-12T05:15:08.433",
+     "tissue": "Whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_024713525.1",
+    "comments": "Assembly name: ASM2471352v2\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the GAGA on 2025/03/04. The original whole-genome shotgun project has the accession JANHNX000000000.2.",
+    "paired_assembly": {
+     "accession": "GCA_024713525.2",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2025-03-04",
+    "sequencing_tech": "PacBio Sequel; Hi-C",
+    "submitter": "GAGA"
+   },
+   "assembly_stats": {
+    "atgc_count": "296032387",
+    "contig_l50": 10,
+    "contig_n50": 10277525,
+    "gc_count": "99929116",
+    "gc_percent": 34,
+    "genome_coverage": "60",
+    "number_of_component_sequences": 148,
+    "number_of_contigs": 203,
+    "number_of_scaffolds": 148,
+    "scaffold_l50": 8,
+    "scaffold_n50": 15111700,
+    "total_number_of_chromosomes": 19,
+    "total_sequence_length": "296076762",
+    "total_ungapped_length": "296032464"
+   },
+   "current_accession": "GCF_024713525.1",
+   "organism": {
+    "common_name": "Panamanian leafcutter ant",
+    "infraspecific_names": {
+     "isolate": "Ae372"
+    },
+    "organism_name": "Acromyrmex echinatior",
+    "tax_id": 103372
+   },
+   "paired_accession": "GCA_024713525.2",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JANHNX000000000.2",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JANHNX02",
+    "wgs_project_accession": "JANHNX02"
+   }
+  },
+  {
+   "accession": "GCF_021464435.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.1.4",
+     "complete": 0.99382406,
+     "duplicated": 0.0045067603,
+     "fragmented": 0.0010015023,
+     "missing": 0.005174428,
+     "single_copy": 0.9893173,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Cataglyphis hispanica Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2022-09-08",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Cataglyphis_hispanica/100",
+    "software_version": "10.0",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 833,
+      "protein_coding": 10468,
+      "pseudogene": 201,
+      "total": 11502
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "Flye v. 2.7; instaGRAAL v. 1; BCFtools v. 1.4",
+    "assembly_name": "ULB_Chis1_1.0",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA792953",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA792953",
+        "title": "Cataglyphis hispanica isolate:Lineage 1 Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN24492125",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "Lineage 1"
+      },
+      {
+       "name": "isolation_source",
+       "value": "Spain"
+      },
+      {
+       "name": "collection_date",
+       "value": "2013"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "Spain: Bonares"
+      },
+      {
+       "name": "tissue",
+       "value": "Whole body"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA792953"
+      }
+     ],
+     "collection_date": "2013",
+     "description": {
+      "organism": {
+       "organism_name": "Cataglyphis hispanica",
+       "tax_id": 1086592
+      },
+      "title": "Invertebrate sample from Cataglyphis hispanica"
+     },
+     "geo_loc_name": "Spain: Bonares",
+     "isolate": "Lineage 1",
+     "isolation_source": "Spain",
+     "last_updated": "2022-01-07T11:10:01.820",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Universite Libre de Bruxelles"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2022-01-07T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Chis1"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2022-01-07T11:10:01.820"
+     },
+     "submission_date": "2021-12-29T09:37:02.596",
+     "tissue": "Whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_021464435.1",
+    "comments": "Assembly name: ULB_Chis1_1.0\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the Universite Libre de Bruxelles on 2022/01/19. The original whole-genome shotgun project has the accession JAJUXC000000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_021464435.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2022-01-19",
+    "sequencing_tech": "Illumina HiSeq; Oxford Nanopore MinION",
+    "submitter": "Universite Libre de Bruxelles"
+   },
+   "assembly_stats": {
+    "atgc_count": "206388729",
+    "contig_l50": 9,
+    "contig_n50": 7954289,
+    "gc_count": "71417020",
+    "gc_percent": 34.5,
+    "genome_coverage": "150",
+    "number_of_component_sequences": 453,
+    "number_of_contigs": 455,
+    "number_of_scaffolds": 453,
+    "scaffold_l50": 9,
+    "scaffold_n50": 7954289,
+    "total_number_of_chromosomes": 26,
+    "total_sequence_length": "206388925",
+    "total_ungapped_length": "206388729"
+   },
+   "current_accession": "GCF_021464435.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "Lineage 1",
+     "sex": "male"
+    },
+    "organism_name": "Cataglyphis hispanica",
+    "tax_id": 1086592
+   },
+   "paired_accession": "GCA_021464435.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JAJUXC000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JAJUXC01",
+    "wgs_project_accession": "JAJUXC01"
+   }
+  },
+  {
+   "accession": "GCF_905475345.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.1.4",
+     "complete": 0.98080456,
+     "duplicated": 0.003171424,
+     "fragmented": 0.0021699215,
+     "missing": 0.017025538,
+     "single_copy": 0.9776331,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Vespula vulgaris Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2022-09-30",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Vespula_vulgaris/100",
+    "software_version": "10.0",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1753,
+      "protein_coding": 9996,
+      "pseudogene": 39,
+      "total": 11788
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Chromosome",
+    "assembly_method": "various",
+    "assembly_name": "iyVesVulg1.1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJEB44008",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJEB44008",
+        "parent_accessions": [
+         "PRJEB43808"
+        ],
+        "title": "Vespula vulgaris (common wasp) genome assembly, iyVesVulg1"
+       },
+       {
+        "accession": "PRJEB43808",
+        "parent_accessions": [
+         "PRJEB40665",
+         "PRJEB43745"
+        ],
+        "title": "Vespula vulgaris (common wasp)"
+       },
+       {
+        "accession": "PRJEB40665",
+        "parent_accessions": [
+         "PRJNA533106",
+         "PRJEB43510"
+        ],
+        "title": "Darwin Tree of Life Project: Genome Data and Assemblies"
+       },
+       {
+        "accession": "PRJEB43745",
+        "title": "Sanger Institute Tree of Life Programme: Data and Assemblies"
+       },
+       {
+        "accession": "PRJNA533106",
+        "title": "Earth BioGenome Project (EBP)"
+       },
+       {
+        "accession": "PRJEB43510",
+        "parent_accessions": [
+         "PRJNA533106"
+        ],
+        "title": "The European Reference Genome Atlas (ERGA)"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMEA7520502",
+     "attributes": [
+      {
+       "name": "ENA-CHECKLIST",
+       "value": "ERC000053"
+      },
+      {
+       "name": "ENA-FIRST-PUBLIC",
+       "value": "2020-11-04T14:12:42Z"
+      },
+      {
+       "name": "ENA-LAST-UPDATE",
+       "value": "2021-07-02T15:18:11Z"
+      },
+      {
+       "name": "External Id",
+       "value": "SAMEA7520502"
+      },
+      {
+       "name": "GAL",
+       "value": "University of Oxford"
+      },
+      {
+       "name": "GAL_sample_id",
+       "value": "not provided"
+      },
+      {
+       "name": "INSDC center name",
+       "value": "EarlhamInstitute"
+      },
+      {
+       "name": "INSDC first public",
+       "value": "2020-11-04T14:12:42Z"
+      },
+      {
+       "name": "INSDC last update",
+       "value": "2021-07-02T15:18:11Z"
+      },
+      {
+       "name": "INSDC status",
+       "value": "public"
+      },
+      {
+       "name": "Submitter Id",
+       "value": "5fa2b7ea7b781800bdc1656c"
+      },
+      {
+       "name": "broker name",
+       "value": "COPO"
+      },
+      {
+       "name": "collected_by",
+       "value": "LIAM CROWLEY"
+      },
+      {
+       "name": "collecting institution",
+       "value": "University of Oxford"
+      },
+      {
+       "name": "collection_date",
+       "value": "2019-08-08"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "United Kingdom"
+      },
+      {
+       "name": "geographic location (elevation)",
+       "value": "150"
+      },
+      {
+       "name": "geographic location (latitude)",
+       "value": "51.774"
+      },
+      {
+       "name": "geographic location (longitude)",
+       "value": "-1.332"
+      },
+      {
+       "name": "geographic location (region and locality)",
+       "value": "Wytham Great Wood"
+      },
+      {
+       "name": "habitat",
+       "value": "Woodland"
+      },
+      {
+       "name": "identified_by",
+       "value": "LIAM CROWLEY"
+      },
+      {
+       "name": "identifier_affiliation",
+       "value": "University of Oxford"
+      },
+      {
+       "name": "life_stage",
+       "value": "adult"
+      },
+      {
+       "name": "tissue",
+       "value": "WHOLE ORGANISM"
+      },
+      {
+       "name": "project_name",
+       "value": "DTOL"
+      },
+      {
+       "name": "sample_name",
+       "value": "5fa2b7ea7b781800bdc1656c"
+      },
+      {
+       "name": "scientific_name",
+       "value": "Vespula vulgaris"
+      },
+      {
+       "name": "sex",
+       "value": "female"
+      },
+      {
+       "name": "specimen id",
+       "value": "Ox000138"
+      },
+      {
+       "name": "tolid",
+       "value": "iyVesVulg1"
+      }
+     ],
+     "collected_by": "LIAM CROWLEY",
+     "collection_date": "2019-08-08",
+     "description": {
+      "organism": {
+       "organism_name": "Vespula vulgaris",
+       "tax_id": 7454
+      },
+      "title": "ad76e31d-73dd-460f-b1a8-b82f6fdec14b-dtol-specimen"
+     },
+     "geo_loc_name": "United Kingdom",
+     "identified_by": "LIAM CROWLEY",
+     "last_updated": "2026-08-30T11:51:53.570",
+     "models": [
+      "Generic"
+     ],
+     "owner": {
+      "name": "EBI"
+     },
+     "package": "Generic.1.0",
+     "project_name": "DTOL",
+     "publication_date": "2020-11-04T00:00:00.000",
+     "sample_ids": [
+      {
+       "db": "SRA",
+       "value": "ERS5276983"
+      }
+     ],
+     "sample_name": "5fa2b7ea7b781800bdc1656c",
+     "sex": "female",
+     "status": {
+      "status": "live",
+      "when": "2020-11-07T15:42:00.191"
+     },
+     "submission_date": "2020-11-07T15:42:00.190",
+     "tissue": "WHOLE ORGANISM"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_905475345.1",
+    "comments": "Assembly name: iyVesVulg1.1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the WELLCOME SANGER INSTITUTE on 2021/04/15. The original whole-genome shotgun project has the accession CAJQFS000000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_905475345.1",
+     "differences": "Removed chromosome MT",
+     "only_genbank": "chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2021-04-15",
+    "sequencing_tech": "PacBio,Illumina,Arima",
+    "submitter": "WELLCOME SANGER INSTITUTE"
+   },
+   "assembly_stats": {
+    "atgc_count": "188178882",
+    "contig_l50": 10,
+    "contig_n50": 8516319,
+    "gc_count": "65151846",
+    "gc_percent": 34.5,
+    "genome_coverage": "87",
+    "number_of_component_sequences": 27,
+    "number_of_contigs": 49,
+    "number_of_scaffolds": 27,
+    "scaffold_l50": 8,
+    "scaffold_n50": 8749684,
+    "total_number_of_chromosomes": 25,
+    "total_sequence_length": "188185082",
+    "total_ungapped_length": "188178882"
+   },
+   "current_accession": "GCF_905475345.1",
+   "organism": {
+    "organism_name": "Vespula vulgaris",
+    "tax_id": 7454
+   },
+   "paired_accession": "GCA_905475345.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/CAJQFS000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/CAJQFS01",
+    "wgs_project_accession": "CAJQFS01"
+   }
+  },
+  {
+   "accession": "GCF_003227715.2",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.9863128,
+     "duplicated": 0.008345852,
+     "fragmented": 0.008679686,
+     "missing": 0.0050075115,
+     "single_copy": 0.97796696,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_003227715.2-RS_2026_05",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2026-05-28",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Harpegnathos_saltator/GCF_003227715.2-RS_2026_05.html",
+    "software_version": "10.5",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1378,
+      "protein_coding": 12658,
+      "pseudogene": 293,
+      "total": 14329
+     }
+    },
+    "status": "Updated annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "canu v. 1.3",
+    "assembly_name": "Hsal_v8.6",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA445978",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA445978",
+        "title": "Resequencing and reassembly of Harpegnathos saltator and Camponotus genomes using PacBio sequencing"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN08810140",
+     "attributes": [
+      {
+       "name": "strain",
+       "value": "DR-91"
+      },
+      {
+       "name": "dev_stage",
+       "value": "worker"
+      },
+      {
+       "name": "sex",
+       "value": "female"
+      },
+      {
+       "name": "tissue",
+       "value": "whole body"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA445978"
+      }
+     ],
+     "description": {
+      "organism": {
+       "organism_name": "Harpegnathos saltator",
+       "tax_id": 610380
+      },
+      "title": "Model organism or animal sample from Harpegnathos saltator"
+     },
+     "dev_stage": "worker",
+     "last_updated": "2018-06-16T12:37:30.987",
+     "models": [
+      "Model organism or animal"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "University of Pennsylvania"
+     },
+     "package": "Model.organism.animal.1.0",
+     "publication_date": "2018-06-16T12:37:30.987",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Hsal_v8.5"
+      }
+     ],
+     "sex": "female",
+     "status": {
+      "status": "live",
+      "when": "2018-06-16T12:37:30.987"
+     },
+     "strain": "DR-91",
+     "submission_date": "2018-03-28T15:02:03.497",
+     "tissue": "whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_003227715.2",
+    "comments": "Assembly name: Hsal_v8.5\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the University of Pennsylvania on 2018/06/14. The original whole-genome shotgun project has the accession QANH00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_003227715.2",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2018-06-14",
+    "sequencing_tech": "PacBio",
+    "submitter": "University of Pennsylvania"
+   },
+   "assembly_stats": {
+    "atgc_count": "333228190",
+    "contig_l50": 118,
+    "contig_n50": 911506,
+    "gc_count": "149192667",
+    "gc_percent": 45,
+    "genome_coverage": "70",
+    "number_of_component_sequences": 850,
+    "number_of_contigs": 1082,
+    "number_of_scaffolds": 850,
+    "scaffold_l50": 101,
+    "scaffold_n50": 1078644,
+    "total_sequence_length": "334161684",
+    "total_ungapped_length": "333228455"
+   },
+   "current_accession": "GCF_003227715.2",
+   "organism": {
+    "common_name": "Jerdon's jumping ant",
+    "infraspecific_names": {
+     "sex": "female",
+     "strain": "DR-91"
+    },
+    "organism_name": "Harpegnathos saltator",
+    "tax_id": 610380
+   },
+   "paired_accession": "GCA_003227715.2",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/QANH00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/QANH01",
+    "wgs_project_accession": "QANH01"
+   }
+  },
+  {
+   "accession": "GCF_003227725.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.9934902,
+     "duplicated": 0.006342848,
+     "fragmented": 0.0010015023,
+     "missing": 0.005508262,
+     "single_copy": 0.9871474,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Camponotus floridanus Annotation Release 102",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2018-06-27",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Camponotus_floridanus/102",
+    "software_version": "8.1",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1158,
+      "protein_coding": 12512,
+      "pseudogene": 350,
+      "total": 14020
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "canu v. 1.3",
+    "assembly_name": "Cflo_v7.5",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA445978",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA445978",
+        "title": "Resequencing and reassembly of Harpegnathos saltator and Camponotus genomes using PacBio sequencing"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN08810141",
+     "attributes": [
+      {
+       "name": "strain",
+       "value": "SB8"
+      },
+      {
+       "name": "dev_stage",
+       "value": "worker"
+      },
+      {
+       "name": "sex",
+       "value": "female"
+      },
+      {
+       "name": "tissue",
+       "value": "whole body"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA445978"
+      }
+     ],
+     "description": {
+      "organism": {
+       "organism_name": "Camponotus floridanus",
+       "tax_id": 104421
+      },
+      "title": "Model organism or animal sample from Camponotus floridanus"
+     },
+     "dev_stage": "worker",
+     "last_updated": "2018-06-16T12:37:31.000",
+     "models": [
+      "Model organism or animal"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "University of Pennsylvania"
+     },
+     "package": "Model.organism.animal.1.0",
+     "publication_date": "2018-06-16T12:37:31.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Cflo_v7.4"
+      }
+     ],
+     "sex": "female",
+     "status": {
+      "status": "live",
+      "when": "2018-06-16T12:37:31.000"
+     },
+     "strain": "SB8",
+     "submission_date": "2018-03-28T15:02:03.513",
+     "tissue": "whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_003227725.1",
+    "comments": "Assembly name: Cflo_v7.5\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the University of Pennsylvania on 2018/06/14. The original whole-genome shotgun project has the accession QANI00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_003227725.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2018-06-14",
+    "sequencing_tech": "PacBio",
+    "submitter": "University of Pennsylvania"
+   },
+   "assembly_stats": {
+    "atgc_count": "282236951",
+    "contig_l50": 56,
+    "contig_n50": 1278439,
+    "gc_count": "96836261",
+    "gc_percent": 34.5,
+    "genome_coverage": "53",
+    "number_of_component_sequences": 657,
+    "number_of_contigs": 984,
+    "number_of_scaffolds": 657,
+    "scaffold_l50": 49,
+    "scaffold_n50": 1585631,
+    "total_sequence_length": "284009182",
+    "total_ungapped_length": "282237277"
+   },
+   "current_accession": "GCF_003227725.1",
+   "organism": {
+    "common_name": "Florida carpenter ant",
+    "infraspecific_names": {
+     "sex": "female",
+     "strain": "SB8"
+    },
+    "organism_name": "Camponotus floridanus",
+    "tax_id": 104421
+   },
+   "paired_accession": "GCA_003227725.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/QANI00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/QANI01",
+    "wgs_project_accession": "QANI01"
+   }
+  },
+  {
+   "accession": "GCF_055798465.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.98965114,
+     "duplicated": 0.0018360874,
+     "fragmented": 0.007511267,
+     "missing": 0.0028375897,
+     "single_copy": 0.9878151,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_055798465.1-RS_2026_09",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2026-09-28",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Pogonomyrmex_barbatus/GCF_055798465.1-RS_2026_09.html",
+    "software_version": "10.6",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 2268,
+      "protein_coding": 11503,
+      "pseudogene": 1123,
+      "total": 14894
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "HiFiasm + ARKS/LINKS v. 2024/05/02",
+    "assembly_name": "ASM5579846v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA1338728",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA1338728",
+        "title": "Pogonomyrmex barbatus Genome sequencing"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN54931083",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "J1"
+      },
+      {
+       "name": "isolation_source",
+       "value": "desert"
+      },
+      {
+       "name": "collection_date",
+       "value": "2023-08-23"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA:Rodeo, New Mexico"
+      },
+      {
+       "name": "tissue",
+       "value": "Whole body"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA1338728"
+      }
+     ],
+     "collection_date": "2023-08-23",
+     "description": {
+      "organism": {
+       "organism_name": "Pogonomyrmex barbatus",
+       "tax_id": 144034
+      },
+      "title": "Invertebrate sample from Pogonomyrmex barbatus"
+     },
+     "geo_loc_name": "USA:Rodeo, New Mexico",
+     "isolate": "J1",
+     "isolation_source": "desert",
+     "last_updated": "2026-03-11T16:06:51.342",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "University of Haifa"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2026-01-27T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "PbarJ1"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2026-01-27T20:15:07.772"
+     },
+     "submission_date": "2026-01-27T20:15:07.770",
+     "tissue": "Whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_055798465.1",
+    "paired_assembly": {
+     "accession": "GCA_055798465.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2026-03-11",
+    "sequencing_tech": "PacBio",
+    "submitter": "University of Haifa"
+   },
+   "assembly_stats": {
+    "atgc_count": "239034163",
+    "contig_l50": 85,
+    "contig_n50": 789301,
+    "gc_count": "87695124",
+    "gc_percent": 36.5,
+    "genome_coverage": "40.6",
+    "number_of_component_sequences": 106,
+    "number_of_contigs": 600,
+    "number_of_scaffolds": 106,
+    "scaffold_l50": 7,
+    "scaffold_n50": 10579937,
+    "total_sequence_length": "239083664",
+    "total_ungapped_length": "239034163"
+   },
+   "current_accession": "GCF_055798465.1",
+   "organism": {
+    "common_name": "red harvester ant",
+    "infraspecific_names": {
+     "isolate": "J1",
+     "sex": "male"
+    },
+    "organism_name": "Pogonomyrmex barbatus",
+    "tax_id": 144034
+   },
+   "paired_accession": "GCA_055798465.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JBVVYA000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JBVVYA01",
+    "wgs_project_accession": "JBVVYA01"
+   }
+  },
+  {
+   "accession": "GCF_003651465.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.9756301,
+     "duplicated": 0.024369888,
+     "fragmented": 0.011016524,
+     "missing": 0.013353364,
+     "single_copy": 0.9512602,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Formica exsecta Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2019-07-03",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Formica_exsecta/100",
+    "software_version": "8.2",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1260,
+      "protein_coding": 12081,
+      "pseudogene": 384,
+      "total": 13725
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "SOAPdenovo v. 2.04",
+    "assembly_name": "ASM365146v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA393850",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA393850",
+        "title": "Formica exsecta isolate:Colony F162 Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN07344805",
+     "attributes": [
+      {
+       "name": "strain",
+       "value": "missing"
+      },
+      {
+       "name": "isolate",
+       "value": "Colony F162"
+      },
+      {
+       "name": "collection_date",
+       "value": "2012-07"
+      },
+      {
+       "name": "env_broad_scale",
+       "value": "Island"
+      },
+      {
+       "name": "env_local_scale",
+       "value": "Furusk\u0160r island"
+      },
+      {
+       "name": "env_medium",
+       "value": "Colony F162"
+      },
+      {
+       "name": "estimated_size",
+       "value": "300 MB"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "Finland"
+      },
+      {
+       "name": "isolation_source",
+       "value": "missing"
+      },
+      {
+       "name": "host",
+       "value": "missing"
+      },
+      {
+       "name": "isol_growth_condt",
+       "value": "missing"
+      },
+      {
+       "name": "ploidy",
+       "value": "Haploid"
+      },
+      {
+       "name": "replicate",
+       "value": "biological replicate 1"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      },
+      {
+       "name": "lat_lon",
+       "value": "missing"
+      },
+      {
+       "name": "num_replicons",
+       "value": "missing"
+      },
+      {
+       "name": "propagation",
+       "value": "missing"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA393850"
+      }
+     ],
+     "collection_date": "2012-07",
+     "description": {
+      "comment": "Keywords: GSC:MIxS;MIGS:6.0",
+      "organism": {
+       "organism_name": "Formica exsecta",
+       "tax_id": 72781
+      },
+      "title": "Lib1_170"
+     },
+     "geo_loc_name": "Finland",
+     "host": "missing",
+     "isolate": "Colony F162",
+     "isolation_source": "missing",
+     "last_updated": "2021-02-28T04:33:25.710",
+     "lat_lon": "missing",
+     "models": [
+      "MIGS.eu",
+      "MIGS/MIMS/MIMARKS.host-associated"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Centre of Excellence in Biological interactions, University of Helsinki"
+     },
+     "package": "MIGS.eu.host-associated.6.0",
+     "publication_date": "2018-08-09T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Colony F162"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS2348678"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2018-08-09T00:50:04.560"
+     },
+     "strain": "missing",
+     "submission_date": "2017-07-12T05:18:03.516"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_003651465.1",
+    "comments": "Assembly name: ASM365146v1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the Centre of Excellence in Biological interactions, University of Helsinki on 2018/10/15. The original whole-genome shotgun project has the accession NPMM00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_003651465.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2018-10-15",
+    "sequencing_tech": "Illumina HiSeq",
+    "submitter": "Centre of Excellence in Biological interactions, University of Helsinki"
+   },
+   "assembly_stats": {
+    "atgc_count": "243765164",
+    "contig_l50": 2954,
+    "contig_n50": 24299,
+    "gc_count": "87768372",
+    "gc_percent": 36,
+    "genome_coverage": "80",
+    "number_of_component_sequences": 14521,
+    "number_of_contigs": 31404,
+    "number_of_scaffolds": 14521,
+    "scaffold_l50": 73,
+    "scaffold_n50": 997654,
+    "total_sequence_length": "277633851",
+    "total_ungapped_length": "243768110"
+   },
+   "current_accession": "GCF_003651465.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "Colony F162",
+     "sex": "male"
+    },
+    "organism_name": "Formica exsecta",
+    "tax_id": 72781
+   },
+   "paired_accession": "GCA_003651465.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/NPMM00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/NPMM01",
+    "wgs_project_accession": "NPMM01"
+   }
+  },
+  {
+   "accession": "GCF_030444845.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.9841429,
+     "duplicated": 0.007177433,
+     "fragmented": 0.007845101,
+     "missing": 0.008012018,
+     "single_copy": 0.9769654,
+     "total_count": "5991"
+    },
+    "method": "Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_030444845.1-RS_2026_05",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2026-05-01",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Prenolepis_imparis/GCF_030444845.1-RS_2026_05.html",
+    "software_version": "10.5",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1621,
+      "protein_coding": 13920,
+      "pseudogene": 1166,
+      "total": 16707
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "HiFiasm v. 0.16.1-r375; SALSA v. 2; Rapid curation v. https://gitlab.com/wtsi-grit/rapid-curation (commit 4ddca450)",
+    "assembly_name": "iyPreImpa1.0",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA986587",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA986587",
+        "title": "Prenolepis imparis Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN35821917",
+     "age": "<2 month",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "NDT839.2.m4"
+      },
+      {
+       "name": "isolation_source",
+       "value": "Produced by mated (dealate) queen collected in field on 23 February 2021"
+      },
+      {
+       "name": "collection_date",
+       "value": "2021-02-23"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA: California, Linda Vista Park"
+      },
+      {
+       "name": "tissue",
+       "value": "whole body"
+      },
+      {
+       "name": "age",
+       "value": "<2 month"
+      },
+      {
+       "name": "biomaterial_provider",
+       "value": "Neil D. Tsutsui"
+      },
+      {
+       "name": "collected_by",
+       "value": "Yash Saxena"
+      },
+      {
+       "name": "dev_stage",
+       "value": "adult"
+      },
+      {
+       "name": "identified_by",
+       "value": "Neil D. Tsutsui"
+      },
+      {
+       "name": "lat_lon",
+       "value": "37.306842 N 122.060485 W"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "biomaterial_provider": "Neil D. Tsutsui",
+     "collected_by": "Yash Saxena",
+     "collection_date": "2021-02-23",
+     "description": {
+      "organism": {
+       "organism_name": "Prenolepis imparis",
+       "tax_id": 262038
+      },
+      "title": "Invertebrate sample from adult male Prenolepis imparis (NDT839.2.m4)"
+     },
+     "dev_stage": "adult",
+     "geo_loc_name": "USA: California, Linda Vista Park",
+     "identified_by": "Neil D. Tsutsui",
+     "isolate": "NDT839.2.m4",
+     "isolation_source": "Produced by mated (dealate) queen collected in field on 23 February 2021",
+     "last_updated": "2023-08-04T15:40:18.767",
+     "lat_lon": "37.306842 N 122.060485 W",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "UCLA"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2023-06-21T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "NDT839.2.m4"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS18507659"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2023-06-21T19:25:04.489"
+     },
+     "submission_date": "2023-06-21T19:25:04.487",
+     "tissue": "whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_030444845.1",
+    "paired_assembly": {
+     "accession": "GCA_030444845.1",
+     "differences": "Removed chromosome MT",
+     "only_genbank": "chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2023-07-13",
+    "sequencing_tech": "Illumina NovaSeq 6000; PacBio Sequel IIe; Dovetails OmniC",
+    "submitter": "UCLA"
+   },
+   "assembly_stats": {
+    "atgc_count": "327196277",
+    "contig_l50": 69,
+    "contig_n50": 901923,
+    "gc_count": "116033625",
+    "gc_percent": 35.5,
+    "genome_coverage": "65",
+    "number_of_component_sequences": 786,
+    "number_of_contigs": 1478,
+    "number_of_scaffolds": 786,
+    "scaffold_l50": 8,
+    "scaffold_n50": 18679404,
+    "total_sequence_length": "327265477",
+    "total_ungapped_length": "327196277"
+   },
+   "current_accession": "GCF_030444845.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "NDT839.2.m4",
+     "sex": "male"
+    },
+    "organism_name": "Prenolepis imparis",
+    "tax_id": 262038
+   },
+   "paired_accession": "GCA_030444845.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JAUDTA000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JAUDTA01",
+    "wgs_project_accession": "JAUDTA01"
+   }
+  },
+  {
+   "accession": "GCF_001313835.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.9794692,
+     "duplicated": 0.0045067603,
+     "fragmented": 0.0056751794,
+     "missing": 0.014855617,
+     "single_copy": 0.9749625,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Polistes canadensis Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2015-11-23",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Polistes_canadensis/100",
+    "software_version": "6.5",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 642,
+      "protein_coding": 9876,
+      "pseudogene": 42,
+      "total": 10560
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "SOAPdenovo v. 1.05",
+    "assembly_name": "ASM131383v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA253269",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA253269",
+        "title": "Polistes canadensis isolate:GaletaPanama2010 Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN02869711",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "GaletaPanama2010"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      },
+      {
+       "name": "note",
+       "value": "Polister canadensis, single haploid male"
+      },
+      {
+       "name": "collection_date",
+       "value": "2010"
+      },
+      {
+       "name": "env_broad_scale",
+       "value": "moist forests"
+      },
+      {
+       "name": "env_local_scale",
+       "value": "old buildings"
+      },
+      {
+       "name": "env_medium",
+       "value": "air"
+      },
+      {
+       "name": "estimated_size",
+       "value": "not applicable"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "Panama"
+      },
+      {
+       "name": "isol_growth_condt",
+       "value": "not applicable"
+      },
+      {
+       "name": "lat_lon",
+       "value": "9.21 N 79.54 W"
+      },
+      {
+       "name": "num_replicons",
+       "value": "34"
+      },
+      {
+       "name": "ploidy",
+       "value": "haploid"
+      },
+      {
+       "name": "propagation",
+       "value": "sexual"
+      }
+     ],
+     "collection_date": "2010",
+     "description": {
+      "comment": "Keywords: GSC:MIxS;MIGS:6.0",
+      "organism": {
+       "organism_name": "Polistes canadensis",
+       "tax_id": 91411
+      },
+      "title": "MIGS Eukaryotic sample from Polistes canadensis"
+     },
+     "geo_loc_name": "Panama",
+     "isolate": "GaletaPanama2010",
+     "last_updated": "2026-08-30T02:32:39.815",
+     "lat_lon": "9.21 N 79.54 W",
+     "models": [
+      "MIGS.eu"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "CRG-Centre for Genomic Regulation"
+     },
+     "package": "MIGS.eu.6.0",
+     "publication_date": "2015-10-16T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "P.canadensis sample"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2015-10-16T06:44:23.940"
+     },
+     "submission_date": "2014-06-23T06:27:05.660"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_001313835.1",
+    "comments": "Assembly name: ASM131383v1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the CRG-Centre for Genomic Regulation on 2015/10/13. The original whole-genome shotgun project has the accession JPHQ00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_001313835.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2015-10-13",
+    "sequencing_tech": "Illumina HiSeq",
+    "submitter": "CRG-Centre for Genomic Regulation"
+   },
+   "assembly_stats": {
+    "atgc_count": "197075035",
+    "contig_l50": 1609,
+    "contig_n50": 29465,
+    "gc_count": "63360002",
+    "gc_percent": 32,
+    "genome_coverage": "100",
+    "number_of_component_sequences": 19591,
+    "number_of_contigs": 19591,
+    "number_of_scaffolds": 3836,
+    "scaffold_l50": 103,
+    "scaffold_n50": 521566,
+    "total_sequence_length": "211202212",
+    "total_ungapped_length": "197095956"
+   },
+   "current_accession": "GCF_001313835.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "GaletaPanama2010",
+     "sex": "male"
+    },
+    "organism_name": "Polistes canadensis",
+    "tax_id": 91411
+   },
+   "paired_accession": "GCA_001313835.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JPHQ00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JPHQ01",
+    "wgs_project_accession": "JPHQ01"
+   }
+  },
+  {
+   "accession": "GCF_048542155.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.98464364,
+     "duplicated": 0.012351861,
+     "fragmented": 0.007177433,
+     "missing": 0.008178935,
+     "single_copy": 0.97229177,
+     "total_count": "5991"
+    },
+    "method": "Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_048542155.1-RS_2026_07",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2026-07-02",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Nylanderia_fulva/GCF_048542155.1-RS_2026_07.html",
+    "software_version": "10.6",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 2533,
+      "protein_coding": 15096,
+      "pseudogene": 1825,
+      "total": 19454
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "Wtdbg2 v. 2.5; SSPACE-LongRead v. 1-1; NextPolish v. 1.3.0",
+    "assembly_name": "ASM4854215v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA1172379",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA1172379",
+        "parent_accessions": [
+         "PRJNA533106"
+        ],
+        "title": "Global Ant Genomics Alliance (GAGA)"
+       },
+       {
+        "accession": "PRJNA533106",
+        "title": "Earth BioGenome Project (EBP)"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN44270277",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "GAGA-0341"
+      },
+      {
+       "name": "isolation_source",
+       "value": "Parkland"
+      },
+      {
+       "name": "collection_date",
+       "value": "2015-09-01"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "Panama"
+      },
+      {
+       "name": "tissue",
+       "value": "missing"
+      },
+      {
+       "name": "collected_by",
+       "value": "Andrew Davitt"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA1172379"
+      }
+     ],
+     "collected_by": "Andrew Davitt",
+     "collection_date": "2015-09-01",
+     "description": {
+      "organism": {
+       "organism_name": "Nylanderia fulva",
+       "tax_id": 613905
+      },
+      "title": "Invertebrate sample from Nylanderia fulva"
+     },
+     "geo_loc_name": "Panama",
+     "isolate": "GAGA-0341",
+     "isolation_source": "Parkland",
+     "last_updated": "2025-03-12T12:40:01.040",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Global Ant Genomics Alliance"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2025-03-12T12:40:01.040",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "TCA1"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS22948583"
+      }
+     ],
+     "status": {
+      "status": "live",
+      "when": "2025-03-12T12:40:01.040"
+     },
+     "submission_date": "2024-10-14T01:55:05.680",
+     "tissue": "missing"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_048542155.1",
+    "paired_assembly": {
+     "accession": "GCA_048542155.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2025-03-11",
+    "sequencing_tech": "PacBio Sequel; Illumina",
+    "submitter": "GAGA"
+   },
+   "assembly_stats": {
+    "atgc_count": "334139029",
+    "contig_l50": 32,
+    "contig_n50": 2642979,
+    "gc_count": "117393586",
+    "gc_percent": 35,
+    "genome_coverage": "170.94",
+    "number_of_component_sequences": 1943,
+    "number_of_contigs": 2376,
+    "number_of_scaffolds": 1943,
+    "scaffold_l50": 33,
+    "scaffold_n50": 2577264,
+    "total_sequence_length": "335333159",
+    "total_ungapped_length": "334139139"
+   },
+   "current_accession": "GCF_048542155.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "GAGA-0341"
+    },
+    "organism_name": "Nylanderia fulva",
+    "tax_id": 613905
+   },
+   "paired_accession": "GCA_048542155.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JBJGMN000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JBJGMN01",
+    "wgs_project_accession": "JBJGMN01"
+   }
+  },
+  {
+   "accession": "GCF_030449975.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.96895343,
+     "duplicated": 0.0073443498,
+     "fragmented": 0.010849608,
+     "missing": 0.020196961,
+     "single_copy": 0.96160907,
+     "total_count": "5991"
+    },
+    "method": "Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_030449975.1-RS_2024_12",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2024-12-11",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Polyergus_mexicanus/GCF_030449975.1-RS_2024_12.html",
+    "software_version": "10.3",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1230,
+      "protein_coding": 11776,
+      "pseudogene": 683,
+      "total": 13689
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "HiFiasm v. 0.16.1-r375; SALSA v. 2; Rapid curation v. https://gitlab.com/wtsi-grit/rapid-curation (commit 4ddca450)",
+    "assembly_name": "iyPolMexi1.0",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA986586",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA986586",
+        "title": "Polyergus mexicanus Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN35821861",
+     "age": "adult",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "NDT 795.1"
+      },
+      {
+       "name": "isolation_source",
+       "value": "Colony nesting in fallen log"
+      },
+      {
+       "name": "collection_date",
+       "value": "2020-08-02"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA: California, Near La Porte"
+      },
+      {
+       "name": "tissue",
+       "value": "whole body"
+      },
+      {
+       "name": "age",
+       "value": "adult"
+      },
+      {
+       "name": "altitude",
+       "value": "1582 m"
+      },
+      {
+       "name": "biomaterial_provider",
+       "value": "Neil D. Tsutsui"
+      },
+      {
+       "name": "collected_by",
+       "value": "Neil D. Tsutsui"
+      },
+      {
+       "name": "dev_stage",
+       "value": "adult"
+      },
+      {
+       "name": "identified_by",
+       "value": "Neil D. Tsutsui"
+      },
+      {
+       "name": "lat_lon",
+       "value": "39.68 N 120.95 W"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "biomaterial_provider": "Neil D. Tsutsui",
+     "collected_by": "Neil D. Tsutsui",
+     "collection_date": "2020-08-02",
+     "description": {
+      "organism": {
+       "organism_name": "Polyergus mexicanus",
+       "tax_id": 615972
+      },
+      "title": "Invertebrate sample from adult male Polyergus mexicanus (NDT795.1)"
+     },
+     "dev_stage": "adult",
+     "geo_loc_name": "USA: California, Near La Porte",
+     "identified_by": "Neil D. Tsutsui",
+     "isolate": "NDT 795.1",
+     "isolation_source": "Colony nesting in fallen log",
+     "last_updated": "2023-08-04T15:53:22.820",
+     "lat_lon": "39.68 N 120.95 W",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "UCLA"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2023-06-21T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "NDT 795.1"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS18507679"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2023-06-21T19:04:04.763"
+     },
+     "submission_date": "2023-06-21T19:04:04.760",
+     "tissue": "whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_030449975.1",
+    "comments": "Assembly name: iyPolMexi1.0\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the UCLA on 2023/07/13. The original whole-genome shotgun project has the accession JAUDSZ000000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_030449975.1",
+     "differences": "Removed 1 unlocalized scaffold on chromosome MT",
+     "only_genbank": "1 unlocalized scaffold on chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2023-07-13",
+    "sequencing_tech": "Illumina NovaSeq 6000; PacBio Sequel IIe; Dovetails OmniC",
+    "submitter": "UCLA"
+   },
+   "assembly_stats": {
+    "atgc_count": "252231206",
+    "contig_l50": 145,
+    "contig_n50": 481250,
+    "gc_count": "91499849",
+    "gc_percent": 36.5,
+    "genome_coverage": "101",
+    "number_of_component_sequences": 364,
+    "number_of_contigs": 1151,
+    "number_of_scaffolds": 364,
+    "scaffold_l50": 11,
+    "scaffold_n50": 10364369,
+    "total_sequence_length": "252309906",
+    "total_ungapped_length": "252231206"
+   },
+   "current_accession": "GCF_030449975.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "NDT 795.1",
+     "sex": "male"
+    },
+    "organism_name": "Polyergus mexicanus",
+    "tax_id": 615972
+   },
+   "paired_accession": "GCA_030449975.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JAUDSZ000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JAUDSZ01",
+    "wgs_project_accession": "JAUDSZ01"
+   }
+  },
+  {
+   "accession": "GCF_000956235.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.9841429,
+     "duplicated": 0.0038390919,
+     "fragmented": 0.010348856,
+     "missing": 0.005508262,
+     "single_copy": 0.98030376,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Wasmannia auropunctata Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2015-03-23",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Wasmannia_auropunctata/100",
+    "software_version": "6.2",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1307,
+      "protein_coding": 13668,
+      "pseudogene": 346,
+      "total": 15321
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "MSR-CA assembler v. 1.4.2; CABOG assembler v. 6.1 modified version",
+    "assembly_name": "wasmannia.A_1.0",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJDB3443",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJDB3443",
+        "parent_accessions": [
+         "PRJDB3441"
+        ],
+        "title": "Wasmannia genome. Genome assembly."
+       },
+       {
+        "accession": "PRJDB3441",
+        "title": "Wasmannia genome"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMD00024919",
+     "attributes": [
+      {
+       "name": "sample_name",
+       "value": "GENASSWASAUR"
+      },
+      {
+       "name": "isolate",
+       "value": "WASHAW1"
+      },
+      {
+       "name": "collection_date",
+       "value": "2012-02/2012-03"
+      },
+      {
+       "name": "env_broad_scale",
+       "value": "forest"
+      },
+      {
+       "name": "env_local_scale",
+       "value": "leafy wood soil"
+      },
+      {
+       "name": "env_medium",
+       "value": "soil"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA: Hawai, Hilo Experimental farm"
+      },
+      {
+       "name": "lat_lon",
+       "value": "19.64052 N 155.1106505 W"
+      },
+      {
+       "name": "project_name",
+       "value": "Wasmannia genome. Genome assembly."
+      },
+      {
+       "name": "isol_growth_condt",
+       "value": "missing"
+      },
+      {
+       "name": "num_replicons",
+       "value": "5"
+      },
+      {
+       "name": "estimated_size",
+       "value": "314000000"
+      },
+      {
+       "name": "ploidy",
+       "value": "haploid"
+      },
+      {
+       "name": "propagation",
+       "value": "sexual"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJDB3443"
+      }
+     ],
+     "collection_date": "2012-02/2012-03",
+     "description": {
+      "comment": "Keywords: GSC:MIxS;MIGS:6.0",
+      "organism": {
+       "organism_name": "Wasmannia auropunctata",
+       "tax_id": 64793
+      },
+      "title": "Genome Assembly W.auropunctata in Hawaii. Population employs clonal reproduction system"
+     },
+     "geo_loc_name": "USA: Hawai, Hilo Experimental farm",
+     "isolate": "WASHAW1",
+     "last_updated": "2022-04-04T05:48:27.000",
+     "lat_lon": "19.64052 N 155.1106505 W",
+     "models": [
+      "MIGS.eu"
+     ],
+     "owner": {
+      "name": "Okinawa Institute of Science and Technology"
+     },
+     "package": "MIGS.eu.6.0",
+     "project_name": "Wasmannia genome. Genome assembly.",
+     "publication_date": "2015-02-05T00:00:00.000",
+     "sample_ids": [
+      {
+       "db": "SRA",
+       "value": "DRS019306"
+      }
+     ],
+     "sample_name": "GENASSWASAUR",
+     "status": {
+      "status": "live",
+      "when": "2015-03-25T13:05:05.867"
+     },
+     "submission_date": "2015-03-25T13:05:05.866"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_000956235.1",
+    "comments": "Assembly name: wasmannia.A_1.0\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the Okinawa Institute of Science and Technology on 2015/03/17. The original whole-genome shotgun project has the accession BBSV00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_000956235.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2015-03-17",
+    "sequencing_tech": "Roche 454 GS FLX; Illumina GAII",
+    "submitter": "Okinawa Institute of Science and Technology"
+   },
+   "assembly_stats": {
+    "atgc_count": "285664667",
+    "contig_l50": 1666,
+    "contig_n50": 37912,
+    "gc_count": "110442643",
+    "gc_percent": 38.5,
+    "genome_coverage": "67",
+    "number_of_component_sequences": 103610,
+    "number_of_contigs": 103610,
+    "number_of_scaffolds": 77788,
+    "scaffold_l50": 55,
+    "scaffold_n50": 1175369,
+    "total_sequence_length": "324120201",
+    "total_ungapped_length": "285666859"
+   },
+   "current_accession": "GCF_000956235.1",
+   "organism": {
+    "common_name": "little fire ant",
+    "organism_name": "Wasmannia auropunctata",
+    "tax_id": 64793
+   },
+   "paired_accession": "GCA_000956235.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/BBSV00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/BBSV01",
+    "wgs_project_accession": "BBSV01"
+   }
+  },
+  {
+   "accession": "GCF_001313825.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.98397595,
+     "duplicated": 0.0025037557,
+     "fragmented": 0.008178935,
+     "missing": 0.007845101,
+     "single_copy": 0.9814722,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Dinoponera quadriceps Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2015-11-09",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Dinoponera_quadriceps/100",
+    "software_version": "6.4",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 496,
+      "protein_coding": 11048,
+      "pseudogene": 363,
+      "total": 11907
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "SOAPdenovo v. 1.05",
+    "assembly_name": "ASM131382v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA253275",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA253275",
+        "title": "Dinoponera quadriceps isolate:SergipeBrazil2010 Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN02869781",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "SergipeBrazil2010"
+      },
+      {
+       "name": "note",
+       "value": "Dinoponera quadriceps, single haploid male"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      },
+      {
+       "name": "collection_date",
+       "value": "2010"
+      },
+      {
+       "name": "env_broad_scale",
+       "value": "a mountain range with peaks not higher than 1000 m"
+      },
+      {
+       "name": "env_local_scale",
+       "value": "forest"
+      },
+      {
+       "name": "env_medium",
+       "value": "soil"
+      },
+      {
+       "name": "estimated_size",
+       "value": "not applicable"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "Brazil:Sergipe"
+      },
+      {
+       "name": "isol_growth_condt",
+       "value": "not applicable"
+      },
+      {
+       "name": "lat_lon",
+       "value": "11.01 S 37.12 W"
+      },
+      {
+       "name": "num_replicons",
+       "value": "92"
+      },
+      {
+       "name": "ploidy",
+       "value": "haploid"
+      },
+      {
+       "name": "propagation",
+       "value": "sexual"
+      }
+     ],
+     "collection_date": "2010",
+     "description": {
+      "comment": "Keywords: GSC:MIxS;MIGS:6.0",
+      "organism": {
+       "organism_name": "Dinoponera quadriceps",
+       "tax_id": 609295
+      },
+      "title": "MIGS Eukaryotic sample from Dinoponera quadriceps"
+     },
+     "geo_loc_name": "Brazil:Sergipe",
+     "isolate": "SergipeBrazil2010",
+     "last_updated": "2026-08-30T02:32:39.860",
+     "lat_lon": "11.01 S 37.12 W",
+     "models": [
+      "MIGS.eu"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "CRG-Centre for Genomic Regulation"
+     },
+     "package": "MIGS.eu.6.0",
+     "publication_date": "2015-10-16T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "D.quadriceps sample"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2015-10-16T06:44:24.323"
+     },
+     "submission_date": "2014-06-23T08:29:45.843"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_001313825.1",
+    "comments": "Assembly name: ASM131382v1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the CRG-Centre for Genomic Regulation on 2015/10/13. The original whole-genome shotgun project has the accession JPHR00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_001313825.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2015-10-13",
+    "sequencing_tech": "Illumina HiSeq",
+    "submitter": "CRG-Centre for Genomic Regulation"
+   },
+   "assembly_stats": {
+    "atgc_count": "258381606",
+    "contig_l50": 2357,
+    "contig_n50": 29911,
+    "gc_count": "112579342",
+    "gc_percent": 43.5,
+    "genome_coverage": "100",
+    "number_of_component_sequences": 35235,
+    "number_of_contigs": 35235,
+    "number_of_scaffolds": 14123,
+    "scaffold_l50": 59,
+    "scaffold_n50": 1361239,
+    "total_sequence_length": "259665865",
+    "total_ungapped_length": "258381606"
+   },
+   "current_accession": "GCF_001313825.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "SergipeBrazil2010",
+     "sex": "male"
+    },
+    "organism_name": "Dinoponera quadriceps",
+    "tax_id": 609295
+   },
+   "paired_accession": "GCA_001313825.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JPHR00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JPHR01",
+    "wgs_project_accession": "JPHR01"
+   }
+  },
+  {
+   "accession": "GCF_025532165.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.9873143,
+     "duplicated": 0.0056751794,
+     "fragmented": 0.006676682,
+     "missing": 0.0060090134,
+     "single_copy": 0.98163915,
+     "total_count": "5991"
+    },
+    "method": "Gnomon; cmsearch; tRNAscan-SE",
+    "name": "GCF_025532165.1-RS_2026_05",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2026-05-08",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Camponotus_vicinus/GCF_025532165.1-RS_2026_05.html",
+    "software_version": "10.5",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 2794,
+      "protein_coding": 14450,
+      "pseudogene": 1266,
+      "total": 18510
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "HiFiasm v. 0.16.1-r375; SALSA v. 2; Rapid curation v. 4ddca450",
+    "assembly_name": "iyCamVici1.0",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA874059",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA874059",
+        "parent_accessions": [
+         "PRJNA808334"
+        ],
+        "title": "Camponotus vicinus principal pseudohaplotype genome sequencing"
+       },
+       {
+        "accession": "PRJNA808334",
+        "parent_accessions": [
+         "PRJNA766283"
+        ],
+        "title": "Camponotus vicinus Genomic Resources"
+       },
+       {
+        "accession": "PRJNA766283",
+        "parent_accessions": [
+         "PRJNA720569"
+        ],
+        "title": "Camponotus spp. Genomic Resources"
+       },
+       {
+        "accession": "PRJNA720569",
+        "parent_accessions": [
+         "PRJNA533106"
+        ],
+        "title": "The California Conservation Genomics Project (CCGP)"
+       },
+       {
+        "accession": "PRJNA533106",
+        "title": "Earth BioGenome Project (EBP)"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN30501363",
+     "age": "<1 year",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "PSW18456_S1"
+      },
+      {
+       "name": "isolation_source",
+       "value": "From ant colony of Camponotus vicinus, in rotten log"
+      },
+      {
+       "name": "collection_date",
+       "value": "2021-07-24"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA:CA,Sonoma Co., 6 km E Mark West Springs"
+      },
+      {
+       "name": "tissue",
+       "value": "pupa"
+      },
+      {
+       "name": "age",
+       "value": "<1 year"
+      },
+      {
+       "name": "biomaterial_provider",
+       "value": "Philip S. Ward"
+      },
+      {
+       "name": "collected_by",
+       "value": "Philip S. Ward"
+      },
+      {
+       "name": "env_broad_scale",
+       "value": "Pseudotsuga-Quercus forest"
+      },
+      {
+       "name": "host_tissue_sampled",
+       "value": "whole body"
+      },
+      {
+       "name": "identified_by",
+       "value": "Philip S. Ward"
+      },
+      {
+       "name": "lat_lon",
+       "value": "38.54192 N 122.64803 W"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "biomaterial_provider": "Philip S. Ward",
+     "collected_by": "Philip S. Ward",
+     "collection_date": "2021-07-24",
+     "description": {
+      "organism": {
+       "organism_name": "Camponotus vicinus",
+       "tax_id": 168615
+      },
+      "title": "Invertebrate sample (male pupa) from Camponotus vicinus"
+     },
+     "geo_loc_name": "USA:CA,Sonoma Co., 6 km E Mark West Springs",
+     "identified_by": "Philip S. Ward",
+     "isolate": "PSW18456_S1",
+     "isolation_source": "From ant colony of Camponotus vicinus, in rotten log",
+     "last_updated": "2023-01-09T19:58:44.120",
+     "lat_lon": "38.54192 N 122.64803 W",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "UCLA"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2022-08-25T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "RG_C_vicinus_PSW18456_S1"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS16407479"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2022-08-25T20:10:05.182"
+     },
+     "submission_date": "2022-08-25T20:10:05.180",
+     "tissue": "pupa"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_025532165.1",
+    "paired_assembly": {
+     "accession": "GCA_025532165.1",
+     "differences": "Removed 1 unlocalized scaffold on chromosome MT",
+     "only_genbank": "1 unlocalized scaffold on chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2022-10-03",
+    "sequencing_tech": "PacBio Sequel II; Illumina NovaSeq; Dovetail OmniC",
+    "submitter": "UCLA"
+   },
+   "assembly_stats": {
+    "atgc_count": "302727688",
+    "contig_l50": 9,
+    "contig_n50": 15929498,
+    "gc_count": "105142616",
+    "gc_percent": 34.5,
+    "genome_coverage": "46",
+    "number_of_component_sequences": 37,
+    "number_of_contigs": 61,
+    "number_of_scaffolds": 37,
+    "scaffold_l50": 6,
+    "scaffold_n50": 19974744,
+    "total_sequence_length": "302730088",
+    "total_ungapped_length": "302727688"
+   },
+   "current_accession": "GCF_025532165.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "PSW18456_S1",
+     "sex": "male"
+    },
+    "organism_name": "Camponotus vicinus",
+    "tax_id": 168615
+   },
+   "paired_accession": "GCA_025532165.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JANXEZ000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JANXEZ01",
+    "wgs_project_accession": "JANXEZ01"
+   }
+  },
+  {
+   "accession": "GCF_003070985.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.94441664,
+     "duplicated": 0.059422467,
+     "fragmented": 0.023535304,
+     "missing": 0.032048073,
+     "single_copy": 0.88499415,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Temnothorax curvispinosus Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2018-05-02",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Temnothorax_curvispinosus/100",
+    "software_version": "8.0",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1322,
+      "protein_coding": 15668,
+      "pseudogene": 463,
+      "total": 17453
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "Supernova v. 2.0.1",
+    "assembly_name": "ASM307098v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA449537",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA449537",
+        "title": "Temnothorax curvispinosus isolate:PA1 Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN08906336",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "PA1"
+      },
+      {
+       "name": "isolation_source",
+       "value": "worker from acorn nest"
+      },
+      {
+       "name": "collection_date",
+       "value": "2017"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA:Pennsylvania"
+      },
+      {
+       "name": "tissue",
+       "value": "whole body"
+      }
+     ],
+     "collection_date": "2017",
+     "description": {
+      "organism": {
+       "organism_name": "Temnothorax curvispinosus",
+       "tax_id": 300111
+      },
+      "title": "Invertebrate sample from Temnothorax curvispinosus"
+     },
+     "geo_loc_name": "USA:Pennsylvania",
+     "isolate": "PA1",
+     "isolation_source": "worker from acorn nest",
+     "last_updated": "2018-04-12T10:39:21.225",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "University of Pennsylvania"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2018-04-10T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Tcurv_1.0"
+      }
+     ],
+     "status": {
+      "status": "live",
+      "when": "2018-04-10T15:25:03.441"
+     },
+     "submission_date": "2018-04-10T15:25:03.440",
+     "tissue": "whole body"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_003070985.1",
+    "comments": "Assembly name: ASM307098v1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the University of Pennsylvania on 2018/04/24. The original whole-genome shotgun project has the accession QBEX00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_003070985.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2018-04-24",
+    "sequencing_tech": "10x genomics",
+    "submitter": "University of Pennsylvania"
+   },
+   "assembly_stats": {
+    "atgc_count": "293544145",
+    "contig_l50": 1740,
+    "contig_n50": 38942,
+    "gc_count": "114499875",
+    "gc_percent": 39,
+    "genome_coverage": "41",
+    "number_of_component_sequences": 18692,
+    "number_of_contigs": 26921,
+    "number_of_scaffolds": 18692,
+    "scaffold_l50": 259,
+    "scaffold_n50": 223562,
+    "total_sequence_length": "303539295",
+    "total_ungapped_length": "293544145"
+   },
+   "current_accession": "GCF_003070985.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "PA1"
+    },
+    "organism_name": "Temnothorax curvispinosus",
+    "tax_id": 300111
+   },
+   "paired_accession": "GCA_003070985.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/QBEX00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/QBEX01",
+    "wgs_project_accession": "QBEX01"
+   }
+  },
+  {
+   "accession": "GCF_010583005.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.98881656,
+     "duplicated": 0.007177433,
+     "fragmented": 0.0013353364,
+     "missing": 0.009848106,
+     "single_copy": 0.98163915,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Odontomachus brunneus Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2020-03-11",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Odontomachus_brunneus/100",
+    "software_version": "8.3",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 1424,
+      "protein_coding": 12167,
+      "pseudogene": 374,
+      "total": 13965
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "SOAPdenovo v. 2.04",
+    "assembly_name": "Obru_v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA432980",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA432980",
+        "parent_accessions": [
+         "PRJNA163993"
+        ],
+        "title": "Odontomachus brunneus whole genome sequencing"
+       },
+       {
+        "accession": "PRJNA163993",
+        "parent_accessions": [
+         "PRJNA533106"
+        ],
+        "title": "i5k initiative"
+       },
+       {
+        "accession": "PRJNA533106",
+        "title": "Earth BioGenome Project (EBP)"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN08712586",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "Ranch 3 - 2012"
+      },
+      {
+       "name": "isolation_source",
+       "value": "ground/soil nested colonies"
+      },
+      {
+       "name": "collection_date",
+       "value": "2013-03-06"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA: Florida, Lake Placid, Mac Arthur Agro Ecology Research Center"
+      },
+      {
+       "name": "tissue",
+       "value": "whole insect"
+      },
+      {
+       "name": "dev_stage",
+       "value": "adult"
+      },
+      {
+       "name": "sex",
+       "value": "male"
+      }
+     ],
+     "bioprojects": [
+      {
+       "accession": "PRJNA432980"
+      }
+     ],
+     "collection_date": "2013-03-06",
+     "description": {
+      "organism": {
+       "organism_name": "Odontomachus brunneus",
+       "tax_id": 486640
+      },
+      "title": "Invertebrate sample from Odontomachus brunneus"
+     },
+     "dev_stage": "adult",
+     "geo_loc_name": "USA: Florida, Lake Placid, Mac Arthur Agro Ecology Research Center",
+     "isolate": "Ranch 3 - 2012",
+     "isolation_source": "ground/soil nested colonies",
+     "last_updated": "2021-02-28T05:37:56.834",
+     "models": [
+      "Invertebrate"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "University of Illinois at Urbana-Champaign"
+     },
+     "package": "Invertebrate.1.0",
+     "publication_date": "2019-04-01T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "Odontomachus brunneus, adult male ants"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS3158403"
+      }
+     ],
+     "sex": "male",
+     "status": {
+      "status": "live",
+      "when": "2019-04-01T00:50:28.843"
+     },
+     "submission_date": "2018-03-14T12:50:17.430",
+     "tissue": "whole insect"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_010583005.1",
+    "comments": "Assembly name: Obru_v1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the University of Illinois at Urbana-Champaign on 2020/02/13. The original whole-genome shotgun project has the accession JAAGEC000000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_010583005.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2020-02-13",
+    "sequencing_tech": "Illumina HiSeq",
+    "submitter": "University of Illinois at Urbana-Champaign"
+   },
+   "assembly_stats": {
+    "atgc_count": "367119085",
+    "contig_l50": 4551,
+    "contig_n50": 22002,
+    "gc_count": "146011254",
+    "gc_percent": 40,
+    "genome_coverage": "40",
+    "number_of_component_sequences": 55290,
+    "number_of_contigs": 55290,
+    "number_of_scaffolds": 960,
+    "scaffold_l50": 72,
+    "scaffold_n50": 1760082,
+    "total_sequence_length": "393036571",
+    "total_ungapped_length": "367119085"
+   },
+   "current_accession": "GCF_010583005.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "Ranch 3 - 2012",
+     "sex": "male"
+    },
+    "organism_name": "Odontomachus brunneus",
+    "tax_id": 486640
+   },
+   "paired_accession": "GCA_010583005.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JAAGEC000000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JAAGEC01",
+    "wgs_project_accession": "JAAGEC01"
+   }
+  },
+  {
+   "accession": "GCF_002006095.1",
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "hymenoptera_odb10",
+     "busco_ver": "4.0.2",
+     "complete": 0.98380905,
+     "duplicated": 0.0045067603,
+     "fragmented": 0.0056751794,
+     "missing": 0.010515774,
+     "single_copy": 0.9793023,
+     "total_count": "5991"
+    },
+    "method": "Best-placed RefSeq; Gnomon",
+    "name": "NCBI Pseudomyrmex gracilis Annotation Release 100",
+    "pipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+    "provider": "NCBI RefSeq",
+    "release_date": "2017-03-02",
+    "report_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Pseudomyrmex_gracilis/100",
+    "software_version": "7.3",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 907,
+      "protein_coding": 11572,
+      "pseudogene": 176,
+      "total": 12655
+     }
+    },
+    "status": "Full annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Scaffold",
+    "assembly_method": "AllPaths v. 44837",
+    "assembly_name": "ASM200609v1",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA268384",
+    "bioproject_lineage": [
+     {
+      "bioprojects": [
+       {
+        "accession": "PRJNA268384",
+        "title": "Pseudomyrmex gracilis Genome sequencing and assembly"
+       }
+      ]
+     }
+    ],
+    "biosample": {
+     "accession": "SAMN03219222",
+     "attributes": [
+      {
+       "name": "isolate",
+       "value": "BER0280"
+      },
+      {
+       "name": "collection_date",
+       "value": "2011-08-30"
+      },
+      {
+       "name": "env_broad_scale",
+       "value": "subtropical deciduous forest"
+      },
+      {
+       "name": "env_local_scale",
+       "value": "mangrove"
+      },
+      {
+       "name": "env_medium",
+       "value": "air"
+      },
+      {
+       "name": "estimated_size",
+       "value": "400 Mb"
+      },
+      {
+       "name": "geo_loc_name",
+       "value": "USA: Florida Keys"
+      },
+      {
+       "name": "isol_growth_condt",
+       "value": "not applicable"
+      },
+      {
+       "name": "lat_lon",
+       "value": "24.697778 N 81.340278 W"
+      },
+      {
+       "name": "num_replicons",
+       "value": "not applicable"
+      },
+      {
+       "name": "ploidy",
+       "value": "1"
+      },
+      {
+       "name": "propagation",
+       "value": "eukaryote: sexual"
+      },
+      {
+       "name": "isolation_source",
+       "value": "missing"
+      }
+     ],
+     "collection_date": "2011-08-30",
+     "description": {
+      "comment": "Keywords: GSC:MIxS;MIGS:6.0",
+      "organism": {
+       "organism_name": "Pseudomyrmex gracilis",
+       "tax_id": 219809
+      },
+      "title": "Pseudomyrmex gracilis"
+     },
+     "geo_loc_name": "USA: Florida Keys",
+     "isolate": "BER0280",
+     "isolation_source": "missing",
+     "last_updated": "2021-02-28T02:30:08.589",
+     "lat_lon": "24.697778 N 81.340278 W",
+     "models": [
+      "MIGS.eu"
+     ],
+     "owner": {
+      "contacts": [
+       {}
+      ],
+      "name": "Field Museum of Natural History"
+     },
+     "package": "MIGS.eu.6.0",
+     "publication_date": "2016-01-06T00:00:00.000",
+     "sample_ids": [
+      {
+       "label": "Sample name",
+       "value": "P. gracilis male sample BER0280"
+      },
+      {
+       "db": "SRA",
+       "value": "SRS809568"
+      }
+     ],
+     "status": {
+      "status": "live",
+      "when": "2016-01-06T06:45:02.520"
+     },
+     "submission_date": "2014-11-24T18:53:48.473"
+    },
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_002006095.1",
+    "comments": "Assembly name: ASM200609v1\nThe genomic sequence for this RefSeq record is from the whole-genome assembly released by the Field Museum of Natural History on 2017/02/23. The original whole-genome shotgun project has the accession JWHX00000000.1.",
+    "paired_assembly": {
+     "accession": "GCA_002006095.1",
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2017-02-23",
+    "sequencing_tech": "Illumina HiSeq",
+    "submitter": "Field Museum of Natural History"
+   },
+   "assembly_stats": {
+    "atgc_count": "261803863",
+    "contig_l50": 1374,
+    "contig_n50": 38830,
+    "gc_count": "102358001",
+    "gc_percent": 39,
+    "genome_coverage": "89",
+    "number_of_component_sequences": 6556,
+    "number_of_contigs": 22172,
+    "number_of_scaffolds": 6556,
+    "scaffold_l50": 190,
+    "scaffold_n50": 317681,
+    "total_sequence_length": "282776121",
+    "total_ungapped_length": "261858562"
+   },
+   "current_accession": "GCF_002006095.1",
+   "organism": {
+    "infraspecific_names": {
+     "isolate": "BER0280"
+    },
+    "organism_name": "Pseudomyrmex gracilis",
+    "tax_id": 219809
+   },
+   "paired_accession": "GCA_002006095.1",
+   "source_database": "SOURCE_DATABASE_REFSEQ",
+   "wgs_info": {
+    "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/JWHX00000000.1",
+    "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/JWHX01",
+    "wgs_project_accession": "JWHX01"
+   }
+  }
+ ],
+ "total_count": 23
+}

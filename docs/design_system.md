@@ -8,6 +8,7 @@ The rules for how analysis work is organised, run and recorded in this repositor
 - **Immutable raw data.** Downloaded data is never edited; every transformation is a step that writes somewhere else.
 - **Methods written once.** Each step's methods and decisions live in its own README, which becomes the report's methods section.
 - **One way to run.** Steps run through `make sNN`; nothing that produces a reported result is run by hand.
+- **No unrecorded checks.** Every check, lookup or comparison whose result informs a decision or the report is a committed script, and its finding is written up in `docs/reports/<step>/` in the methods style of section 4. A one-off terminal check is only exploration until then.
 
 ## 2. Repository layout
 

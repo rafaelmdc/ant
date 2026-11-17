@@ -7,7 +7,11 @@ import sys
 from tests.conftest import ROOT
 
 OUTPUT_DIRS = [ROOT / "data" / "inventory", ROOT / "data" / "references"]
-SCRIPTS = ["build_gaga_inventory.py", "prepare_reference_sequences.py"]
+SCRIPTS = [
+    "build_gaga_inventory.py",
+    "build_sample_manifest.py",
+    "prepare_reference_sequences.py",
+]
 
 
 def _hashes() -> dict[str, str]:

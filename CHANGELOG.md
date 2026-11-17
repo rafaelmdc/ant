@@ -4,6 +4,19 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-17
 
+### Decided
+- **RefSeq accessions are pinned.** The proposal names the six RefSeq ants by species only, and NCBI's reference for a species changes without notice. Each is pinned in [config/taxa_selection.tsv](config/taxa_selection.tsv) to NCBI's reference assembly on 17 November 2026; the manifest also records the annotation release and date, because NCBI can re-annotate under the same accession.
+- **RefSeq comparison set.** The 13 ants in both sources also get their RefSeq annotation downloaded, only to measure how annotation method changes Ag5 and PLA1 copy counts. The sample is now 73 datasets: 50 GAGA, 23 RefSeq.
+- **No unrecorded checks.** Every check, lookup or comparison whose result informs a decision or the report is a committed script with a write-up in `docs/reports/<step>/` ([design system §1](docs/design_system.md#1-principles), [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+### Added: agreed sample in `s00_preparation`
+- **[config/taxa_selection.tsv](config/taxa_selection.tsv)** now holds the 56 ants and 4 outgroups, with annotation source and pinned RefSeq accessions; the builders check it against the agreed sample instead of the 30–40-ant range.
+- **Snapshots** in [data/sources/sample](data/sources/sample): the ERDA bundle listing and NCBI Datasets reports, saved by `fetch_sample_sources.py`.
+- **Tables:** [download_manifest.tsv](data/inventory/download_manifest.tsv) (73 datasets with URLs, sizes and annotation releases) and [gaga_refseq_comparison.tsv](data/inventory/gaga_refseq_comparison.tsv), built by `build_sample_manifest.py`. `proposed_taxa.tsv` now lists the 56 ants.
+- **Endpoint check:** all 177 endpoints available, including the 12 GAGA bundles not checked before.
+- **Report:** [sample datasets](docs/reports/s00_preparation/sample_datasets.md). Eight of the 13 comparison ants share the RefSeq assembly; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous one.
+- **Removed:** `pilot_taxa.tsv` and the *Drosophila* manifest row, retired with the 16 November scope.
+
 ### Added: design system
 - **[docs/design_system.md](docs/design_system.md)**, the rules for how analysis work is organised, run and recorded:
   - every proposal step is a folder `scripts/sNN_<name>/` with one `run.sh` and a materials-and-methods `README.md` (Purpose, Inputs, Method, Decisions, Outputs, Run);

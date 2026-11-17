@@ -1,0 +1,10 @@
+# Saturation plots, tree comparison and ancestral states (proposal Steps 4, 6, 10).
+# Create: CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/ant-r.yml
+name: ant-r
+channels:
+  - conda-forge
+dependencies:
+  - r-base
+  - r-ape=5.8_1         # Step 6: distances, saturation plots
+  - r-phangorn=2.12.1   # Step 4: Robinson–Foulds distances
+  - r-phytools=2.5_2    # Step 10: Mk models, stochastic mapping

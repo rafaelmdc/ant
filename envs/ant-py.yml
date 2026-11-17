@@ -1,0 +1,14 @@
+# Step driver, Python step logic and developer tools (all steps; `make check`).
+# Create: CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/ant-py.yml
+# Exact rebuild (Linux): conda create -n ant-py --file envs/ant-py.linux-64.lock.txt
+name: ant-py
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13         # runs scripts/lib/antpipe and step logic
+  - pandas=3.1.1        # tables
+  - biopython=1.88      # sequence parsing
+  - pytest=9.2.0        # tests/
+  - ruff=0.17.5         # Python lint and format
+  - shellcheck=0.11.0   # Bash lint
+  - pre-commit=4.7.0    # commit hooks (.pre-commit-config.yaml)

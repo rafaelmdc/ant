@@ -2,10 +2,51 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-17
+
+### Added: design system
+- **[docs/design_system.md](docs/design_system.md)**, the rules for how analysis work is organised, run and recorded:
+  - every proposal step is a folder `scripts/sNN_<name>/` with one `run.sh` and a materials-and-methods `README.md` (Purpose, Inputs, Method, Decisions, Outputs, Run);
+  - fixed step names, `s00_preparation` to `s11_synthesis`;
+  - parameters and seeds only in [config/params.toml](config/params.toml), filled with the proposal's values;
+  - a provenance record per run in `logs/<step>/<run_id>/provenance.json`, which is committed. It holds the commit, an uncommitted-changes flag, the parameters, input/output checksums and the environment lock hashes.
+  - read-only raw data, with a committed checksum manifest;
+  - tools always run through `in_env`.
+- **Step runner:**
+  - `make sNN` runs a step through `scripts/lib/run_step.sh`, and skips finished steps unless `FORCE=1`;
+  - every failed, interrupted or incomplete run (a declared output never written) still gets a finished provenance record marked `failed`, and no `.done`;
+  - before running, a step's `results/` and `data/interim/` folders are emptied;
+  - an unknown `param` key stops the step even when used inline;
+  - `in_env` sources each environment's activation hooks; `ANT_CONDA_ENVS` points to environments installed outside the conda base;
+  - helpers are in `scripts/lib/common.sh` and `scripts/lib/antpipe/` (Python standard library);
+  - `scripts/_template/` is the starting point for a new step.
+- **`s00_preparation`:** Rafael's inventory, reference and URL-check scripts, moved from `scripts/inventory/` and `scripts/references/`. Its first provenance record is committed (`logs/s00_preparation/20261117T173335Z`).
+- **Quality gates:**
+  - a pytest suite of 35 tests, covering the helpers, the runner (including failed, interrupted and incomplete runs), the step layout, the byte-identical `s00` rebuild and Markdown links;
+  - pre-commit hooks (ruff, ShellCheck, whitespace, YAML/TOML, a 2 MB file limit);
+  - `make check` and GitHub Actions CI;
+  - a PR checklist template and [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Licences and citation:** [LICENSE](LICENSE) (MIT, code), [LICENSE-docs](LICENSE-docs) (CC BY 4.0, docs and derived tables) and [CITATION.cff](CITATION.cff), with authors João Moutinho, Rafael Correia and Renata Costa.
+
+### Decided
+- Strands are not assigned to owners; the group picks up issues as work proceeds.
+
+### Changed
+- **Issues:** all 20 open issues now name their step folder (`scripts/sNN_<name>/`) and `params.toml` table, and link the design system. #1 drops the owner-assignment note. #13 uses the design-system raw-data layout and checksum manifest. #31's BUSCO command passes `--datasets_version odb10`.
+- **Environments are separate from docs:**
+  - specifications, lock files and the Notung fetcher moved to [envs/](envs/), and the setup guide to [docs/environments.md](docs/environments.md);
+  - new `ant-py` environment for running steps, Python logic, tests and linting: Python 3.13, pandas 3.1.1, Biopython 1.88, pytest 9.2.0, ruff 0.17.5, ShellCheck 0.11.0, pre-commit 4.7.0.
+- `analysis/test_run/` retired: step READMEs and provenance records replace run notes.
+- The branch and PR rules moved from the README to CONTRIBUTING.md.
+- Rafael's s00 scripts were reformatted by ruff. A rebuild still produces byte-identical tables (`tests/test_s00_reproducible.py`).
+
+### Fixed
+- Broken relative links in `docs/reports/README.md` and `data/README.md`, found by the new link test.
+
 ## 2026-11-16
 
 ### Added: software environments
-- **Software environments** ([docs/environments](docs/environments/README.md)): four conda environments, split by purpose, with exact versions agreed with João.
+- **Software environments** ([docs/environments.md](docs/environments.md); files now in `envs/`): four conda environments, split by purpose, with exact versions agreed with João.
 
   | Environment | Contents |
   | --- | --- |
@@ -80,13 +121,12 @@ All three group members agree on the following.
   - One species was checked; the others are not yet.
 
 ### Still to update
-- No issue has an assignee yet. Each strand (species tree, gene trees, genome checks) needs an owner.
-- [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample (to change in Step 1, #13). The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/inventory/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
+- [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample (to change in Step 1, #13). The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/s00_preparation/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
 - [download_manifest.tsv](data/inventory/download_manifest.tsv) still has blank original-annotation fields, and the generated `study_protein_cds_gff_download_status` column still reads "direct file paths unverified". Add the bundle paths and checksums at download time (Step 1).
 - Analysis status: no genomes downloaded, BUSCO not run, no searches run (software environments are now set up). In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 
 ### Updated
-- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and [analysis/test_run/README.md](analysis/test_run/README.md).
+- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and `analysis/test_run/README.md` (retired 17 Nov).
 - [PDR.md](PDR.md), [README.md](README.md), the [proposal note](docs/proposals/README.md) and [config/families.tsv](config/families.tsv) now describe the agreed scope: proposal v2, 56 ants with GAGA annotations where available, hymenopteran outgroups, and Ag5 and PLA1 as the core.
 - The test-run guide and template, the workflow plan and the archived-candidates note give updated instructions. [data/inventory/README.md](data/inventory/README.md), [data/references/README.md](data/references/README.md) and [docs/gaga_inventory.md](docs/gaga_inventory.md) get a dated scope note; their 5 Nov records of the 38-ant sample, six-ant pilot and *Drosophila* checks are kept as history.
 - **Issue tree restructured around the proposal's Steps 1–11** (summary comment on #1):

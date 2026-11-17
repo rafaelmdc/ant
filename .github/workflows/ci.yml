@@ -1,0 +1,28 @@
+# Same checks as `make check`: pre-commit hooks and the pytest suite, in the locked ant-py environment.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-file: envs/ant-py.linux-64.lock.txt
+          environment-name: ant-py
+          cache-environment: true
+
+      - name: Pre-commit hooks
+        run: pre-commit run --all-files --show-diff-on-failure
+
+      - name: Tests
+        run: pytest -q

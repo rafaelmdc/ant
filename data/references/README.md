@@ -67,7 +67,7 @@ NCBI returned the exact requested accession versions. The catalog does not claim
 Run from the repository root:
 
 ```sh
-python scripts/references/prepare_reference_sequences.py
+make s00   # runs scripts/s00_preparation/prepare_reference_sequences.py
 ```
 
 The script uses Python's standard library and the committed snapshots, with no network access. It recreates the query, audit, catalog and QC files. Source retrieval URLs, date and hashes are in [../sources/references/sources.json](../sources/references/sources.json). Sequence versions and UniProt entry versions are recorded separately in the catalog. Retrieved: 5 November 2026.

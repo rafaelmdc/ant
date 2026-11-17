@@ -106,9 +106,9 @@ The project remains informative if Ag5 is retained in stingless lineages.
 
 ## Implementation phases
 
-- Run the first steps **ad hoc**, recording commands, dataset versions, tool versions, parameters and decisions under [analysis/test_run](analysis/test_run/README.md).
+- Each proposal step is a scripted folder `scripts/sNN_<name>/` with a methods-style README, run with `make sNN` and recorded by a provenance log. The rules are in the [design system](docs/design_system.md).
 - A small subset of ants can be used to test each step before the full run.
-- After the steps and file formats work, implement the **modular Nextflow workflow** in the [migration plan](workflow/README.md). Reuse the working commands and keep the manual curation provenance.
+- After the steps and file formats work, implement the **modular Nextflow workflow** in the [migration plan](workflow/README.md). Its modules wrap the existing `scripts/sNN_*/run.sh` steps and keep the manual curation provenance.
 
 ## Work tracking
 
@@ -129,13 +129,12 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 ## Next steps
 
 1. Confirm the revised scope with the professor.
-2. Assign an owner to each strand (species tree, gene trees, genome checks).
-3. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)):
+2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)), as `scripts/s01_download/` under the [design system](docs/design_system.md):
    - Build the accession and bundle list for the 56 ants and 4 outgroups.
-   - Download the files and record checksums, filling in the manifest's original-annotation fields.
+   - Download the files, write `data/checksums/raw.sha256` and make the raw data read-only; fill in the manifest's original-annotation fields.
    - Update [config/taxa_selection.tsv](config/taxa_selection.tsv) and the inventory build script, which currently checks for the 38-ant sample.
-4. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)): BUSCO protein mode on all 60 proteomes.
-5. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
+3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)), as `scripts/s02_busco_qc/`: BUSCO protein mode with `hymenoptera_odb10` on all 60 proteomes.
+4. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources
 

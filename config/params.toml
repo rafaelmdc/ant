@@ -1,0 +1,41 @@
+# Analysis parameters for every step. Scripts read these through `param <key>` (Bash)
+# or `antpipe.params.get(key)` (Python) and never hard-code them. Keys are
+# `<step folder>.<name>`. Comments give the proposal v2 step each value comes from.
+
+[global]
+seed = 20261117          # every stochastic tool uses this seed
+threads = 8              # default CPU threads per tool
+
+[s02_busco_qc]           # proposal Step 2
+lineage = "hymenoptera_odb10"
+datasets_version = "odb10"   # comparable with GAGA's published BUSCO values
+mode = "proteins"
+min_complete_pct = 90.0      # below this, absences are unreliable until Step 9
+
+[s03_homologs]           # proposal Step 3
+blastp_evalue = 1e-5
+hmmscan_cutoff = "--cut_ga"
+pfam = { ag5 = "PF00188", pla1 = "PF00151" }
+
+[s04_alignment]          # proposal Step 4
+mafft_args = ["--localpair", "--maxiterate", "1000"]   # MAFFT L-INS-i
+trimal_modes = ["none", "gappyout", "automated1"]
+
+[s05_gene_trees]         # proposal Step 5
+model = "MFP"            # IQ-TREE ModelFinder
+ufboot = 1000
+alrt = 1000
+min_ufboot = 95          # nodes below these are unresolved
+min_alrt = 80
+mrbayes_runs = 2
+mrbayes_chains = 4
+max_asdsf = 0.01
+min_ess = 200
+au_replicates = 10000
+
+[s07_species_tree]       # proposal Step 7
+min_taxon_occupancy = 0.9   # BUSCO genes present in at least 90% of species
+scfl = 100                  # quartets for site concordance factors
+
+[s10_trait_evolution]    # proposal Step 10
+stochastic_maps = 500

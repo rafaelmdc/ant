@@ -1,0 +1,18 @@
+Documentation and derived data: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 João Moutinho, Rafael Correia, Renata Costa
+
+The following are licensed under CC BY 4.0:
+- the documentation: docs/ and every Markdown (*.md) file in this repository;
+- the tables and FASTA files we derived, in data/inventory/ and data/references/.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code (scripts, tests, Makefile, configuration) is under the MIT License in LICENSE.
+
+Third-party material keeps its original terms and is not covered by either licence:
+- data/sources/gaga/: snapshots from the GAGA project (https://github.com/schraderL/GAGA),
+  whose code repository is licensed GPL-3.0, and NCBI metadata;
+- data/sources/references/: NCBI RefSeq and UniProt records, under their providers' terms;
+- docs/proposals/: the project proposal, © its authors.
+Genome data downloaded by the analysis (GAGA/ERDA, NCBI RefSeq) is never redistributed here.

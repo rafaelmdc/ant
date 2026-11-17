@@ -87,15 +87,15 @@ Take exact filenames from the share listing. Some follow the species label liter
   - the soft-masked genome assembly and the repeat GFF.
 - The archive README describes the same layout for every species, and how each representative isoform was chosen. Other folders hold functional annotations, orthogroups (including a set with eight Apoidea outgroups), species trees, BUSCO alignments and the dated phylogeny.
 
-The other 37 bundles' contents have not been listed. The bundle paths are not yet in the [download manifest](../data/inventory/download_manifest.tsv), whose original-annotation fields remain blank. The generated `study_protein_cds_gff_download_status` column still reads "direct file paths unverified".
+The other bundles' contents have not been listed. **Update, 17 November 2026:** the bundles of all 50 GAGA-annotated ants in the agreed sample, including the 12 added from the proposal, are in the [download manifest](../data/inventory/download_manifest.tsv), with sizes from the ERDA listing (90–223 MB, 6.86 GB in total); all answered HTTP 200. See the [sample datasets report](reports/s00_preparation/sample_datasets.md).
 
 ## Remaining retrieval work
 
-1. Download the bundles for the 50 GAGA-annotated ants (Step 1, [#13](https://github.com/rafaelmdc/ant/issues/13)). Record bundle paths, internal filenames and SHA-256 checksums, and check that annotation and genome identifiers match. Then fill in the manifest's original-annotation fields.
+1. Download the bundles for the 50 GAGA-annotated ants (Step 1, [#13](https://github.com/rafaelmdc/ant/issues/13)). Bundle paths are in the manifest; record internal filenames and SHA-256 checksums, and check that annotation and genome identifiers match.
 2. Use the **full** gene set, not the representative-isoform files (decided 16 November 2026; see the [decision record](../PDR.md#data-and-annotation)). The representative set drops partial copies and pseudogenes of some families, which can hide exactly the absences Step 9 is meant to classify. In *Solenopsis invicta* (NCBI-0002) it also picked the wrong isoform for both core genes: a truncated 198-aa Ag5 model (`Sinv_g12585_i1`) and a 577-aa PLA1 model (`Sinv_g04017_i1`). The full set contains `Sinv_g12585_i2`, 234 aa and 98.3% identical to Sol i 3, and `Sinv_g04017_i3`, 346 aa and identical to Sol i 1 (EMBOSS `needle`). The NCBI-0002 annotation comes from GAGA's own pipeline (GeMoMa, StringTie and AUGUSTUS), not from RefSeq.
 3. Resolve sample/accession details for records that do not match the two NCBI projects by isolate. Do not silently equate a newer assembly or a species-name match with the study sample.
 4. Review the proposed sample with classmates, including low-completeness representatives and provisional species names.
 
-Rebuild and validate the tables with `make s00` (runs `scripts/s00_preparation/build_gaga_inventory.py`). This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
+Rebuild and validate the tables with `make s00` (see the [s00 README](../scripts/s00_preparation/README.md)). This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
 
 Run `python scripts/s00_preparation/check_inventory_urls.py` (in `ant-py`) to refresh the endpoint checks. ERDA connection attempts failed throughout 5 November and succeeded on 16 November. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell and are no longer needed as an alternative route.

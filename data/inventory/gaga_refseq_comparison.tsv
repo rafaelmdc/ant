@@ -1,0 +1,14 @@
+dataset_id	species	refseq_accession	refseq_assembly_name	refseq_assembly_level	refseq_release_date	refseq_annotation	gaga_genome_size_bp	refseq_genome_size_bp	size_difference_pct	gaga_scaffold_n50_bp	refseq_scaffold_n50_bp	scaffold_n50_ratio	assessment
+NCBI-0007	Dinoponera quadriceps	GCF_001313825.1	ASM131382v1	Scaffold	2015-10-13	NCBI Dinoponera quadriceps Annotation Release 100	258490879	259665865	0.5	1361239	1361239	1.0	same scaffold N50
+NCBI-0009	Harpegnathos saltator	GCF_003227715.2	Hsal_v8.6	Scaffold	2018-06-14	GCF_003227715.2-RS_2026_05	334527327	334161684	-0.1	1078644	1078644	1.0	same scaffold N50
+NCBI-0011	Odontomachus brunneus	GCF_010583005.1	Obru_v1	Scaffold	2020-02-13	NCBI Odontomachus brunneus Annotation Release 100	393018085	393036571	0.0	1760082	1760082	1.0	same scaffold N50
+NCBI-0001	Ooceraea biroi	GCF_003672135.2	Obir_v5.4	Chromosome	2018-10-23	GCF_003672135.2-RS_2026_03	223834231	223876465	0.0	16888278	16888278	1.0	same scaffold N50
+NCBI-0010	Linepithema humile	GCF_040581485.1	Lhum_UNIL_v1.0	Chromosome	2024-07-11	GCF_040581485.1-RS_2024_08	219472064	244426654	11.4	1402257	31389073	22.38	different scaffold N50
+NCBI-0005	Camponotus floridanus	GCF_003227725.1	Cflo_v7.5	Scaffold	2018-06-14	NCBI Camponotus floridanus Annotation Release 102	284009182	284009182	0.0	1585631	1585631	1.0	same scaffold N50
+NCBI-0008	Formica exsecta	GCF_003651465.1	ASM365146v1	Scaffold	2018-10-15	NCBI Formica exsecta Annotation Release 100	274667038	277633851	1.1	1007268	997654	0.99	different scaffold N50
+GAGA-0341	Nylanderia fulva	GCF_048542155.1	ASM4854215v1	Scaffold	2025-03-11	GCF_048542155.1-RS_2026_07	336775759	335333159	-0.4	2577264	2577264	1.0	same scaffold N50
+NCBI-0002	Solenopsis invicta	GCF_016802725.1	UNIL_Sinv_3.0	Chromosome	2021-02-03	NCBI Solenopsis invicta Annotation Release 104	413956173	378101515	-8.7	13111170	26227205	2.0	different scaffold N50
+NCBI-0012	Pogonomyrmex barbatus	GCF_055798465.1	ASM5579846v1	Scaffold	2026-03-11	GCF_055798465.1-RS_2026_09	235621298	239083664	1.5	819605	10579937	12.91	different scaffold N50
+GAGA-0245	Monomorium pharaonis	GCF_013373865.1	ASM1337386v2	Chromosome	2020-08-14	NCBI Monomorium pharaonis Annotation Release 102	325533717	325506644	-0.0	29663535	29663535	1.0	same scaffold N50
+NCBI-0014	Wasmannia auropunctata	GCF_000956235.1	wasmannia.A_1.0	Scaffold	2015-03-17	NCBI Wasmannia auropunctata Annotation Release 100	305998228	324120201	5.9	1423880	1175369	0.83	different scaffold N50
+GAGA-0014	Acromyrmex echinatior	GCF_024713525.1	ASM2471352v2	Chromosome	2025-03-04	GCF_024713525.1-RS_2026_08	296080749	296076762	-0.0	15111700	15111700	1.0	same scaffold N50

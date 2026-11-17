@@ -10,10 +10,14 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sample  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "data/sources/gaga"
@@ -143,7 +147,7 @@ def main():
                 "study_gene_count": source.get("U", ""),
                 "study_protein_isoform_count": source.get("W", ""),
                 "study_annotation_evidence": "reported gene count and protein BUSCO in authors' quality table",
-                "study_protein_cds_gff_download_status": "archive reported; direct file paths unverified (ERDA timeout)",
+                "study_protein_cds_gff_download_status": "ERDA bundle listed; see download_manifest.tsv",
                 "study_archive_landing_url": ARCHIVE,
                 "ncbi_project_accessions": ";".join(r["accession"] for r in matches),
                 "ncbi_match_method": match_method,
@@ -162,30 +166,33 @@ def main():
         raise ValueError("Orthology species list differs from the quality table")
     write_tsv("gaga_species_inventory.tsv", rows, list(rows[0]))
 
-    selection = list(csv.DictReader((ROOT / "config/taxa_selection.tsv").open(), delimiter="\t"))
-    if not 30 <= len(selection) <= 40 or len({r["gaga_id"] for r in selection}) != len(selection):
-        raise ValueError("Sample must contain 30–40 unique dataset IDs")
+    selection = sample.load_selection(ROOT / "config/taxa_selection.tsv")
+    sample.validate_selection(selection)
+    study_fields = [f for f in rows[0] if f not in ("gaga_id", "species_as_quality_table")]
     selected = []
     for choice in selection:
-        record = dict(
-            by_id[choice["gaga_id"]], pilot=choice["pilot"], selection_reason=choice["reason"]
-        )
-        record["selection_status"] = "proposed; group review pending"
-        record["trait_scoring_status"] = (
-            "species-specific sting/chemistry scoring pending; no scored trait matrix"
+        if choice["role"] != "ant":
+            continue
+        record = {
+            "dataset_id": choice["dataset_id"],
+            "species": choice["species"],
+            "annotation_source": choice["annotation_source"],
+            "refseq_accession": choice["refseq_accession"],
+            **dict.fromkeys(study_fields, ""),
+            "subfamily": choice["subfamily"],
+        }
+        if choice["annotation_source"] == "GAGA":
+            study = by_id[choice["dataset_id"]]
+            if study["species_as_quality_table"] != choice["species"]:
+                raise ValueError(f"{choice['dataset_id']}: species differs from the quality table")
+            record.update({f: study[f] for f in study_fields})
+        record.update(
+            selection_reason=choice["reason"],
+            selection_status="agreed 16 November 2026 (PDR.md)",
+            trait_scoring_status="species-specific sting/chemistry scoring pending (#29)",
         )
         selected.append(record)
-    if len({r["subfamily"] for r in selected}) != 12:
-        raise ValueError("Proposed sample must cover all 12 available subfamilies")
-    pilot = [r for r in selected if r["pilot"] == "yes"]
-    if len(pilot) != 6 or len({r["subfamily"] for r in pilot}) != 6:
-        raise ValueError("Pilot must cover six ants in six different subfamilies")
-    if {"GAGA-0521", "GAGA-0522"} <= {r["gaga_id"] for r in selected}:
-        raise ValueError(
-            "Do not count both Myrmecia croslandi karyotypes as separate named species"
-        )
     write_tsv("proposed_taxa.tsv", selected, list(selected[0]))
-    write_tsv("pilot_taxa.tsv", pilot, list(selected[0]))
 
     selected_counts = Counter(r["subfamily"] for r in selected)
     counts = Counter(r["subfamily"] for r in rows)
@@ -204,100 +211,15 @@ def main():
         for family, count in sorted(counts.items())
     ]
     write_tsv("subfamily_summary.tsv", summary, list(summary[0]))
-
-    # RefSeq records are explicit alternatives, not replacements for the study's
-    # gene models. Their assembly versions can differ from the GAGA quality table.
-    historical = json.loads(
-        (ROOT / "data/archive/initial_candidates/candidate_taxa.json").read_text()
-    )
-    historical += json.loads((SOURCES / "additional_refseq_annotations.json").read_text())
-    for record in historical:
-        files = record.get("files", {})
-        genome_url = files.get("_genomic.fna.gz", "")
-        if "cds_from_genomic" in genome_url or "rna_from_genomic" in genome_url:
-            raise ValueError(f"Coding/transcript sequence used as genome: {record['species']}")
-    alternatives = {r["species"]: r for r in historical if r.get("files")}
-    manifest = []
-    for r in selected:
-        manifest.append(
-            {
-                "dataset_id": r["gaga_id"],
-                "species": r["species_as_quality_table"],
-                "role": "ant",
-                "pilot": r["pilot"],
-                "source": "GAGA study annotation",
-                "assembly_accessions": r["ncbi_project_accessions"],
-                "annotation_version": "authors' final reannotation, GitHub quality table at 2b6280c",
-                "protein_url": "",
-                "cds_url": "",
-                "gff_url": "",
-                "genome_url": "",
-                "landing_url": ARCHIVE,
-                "availability": "reported deposition; direct sequence file paths not verified",
-                "version_note": "NCBI project matches are recorded separately; do not mix their files with study models without validation",
-            }
-        )
-        alt = alternatives.get(r["species_as_quality_table"])
-        if alt:
-            manifest.append(
-                {
-                    "dataset_id": r["gaga_id"],
-                    "species": r["species_as_quality_table"],
-                    "role": "ant_alternative",
-                    "pilot": r["pilot"],
-                    "source": "NCBI RefSeq alternative",
-                    "assembly_accessions": alt["assembly"],
-                    "annotation_version": alt["annotation"],
-                    **{
-                        key: alt["files"][suffix]
-                        for key, suffix in [
-                            ("protein_url", "_protein.faa.gz"),
-                            ("cds_url", "_cds_from_genomic.fna.gz"),
-                            ("gff_url", "_genomic.gff.gz"),
-                            ("genome_url", "_genomic.fna.gz"),
-                        ]
-                    },
-                    "landing_url": alt["annotation_report"],
-                    "availability": "NCBI listing verified 2026-11-05; payloads not downloaded",
-                    "version_note": "Alternative annotation/assembly; GAGA quality metrics do not describe this alternative",
-                }
-            )
-    dmel = json.loads((SOURCES / "ncbi_Drosophila_melanogaster.json").read_text())["reports"][0]
-    base = "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/215/GCF_000001215.4_Release_6_plus_ISO1_MT/"
-    stem = "GCF_000001215.4_Release_6_plus_ISO1_MT"
-    manifest.append(
-        {
-            "dataset_id": "Dmel",
-            "species": "Drosophila melanogaster",
-            "role": "proposed_outgroup",
-            "pilot": "yes",
-            "source": "NCBI RefSeq / FlyBase",
-            "assembly_accessions": dmel["accession"],
-            "annotation_version": dmel["annotation_info"]["name"],
-            **{
-                key: base + stem + suffix
-                for key, suffix in [
-                    ("protein_url", "_protein.faa.gz"),
-                    ("cds_url", "_cds_from_genomic.fna.gz"),
-                    ("gff_url", "_genomic.gff.gz"),
-                    ("genome_url", "_genomic.fna.gz"),
-                ]
-            },
-            "landing_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001215.4/",
-            "availability": "NCBI listing verified 2026-11-05; payloads not downloaded",
-            "version_note": "Separate outgroup; homologues and rooting suitability still require pilot validation",
-        }
-    )
-    write_tsv("download_manifest.tsv", manifest, list(manifest[0]))
     print(
         json.dumps(
             {
                 "inventory_datasets": len(rows),
                 "reference_tree_tips": len(tips),
                 "proposed_ants": len(selected),
+                "gaga_annotated_ants": sum(r["annotation_source"] == "GAGA" for r in selected),
+                "refseq_annotated_ants": sum(r["annotation_source"] == "RefSeq" for r in selected),
                 "subfamilies": len(selected_counts),
-                "pilot_ants": len(pilot),
-                "separate_outgroups": 1,
                 "ncbi_metadata_matched_rows": sum(
                     r["ncbi_match_method"] != "unresolved" for r in rows
                 ),

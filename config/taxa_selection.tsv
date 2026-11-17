@@ -1,39 +1,61 @@
-gaga_id	pilot	reason
-GAGA-0392	no	Only Leptanillinae dataset; retain for breadth with a fragmentation warning.
-GAGA-0537	no	Proceratiinae representation; all available members have low protein completeness, so treat absences cautiously.
-GAGA-0580	no	Second Proceratiinae genus; more contiguous than the other available members but still incomplete.
-GAGA-0391	no	Amblyoponinae genus coverage; preserve the unresolved species label.
-GAGA-0404	no	Second Amblyoponinae genus with high reported protein completeness.
-GAGA-0552	no	Only Paraponerinae dataset; adds a well-studied stinging lineage.
-NCBI-0007	yes	Dinoponera venom proteomics supplies candidate references for all four families.
-NCBI-0009	no	Harpegnathos adds a distinct ponerine genus with a usable annotation and a RefSeq alternative.
-NCBI-0011	no	Odontomachus adds a distinct ponerine genus with a usable annotation and a RefSeq alternative.
-GAGA-0025	no	Megaponera broadens ponerine genus coverage with a contiguous assembly.
-GAGA-0352	no	Leptogenys broadens ponerine genus coverage with high reported protein completeness.
-GAGA-0379	no	Dorylinae genus coverage; sting and venom traits need species-specific verification.
-GAGA-0534	no	Dorylus broadens Dorylinae coverage with a contiguous assembly.
-NCBI-0001	no	Ooceraea adds a third doryline genus and a well-characterised genome resource.
-GAGA-0343	no	Pseudomyrmex provides one of the two available pseudomyrmecine genera.
-GAGA-0365	no	Tetraponera provides the second available pseudomyrmecine genus.
-GAGA-0517	yes	Myrmecia pilosula adds a stinging subfamily with high reported protein completeness.
-GAGA-0522	no	Second named Myrmecia species; select the 2n=4 dataset and omit the duplicate 2n=2 sample.
-NCBI-0010	yes	Linepithema anchors the Dolichoderinae comparison and has a verified RefSeq alternative.
-GAGA-0337	no	Tapinoma adds a second dolichoderine genus with a contiguous assembly.
-GAGA-0363	no	Iridomyrmex adds a third dolichoderine genus with a contiguous assembly.
-GAGA-0528	no	Liometopum adds a fourth dolichoderine genus with high reported protein completeness.
-NCBI-0005	no	Camponotus adds a formicine genus with a verified RefSeq alternative.
-GAGA-0024	yes	Lasius flavus provides published venom-gland context; preserve the source s1 identity.
-NCBI-0008	no	Formica adds formicine genus coverage with a verified RefSeq alternative.
-GAGA-0341	no	Nylanderia adds formicine genus coverage with high reported protein completeness.
-GAGA-0336	no	Oecophylla broadens formicine genus coverage with a contiguous assembly.
-GAGA-0354	no	Cataglyphis broadens formicine genus coverage with high reported protein completeness.
-GAGA-0306	yes	Stictoponera supplies a high-completeness ectatommine pilot representative.
-GAGA-0234	no	Only second Ectatomminae dataset; adds Typhlomyrmex but requires a fragmentation warning.
-NCBI-0002	yes	Solenopsis invicta anchors the characterised Sol i 3 Ag5 reference and alkaloid-rich venom comparison.
-NCBI-0012	no	Pogonomyrmex adds a stinging harvester-ant lineage; the study annotation is less complete than most selected taxa.
-GAGA-0028	no	Myrmica rubra provides published CAP/Ag5-associated venom context.
-GAGA-0333	no	Tetramorium adds myrmicine genus coverage with high reported protein completeness.
-GAGA-0245	no	Monomorium adds myrmicine genus coverage and a chromosome-level study assembly.
-NCBI-0014	no	Wasmannia adds myrmicine genus coverage with a verified RefSeq alternative.
-GAGA-0080	no	Pheidole broadens myrmicine genus coverage; verify sting and venom traits independently.
-GAGA-0014	no	Acromyrmex includes a fungus-growing lineage; do not score functional sting state from subfamily alone.
+dataset_id	species	subfamily	role	annotation_source	refseq_accession	reason
+GAGA-0392	Leptanilla sp.	Leptanillinae	ant	GAGA		Only Leptanillinae dataset; retain for breadth with a fragmentation warning.
+GAGA-0537	Proceratium cf. bruelheidei	Proceratiinae	ant	GAGA		Proceratiinae representation; all available members have low protein completeness, so treat absences cautiously.
+GAGA-0580	Probolomyrmex sp.	Proceratiinae	ant	GAGA		Second Proceratiinae genus; more contiguous than the other available members but still incomplete.
+GAGA-0391	Stigmatomma sp.	Amblyoponinae	ant	GAGA		Amblyoponinae genus coverage; preserve the unresolved species label.
+GAGA-0404	Mystrium camillae	Amblyoponinae	ant	GAGA		Second Amblyoponinae genus with high reported protein completeness.
+GAGA-0552	Paraponera clavata	Paraponerinae	ant	GAGA		Only Paraponerinae dataset; adds a well-studied stinging lineage.
+NCBI-0007	Dinoponera quadriceps	Ponerinae	ant	GAGA	GCF_001313825.1	Dinoponera venom proteomics supplies candidate references for all four families.
+NCBI-0009	Harpegnathos saltator	Ponerinae	ant	GAGA	GCF_003227715.2	Harpegnathos adds a distinct ponerine genus with a usable annotation and a RefSeq alternative.
+NCBI-0011	Odontomachus brunneus	Ponerinae	ant	GAGA	GCF_010583005.1	Odontomachus adds a distinct ponerine genus with a usable annotation and a RefSeq alternative.
+GAGA-0025	Megaponera analis	Ponerinae	ant	GAGA		Megaponera broadens ponerine genus coverage with a contiguous assembly.
+GAGA-0352	Leptogenys diminuta	Ponerinae	ant	GAGA		Leptogenys broadens ponerine genus coverage with high reported protein completeness.
+GAGA-0379	Cerapachys sulcinodis	Dorylinae	ant	GAGA		Dorylinae genus coverage; sting and venom traits need species-specific verification.
+GAGA-0534	Dorylus orientalis	Dorylinae	ant	GAGA		Dorylus broadens Dorylinae coverage with a contiguous assembly.
+NCBI-0001	Ooceraea biroi	Dorylinae	ant	GAGA	GCF_003672135.2	Ooceraea adds a third doryline genus and a well-characterised genome resource.
+GAGA-0343	Pseudomyrmex spinicola	Pseudomyrmecinae	ant	GAGA		Pseudomyrmex provides one of the two available pseudomyrmecine genera.
+GAGA-0365	Tetraponera rufonigra	Pseudomyrmecinae	ant	GAGA		Tetraponera provides the second available pseudomyrmecine genus.
+GAGA-0517	Myrmecia pilosula	Myrmeciinae	ant	GAGA		Myrmecia pilosula adds a stinging subfamily with high reported protein completeness.
+GAGA-0522	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA		Second named Myrmecia species; select the 2n=4 dataset and omit the duplicate 2n=2 sample.
+NCBI-0010	Linepithema humile	Dolichoderinae	ant	GAGA	GCF_040581485.1	Linepithema anchors the Dolichoderinae comparison and has a verified RefSeq alternative.
+GAGA-0337	Tapinoma melanocephalum	Dolichoderinae	ant	GAGA		Tapinoma adds a second dolichoderine genus with a contiguous assembly.
+GAGA-0363	Iridomyrmex anceps	Dolichoderinae	ant	GAGA		Iridomyrmex adds a third dolichoderine genus with a contiguous assembly.
+GAGA-0528	Liometopum microcephalum	Dolichoderinae	ant	GAGA		Liometopum adds a fourth dolichoderine genus with high reported protein completeness.
+NCBI-0005	Camponotus floridanus	Formicinae	ant	GAGA	GCF_003227725.1	Camponotus adds a formicine genus with a verified RefSeq alternative.
+GAGA-0024	Lasius flavus s1	Formicinae	ant	GAGA		Lasius flavus provides published venom-gland context; preserve the source s1 identity.
+NCBI-0008	Formica exsecta	Formicinae	ant	GAGA	GCF_003651465.1	Formica adds formicine genus coverage with a verified RefSeq alternative.
+GAGA-0341	Nylanderia fulva	Formicinae	ant	GAGA	GCF_048542155.1	Nylanderia adds formicine genus coverage with high reported protein completeness.
+GAGA-0336	Oecophylla smaragdina	Formicinae	ant	GAGA		Oecophylla broadens formicine genus coverage with a contiguous assembly.
+GAGA-0354	Cataglyphis aenescens	Formicinae	ant	GAGA		Cataglyphis broadens formicine genus coverage with high reported protein completeness.
+GAGA-0306	Stictoponera bicolor	Ectatomminae	ant	GAGA		Stictoponera supplies a high-completeness ectatommine pilot representative.
+GAGA-0234	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA		Only second Ectatomminae dataset; adds Typhlomyrmex but requires a fragmentation warning.
+NCBI-0002	Solenopsis invicta	Myrmicinae	ant	GAGA	GCF_016802725.1	Solenopsis invicta anchors the characterised Sol i 3 Ag5 reference and alkaloid-rich venom comparison.
+NCBI-0012	Pogonomyrmex barbatus	Myrmicinae	ant	GAGA	GCF_055798465.1	Pogonomyrmex adds a stinging harvester-ant lineage; the study annotation is less complete than most selected taxa.
+GAGA-0028	Myrmica rubra	Myrmicinae	ant	GAGA		Myrmica rubra provides published CAP/Ag5-associated venom context.
+GAGA-0333	Tetramorium bicarinatum	Myrmicinae	ant	GAGA		Tetramorium adds myrmicine genus coverage with high reported protein completeness.
+GAGA-0245	Monomorium pharaonis	Myrmicinae	ant	GAGA	GCF_013373865.1	Monomorium adds myrmicine genus coverage and a chromosome-level study assembly.
+NCBI-0014	Wasmannia auropunctata	Myrmicinae	ant	GAGA	GCF_000956235.1	Wasmannia adds myrmicine genus coverage with a verified RefSeq alternative.
+GAGA-0080	Pheidole pallidula	Myrmicinae	ant	GAGA		Pheidole broadens myrmicine genus coverage; verify sting and venom traits independently.
+GAGA-0014	Acromyrmex echinatior	Myrmicinae	ant	GAGA	GCF_024713525.1	Acromyrmex includes a fungus-growing lineage; do not score functional sting state from subfamily alone.
+NCBI-0003	Atta cephalotes	Myrmicinae	ant	GAGA		Proposal v2 sample: leaf-cutting Atta, fungus-growing myrmicine.
+NCBI-0004	Atta colombica	Myrmicinae	ant	GAGA		Proposal v2 sample: second leaf-cutting Atta species.
+NCBI-0017	Trachymyrmex cornetzi	Myrmicinae	ant	GAGA		Proposal v2 sample: fungus-growing attine; ERDA names it Paratrachymyrmex cornetzi.
+NCBI-0016	Trachymyrmex septentrionalis	Myrmicinae	ant	GAGA		Proposal v2 sample: fungus-growing attine.
+NCBI-0015	Trachymyrmex zeteki	Myrmicinae	ant	GAGA		Proposal v2 sample: fungus-growing attine; current name Mycetomoellerius zeteki.
+NCBI-0006	Cyphomyrmex costatus	Myrmicinae	ant	GAGA		Proposal v2 sample: lower attine, broadens fungus-growing coverage.
+GAGA-0515	Cardiocondyla obscurior	Myrmicinae	ant	GAGA		Proposal v2 sample: Cardiocondyla adds a distinct myrmicine genus.
+GAGA-0224	Temnothorax americanus	Myrmicinae	ant	GAGA		Proposal v2 sample: first of three Temnothorax species.
+GAGA-0223	Temnothorax longispinosus	Myrmicinae	ant	GAGA		Proposal v2 sample: second Temnothorax species.
+GAGA-0510	Temnothorax nylanderi	Myrmicinae	ant	GAGA		Proposal v2 sample: third Temnothorax species.
+NCBI-0013	Vollenhovia emeryi	Myrmicinae	ant	GAGA		Proposal v2 sample: Vollenhovia adds a distinct myrmicine genus.
+GAGA-0199	Anoplolepis gracilipes	Formicinae	ant	GAGA		Proposal v2 sample: Anoplolepis adds a formicine genus; GAGA notes high eukaryote BUSCO duplication.
+GCF_003070985.1	Temnothorax curvispinosus	Myrmicinae	ant	RefSeq	GCF_003070985.1	Proposal v2 sample; no GAGA dataset, so RefSeq is used.
+GCF_025532165.1	Camponotus vicinus	Formicinae	ant	RefSeq	GCF_025532165.1	Proposal v2 sample; no GAGA dataset, so RefSeq is used.
+GCF_021464435.1	Cataglyphis hispanica	Formicinae	ant	RefSeq	GCF_021464435.1	Proposal v2 sample; no GAGA dataset, so RefSeq is used.
+GCF_030449975.1	Polyergus mexicanus	Formicinae	ant	RefSeq	GCF_030449975.1	Proposal v2 sample: one of its stingless formicines; no GAGA dataset, so RefSeq is used.
+GCF_030444845.1	Prenolepis imparis	Formicinae	ant	RefSeq	GCF_030444845.1	Proposal v2 sample; no GAGA dataset, so RefSeq is used.
+GCF_002006095.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	RefSeq	GCF_002006095.1	Proposal v2 sample; no GAGA dataset, so RefSeq is used.
+GCF_905475345.1	Vespula vulgaris	Vespinae	outgroup	RefSeq	GCF_905475345.1	Proposal v2 outgroup (Vespidae); accession pinned by the proposal.
+GCF_001313835.1	Polistes canadensis	Polistinae	outgroup	RefSeq	GCF_001313835.1	Proposal v2 outgroup (Vespidae); accession pinned by the proposal.
+GCF_003254395.2	Apis mellifera	Apinae	outgroup	RefSeq	GCF_003254395.2	Proposal v2 outgroup (Apidae); accession pinned by the proposal.
+GCF_009193385.2	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	GCF_009193385.2	Proposal v2 outgroup (Pteromalidae); accession pinned by the proposal.

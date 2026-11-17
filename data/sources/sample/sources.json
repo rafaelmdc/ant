@@ -1,0 +1,20 @@
+[
+ {
+  "path": "data/sources/sample/erda_genome_bundles.json",
+  "url": "https://sid.erda.dk/cgi-sid/ls.py?share_id=fU0yBp3NH5&current_dir=01_Genome_and_annotations&flags=f",
+  "sha256": "8de2277e5342b1c4850ac894a73328857f81816f4670774ee00adf26673df229",
+  "retrieved_utc": "2026-11-17T19:37:46+00:00"
+ },
+ {
+  "path": "data/sources/sample/ncbi_refseq_assemblies.json",
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_000956235.1,GCF_001313825.1,GCF_001313835.1,GCF_002006095.1,GCF_003070985.1,GCF_003227715.2,GCF_003227725.1,GCF_003254395.2,GCF_003651465.1,GCF_003672135.2,GCF_009193385.2,GCF_010583005.1,GCF_013373865.1,GCF_016802725.1,GCF_021464435.1,GCF_024713525.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,GCF_040581485.1,GCF_048542155.1,GCF_055798465.1,GCF_905475345.1/dataset_report?page_size=100",
+  "sha256": "8246eeaebcf7b311f41deec97576d5ecfdb3a5bea28f1483e7a3f7f2a085f237",
+  "retrieved_utc": "2026-11-17T19:37:46+00:00"
+ },
+ {
+  "path": "data/sources/sample/ncbi_reference_lookup.json",
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/taxon/<species>/dataset_report?filters.reference_only=true&filters.assembly_source=refseq",
+  "sha256": "6da554f4b67ddb67f4d13d13e0d9dac2f03caba205d36118e46cf621523c228a",
+  "retrieved_utc": "2026-11-17T19:37:46+00:00"
+ }
+]

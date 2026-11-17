@@ -1,0 +1,826 @@
+{
+ "files": [
+  {
+   "modified": "Mon Nov 18 16:10:14 2024",
+   "path": "01_Genome_and_annotations/01_Genome_and_annotations_allfiles.tar.gz",
+   "size_bytes": 23580750805
+  },
+  {
+   "modified": "Mon Oct 14 15:13:28 2024",
+   "path": "01_Genome_and_annotations/GAGA-0001_Acromyrmex_ameliae.tar.gz",
+   "size_bytes": 138858022
+  },
+  {
+   "modified": "Mon Oct 14 15:13:35 2024",
+   "path": "01_Genome_and_annotations/GAGA-0002_Acromyrmex_subterraneus.tar.gz",
+   "size_bytes": 140432230
+  },
+  {
+   "modified": "Mon Oct 14 15:13:43 2024",
+   "path": "01_Genome_and_annotations/GAGA-0003_Acromyrmex_lobicornis.tar.gz",
+   "size_bytes": 163322141
+  },
+  {
+   "modified": "Mon Oct 14 15:13:50 2024",
+   "path": "01_Genome_and_annotations/GAGA-0004_Messor_barbarus.tar.gz",
+   "size_bytes": 159735669
+  },
+  {
+   "modified": "Mon Oct 14 15:13:56 2024",
+   "path": "01_Genome_and_annotations/GAGA-0014_Acromyrmex_echinatior.tar.gz",
+   "size_bytes": 151832618
+  },
+  {
+   "modified": "Mon Oct 14 15:14:03 2024",
+   "path": "01_Genome_and_annotations/GAGA-0020_Lasius_flavus_s2.tar.gz",
+   "size_bytes": 154764452
+  },
+  {
+   "modified": "Mon Oct 14 15:14:09 2024",
+   "path": "01_Genome_and_annotations/GAGA-0024_Lasius_flavus_s1.tar.gz",
+   "size_bytes": 145989705
+  },
+  {
+   "modified": "Mon Oct 14 15:14:16 2024",
+   "path": "01_Genome_and_annotations/GAGA-0025_Megaponera_analis.tar.gz",
+   "size_bytes": 166729375
+  },
+  {
+   "modified": "Mon Oct 14 15:14:24 2024",
+   "path": "01_Genome_and_annotations/GAGA-0026_Myrmecocystus_cf._mendax.tar.gz",
+   "size_bytes": 115945426
+  },
+  {
+   "modified": "Mon Oct 14 15:14:33 2024",
+   "path": "01_Genome_and_annotations/GAGA-0028_Myrmica_rubra.tar.gz",
+   "size_bytes": 223018068
+  },
+  {
+   "modified": "Mon Oct 14 15:14:38 2024",
+   "path": "01_Genome_and_annotations/GAGA-0055_Gigantiops_destructor.tar.gz",
+   "size_bytes": 104412679
+  },
+  {
+   "modified": "Mon Oct 14 15:14:50 2024",
+   "path": "01_Genome_and_annotations/GAGA-0063_Neoponera_goeldii.tar.gz",
+   "size_bytes": 281824091
+  },
+  {
+   "modified": "Mon Oct 14 15:14:58 2024",
+   "path": "01_Genome_and_annotations/GAGA-0074_Odontomachus_hastatus.tar.gz",
+   "size_bytes": 207558690
+  },
+  {
+   "modified": "Mon Oct 14 15:15:05 2024",
+   "path": "01_Genome_and_annotations/GAGA-0080_Pheidole_pallidula.tar.gz",
+   "size_bytes": 144429875
+  },
+  {
+   "modified": "Mon Oct 14 15:15:11 2024",
+   "path": "01_Genome_and_annotations/GAGA-0082_Pristomyrmex_punctatus.tar.gz",
+   "size_bytes": 142580509
+  },
+  {
+   "modified": "Mon Oct 14 15:15:17 2024",
+   "path": "01_Genome_and_annotations/GAGA-0083_Diacamma_cf._indicum.tar.gz",
+   "size_bytes": 124866006
+  },
+  {
+   "modified": "Mon Oct 14 15:15:26 2024",
+   "path": "01_Genome_and_annotations/GAGA-0084_Aphaenogaster_subterranea.tar.gz",
+   "size_bytes": 200044141
+  },
+  {
+   "modified": "Mon Oct 14 15:15:31 2024",
+   "path": "01_Genome_and_annotations/GAGA-0085_Tetramorium_caespitum.tar.gz",
+   "size_bytes": 120060073
+  },
+  {
+   "modified": "Mon Oct 14 15:15:40 2024",
+   "path": "01_Genome_and_annotations/GAGA-0087_Myrmica_scabrinodis.tar.gz",
+   "size_bytes": 224432841
+  },
+  {
+   "modified": "Mon Oct 14 15:15:45 2024",
+   "path": "01_Genome_and_annotations/GAGA-0090_Platythyrea_punctata.tar.gz",
+   "size_bytes": 95871512
+  },
+  {
+   "modified": "Mon Oct 14 15:15:52 2024",
+   "path": "01_Genome_and_annotations/GAGA-0098_Harpagoxenus_sublaevis.tar.gz",
+   "size_bytes": 146434425
+  },
+  {
+   "modified": "Mon Oct 14 15:15:59 2024",
+   "path": "01_Genome_and_annotations/GAGA-0099_Leptothorax_acervorum.tar.gz",
+   "size_bytes": 160776538
+  },
+  {
+   "modified": "Mon Oct 14 15:16:05 2024",
+   "path": "01_Genome_and_annotations/GAGA-0103_Myrmecina_graminicola.tar.gz",
+   "size_bytes": 143081673
+  },
+  {
+   "modified": "Mon Oct 14 15:16:13 2024",
+   "path": "01_Genome_and_annotations/GAGA-0109_Stenamma_debile.tar.gz",
+   "size_bytes": 171144025
+  },
+  {
+   "modified": "Mon Oct 14 15:16:21 2024",
+   "path": "01_Genome_and_annotations/GAGA-0114_Manica_rubida.tar.gz",
+   "size_bytes": 186631511
+  },
+  {
+   "modified": "Mon Oct 14 15:16:27 2024",
+   "path": "01_Genome_and_annotations/GAGA-0165_Eutetramorium_mocquerysi.tar.gz",
+   "size_bytes": 113315202
+  },
+  {
+   "modified": "Mon Oct 14 15:16:34 2024",
+   "path": "01_Genome_and_annotations/GAGA-0177_Lasius_niger.tar.gz",
+   "size_bytes": 141736785
+  },
+  {
+   "modified": "Mon Oct 14 15:16:41 2024",
+   "path": "01_Genome_and_annotations/GAGA-0187_Plagiolepis_pygmaea.tar.gz",
+   "size_bytes": 165538728
+  },
+  {
+   "modified": "Mon Oct 14 15:16:47 2024",
+   "path": "01_Genome_and_annotations/GAGA-0198_Paratrechina_longicornis.tar.gz",
+   "size_bytes": 122334317
+  },
+  {
+   "modified": "Mon Oct 14 15:16:53 2024",
+   "path": "01_Genome_and_annotations/GAGA-0199_Anoplolepis_gracilipes.tar.gz",
+   "size_bytes": 130425778
+  },
+  {
+   "modified": "Mon Oct 14 15:16:59 2024",
+   "path": "01_Genome_and_annotations/GAGA-0200_Camponotus_japonicus.tar.gz",
+   "size_bytes": 152216946
+  },
+  {
+   "modified": "Mon Oct 14 15:17:06 2024",
+   "path": "01_Genome_and_annotations/GAGA-0220_Acromyrmex_octospinosus.tar.gz",
+   "size_bytes": 143320539
+  },
+  {
+   "modified": "Mon Oct 14 15:17:12 2024",
+   "path": "01_Genome_and_annotations/GAGA-0221_Camponotus_fellah.tar.gz",
+   "size_bytes": 139665517
+  },
+  {
+   "modified": "Mon Oct 14 15:17:19 2024",
+   "path": "01_Genome_and_annotations/GAGA-0222_Temnothorax_rugatulus.tar.gz",
+   "size_bytes": 154853809
+  },
+  {
+   "modified": "Mon Oct 14 15:17:26 2024",
+   "path": "01_Genome_and_annotations/GAGA-0223_Temnothorax_longispinosus.tar.gz",
+   "size_bytes": 147271464
+  },
+  {
+   "modified": "Mon Oct 14 15:17:32 2024",
+   "path": "01_Genome_and_annotations/GAGA-0224_Temnothorax_americanus.tar.gz",
+   "size_bytes": 126473992
+  },
+  {
+   "modified": "Mon Oct 14 15:17:40 2024",
+   "path": "01_Genome_and_annotations/GAGA-0229_Cephalotes_minutus.tar.gz",
+   "size_bytes": 195613285
+  },
+  {
+   "modified": "Mon Oct 14 15:17:48 2024",
+   "path": "01_Genome_and_annotations/GAGA-0234_Typhlomyrmex_rogenhoferi.tar.gz",
+   "size_bytes": 174637861
+  },
+  {
+   "modified": "Mon Oct 14 15:17:55 2024",
+   "path": "01_Genome_and_annotations/GAGA-0245_Monomorium_pharaonis.tar.gz",
+   "size_bytes": 158195632
+  },
+  {
+   "modified": "Mon Oct 14 15:18:02 2024",
+   "path": "01_Genome_and_annotations/GAGA-0246_Pseudoneoponera_rufipes.tar.gz",
+   "size_bytes": 142643853
+  },
+  {
+   "modified": "Mon Oct 14 15:18:08 2024",
+   "path": "01_Genome_and_annotations/GAGA-0256_Acanthomyrmex_ferox.tar.gz",
+   "size_bytes": 137490823
+  },
+  {
+   "modified": "Mon Oct 14 15:18:19 2024",
+   "path": "01_Genome_and_annotations/GAGA-0266_Ectomomyrmex_cf._javanus.tar.gz",
+   "size_bytes": 259719123
+  },
+  {
+   "modified": "Mon Oct 14 15:18:25 2024",
+   "path": "01_Genome_and_annotations/GAGA-0275_Euprenolepis_procera.tar.gz",
+   "size_bytes": 127008189
+  },
+  {
+   "modified": "Mon Oct 14 15:18:31 2024",
+   "path": "01_Genome_and_annotations/GAGA-0288_Temnothorax_unifasciatus.tar.gz",
+   "size_bytes": 137287510
+  },
+  {
+   "modified": "Mon Oct 14 15:18:41 2024",
+   "path": "01_Genome_and_annotations/GAGA-0300_Ectomomyrmex_javanus.tar.gz",
+   "size_bytes": 239301459
+  },
+  {
+   "modified": "Mon Oct 14 15:18:51 2024",
+   "path": "01_Genome_and_annotations/GAGA-0301_Anochetus_risii.tar.gz",
+   "size_bytes": 222051994
+  },
+  {
+   "modified": "Mon Oct 14 15:18:57 2024",
+   "path": "01_Genome_and_annotations/GAGA-0302_Ochetellus_glaber.tar.gz",
+   "size_bytes": 138042219
+  },
+  {
+   "modified": "Mon Oct 14 15:19:05 2024",
+   "path": "01_Genome_and_annotations/GAGA-0303_Harpegnathos_venator.tar.gz",
+   "size_bytes": 175448650
+  },
+  {
+   "modified": "Mon Oct 14 15:19:10 2024",
+   "path": "01_Genome_and_annotations/GAGA-0304_Proformica_cf._mongolica.tar.gz",
+   "size_bytes": 123253272
+  },
+  {
+   "modified": "Mon Oct 14 15:19:18 2024",
+   "path": "01_Genome_and_annotations/GAGA-0306_Stictoponera_bicolor.tar.gz",
+   "size_bytes": 155965180
+  },
+  {
+   "modified": "Mon Oct 14 15:19:24 2024",
+   "path": "01_Genome_and_annotations/GAGA-0307_Hypoponera_opacior.tar.gz",
+   "size_bytes": 119626766
+  },
+  {
+   "modified": "Mon Oct 14 15:19:28 2024",
+   "path": "01_Genome_and_annotations/GAGA-0328_Carebara_diversa.tar.gz",
+   "size_bytes": 95741556
+  },
+  {
+   "modified": "Mon Oct 14 15:19:36 2024",
+   "path": "01_Genome_and_annotations/GAGA-0330_Crematogaster_cf._rogenhoferi.tar.gz",
+   "size_bytes": 171966234
+  },
+  {
+   "modified": "Mon Oct 14 15:19:41 2024",
+   "path": "01_Genome_and_annotations/GAGA-0331_Carebara_sp._s2.tar.gz",
+   "size_bytes": 95971255
+  },
+  {
+   "modified": "Mon Oct 14 15:19:47 2024",
+   "path": "01_Genome_and_annotations/GAGA-0332_Pseudolasius_sp..tar.gz",
+   "size_bytes": 126321040
+  },
+  {
+   "modified": "Mon Oct 14 15:19:53 2024",
+   "path": "01_Genome_and_annotations/GAGA-0333_Tetramorium_bicarinatum.tar.gz",
+   "size_bytes": 124770885
+  },
+  {
+   "modified": "Mon Oct 14 15:19:58 2024",
+   "path": "01_Genome_and_annotations/GAGA-0334_Rossomyrmex_quandratinodus.tar.gz",
+   "size_bytes": 114584604
+  },
+  {
+   "modified": "Mon Oct 14 15:20:04 2024",
+   "path": "01_Genome_and_annotations/GAGA-0335_Meranoplus_bicolor.tar.gz",
+   "size_bytes": 124661198
+  },
+  {
+   "modified": "Mon Oct 14 15:20:09 2024",
+   "path": "01_Genome_and_annotations/GAGA-0336_Oecophylla_smaragdina.tar.gz",
+   "size_bytes": 112542400
+  },
+  {
+   "modified": "Mon Oct 14 15:20:15 2024",
+   "path": "01_Genome_and_annotations/GAGA-0337_Tapinoma_melanocephalum.tar.gz",
+   "size_bytes": 122823551
+  },
+  {
+   "modified": "Mon Oct 14 15:20:22 2024",
+   "path": "01_Genome_and_annotations/GAGA-0338_Lepisiota_rothneyi.tar.gz",
+   "size_bytes": 174377294
+  },
+  {
+   "modified": "Mon Oct 14 15:20:28 2024",
+   "path": "01_Genome_and_annotations/GAGA-0340_Tapinoma_cf._melanocephalum.tar.gz",
+   "size_bytes": 121183721
+  },
+  {
+   "modified": "Mon Oct 14 15:20:35 2024",
+   "path": "01_Genome_and_annotations/GAGA-0341_Nylanderia_fulva.tar.gz",
+   "size_bytes": 162040378
+  },
+  {
+   "modified": "Mon Oct 14 15:20:41 2024",
+   "path": "01_Genome_and_annotations/GAGA-0343_Pseudomyrmex_spinicola.tar.gz",
+   "size_bytes": 127848861
+  },
+  {
+   "modified": "Mon Oct 14 15:20:49 2024",
+   "path": "01_Genome_and_annotations/GAGA-0346_Megalomyrmex_milenae.tar.gz",
+   "size_bytes": 162630430
+  },
+  {
+   "modified": "Mon Oct 14 15:20:56 2024",
+   "path": "01_Genome_and_annotations/GAGA-0350_Formica_cf._japonica.tar.gz",
+   "size_bytes": 150563693
+  },
+  {
+   "modified": "Mon Oct 14 15:21:02 2024",
+   "path": "01_Genome_and_annotations/GAGA-0351_Diacamma_rugosum.tar.gz",
+   "size_bytes": 127130635
+  },
+  {
+   "modified": "Mon Oct 14 15:21:10 2024",
+   "path": "01_Genome_and_annotations/GAGA-0352_Leptogenys_diminuta.tar.gz",
+   "size_bytes": 170199422
+  },
+  {
+   "modified": "Mon Oct 14 15:21:22 2024",
+   "path": "01_Genome_and_annotations/GAGA-0353_Odontomachus_cf._monticola.tar.gz",
+   "size_bytes": 288442132
+  },
+  {
+   "modified": "Mon Oct 14 15:21:28 2024",
+   "path": "01_Genome_and_annotations/GAGA-0354_Cataglyphis_aenescens.tar.gz",
+   "size_bytes": 136257968
+  },
+  {
+   "modified": "Mon Oct 14 15:21:36 2024",
+   "path": "01_Genome_and_annotations/GAGA-0356_Aphaenogaster_exasperata.tar.gz",
+   "size_bytes": 194960892
+  },
+  {
+   "modified": "Mon Oct 14 15:21:43 2024",
+   "path": "01_Genome_and_annotations/GAGA-0358_Pheidole_nodus.tar.gz",
+   "size_bytes": 158826096
+  },
+  {
+   "modified": "Mon Oct 14 15:21:51 2024",
+   "path": "01_Genome_and_annotations/GAGA-0359_Formica_japonica.tar.gz",
+   "size_bytes": 172934856
+  },
+  {
+   "modified": "Mon Oct 14 15:21:56 2024",
+   "path": "01_Genome_and_annotations/GAGA-0360_Colobopsis_sp..tar.gz",
+   "size_bytes": 130859726
+  },
+  {
+   "modified": "Mon Oct 14 15:22:02 2024",
+   "path": "01_Genome_and_annotations/GAGA-0361_Camponotus_fedtschenkoi.tar.gz",
+   "size_bytes": 125612116
+  },
+  {
+   "modified": "Mon Oct 14 15:22:08 2024",
+   "path": "01_Genome_and_annotations/GAGA-0362_Camponotus_sp..tar.gz",
+   "size_bytes": 136703807
+  },
+  {
+   "modified": "Mon Oct 14 15:22:13 2024",
+   "path": "01_Genome_and_annotations/GAGA-0363_Iridomyrmex_anceps.tar.gz",
+   "size_bytes": 105028879
+  },
+  {
+   "modified": "Mon Oct 14 15:22:18 2024",
+   "path": "01_Genome_and_annotations/GAGA-0364_Lasius_cf._spathepus.tar.gz",
+   "size_bytes": 123426704
+  },
+  {
+   "modified": "Mon Oct 14 15:22:24 2024",
+   "path": "01_Genome_and_annotations/GAGA-0365_Tetraponera_rufonigra.tar.gz",
+   "size_bytes": 130878358
+  },
+  {
+   "modified": "Mon Oct 14 15:22:30 2024",
+   "path": "01_Genome_and_annotations/GAGA-0366_Lasius_neglectus.tar.gz",
+   "size_bytes": 127907203
+  },
+  {
+   "modified": "Mon Oct 14 15:22:36 2024",
+   "path": "01_Genome_and_annotations/GAGA-0374_Polyrhachis_illaudata.tar.gz",
+   "size_bytes": 132512466
+  },
+  {
+   "modified": "Mon Oct 14 15:22:42 2024",
+   "path": "01_Genome_and_annotations/GAGA-0376_Pheidole_capellinii.tar.gz",
+   "size_bytes": 142682741
+  },
+  {
+   "modified": "Mon Oct 14 15:22:47 2024",
+   "path": "01_Genome_and_annotations/GAGA-0378_Carebara_altinodus.tar.gz",
+   "size_bytes": 94306672
+  },
+  {
+   "modified": "Mon Oct 14 15:22:53 2024",
+   "path": "01_Genome_and_annotations/GAGA-0379_Cerapachys_sulcinodis.tar.gz",
+   "size_bytes": 146511097
+  },
+  {
+   "modified": "Mon Oct 14 15:23:00 2024",
+   "path": "01_Genome_and_annotations/GAGA-0380_Leptogenys_kitteli.tar.gz",
+   "size_bytes": 159716192
+  },
+  {
+   "modified": "Mon Oct 14 15:23:05 2024",
+   "path": "01_Genome_and_annotations/GAGA-0382_Carebara_trechideros.tar.gz",
+   "size_bytes": 94251011
+  },
+  {
+   "modified": "Mon Oct 14 15:23:11 2024",
+   "path": "01_Genome_and_annotations/GAGA-0384_Pheidole_selathorax.tar.gz",
+   "size_bytes": 132346784
+  },
+  {
+   "modified": "Mon Oct 14 15:23:21 2024",
+   "path": "01_Genome_and_annotations/GAGA-0386_Euponera_pilosior.tar.gz",
+   "size_bytes": 201092410
+  },
+  {
+   "modified": "Mon Oct 14 15:23:26 2024",
+   "path": "01_Genome_and_annotations/GAGA-0387_Leptogenys_cf._binghamii.tar.gz",
+   "size_bytes": 123043554
+  },
+  {
+   "modified": "Mon Oct 14 15:23:33 2024",
+   "path": "01_Genome_and_annotations/GAGA-0389_Proceratium_itoi.tar.gz",
+   "size_bytes": 161861540
+  },
+  {
+   "modified": "Mon Oct 14 15:23:39 2024",
+   "path": "01_Genome_and_annotations/GAGA-0391_Stigmatomma_sp..tar.gz",
+   "size_bytes": 128638359
+  },
+  {
+   "modified": "Mon Oct 14 15:23:44 2024",
+   "path": "01_Genome_and_annotations/GAGA-0392_Leptanilla_sp..tar.gz",
+   "size_bytes": 102245253
+  },
+  {
+   "modified": "Mon Oct 14 15:23:50 2024",
+   "path": "01_Genome_and_annotations/GAGA-0393_Crematogaster_cf._osakensis.tar.gz",
+   "size_bytes": 125268880
+  },
+  {
+   "modified": "Mon Oct 14 15:23:55 2024",
+   "path": "01_Genome_and_annotations/GAGA-0395_Crematogaster_osakensis.tar.gz",
+   "size_bytes": 129022600
+  },
+  {
+   "modified": "Mon Oct 14 15:24:01 2024",
+   "path": "01_Genome_and_annotations/GAGA-0396_Camponotus_singularis.tar.gz",
+   "size_bytes": 125976587
+  },
+  {
+   "modified": "Mon Oct 14 15:24:10 2024",
+   "path": "01_Genome_and_annotations/GAGA-0401_Myrmica_angulata.tar.gz",
+   "size_bytes": 218183785
+  },
+  {
+   "modified": "Mon Oct 14 15:24:16 2024",
+   "path": "01_Genome_and_annotations/GAGA-0404_Mystrium_camillae.tar.gz",
+   "size_bytes": 131577369
+  },
+  {
+   "modified": "Mon Oct 14 15:24:22 2024",
+   "path": "01_Genome_and_annotations/GAGA-0405_Tetramorium_polymorphum.tar.gz",
+   "size_bytes": 125520070
+  },
+  {
+   "modified": "Mon Oct 14 15:24:28 2024",
+   "path": "01_Genome_and_annotations/GAGA-0406_Myrmoteras_binghamii.tar.gz",
+   "size_bytes": 131961461
+  },
+  {
+   "modified": "Mon Oct 14 15:24:33 2024",
+   "path": "01_Genome_and_annotations/GAGA-0407_Kartidris_nyos.tar.gz",
+   "size_bytes": 114379152
+  },
+  {
+   "modified": "Mon Oct 14 15:24:40 2024",
+   "path": "01_Genome_and_annotations/GAGA-0408_Buniapone_amblyops.tar.gz",
+   "size_bytes": 148791207
+  },
+  {
+   "modified": "Mon Oct 14 15:24:47 2024",
+   "path": "01_Genome_and_annotations/GAGA-0413_Messor_capitatus.tar.gz",
+   "size_bytes": 155662090
+  },
+  {
+   "modified": "Mon Oct 14 15:24:55 2024",
+   "path": "01_Genome_and_annotations/GAGA-0454_Solenopsis_fugax.tar.gz",
+   "size_bytes": 184755544
+  },
+  {
+   "modified": "Mon Oct 14 15:25:01 2024",
+   "path": "01_Genome_and_annotations/GAGA-0463_Formicoxenus_nitidulus.tar.gz",
+   "size_bytes": 143436092
+  },
+  {
+   "modified": "Mon Oct 14 15:25:08 2024",
+   "path": "01_Genome_and_annotations/GAGA-0485_Formica_sanguinea.tar.gz",
+   "size_bytes": 142233804
+  },
+  {
+   "modified": "Mon Oct 14 15:25:13 2024",
+   "path": "01_Genome_and_annotations/GAGA-0491_Lasius_fuliginosus_s2.tar.gz",
+   "size_bytes": 120627073
+  },
+  {
+   "modified": "Mon Oct 14 15:25:19 2024",
+   "path": "01_Genome_and_annotations/GAGA-0494_Rossomyrmex_minuchae.tar.gz",
+   "size_bytes": 122956661
+  },
+  {
+   "modified": "Mon Oct 14 15:25:25 2024",
+   "path": "01_Genome_and_annotations/GAGA-0495_Formica_fusca.tar.gz",
+   "size_bytes": 119349415
+  },
+  {
+   "modified": "Mon Oct 14 15:25:31 2024",
+   "path": "01_Genome_and_annotations/GAGA-0502_Iberoformica_subrufa.tar.gz",
+   "size_bytes": 137823005
+  },
+  {
+   "modified": "Mon Oct 14 15:25:37 2024",
+   "path": "01_Genome_and_annotations/GAGA-0503_Oxyopomyrmex_cf._saulcyi.tar.gz",
+   "size_bytes": 133468689
+  },
+  {
+   "modified": "Mon Oct 14 15:25:44 2024",
+   "path": "01_Genome_and_annotations/GAGA-0505_Goniomma_hispanicum.tar.gz",
+   "size_bytes": 141625612
+  },
+  {
+   "modified": "Mon Oct 14 15:25:50 2024",
+   "path": "01_Genome_and_annotations/GAGA-0510_Temnothorax_nylanderi.tar.gz",
+   "size_bytes": 143601788
+  },
+  {
+   "modified": "Mon Oct 14 15:25:57 2024",
+   "path": "01_Genome_and_annotations/GAGA-0511_Temnothorax_ravouxi.tar.gz",
+   "size_bytes": 176964239
+  },
+  {
+   "modified": "Mon Oct 14 15:26:04 2024",
+   "path": "01_Genome_and_annotations/GAGA-0512_Temnothorax_pilagens.tar.gz",
+   "size_bytes": 150220768
+  },
+  {
+   "modified": "Mon Oct 14 15:26:11 2024",
+   "path": "01_Genome_and_annotations/GAGA-0513_Temnothorax_ambiguus.tar.gz",
+   "size_bytes": 146728222
+  },
+  {
+   "modified": "Mon Oct 14 15:26:15 2024",
+   "path": "01_Genome_and_annotations/GAGA-0515_Cardiocondyla_obscurior.tar.gz",
+   "size_bytes": 90060207
+  },
+  {
+   "modified": "Mon Oct 14 15:26:20 2024",
+   "path": "01_Genome_and_annotations/GAGA-0517_Myrmecia_pilosula.tar.gz",
+   "size_bytes": 97959457
+  },
+  {
+   "modified": "Mon Oct 14 15:26:29 2024",
+   "path": "01_Genome_and_annotations/GAGA-0520_Melissotarsus_emeryi.tar.gz",
+   "size_bytes": 194800427
+  },
+  {
+   "modified": "Mon Oct 14 15:26:34 2024",
+   "path": "01_Genome_and_annotations/GAGA-0521_Myrmecia_croslandi_2n2.tar.gz",
+   "size_bytes": 89267649
+  },
+  {
+   "modified": "Mon Oct 14 15:26:38 2024",
+   "path": "01_Genome_and_annotations/GAGA-0522_Myrmecia_croslandi_2n4.tar.gz",
+   "size_bytes": 90688813
+  },
+  {
+   "modified": "Mon Oct 14 15:26:44 2024",
+   "path": "01_Genome_and_annotations/GAGA-0524_Lasius_fuliginosus_s1.tar.gz",
+   "size_bytes": 120868188
+  },
+  {
+   "modified": "Mon Oct 14 15:26:50 2024",
+   "path": "01_Genome_and_annotations/GAGA-0527_Tetramorium_atratulum.tar.gz",
+   "size_bytes": 110660197
+  },
+  {
+   "modified": "Mon Oct 14 15:26:55 2024",
+   "path": "01_Genome_and_annotations/GAGA-0528_Liometopum_microcephalum.tar.gz",
+   "size_bytes": 110320276
+  },
+  {
+   "modified": "Mon Oct 14 15:27:02 2024",
+   "path": "01_Genome_and_annotations/GAGA-0530_Pheidole_yeensis.tar.gz",
+   "size_bytes": 150253316
+  },
+  {
+   "modified": "Mon Oct 14 15:27:11 2024",
+   "path": "01_Genome_and_annotations/GAGA-0531_Aphaenogaster_smythiesii.tar.gz",
+   "size_bytes": 184170594
+  },
+  {
+   "modified": "Mon Oct 14 15:27:18 2024",
+   "path": "01_Genome_and_annotations/GAGA-0532_Lasius_cf._alienus.tar.gz",
+   "size_bytes": 140316489
+  },
+  {
+   "modified": "Mon Oct 14 15:27:23 2024",
+   "path": "01_Genome_and_annotations/GAGA-0533_Carebara_sp._s1.tar.gz",
+   "size_bytes": 90561130
+  },
+  {
+   "modified": "Mon Oct 14 15:27:28 2024",
+   "path": "01_Genome_and_annotations/GAGA-0534_Dorylus_orientalis.tar.gz",
+   "size_bytes": 101803462
+  },
+  {
+   "modified": "Mon Oct 14 15:27:34 2024",
+   "path": "01_Genome_and_annotations/GAGA-0535_Discothyrea_kamiteta.tar.gz",
+   "size_bytes": 104229662
+  },
+  {
+   "modified": "Mon Oct 14 15:27:39 2024",
+   "path": "01_Genome_and_annotations/GAGA-0536_Prionopelta_kraepelini.tar.gz",
+   "size_bytes": 108030891
+  },
+  {
+   "modified": "Mon Oct 14 15:27:46 2024",
+   "path": "01_Genome_and_annotations/GAGA-0537_Proceratium_cf._bruelheidei.tar.gz",
+   "size_bytes": 158767798
+  },
+  {
+   "modified": "Mon Oct 14 15:27:57 2024",
+   "path": "01_Genome_and_annotations/GAGA-0538_Sericomyrmex_mayri.tar.gz",
+   "size_bytes": 190306562
+  },
+  {
+   "modified": "Mon Oct 14 15:28:03 2024",
+   "path": "01_Genome_and_annotations/GAGA-0539_Mycetophylax_morschi.tar.gz",
+   "size_bytes": 155722768
+  },
+  {
+   "modified": "Mon Oct 14 15:28:12 2024",
+   "path": "01_Genome_and_annotations/GAGA-0540_Myrmicocrypta_squomosa_uncinata.tar.gz",
+   "size_bytes": 207369734
+  },
+  {
+   "modified": "Mon Oct 14 15:28:20 2024",
+   "path": "01_Genome_and_annotations/GAGA-0541_Mycetosoritis_hartmanni.tar.gz",
+   "size_bytes": 171524931
+  },
+  {
+   "modified": "Mon Oct 14 15:28:27 2024",
+   "path": "01_Genome_and_annotations/GAGA-0543_Kalathomyrmex_emeryi.tar.gz",
+   "size_bytes": 148211971
+  },
+  {
+   "modified": "Mon Oct 14 15:28:37 2024",
+   "path": "01_Genome_and_annotations/GAGA-0550_Xerolitor_explicatus.tar.gz",
+   "size_bytes": 238451447
+  },
+  {
+   "modified": "Mon Oct 14 15:28:42 2024",
+   "path": "01_Genome_and_annotations/GAGA-0552_Paraponera_clavata.tar.gz",
+   "size_bytes": 104652430
+  },
+  {
+   "modified": "Mon Oct 14 15:28:49 2024",
+   "path": "01_Genome_and_annotations/GAGA-0553_Tetramorium_cf._nipponense.tar.gz",
+   "size_bytes": 110577496
+  },
+  {
+   "modified": "Mon Oct 14 15:28:55 2024",
+   "path": "01_Genome_and_annotations/GAGA-0554_Strumigenys_mutica.tar.gz",
+   "size_bytes": 109411817
+  },
+  {
+   "modified": "Mon Oct 14 15:29:00 2024",
+   "path": "01_Genome_and_annotations/GAGA-0577_Parasyscia_sp..tar.gz",
+   "size_bytes": 111990454
+  },
+  {
+   "modified": "Mon Oct 14 15:29:05 2024",
+   "path": "01_Genome_and_annotations/GAGA-0578_Carebara_cf._capreola.tar.gz",
+   "size_bytes": 105396762
+  },
+  {
+   "modified": "Mon Oct 14 15:29:09 2024",
+   "path": "01_Genome_and_annotations/GAGA-0579_Carebara_melasolena.tar.gz",
+   "size_bytes": 94906139
+  },
+  {
+   "modified": "Mon Oct 14 15:29:17 2024",
+   "path": "01_Genome_and_annotations/GAGA-0580_Probolomyrmex_sp..tar.gz",
+   "size_bytes": 137465026
+  },
+  {
+   "modified": "Mon Oct 14 15:29:22 2024",
+   "path": "01_Genome_and_annotations/NCBI-0001_Ooceraea_biroi.tar.gz",
+   "size_bytes": 106602267
+  },
+  {
+   "modified": "Mon Oct 14 15:29:30 2024",
+   "path": "01_Genome_and_annotations/NCBI-0002_Solenopsis_invicta.tar.gz",
+   "size_bytes": 192992547
+  },
+  {
+   "modified": "Mon Oct 14 15:29:36 2024",
+   "path": "01_Genome_and_annotations/NCBI-0003_Atta_cephalotes.tar.gz",
+   "size_bytes": 138312126
+  },
+  {
+   "modified": "Mon Oct 14 15:29:43 2024",
+   "path": "01_Genome_and_annotations/NCBI-0004_Atta_colombica.tar.gz",
+   "size_bytes": 141170494
+  },
+  {
+   "modified": "Mon Oct 14 15:29:49 2024",
+   "path": "01_Genome_and_annotations/NCBI-0005_Camponotus_floridanus.tar.gz",
+   "size_bytes": 142398046
+  },
+  {
+   "modified": "Mon Oct 14 15:29:55 2024",
+   "path": "01_Genome_and_annotations/NCBI-0006_Cyphomyrmex_costatus.tar.gz",
+   "size_bytes": 138433785
+  },
+  {
+   "modified": "Mon Oct 14 15:30:01 2024",
+   "path": "01_Genome_and_annotations/NCBI-0007_Dinoponera_quadriceps.tar.gz",
+   "size_bytes": 124644464
+  },
+  {
+   "modified": "Mon Oct 14 15:30:07 2024",
+   "path": "01_Genome_and_annotations/NCBI-0008_Formica_exsecta.tar.gz",
+   "size_bytes": 116694586
+  },
+  {
+   "modified": "Mon Oct 14 15:30:14 2024",
+   "path": "01_Genome_and_annotations/NCBI-0009_Harpegnathos_saltator.tar.gz",
+   "size_bytes": 182553739
+  },
+  {
+   "modified": "Mon Oct 14 15:30:19 2024",
+   "path": "01_Genome_and_annotations/NCBI-0010_Linepithema_humile.tar.gz",
+   "size_bytes": 101997166
+  },
+  {
+   "modified": "Mon Oct 14 15:30:27 2024",
+   "path": "01_Genome_and_annotations/NCBI-0011_Odontomachus_brunneus.tar.gz",
+   "size_bytes": 197889334
+  },
+  {
+   "modified": "Mon Oct 14 15:30:32 2024",
+   "path": "01_Genome_and_annotations/NCBI-0012_Pogonomyrmex_barbatus.tar.gz",
+   "size_bytes": 107556177
+  },
+  {
+   "modified": "Mon Oct 14 15:30:38 2024",
+   "path": "01_Genome_and_annotations/NCBI-0013_Vollenhovia_emeryi.tar.gz",
+   "size_bytes": 136248739
+  },
+  {
+   "modified": "Mon Oct 14 15:30:44 2024",
+   "path": "01_Genome_and_annotations/NCBI-0014_Wasmannia_auropunctata.tar.gz",
+   "size_bytes": 132125685
+  },
+  {
+   "modified": "Mon Oct 14 15:30:50 2024",
+   "path": "01_Genome_and_annotations/NCBI-0015_Mycetomoellerius_zeteki.tar.gz",
+   "size_bytes": 129048965
+  },
+  {
+   "modified": "Mon Oct 14 15:30:56 2024",
+   "path": "01_Genome_and_annotations/NCBI-0016_Trachymyrmex_septentrionalis.tar.gz",
+   "size_bytes": 137514090
+  },
+  {
+   "modified": "Mon Oct 14 15:31:04 2024",
+   "path": "01_Genome_and_annotations/NCBI-0017_Paratrachymyrmex_cornetzi.tar.gz",
+   "size_bytes": 168614733
+  },
+  {
+   "modified": "Mon Oct 14 15:31:10 2024",
+   "path": "01_Genome_and_annotations/OUT-0001_Formica_selysi.tar.gz",
+   "size_bytes": 137066584
+  },
+  {
+   "modified": "Mon Oct 14 15:31:18 2024",
+   "path": "01_Genome_and_annotations/OUT-0002_Formica_cinerea.tar.gz",
+   "size_bytes": 151586362
+  }
+ ],
+ "retrieved_utc": "2026-11-17T19:37:46+00:00",
+ "url": "https://sid.erda.dk/cgi-sid/ls.py?share_id=fU0yBp3NH5&current_dir=01_Genome_and_annotations&flags=f"
+}

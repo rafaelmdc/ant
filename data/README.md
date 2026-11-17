@@ -4,13 +4,14 @@
 
 | Location | Contents |
 | --- | --- |
-| [inventory/](inventory/README.md) | All 163 study datasets, Rafael's 38-ant proposal and six-ant pilot (the agreed 56-ant sample is in [PDR.md](../PDR.md#sampling)), download manifest and endpoint checks. |
+| [inventory/](inventory/README.md) | All 163 study datasets, the agreed 56-ant sample, the 73-dataset download manifest, the GAGA vs RefSeq assembly comparison and endpoint checks. |
 | [references/](references/README.md) | Four default protein queries, optional supporting references, excluded candidates and validation/provenance tables. |
 | [sources/gaga/](sources/gaga/sources.json) | Small snapshots used to build the inventory, with source URLs, versions and hashes. |
+| [sources/sample/](sources/sample/sources.json) | ERDA bundle listing and NCBI assembly reports for the agreed sample, with URLs, retrieval times and hashes. |
 | [sources/references/](sources/references/sources.json) | NCBI/UniProt reference records, with source URLs, versions and hashes. |
-| [archive/initial_candidates/](archive/initial_candidates/README.md) | The earlier 14-ant/two-outgroup survey. It is retained as an input to alternative-download metadata, not the selected sample. |
+| [archive/initial_candidates/](archive/initial_candidates/README.md) | The earlier 14-ant/two-outgroup survey. Kept as a historical record; no script reads it. |
 
-The editable ant sample is [config/taxa_selection.tsv](../config/taxa_selection.tsv). Generated inventory tables are rebuilt with `make s00`, never edited by hand.
+The editable sample (56 ants, 4 outgroups) is [config/taxa_selection.tsv](../config/taxa_selection.tsv). Generated inventory tables are rebuilt with `make s00`, never edited by hand.
 
 ## Local data created during runs
 

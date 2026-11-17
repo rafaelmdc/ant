@@ -37,12 +37,12 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 
 | Subfamily | n | Ants |
 | --- | ---: | --- |
-| Myrmicinae | 20 | *Solenopsis invicta* (NCBI-0002) †, *Pogonomyrmex barbatus* (NCBI-0012) †, *Myrmica rubra* (GAGA-0028), *Tetramorium bicarinatum* (GAGA-0333), *Monomorium pharaonis* (GAGA-0245) †, *Wasmannia auropunctata* (NCBI-0014) †, *Pheidole pallidula* (GAGA-0080), *Acromyrmex echinatior* (GAGA-0014) †, *Atta cephalotes* (NCBI-0003) ‡, *Atta colombica* (NCBI-0004) ‡, *Trachymyrmex cornetzi* (NCBI-0017) ‡, *Trachymyrmex septentrionalis* (NCBI-0016) ‡, *Mycetomoellerius zeteki* (NCBI-0015) ‡, *Cyphomyrmex costatus* (NCBI-0006) ‡, *Cardiocondyla obscurior* (GAGA-0515) ‡, *Temnothorax americanus* (GAGA-0224) ‡, *Temnothorax longispinosus* (GAGA-0223) ‡, *Temnothorax nylanderi* (GAGA-0510) ‡, *Vollenhovia emeryi* (NCBI-0013) ‡, *Temnothorax curvispinosus* (RefSeq) ‡ |
-| Formicinae | 11 | *Camponotus floridanus* (NCBI-0005) †, *Lasius flavus s1* (GAGA-0024), *Formica exsecta* (NCBI-0008) †, *Nylanderia fulva* (GAGA-0341) †, *Oecophylla smaragdina* (GAGA-0336), *Cataglyphis aenescens* (GAGA-0354), *Anoplolepis gracilipes* (GAGA-0199) ‡, *Camponotus vicinus* (RefSeq) ‡, *Cataglyphis hispanica* (RefSeq) ‡, *Polyergus mexicanus* (RefSeq) ‡, *Prenolepis imparis* (RefSeq) ‡ |
+| Myrmicinae | 20 | *Solenopsis invicta* (NCBI-0002) †, *Pogonomyrmex barbatus* (NCBI-0012) †, *Myrmica rubra* (GAGA-0028), *Tetramorium bicarinatum* (GAGA-0333), *Monomorium pharaonis* (GAGA-0245) †, *Wasmannia auropunctata* (NCBI-0014) †, *Pheidole pallidula* (GAGA-0080), *Acromyrmex echinatior* (GAGA-0014) †, *Atta cephalotes* (NCBI-0003) ‡, *Atta colombica* (NCBI-0004) ‡, *Trachymyrmex cornetzi* (NCBI-0017) ‡, *Trachymyrmex septentrionalis* (NCBI-0016) ‡, *Mycetomoellerius zeteki* (NCBI-0015) ‡, *Cyphomyrmex costatus* (NCBI-0006) ‡, *Cardiocondyla obscurior* (GAGA-0515) ‡, *Temnothorax americanus* (GAGA-0224) ‡, *Temnothorax longispinosus* (GAGA-0223) ‡, *Temnothorax nylanderi* (GAGA-0510) ‡, *Vollenhovia emeryi* (NCBI-0013) ‡, *Temnothorax curvispinosus* (RefSeq GCF_003070985.1) ‡ |
+| Formicinae | 11 | *Camponotus floridanus* (NCBI-0005) †, *Lasius flavus s1* (GAGA-0024), *Formica exsecta* (NCBI-0008) †, *Nylanderia fulva* (GAGA-0341) †, *Oecophylla smaragdina* (GAGA-0336), *Cataglyphis aenescens* (GAGA-0354), *Anoplolepis gracilipes* (GAGA-0199) ‡, *Camponotus vicinus* (RefSeq GCF_025532165.1) ‡, *Cataglyphis hispanica* (RefSeq GCF_021464435.1) ‡, *Polyergus mexicanus* (RefSeq GCF_030449975.1) ‡, *Prenolepis imparis* (RefSeq GCF_030444845.1) ‡ |
 | Ponerinae | 5 | *Dinoponera quadriceps* (NCBI-0007) †, *Harpegnathos saltator* (NCBI-0009) †, *Odontomachus brunneus* (NCBI-0011) †, *Megaponera analis* (GAGA-0025), *Leptogenys diminuta* (GAGA-0352) |
 | Dolichoderinae | 4 | *Linepithema humile* (NCBI-0010) †, *Tapinoma melanocephalum* (GAGA-0337), *Iridomyrmex anceps* (GAGA-0363), *Liometopum microcephalum* (GAGA-0528) |
 | Dorylinae | 3 | *Cerapachys sulcinodis* (GAGA-0379), *Dorylus orientalis* (GAGA-0534), *Ooceraea biroi* (NCBI-0001) † |
-| Pseudomyrmecinae | 3 | *Pseudomyrmex spinicola* (GAGA-0343), *Tetraponera rufonigra* (GAGA-0365), *Pseudomyrmex gracilis* (RefSeq) ‡ |
+| Pseudomyrmecinae | 3 | *Pseudomyrmex spinicola* (GAGA-0343), *Tetraponera rufonigra* (GAGA-0365), *Pseudomyrmex gracilis* (RefSeq GCF_002006095.1) ‡ |
 | Amblyoponinae | 2 | *Stigmatomma sp.* (GAGA-0391), *Mystrium camillae* (GAGA-0404) |
 | Ectatomminae | 2 | *Stictoponera bicolor* (GAGA-0306), *Typhlomyrmex rogenhoferi* (GAGA-0234) |
 | Myrmeciinae | 2 | *Myrmecia pilosula* (GAGA-0517), *Myrmecia croslandi 2n=4* (GAGA-0522) |
@@ -68,7 +68,9 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
   - Use each bundle's genome together with its own annotation, both in Step 9 and for gene positions.
 - **RefSeq (6 ants + 4 outgroups).** NCBI Datasets, as in proposal Step 1.
   - Step 9 must keep this second annotation source in mind when classifying absences.
-  - The 13 ants in both sources also have RefSeq annotations. Their copy counts can be compared between the two sources to measure how much annotation method matters.
+  - **Accessions are pinned** in [config/taxa_selection.tsv](config/taxa_selection.tsv) (decided 17 November 2026). The proposal names the six RefSeq ants by species only. A download by species name gets whatever NCBI lists as the reference that day, which changes without notice, so each species was pinned to NCBI's reference assembly on 17 November 2026. An accession pins the assembly but not its annotation, which NCBI can update in place, so the manifest also records the annotation release and date, and the downloaded files' checksums are the lasting record.
+- **RefSeq comparison set (13 ants, decided 17 November 2026).** The 13 ants in both sources also get their RefSeq annotation downloaded, only to measure how much the annotation method changes Ag5 and PLA1 copy counts. GAGA's annotation stays the one used in the analysis. Eight of the 13 share the RefSeq assembly (identical scaffold N50), so for them a difference measures the annotation method alone; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous RefSeq assembly. See the [sample datasets report](docs/reports/s00_preparation/sample_datasets.md).
+- **Datasets:** 73 in total (50 GAGA bundles, 23 RefSeq assemblies), listed with URLs in the [download manifest](data/inventory/download_manifest.tsv).
 - **Isoforms.** Use the **full** GAGA gene set, not GAGA's `*_noparpse_representative.*` files.
   - In *S. invicta*, the representative file picked a truncated Ag5 model (198 aa) and an extended PLA1 model (577 aa). The full set also contains models matching Sol i 3 (234 aa, 98.3% identical) and Sol i 1 (346 aa, identical).
   - The longest-isoform rule would also have picked the 577-aa PLA1 model.
@@ -130,10 +132,10 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 
 1. Confirm the revised scope with the professor.
 2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)), as `scripts/s01_download/` under the [design system](docs/design_system.md):
-   - Build the accession and bundle list for the 56 ants and 4 outgroups.
-   - Download the files, write `data/checksums/raw.sha256` and make the raw data read-only; fill in the manifest's original-annotation fields.
-   - Update [config/taxa_selection.tsv](config/taxa_selection.tsv) and the inventory build script, which currently checks for the 38-ant sample.
-3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)), as `scripts/s02_busco_qc/`: BUSCO protein mode with `hymenoptera_odb10` on all 60 proteomes.
+   - Download the 73 datasets in the [download manifest](data/inventory/download_manifest.tsv), write `data/checksums/raw.sha256` and make the raw data read-only.
+   - Check that annotation and genome sequence IDs match within each dataset. For *F. exsecta* and *W. auropunctata*, compare the GAGA and RefSeq genome sequences.
+   - The accession and bundle list is done (17 November 2026, `s00_preparation`).
+3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)), as `scripts/s02_busco_qc/`: BUSCO protein mode with `hymenoptera_odb10` on the 60 sample proteomes, and on the 13 comparison proteomes.
 4. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources

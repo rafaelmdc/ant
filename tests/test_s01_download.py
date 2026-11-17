@@ -307,3 +307,59 @@ def test_other_release_number_still_changes(site):
     site.write_manifest(annotation="NCBI Test wasp Annotation Release 100")
     assert download.main(site.args) == 1
     assert site.status(ACCESSION) == "annotation_changed"
+
+
+def _replace(path: Path, data: bytes) -> None:
+    path.parent.chmod(0o755)
+    path.chmod(0o644)
+    path.write_bytes(data)
+
+
+def _gaga_lines(site) -> int:
+    text = (site.root / "data/checksums/raw.sha256").read_text()
+    return sum(f"data/raw/gaga/{GAGA_ID}/" in line for line in text.splitlines())
+
+
+def test_altered_dataset_stays_failed_on_later_runs(site):
+    assert download.main(site.args) == 0
+    pep = next(raw(site, "gaga", GAGA_ID).rglob("*.pep.fasta.gz"))
+    _replace(pep, gz(">g1\nMKVQ\n"))  # a different but valid gzip
+    assert download.main(site.args) == 1
+    assert site.status(GAGA_ID) == "failed:altered"
+    assert _gaga_lines(site) == 5  # entries kept, not dropped
+    assert download.main(site.args) == 1
+    assert site.status(GAGA_ID) == "failed:altered"
+
+
+def test_unlisted_dataset_with_substituted_member_is_rejected(site):
+    assert download.main(site.args) == 0
+    (site.root / "data/checksums/raw.sha256").unlink()
+    pep = next(raw(site, "gaga", GAGA_ID).rglob("*.pep.fasta.gz"))
+    _replace(pep, gz(">g1\nMKVQ\n"))
+    assert download.main(site.args) == 1
+    assert site.status(GAGA_ID).startswith("failed:")
+
+
+def test_unlisted_refseq_with_missing_file_is_rejected(site):
+    assert download.main(site.args) == 0
+    (site.root / "data/checksums/raw.sha256").unlink()
+    directory = raw(site, "refseq", ACCESSION)
+    directory.chmod(0o755)
+    (directory / f"{STEM}_protein.faa.gz").unlink()
+    assert download.main(site.args) == 1
+    assert site.status(ACCESSION).startswith("failed:")
+
+
+def test_stale_partial_is_cleaned_before_download(site):
+    stale = site.interim / "partial/gaga" / GAGA_ID
+    stale.mkdir(parents=True)
+    (stale / "junk").write_text("x")
+    assert download.main(site.args) == 0
+    assert site.status(GAGA_ID) == "downloaded"
+    assert not any(p.name == "junk" for p in raw(site, "gaga", GAGA_ID).rglob("*"))
+
+
+def test_skipped_refseq_still_reports_annotation_source(site):
+    assert download.main(site.args) == 0
+    assert download.main(site.args) == 0
+    assert site.report()[ACCESSION]["annotation_source"] == f"NCBI RefSeq {ANNOTATION}"

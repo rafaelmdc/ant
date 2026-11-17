@@ -84,3 +84,44 @@ def unpack_bundle(tar_path: Path, dest: Path) -> list[Path]:
         members = tar.getmembers()
         tar.extractall(dest, filter="data")
     return [Path(dest) / m.name for m in members if m.isfile()]
+
+
+def check_unpacked(
+    tar_path: Path, dest: Path, ignore: frozenset[str] | set[str] = frozenset()
+) -> None:
+    """Check that dest holds exactly the bundle's files, each byte-identical to its member.
+
+    Names in `ignore` (paths relative to dest, such as the bundle itself) are not compared.
+    """
+    dest = Path(dest)
+    on_disk = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()} - set(ignore)
+    in_bundle = set()
+    try:
+        with tarfile.open(tar_path, "r|gz") as tar:
+            for member in tar:
+                if not member.isfile():
+                    continue
+                name = PurePosixPath(member.name).as_posix()
+                in_bundle.add(name)
+                target = dest / name
+                if not target.is_file():
+                    raise VerifyError(f"unpacked file missing: {name}")
+                digest = hashlib.sha256()
+                source = tar.extractfile(member)
+                for block in iter(lambda: source.read(CHUNK), b""):
+                    digest.update(block)
+                if digest.hexdigest() != _sha256(target):
+                    raise VerifyError(f"unpacked file differs from the bundle: {name}")
+    except (tarfile.TarError, OSError, EOFError) as error:
+        raise VerifyError(f"unreadable archive: {error}") from error
+    extra = sorted(on_disk - in_bundle)
+    if extra:
+        raise VerifyError(f"files not in the bundle: {', '.join(extra[:5])}")
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(CHUNK), b""):
+            digest.update(block)
+    return digest.hexdigest()

@@ -161,3 +161,11 @@ def test_mismatch_fails_the_step(tmp_path):
 def test_accepted_mismatch_does_not_fail(tmp_path):
     root, out = _root(tmp_path, ["GAGA-0001"])
     assert consistency.main(["--root", str(root), "--out-dir", str(out)]) == 0
+
+
+def test_accepted_column_is_explicit(tmp_path):
+    root, out = _root(tmp_path, [])
+    consistency.main(["--root", str(root), "--out-dir", str(out)])
+    with (out / "consistency.tsv").open() as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    assert rows[0]["accepted"] == "no"

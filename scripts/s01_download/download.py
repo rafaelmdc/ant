@@ -136,6 +136,10 @@ def hash_tree(path: Path, root: Path) -> dict[str, str]:
 
 def verify_refseq(path: Path, d: Dataset) -> str:
     """Check every file against NCBI's MD5s and the annotation release; return the GFF line."""
+    required = [u.rsplit("/", 1)[1] for u in d.urls if u.rsplit("/", 1)[1] not in OPTIONAL]
+    missing = [name for name in required if not (path / name).is_file()]
+    if missing:
+        raise verify.VerifyError(f"missing files: {', '.join(missing)}")
     expected = verify.parse_md5_list((path / "md5checksums.txt").read_text())
     for file in sorted(path.iterdir()):
         if file.name == "md5checksums.txt":
@@ -159,11 +163,14 @@ def verify_refseq(path: Path, d: Dataset) -> str:
 
 
 def verify_gaga(path: Path, d: Dataset, unpack: bool) -> None:
+    """Check the bundle; then unpack it (new download) or compare the unpacked files with it."""
     bundle = path / d.urls[0].rsplit("/", 1)[1]
     verify.check_bundle(bundle, d.bundle_size)
-    members = verify.unpack_bundle(bundle, path) if unpack else list(path.rglob("*.gz"))
-    for member in members:
-        if member != bundle and member.name.endswith(".gz"):
+    if not unpack:
+        verify.check_unpacked(bundle, path, ignore={bundle.name})
+        return
+    for member in verify.unpack_bundle(bundle, path):
+        if member.name.endswith(".gz"):
             verify.check_gzip(member)
 
 
@@ -192,6 +199,9 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
                     changed = sorted(set(hashes.items()) ^ set(listed.items()))
                     raise Altered(f"differs from raw.sha256: {changed[0][0]}")
                 row["detail"] = "matches raw.sha256"
+                if d.source == "refseq":
+                    gff = target / d.urls[REFSEQ_FIELDS.index("gff_url")].rsplit("/", 1)[1]
+                    row["annotation_source"] = verify.annotation_source(gff)
             else:
                 if d.source == "refseq":
                     row["annotation_source"] = verify_refseq(target, d)
@@ -304,9 +314,19 @@ def main(argv: list[str] | None = None) -> int:
                     }  # fmt: skip
                 )
 
-    hashes = {rel: digest for _, h in results for rel, digest in h.items()}
+    # Start from the previous manifest, so a dataset that fails this run keeps its old entries
+    # (an altered dataset must stay failed, not be re-verified next run); replace the entries of
+    # every dataset that passed. Written atomically.
+    hashes = dict(ctx["listed"])
+    for row, h in results:
+        if row["status"] in OK:
+            prefix = row["raw_path"] + "/"
+            hashes = {k: v for k, v in hashes.items() if not k.startswith(prefix)}
+            hashes.update(h)
     checksums.parent.mkdir(parents=True, exist_ok=True)
-    checksums.write_text("".join(f"{hashes[rel]}  {rel}\n" for rel in sorted(hashes)))
+    temporary = checksums.with_suffix(".sha256.tmp")
+    temporary.write_text("".join(f"{hashes[rel]}  {rel}\n" for rel in sorted(hashes)))
+    os.replace(temporary, checksums)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     with (args.out_dir / "download_report.tsv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, REPORT_FIELDS, delimiter="\t", lineterminator="\n")

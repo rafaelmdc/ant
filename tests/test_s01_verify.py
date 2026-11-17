@@ -133,3 +133,37 @@ def test_check_gzip_rejects_truncation(tmp_path):
     path.write_bytes(path.read_bytes()[:-10])
     with pytest.raises(verify.VerifyError, match="gzip"):
         verify.check_gzip(path)
+
+
+def _unpacked(tmp_path):
+    tar = _tar(tmp_path / "b.tar.gz", [("d/a.gz", gzip.compress(b"a")), ("d/b.txt", b"b")])
+    dest = tmp_path / "out"
+    dest.mkdir()
+    verify.unpack_bundle(tar, dest)
+    return tar, dest
+
+
+def test_check_unpacked_accepts_a_fresh_unpack(tmp_path):
+    tar, dest = _unpacked(tmp_path)
+    verify.check_unpacked(tar, dest, ignore={tar.name})
+
+
+def test_check_unpacked_rejects_substituted_member(tmp_path):
+    tar, dest = _unpacked(tmp_path)
+    (dest / "d/a.gz").write_bytes(gzip.compress(b"other"))  # still a valid gzip
+    with pytest.raises(verify.VerifyError, match="differs"):
+        verify.check_unpacked(tar, dest)
+
+
+def test_check_unpacked_rejects_extra_file(tmp_path):
+    tar, dest = _unpacked(tmp_path)
+    (dest / "d/extra.txt").write_text("x")
+    with pytest.raises(verify.VerifyError, match="not in the bundle"):
+        verify.check_unpacked(tar, dest)
+
+
+def test_check_unpacked_rejects_missing_member(tmp_path):
+    tar, dest = _unpacked(tmp_path)
+    (dest / "d/b.txt").unlink()
+    with pytest.raises(verify.VerifyError, match="missing"):
+        verify.check_unpacked(tar, dest)

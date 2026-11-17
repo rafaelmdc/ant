@@ -217,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
                 "role": d.role,
                 "source": d.source,
                 **result,
-                "accepted": "yes" if d.dataset_id in accepted else "",
+                "accepted": "yes" if d.dataset_id in accepted else "no",
             }  # fmt: skip
         )
     _write(args.out_dir / "consistency.tsv", rows, CONSISTENCY_FIELDS)
@@ -246,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
             row.update(next(compared))
     _write(args.out_dir / "genome_comparison.tsv", comparison, COMPARISON_FIELDS)
 
-    failing = [r for r in rows if not r["ok"] and not r["accepted"]]
+    failing = [r for r in rows if not r["ok"] and r["accepted"] == "no"]
     for r in failing:
         print(f"  {r['dataset_id']} ({r['source']}): {r['examples']}", file=sys.stderr)
     print(

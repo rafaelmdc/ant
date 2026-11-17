@@ -108,7 +108,7 @@ def check_unpacked(
                     raise VerifyError(f"unpacked file missing: {name}")
                 digest = hashlib.sha256()
                 source = tar.extractfile(member)
-                for block in iter(lambda: source.read(CHUNK), b""):
+                while block := source.read(CHUNK):
                     digest.update(block)
                 if digest.hexdigest() != _sha256(target):
                     raise VerifyError(f"unpacked file differs from the bundle: {name}")

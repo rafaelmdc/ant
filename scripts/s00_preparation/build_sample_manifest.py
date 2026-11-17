@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 import sys
+import tomllib
 import urllib.parse
 from pathlib import Path
 
@@ -26,7 +27,7 @@ MANIFEST_FIELDS = [
     "dataset_id", "species", "subfamily", "role", "source", "assembly_accession",
     "assembly_name", "assembly_level", "annotation", "annotation_release_date",
     "genome_size_bp", "scaffold_n50_bp", "bundle_url", "bundle_size_bytes", "bundle_modified",
-    "protein_url", "cds_url", "gff_url", "genome_url", "landing_url",
+    "protein_url", "cds_url", "gff_url", "genome_url", "landing_url", "md5",
 ]  # fmt: skip
 COMPARISON_FIELDS = [
     "dataset_id", "species", "refseq_accession", "refseq_assembly_name",
@@ -49,7 +50,8 @@ def verified_snapshots() -> dict:
         path = ROOT / source["path"]
         if hashlib.sha256(path.read_bytes()).hexdigest() != source["sha256"]:
             raise ValueError(f"Source checksum mismatch: {source['path']}")
-        snapshots[path.name] = json.loads(path.read_text())
+        text = path.read_text()
+        snapshots[path.name] = json.loads(text) if path.suffix == ".json" else text
     return snapshots
 
 
@@ -147,6 +149,19 @@ def main() -> None:
                 }
             )
 
+    lineage = tomllib.loads((ROOT / "config/params.toml").read_text())["s02_busco_qc"]["lineage"]
+    busco = sample.busco_lineage(snapshots["busco_file_versions.tsv"], lineage)
+    manifest.append(
+        {
+            "dataset_id": lineage,
+            "role": "busco_lineage",
+            "source": "BUSCO (ezlab)",
+            "annotation": busco["release"],
+            "bundle_url": busco["url"],
+            "md5": busco["md5"],
+            "landing_url": "https://busco-data.ezlab.org/v5/data/",
+        }  # fmt: skip
+    )
     write_tsv("download_manifest.tsv", manifest, MANIFEST_FIELDS)
     write_tsv("gaga_refseq_comparison.tsv", comparison, COMPARISON_FIELDS)
     roles = {role: sum(r["role"] == role for r in manifest) for role in

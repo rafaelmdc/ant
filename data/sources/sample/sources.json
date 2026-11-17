@@ -16,5 +16,11 @@
   "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/taxon/<species>/dataset_report?filters.reference_only=true&filters.assembly_source=refseq",
   "sha256": "6da554f4b67ddb67f4d13d13e0d9dac2f03caba205d36118e46cf621523c228a",
   "retrieved_utc": "2026-11-17T19:37:46+00:00"
+ },
+ {
+  "path": "data/sources/sample/busco_file_versions.tsv",
+  "url": "https://busco-data.ezlab.org/v5/data/file_versions.tsv",
+  "sha256": "c2615b6ec8b7a65d70ab5c995180e16d5d8b9898b8ff69e620cddb8e9e7f91f5",
+  "retrieved_utc": "2026-11-17T23:35:33+00:00"
  }
 ]

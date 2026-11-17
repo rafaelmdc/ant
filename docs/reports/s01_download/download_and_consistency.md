@@ -1,6 +1,6 @@
 # Download, integrity and consistency of the 73 datasets
 
-Produced by `s01_download/20261117T210924Z` (all 73 verified; checks run) after `s01_download/20261117T203331Z`, which downloaded 71 datasets and stopped two on an annotation-header style (below). Tables: [consistency.tsv](consistency.tsv), [genome_comparison.tsv](genome_comparison.tsv); checksums: [raw.sha256](../../../data/checksums/raw.sha256). Method and decisions: [s01 README](../../../scripts/s01_download/README.md).
+Produced by three runs: `s01_download/20261117T203331Z` downloaded 71 datasets and stopped two on an annotation-header style (below); `20261117T210924Z` downloaded those two and ran the checks; `20261117T212152Z`, after the code review's fixes, re-verified all 73 against `raw.sha256` and reran the checks with the same results. The tables are from the last run: [download_report.tsv](download_report.tsv) (status and annotation line per dataset), [consistency.tsv](consistency.tsv), [genome_comparison.tsv](genome_comparison.tsv); checksums: [raw.sha256](../../../data/checksums/raw.sha256). Method and decisions: [s01 README](../../../scripts/s01_download/README.md).
 
 ## Methods
 

@@ -22,7 +22,8 @@ repos:
     hooks:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
-        exclude: '^(data/sources/|data/(inventory|references|archive)/.*(?<!\.md)$|docs/proposals/.*\.pdf$)'
+        # Report TSVs keep empty trailing fields (stripping them drops a column).
+        exclude: '^(data/sources/|data/(inventory|references|archive)/.*(?<!\.md)$|docs/proposals/.*\.pdf$|docs/reports/.*\.tsv$)'
       - id: end-of-file-fixer
         exclude: '^(data/sources/|data/(inventory|references|archive)/.*(?<!\.md)$|docs/proposals/.*\.pdf$)'
       - id: check-yaml

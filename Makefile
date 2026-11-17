@@ -17,8 +17,8 @@ envs: ## Create the conda environments from their lock files and fetch Notung
 	done
 	@bash envs/fetch_notung.sh
 
-check: ## Run the test suite in ant-py
-	@source scripts/lib/common.sh && in_env ant-py pytest -q
+check: ## Run pre-commit hooks and the test suite in ant-py
+	@source scripts/lib/common.sh && in_env ant-py pre-commit run --all-files && in_env ant-py pytest -q
 
 $(STEPS):
 	@bash scripts/lib/run_step.sh $@

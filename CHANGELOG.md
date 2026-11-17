@@ -2,6 +2,39 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-17
+
+### Added: design system
+- **[docs/design_system.md](docs/design_system.md)**, the rules for how analysis work is organised, run and recorded:
+  - every proposal step is a folder `scripts/sNN_<name>/` with one `run.sh` and a materials-and-methods `README.md` (Purpose, Inputs, Method, Decisions, Outputs, Run);
+  - fixed step names, `s00_preparation` to `s11_synthesis`;
+  - parameters and seeds only in [config/params.toml](config/params.toml), filled with the proposal's values;
+  - a provenance record per run in `logs/<step>/<run_id>/provenance.json`, which is committed. It holds the commit, an uncommitted-changes flag, the parameters, input/output checksums and the environment lock hashes.
+  - read-only raw data, with a committed checksum manifest;
+  - tools always run through `in_env`.
+- **Step runner:**
+  - `make sNN` runs a step through `scripts/lib/run_step.sh`, and skips finished steps unless `FORCE=1`;
+  - helpers are in `scripts/lib/common.sh` and `scripts/lib/antpipe/` (Python standard library);
+  - `scripts/_template/` is the starting point for a new step.
+- **`s00_preparation`:** Rafael's inventory, reference and URL-check scripts, moved from `scripts/inventory/` and `scripts/references/`. Its first provenance record is committed (`logs/s00_preparation/20261117T173335Z`).
+- **Quality gates:**
+  - a pytest suite of 27 tests, covering the helpers, the runner, the step layout, the byte-identical `s00` rebuild and Markdown links;
+  - pre-commit hooks (ruff, ShellCheck, whitespace, YAML/TOML, a 2 MB file limit);
+  - `make check` and GitHub Actions CI;
+  - a PR checklist template and [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Licences and citation:** [LICENSE](LICENSE) (MIT, code), [LICENSE-docs](LICENSE-docs) (CC BY 4.0, docs and derived tables) and [CITATION.cff](CITATION.cff), with authors João Moutinho, Rafael Correia and Renata Costa.
+
+### Changed
+- **Environments are separate from docs:**
+  - specifications, lock files and the Notung fetcher moved to [envs/](envs/), and the setup guide to [docs/environments.md](docs/environments.md);
+  - new `ant-py` environment for running steps, Python logic, tests and linting: Python 3.13, pandas 3.1.1, Biopython 1.88, pytest 9.2.0, ruff 0.17.5, ShellCheck 0.11.0, pre-commit 4.7.0.
+- `analysis/test_run/` retired: step READMEs and provenance records replace run notes.
+- The branch and PR rules moved from the README to CONTRIBUTING.md.
+- Rafael's s00 scripts were reformatted by ruff. A rebuild still produces byte-identical tables (`tests/test_s00_reproducible.py`).
+
+### Fixed
+- Broken relative links in `docs/reports/README.md` and `data/README.md`, found by the new link test.
+
 ## 2026-11-16
 
 ### Added: software environments

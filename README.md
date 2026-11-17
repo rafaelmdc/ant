@@ -63,3 +63,7 @@ Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a metho
 Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link step READMEs, provenance records and reviewed outputs to the relevant issues.
 
 Further context: [GAGA inventory findings](docs/gaga_inventory.md), [updated proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), and the [later Nextflow plan](workflow/README.md).
+
+## Licence and citation
+
+Code is under the [MIT License](LICENSE). Documentation and our derived tables are under [CC BY 4.0](LICENSE-docs). Third-party snapshots in `data/sources/` keep their original terms, which are listed in `LICENSE-docs`. To cite this repository, use [CITATION.cff](CITATION.cff); GitHub shows it as "Cite this repository".

@@ -16,7 +16,9 @@ def _markdown_files():
     out = subprocess.run(
         ["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout
-    return [ROOT / p for p in out.split() if not p.startswith(("docs/superpowers/", "data/sources/"))]
+    return [
+        ROOT / p for p in out.split() if not p.startswith(("docs/superpowers/", "data/sources/"))
+    ]
 
 
 def test_relative_markdown_links_resolve():

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Antigen 5 and venom-gene evolution across ants"
+type: software
+authors:
+  - family-names: Moutinho
+    given-names: João
+  - family-names: Correia
+    given-names: Rafael
+  - family-names: Costa
+    given-names: Renata
+license: MIT
+repository-code: "https://github.com/rafaelmdc/ant"
+version: 0.1.0
+date-released: 2026-11-17

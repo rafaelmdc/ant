@@ -16,8 +16,11 @@ from tests.conftest import ROOT
 def repo(tmp_path: Path) -> Path:
     """Minimal repository: scripts/lib, real params, a fake step and fake conda envs."""
     root = tmp_path / "repo"
-    shutil.copytree(ROOT / "scripts" / "lib", root / "scripts" / "lib",
-                    ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(
+        ROOT / "scripts" / "lib",
+        root / "scripts" / "lib",
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
     (root / "config").mkdir()
     shutil.copy(ROOT / "config" / "params.toml", root / "config" / "params.toml")
     step = root / "scripts" / "s98_fake"
@@ -46,14 +49,20 @@ def _env(repo: Path, **extra: str) -> dict:
 def bash(repo: Path, script: str, **extra: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["bash", "-c", f'source "{repo}/scripts/lib/common.sh"; {script}'],
-        cwd=repo, env=_env(repo, **extra), capture_output=True, text=True,
+        cwd=repo,
+        env=_env(repo, **extra),
+        capture_output=True,
+        text=True,
     )
 
 
 def run_step(repo: Path, step: str, **extra: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["bash", str(repo / "scripts" / "lib" / "run_step.sh"), step],
-        cwd=repo, env=_env(repo, **extra), capture_output=True, text=True,
+        cwd=repo,
+        env=_env(repo, **extra),
+        capture_output=True,
+        text=True,
     )
 
 

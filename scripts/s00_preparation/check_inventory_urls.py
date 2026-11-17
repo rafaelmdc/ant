@@ -13,13 +13,12 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/inventory"
 
 
 def check(item):
-    record = dict(item, checked_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    record = dict(item, checked_at_utc=datetime.datetime.now(datetime.UTC).isoformat())
     try:
         request = urllib.request.Request(item["url"], method="HEAD")
         with urllib.request.urlopen(request, timeout=10) as response:
@@ -32,8 +31,14 @@ def check(item):
                 detail="HEAD only; payload not downloaded",
             )
     except (urllib.error.URLError, TimeoutError, OSError) as error:
-        record.update(status="unavailable_during_check", http_status="", final_url="",
-                      content_length="", content_type="", detail=str(error))
+        record.update(
+            status="unavailable_during_check",
+            http_status="",
+            final_url="",
+            content_length="",
+            content_type="",
+            detail=str(error),
+        )
     return record
 
 
@@ -42,21 +47,43 @@ def main():
     with (OUT / "proposed_taxa.tsv").open() as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             for url in filter(None, row["ncbi_genome_url_candidates"].split(";")):
-                checks.append(dict(dataset_id=row["gaga_id"], resource="NCBI_project_genome_candidate", url=url))
+                checks.append(
+                    dict(
+                        dataset_id=row["gaga_id"], resource="NCBI_project_genome_candidate", url=url
+                    )
+                )
     with (OUT / "download_manifest.tsv").open() as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             for field in ("protein_url", "cds_url", "gff_url", "genome_url"):
                 if row[field]:
-                    checks.append(dict(dataset_id=row["dataset_id"], resource=row["source"] + ":" + field, url=row[field]))
+                    checks.append(
+                        dict(
+                            dataset_id=row["dataset_id"],
+                            resource=row["source"] + ":" + field,
+                            url=row[field],
+                        )
+                    )
     for url in (
         "https://sid.erda.dk/sharelink/fU0yBp3NH5",
         "https://erda.ku.dk/archives/f31d56990b121c4a320b789d33e2810c/published-archive.html",
     ):
-        checks.append(dict(dataset_id="GAGA_archive", resource="original_annotation_archive", url=url))
+        checks.append(
+            dict(dataset_id="GAGA_archive", resource="original_annotation_archive", url=url)
+        )
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(check, checks))
-    fields = ["dataset_id", "resource", "url", "checked_at_utc", "status", "http_status",
-              "final_url", "content_length", "content_type", "detail"]
+    fields = [
+        "dataset_id",
+        "resource",
+        "url",
+        "checked_at_utc",
+        "status",
+        "http_status",
+        "final_url",
+        "content_length",
+        "content_type",
+        "detail",
+    ]
     with (OUT / "url_checks.tsv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fields, delimiter="\t", lineterminator="\n")
         writer.writeheader()
@@ -68,12 +95,15 @@ def main():
             print(row["dataset_id"], row["url"], row["detail"])
     proposed = {r["dataset_id"] for r in checks if r["dataset_id"] not in ("Dmel", "GAGA_archive")}
     covered = {
-        r["dataset_id"] for r in available
+        r["dataset_id"]
+        for r in available
         if r["url"].endswith("_genomic.fna.gz")
         and "cds_from_genomic" not in r["url"]
         and "rna_from_genomic" not in r["url"]
     }
-    print(f"Proposed ants with an available genome endpoint: {len(proposed & covered)}/{len(proposed)}")
+    print(
+        f"Proposed ants with an available genome endpoint: {len(proposed & covered)}/{len(proposed)}"
+    )
 
 
 if __name__ == "__main__":

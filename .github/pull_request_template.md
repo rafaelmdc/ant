@@ -1,0 +1,11 @@
+## Summary
+
+<!-- What changed and why. Link the issue (for example "Closes #13"). -->
+
+## Checklist
+
+- [ ] `make check` passes (pre-commit hooks and the test suite).
+- [ ] Every step I changed has its `README.md` updated (Method and Decisions).
+- [ ] New or changed values are in `config/params.toml`, not hard-coded.
+- [ ] `CHANGELOG.md` records the change.
+- [ ] Nothing under `data/raw/`, `data/interim/` or `results/` is committed; provenance records of reported runs are.

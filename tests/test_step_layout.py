@@ -7,9 +7,18 @@ import pytest
 from tests.conftest import ROOT
 
 STEP_NAMES = {
-    "s00_preparation", "s01_download", "s02_busco_qc", "s03_homologs", "s04_alignment",
-    "s05_gene_trees", "s06_codon_signal", "s07_species_tree", "s08_reconciliation",
-    "s09_loss_verification", "s10_trait_evolution", "s11_synthesis",
+    "s00_preparation",
+    "s01_download",
+    "s02_busco_qc",
+    "s03_homologs",
+    "s04_alignment",
+    "s05_gene_trees",
+    "s06_codon_signal",
+    "s07_species_tree",
+    "s08_reconciliation",
+    "s09_loss_verification",
+    "s10_trait_evolution",
+    "s11_synthesis",
 }
 HEADINGS = ["## Purpose", "## Inputs", "## Method", "## Decisions", "## Outputs", "## Run"]
 STEP_DIRS = sorted(p for p in (ROOT / "scripts").glob("s[0-9][0-9]_*") if p.is_dir())

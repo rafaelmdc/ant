@@ -1,6 +1,6 @@
 # Sample datasets: sources, accessions and GAGA vs RefSeq assemblies
 
-Produced by `s00_preparation/RUN_ID` from snapshots retrieved on 17 November 2026. Tables: [download_manifest.tsv](../../../data/inventory/download_manifest.tsv), [gaga_refseq_comparison.tsv](../../../data/inventory/gaga_refseq_comparison.tsv), [url_checks.tsv](../../../data/inventory/url_checks.tsv). No sequence data was downloaded for this record.
+Produced by `s00_preparation/20261117T194226Z` from snapshots retrieved on 17 November 2026. Tables: [download_manifest.tsv](../../../data/inventory/download_manifest.tsv), [gaga_refseq_comparison.tsv](../../../data/inventory/gaga_refseq_comparison.tsv), [url_checks.tsv](../../../data/inventory/url_checks.tsv). No sequence data was downloaded for this record.
 
 ## Methods
 

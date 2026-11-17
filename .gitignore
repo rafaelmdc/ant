@@ -8,7 +8,9 @@
 /data/interim/
 /results/
 /work/
-/logs/
+/logs/**
+!/logs/**/
+!/logs/**/provenance.json
 
 # Third-party tools fetched by scripts/setup/ (not on conda)
 /tools/

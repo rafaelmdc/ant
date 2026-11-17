@@ -1,5 +1,5 @@
 # Saturation plots, tree comparison and ancestral states (proposal Steps 4, 6, 10).
-# Create: CONDA_CHANNEL_PRIORITY=strict conda env create -f docs/environments/ant-r.yml
+# Create: CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/ant-r.yml
 name: ant-r
 channels:
   - conda-forge

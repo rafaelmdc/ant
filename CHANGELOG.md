@@ -5,7 +5,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 ## 2026-11-16
 
 ### Added: software environments
-- **Software environments** ([docs/environments](docs/environments/README.md)): four conda environments, split by purpose, with exact versions agreed with João.
+- **Software environments** ([docs/environments.md](docs/environments.md); files now in `envs/`): four conda environments, split by purpose, with exact versions agreed with João.
 
   | Environment | Contents |
   | --- | --- |

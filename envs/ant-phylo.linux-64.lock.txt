@@ -1,5 +1,5 @@
-# Exact conda package list for ant-phylo (linux-64), exported 2026-11-16 after the smoke tests in README.md.
-# Rebuild: conda create -n ant-phylo --file docs/environments/ant-phylo.linux-64.lock.txt
+# Exact conda package list for ant-phylo (linux-64), exported 2026-11-16 after the smoke tests in docs/environments.md.
+# Rebuild: conda create -n ant-phylo --file envs/ant-phylo.linux-64.lock.txt
 # This file may be used to create an environment using:
 # $ conda create --name <env> --file <this file>
 # platform: linux-64

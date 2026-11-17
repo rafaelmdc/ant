@@ -3,7 +3,7 @@
 # Notung is free for academic use and is not on conda; Java comes from the ant-phylo
 # environment. The tools/ directory is ignored by Git.
 #
-# Usage (from anywhere):  bash scripts/setup/fetch_notung.sh
+# Usage (from anywhere):  bash envs/fetch_notung.sh
 # Run Notung:             java -jar tools/notung/Notung-2.9.1.5/Notung-2.9.1.5.jar --help
 set -euo pipefail
 
@@ -11,7 +11,7 @@ VERSION="2.9.1.5"
 URL="https://amberjack.compbio.cs.cmu.edu/Notung/Notung-${VERSION}.zip"
 SHA256="81cbff670ab4d2416c01eba503f81c454aa5a724b0982373dd17510113882ae6"  # checked 2026-11-16
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="${ROOT}/tools/notung"
 ZIP="${DEST}/Notung-${VERSION}.zip"
 JAR="${DEST}/Notung-${VERSION}/Notung-${VERSION}.jar"

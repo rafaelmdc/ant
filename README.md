@@ -13,7 +13,7 @@ The first steps will be run **ad hoc**, recording commands and decisions, before
 1. Read the [project decision record](PDR.md).
 2. The 56-ant sample is listed in the [decision record](PDR.md#sampling). The inventory tables still hold Rafael's [38-ant GAGA sample](data/inventory/proposed_taxa.tsv); the [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 GAGA datasets.
 3. Use the [default reference queries](data/references/queries/all_queries.faa): Ag5 and PLA1 are core; hyaluronidase and DPP-IV are the extension ([config/families.tsv](config/families.tsv)). Four [supporting references](data/references/supporting/all_supporting_queries.faa) are optional; see the [validation findings](data/references/README.md).
-4. Install the analysis software: four conda environments and Notung ([setup guide](docs/environments/README.md)). SignalP 6.0 needs a personal academic licence.
+4. Install the software: five conda environments (in [envs/](envs/)) and Notung ([setup guide](docs/environments.md)). SignalP 6.0 needs a personal academic licence.
 5. Follow the [ad hoc run guide](analysis/test_run/README.md) and record each run with its notes template.
 
 ## Repository layout
@@ -58,7 +58,7 @@ Both use committed snapshots and Python's standard library. They do not run the 
 - **Done:** inventory and reference preparation.
 - **Agreed 16 November 2026:** the scope (see the [changelog](CHANGELOG.md)).
 - **Archive access:** the GAGA archive on ERDA is reachable again ([#19](https://github.com/rafaelmdc/ant/issues/19)), with per-species protein/CDS/GFF3/genome bundles.
-- **Software:** four conda environments (`ant-phylo`, `ant-busco`, `ant-r`, `ant-signalp`), pinned and tested on Linux, with lock files; see [docs/environments](docs/environments/README.md).
+- **Software:** five conda environments in `envs/` (`ant-py`, `ant-phylo`, `ant-busco`, `ant-r`, `ant-signalp`), pinned and tested on Linux, with lock files; see [docs/environments.md](docs/environments.md).
 - **Not started:** proposal Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13), downloads and checksums) and Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31), BUSCO).
 - **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 

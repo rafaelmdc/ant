@@ -1,13 +1,14 @@
 # Software environments
 
-The analysis tools are installed as four conda environments, split by purpose so that each solves and updates independently. All four were installed and tested on Linux (linux-64) on 16 November 2026. Other platforms are not supported: the group works on Linux.
+The analysis tools are installed as five conda environments, split by purpose so that each solves and updates independently. The four analysis environments were installed and tested on Linux (linux-64) on 16 November 2026; `ant-py` was added and tested on 17 November 2026. Other platforms are not supported: the group works on Linux.
 
 | Environment | Used in proposal steps | Tools (pinned versions) |
 | --- | --- | --- |
-| [ant-phylo](ant-phylo.yml) | 1, 3–9 | NCBI Datasets CLI 18.41.1, SeqKit 2.14.0, BLAST+ 2.17.0, HMMER 3.4, MAFFT 7.525, trimAl 1.5.1, IQ-TREE 2.4.0 (`iqtree2`), MrBayes 3.2.9 (`mb`), ASTRAL-III 5.7.8 (`astral`), PAL2NAL 14 (`pal2nal.pl`), GeneRax 2.1.3, miniprot 0.18, OpenJDK (for Notung) |
-| [ant-busco](ant-busco.yml) | 2, 7 | BUSCO 6.1.0 |
-| [ant-r](ant-r.yml) | 4, 6, 10 | R 4.5.3, ape 5.8.1, phangorn 2.12.1, phytools 2.5.2 |
-| [ant-signalp](ant-signalp.yml) | 3 | Python 3.10 and pip; SignalP 6.0 is installed by hand (below) |
+| [ant-py](../envs/ant-py.yml) | all (step driver, Python logic, `make check`) | Python 3.13, pandas 3.1.1, Biopython 1.88, pytest 9.2.0, ruff 0.17.5, ShellCheck 0.11.0, pre-commit 4.7.0 |
+| [ant-phylo](../envs/ant-phylo.yml) | 1, 3–9 | NCBI Datasets CLI 18.41.1, SeqKit 2.14.0, BLAST+ 2.17.0, HMMER 3.4, MAFFT 7.525, trimAl 1.5.1, IQ-TREE 2.4.0 (`iqtree2`), MrBayes 3.2.9 (`mb`), ASTRAL-III 5.7.8 (`astral`), PAL2NAL 14 (`pal2nal.pl`), GeneRax 2.1.3, miniprot 0.18, OpenJDK (for Notung) |
+| [ant-busco](../envs/ant-busco.yml) | 2, 7 | BUSCO 6.1.0 |
+| [ant-r](../envs/ant-r.yml) | 4, 6, 10 | R 4.5.3, ape 5.8.1, phangorn 2.12.1, phytools 2.5.2 |
+| [ant-signalp](../envs/ant-signalp.yml) | 3 | Python 3.10 and pip; SignalP 6.0 is installed by hand (below) |
 
 Outside conda: **Notung 2.9.1.5** (Step 8), fetched by a script (below).
 
@@ -18,17 +19,17 @@ Use conda with the libmamba solver, which is the default in recent conda. Instal
 **Exact rebuild (recommended).** These are the package builds that were tested, so everyone gets identical versions:
 
 ```sh
-for e in ant-phylo ant-busco ant-r ant-signalp; do
-  conda create -n "$e" --file "docs/environments/$e.linux-64.lock.txt"
+for e in ant-py ant-phylo ant-busco ant-r ant-signalp; do
+  conda create -n "$e" --file "envs/$e.linux-64.lock.txt"
 done
-bash scripts/setup/fetch_notung.sh
+bash envs/fetch_notung.sh
 ```
 
 **From the specification files.** The `.yml` files pin each tool's version. Dependencies may resolve differently over time.
 
 ```sh
-for e in ant-phylo ant-busco ant-r ant-signalp; do
-  CONDA_CHANNEL_PRIORITY=strict conda env create -f "docs/environments/$e.yml"
+for e in ant-py ant-phylo ant-busco ant-r ant-signalp; do
+  CONDA_CHANNEL_PRIORITY=strict conda env create -f "envs/$e.yml"
 done
 ```
 
@@ -51,7 +52,7 @@ busco -i protein.faa -m proteins -l hymenoptera_odb10 --datasets_version odb10 -
 **Notung 2.9.1.5.** It is not on conda and is free for academic use. Run the script once:
 
 ```sh
-bash scripts/setup/fetch_notung.sh
+bash envs/fetch_notung.sh
 ```
 
 - It downloads the release zip from the [Durand lab](https://amberjack.compbio.cs.cmu.edu/Notung/download.html) and checks its SHA-256.
@@ -83,7 +84,8 @@ On 16 November 2026, on Linux (8 cores, 9 GB RAM):
 - **Notung:** started and printed its usage, using the environment's Java.
 - **BUSCO:** printed its version, accepted `--datasets_version odb10`, and `hymenoptera_odb10` is listed on the BUSCO data server.
 - **R:** ape, phangorn and phytools loaded, and a Robinson–Foulds distance was computed between two random trees.
-- **Lock files:** all four environments were rebuilt from their lock files, BUSCO and IQ-TREE were run from the rebuilt copies, and the test copies were removed. All packages come from conda-forge and bioconda.
+- **`ant-py` (17 November):** the pinned Python, pandas, Biopython, pytest, ruff, ShellCheck and pre-commit versions were reported in a clean shell, and the environment was rebuilt from its lock file.
+- **Lock files:** all four analysis environments were rebuilt from their lock files, BUSCO and IQ-TREE were run from the rebuilt copies, and the test copies were removed. All packages come from conda-forge and bioconda.
 
 No biological data has been analysed with these environments yet. SignalP 6.0 has not been installed or tested, because it needs each user's licence.
 
@@ -94,7 +96,7 @@ Smaller analyses run on this machine. The concatenated species tree (Step 7b) an
 1. Edit the version in the `.yml` file.
 2. Recreate the environment: `conda env remove -n <env>`, then create it from the `.yml` as above.
 3. Rerun the checks in "What was tested".
-4. Regenerate the lock file: `conda list -n <env> --explicit --md5 > docs/environments/<env>.linux-64.lock.txt`. Keep its two header comment lines.
-5. Record the change in [CHANGELOG.md](../../CHANGELOG.md).
+4. Regenerate the lock file: `conda list -n <env> --explicit --md5 > envs/<env>.linux-64.lock.txt`. Keep its two header comment lines.
+5. Record the change in [CHANGELOG.md](../CHANGELOG.md).
 
 Environment versions do not replace input-data provenance, which stays in `data/sources/` and the run notes.

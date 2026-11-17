@@ -1,19 +1,35 @@
 # s01_download
 
 ## Purpose
-Downloads the datasets for proposal Step 1 (#13). Work in progress.
+Downloads the genome, proteins, CDS and gene annotation of every dataset in the sample, unchanged and verified, and checks that each annotation matches its genome. Implements proposal Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)).
 
 ## Inputs
-To be written.
+- `data/inventory/download_manifest.tsv` (from `s00_preparation`): 73 datasets with their URLs, ERDA bundle sizes and the RefSeq annotation release recorded on 17 November 2026.
+- `data/sources/sample/`: the snapshots the manifest was built from.
 
 ## Method
-To be written.
+`download.py` processed each dataset in the manifest, `s01_download.parallel` at a time. Each file was fetched into `data/interim/s01_download/partial/`, with `s01_download.retries` attempts and `s01_download.timeout_s` seconds per request. GAGA bundles from the ERDA archive (Vizueta et al. 2025) were checked against the size in the ERDA listing, read to the end (gzip CRC), checked for unsafe member paths, unpacked next to the unchanged bundle, and each compressed member was read to the end. RefSeq files were taken from the NCBI FTP server. Each was checked against NCBI's `md5checksums.txt`, and the GFF's `#!annotation-source` line had to name the annotation release recorded in the manifest. A dataset that passed was moved into `data/raw/<source>/<id>/` by a rename and made read-only. A dataset already present was checked against `data/checksums/raw.sha256` and never overwritten. Afterwards the script wrote `raw.sha256` (SHA-256 of every raw file) and a per-dataset report.
+
+`consistency.py` then checked every downloaded dataset: each GFF sequence ID had to be in the genome FASTA, and each protein had to have a CDS (GAGA: the same FASTA ID; RefSeq: `protein_id` in the CDS header). For the 13 ants with both a GAGA and a RefSeq dataset, it compared the two genomes sequence by sequence, using the MD5 of the upper-cased sequence so soft-masking was ignored, and reported the share of the GAGA genome length in identical sequences. A dataset failing a check stopped the step unless it was listed in `s01_download.accepted_id_mismatches`. Both scripts used the Python 3.13 standard library in `ant-py`, with `global.threads` worker processes for the checks.
 
 ## Decisions
-To be written.
+- Files fetched from the manifest URLs, not with NCBI's `datasets` tool — keeps NCBI's original filenames and lets each file be checked against NCBI's own MD5s; one download route for both sources.
+- GAGA bundles verified by size, a full archive read and the gzip CRC of each member — ERDA publishes no checksums.
+- Bundles kept unchanged and unpacked next to themselves — the original stays available for re-checking; about 17 GB on disk in total.
+- A RefSeq annotation other than the one in the manifest stops that dataset (`annotation_changed`) — NCBI can re-annotate under the same accession, and a change must be a recorded decision.
+- Sequence files parsed in Python rather than with `seqkit` — the checks and their tests run in one environment; slower.
+- No dataset IDs are in `accepted_id_mismatches` yet.
 
 ## Outputs
-To be written.
+- `data/raw/gaga/<dataset_id>/`: ERDA bundle and its unpacked contents (read-only; not in Git).
+- `data/raw/refseq/<accession>/`: NCBI files and `md5checksums.txt` (read-only; not in Git).
+- `data/checksums/raw.sha256`: SHA-256 of every raw file (committed).
+- `results/s01_download/download_report.tsv`: status, files, bytes and annotation line per dataset.
+- `results/s01_download/consistency.tsv`: ID check counts and examples per dataset.
+- `results/s01_download/genome_comparison.tsv`: GAGA vs RefSeq genome identity for the 13 ants.
 
 ## Run
-`make s01`
+`make s01`. It needs the network and about 17 GB of disk; it can be interrupted, and a rerun fetches only what is missing. A failed dataset is listed at the end of the run; rerun `make s01` once the cause is fixed.
+
+- **`annotation_changed`:** rerun `fetch_sample_sources.py` and `FORCE=1 make s00` (see the s00 README), review the new annotation in the manifest diff, record the decision in PDR.md and CHANGELOG.md, then `make s01`.
+- **A corrupted or wrong raw dataset (`failed:altered`):** `chmod -R u+w data/raw/<source>/<id>`, remove the directory, record why in CHANGELOG.md, then `make s01`.

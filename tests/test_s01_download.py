@@ -282,3 +282,28 @@ def test_annotation_prefix_is_not_a_match(site):
     site.write_manifest(annotation=ANNOTATION[:-1])  # "…-RS_2026_0" is a prefix of "…-RS_2026_01"
     assert download.main(site.args) == 1
     assert site.status(ACCESSION) == "annotation_changed"
+
+
+def test_refseq_prefixed_legacy_release_name_matches(site):
+    # NCBI writes some legacy releases as "NCBI RefSeq <species> Annotation Release 100" in the
+    # GFF while the assembly report says "NCBI <species> Annotation Release 100".
+    legacy = "NCBI Test wasp Annotation Release 100"
+    gff = site.ftp / f"{STEM}_genomic.gff.gz"
+    gff.write_bytes(
+        gz("##gff-version 3\n#!annotation-source NCBI RefSeq Test wasp Annotation Release 100\n")
+    )
+    write_md5s(site.ftp)
+    site.write_manifest(annotation=legacy)
+    assert download.main(site.args) == 0
+    assert site.status(ACCESSION) == "downloaded"
+
+
+def test_other_release_number_still_changes(site):
+    gff = site.ftp / f"{STEM}_genomic.gff.gz"
+    gff.write_bytes(
+        gz("##gff-version 3\n#!annotation-source NCBI RefSeq Test wasp Annotation Release 101\n")
+    )
+    write_md5s(site.ftp)
+    site.write_manifest(annotation="NCBI Test wasp Annotation Release 100")
+    assert download.main(site.args) == 1
+    assert site.status(ACCESSION) == "annotation_changed"

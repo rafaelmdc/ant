@@ -276,3 +276,9 @@ def test_insufficient_disk_stops_before_download(site, monkeypatch):
     assert download.main(site.args) == 1
     assert site.gets == []
     assert shutil.disk_usage  # restored by monkeypatch after the test
+
+
+def test_annotation_prefix_is_not_a_match(site):
+    site.write_manifest(annotation=ANNOTATION[:-1])  # "…-RS_2026_0" is a prefix of "…-RS_2026_01"
+    assert download.main(site.args) == 1
+    assert site.status(ACCESSION) == "annotation_changed"

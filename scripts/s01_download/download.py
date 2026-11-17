@@ -146,7 +146,7 @@ def verify_refseq(path: Path, d: Dataset) -> str:
             raise verify.VerifyError(f"md5: {file.name} does not match NCBI's checksum")
     gff = path / d.urls[REFSEQ_FIELDS.index("gff_url")].rsplit("/", 1)[1]
     found = verify.annotation_source(gff)
-    if d.annotation not in found:
+    if found not in (d.annotation, f"NCBI RefSeq {d.annotation}"):
         raise AnnotationChanged(f"GFF says {found!r}; the manifest says {d.annotation!r}")
     return found
 

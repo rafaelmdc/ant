@@ -28,7 +28,11 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - a PR checklist template and [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Licences and citation:** [LICENSE](LICENSE) (MIT, code), [LICENSE-docs](LICENSE-docs) (CC BY 4.0, docs and derived tables) and [CITATION.cff](CITATION.cff), with authors João Moutinho, Rafael Correia and Renata Costa.
 
+### Decided
+- Strands are not assigned to owners; the group picks up issues as work proceeds.
+
 ### Changed
+- **Issues:** all 20 open issues now name their step folder (`scripts/sNN_<name>/`) and `params.toml` table, and link the design system. #1 drops the owner-assignment note. #13 uses the design-system raw-data layout and checksum manifest. #31's BUSCO command passes `--datasets_version odb10`.
 - **Environments are separate from docs:**
   - specifications, lock files and the Notung fetcher moved to [envs/](envs/), and the setup guide to [docs/environments.md](docs/environments.md);
   - new `ant-py` environment for running steps, Python logic, tests and linting: Python 3.13, pandas 3.1.1, Biopython 1.88, pytest 9.2.0, ruff 0.17.5, ShellCheck 0.11.0, pre-commit 4.7.0.
@@ -117,7 +121,6 @@ All three group members agree on the following.
   - One species was checked; the others are not yet.
 
 ### Still to update
-- No issue has an assignee yet. Each strand (species tree, gene trees, genome checks) needs an owner.
 - [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample (to change in Step 1, #13). The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/s00_preparation/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
 - [download_manifest.tsv](data/inventory/download_manifest.tsv) still has blank original-annotation fields, and the generated `study_protein_cds_gff_download_status` column still reads "direct file paths unverified". Add the bundle paths and checksums at download time (Step 1).
 - Analysis status: no genomes downloaded, BUSCO not run, no searches run (software environments are now set up). In the proposal's timeline, Steps 1–2 (week 1) are outstanding.

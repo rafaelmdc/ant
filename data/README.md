@@ -4,7 +4,7 @@
 
 | Location | Contents |
 | --- | --- |
-| [inventory/](inventory/README.md) | All 163 study datasets, the 38-ant proposal, six-ant pilot, download manifest and endpoint checks. |
+| [inventory/](inventory/README.md) | All 163 study datasets, Rafael's 38-ant proposal and six-ant pilot (the agreed 56-ant sample is in [PDR.md](../PDR.md#sampling)), download manifest and endpoint checks. |
 | [references/](references/README.md) | Four default protein queries, optional supporting references, excluded candidates and validation/provenance tables. |
 | [sources/gaga/](sources/gaga/sources.json) | Small snapshots used to build the inventory, with source URLs, versions and hashes. |
 | [sources/references/](sources/references/sources.json) | NCBI/UniProt reference records, with source URLs, versions and hashes. |

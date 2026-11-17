@@ -129,13 +129,12 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 ## Next steps
 
 1. Confirm the revised scope with the professor.
-2. Assign an owner to each strand (species tree, gene trees, genome checks).
-3. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)):
+2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)), as `scripts/s01_download/` under the [design system](docs/design_system.md):
    - Build the accession and bundle list for the 56 ants and 4 outgroups.
-   - Download the files and record checksums, filling in the manifest's original-annotation fields.
+   - Download the files, write `data/checksums/raw.sha256` and make the raw data read-only; fill in the manifest's original-annotation fields.
    - Update [config/taxa_selection.tsv](config/taxa_selection.tsv) and the inventory build script, which currently checks for the 38-ant sample.
-4. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)): BUSCO protein mode on all 60 proteomes.
-5. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
+3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)), as `scripts/s02_busco_qc/`: BUSCO protein mode with `hymenoptera_odb10` on all 60 proteomes.
+4. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources
 

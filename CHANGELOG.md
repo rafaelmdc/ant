@@ -86,7 +86,7 @@ All three group members agree on the following.
 - Analysis status: no genomes downloaded, BUSCO not run, no searches run (software environments are now set up). In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 
 ### Updated
-- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and [analysis/test_run/README.md](analysis/test_run/README.md).
+- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and `analysis/test_run/README.md` (retired 17 Nov).
 - [PDR.md](PDR.md), [README.md](README.md), the [proposal note](docs/proposals/README.md) and [config/families.tsv](config/families.tsv) now describe the agreed scope: proposal v2, 56 ants with GAGA annotations where available, hymenopteran outgroups, and Ag5 and PLA1 as the core.
 - The test-run guide and template, the workflow plan and the archived-candidates note give updated instructions. [data/inventory/README.md](data/inventory/README.md), [data/references/README.md](data/references/README.md) and [docs/gaga_inventory.md](docs/gaga_inventory.md) get a dated scope note; their 5 Nov records of the 38-ant sample, six-ant pilot and *Drosophila* checks are kept as history.
 - **Issue tree restructured around the proposal's Steps 1–11** (summary comment on #1):

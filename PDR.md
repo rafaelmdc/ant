@@ -106,9 +106,9 @@ The project remains informative if Ag5 is retained in stingless lineages.
 
 ## Implementation phases
 
-- Run the first steps **ad hoc**, recording commands, dataset versions, tool versions, parameters and decisions under [analysis/test_run](analysis/test_run/README.md).
+- Each proposal step is a scripted folder `scripts/sNN_<name>/` with a methods-style README, run with `make sNN` and recorded by a provenance log. The rules are in the [design system](docs/design_system.md).
 - A small subset of ants can be used to test each step before the full run.
-- After the steps and file formats work, implement the **modular Nextflow workflow** in the [migration plan](workflow/README.md). Reuse the working commands and keep the manual curation provenance.
+- After the steps and file formats work, implement the **modular Nextflow workflow** in the [migration plan](workflow/README.md). Its modules wrap the existing `scripts/sNN_*/run.sh` steps and keep the manual curation provenance.
 
 ## Work tracking
 

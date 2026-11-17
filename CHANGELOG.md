@@ -81,7 +81,7 @@ All three group members agree on the following.
 
 ### Still to update
 - No issue has an assignee yet. Each strand (species tree, gene trees, genome checks) needs an owner.
-- [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample (to change in Step 1, #13). The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/inventory/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
+- [config/taxa_selection.tsv](config/taxa_selection.tsv) and the generated inventory tables still hold the 38-ant sample (to change in Step 1, #13). The 56-ant list is recorded only in [PDR.md](PDR.md). `scripts/s00_preparation/build_gaga_inventory.py` checks the sample size, so changing the list also means changing that check.
 - [download_manifest.tsv](data/inventory/download_manifest.tsv) still has blank original-annotation fields, and the generated `study_protein_cds_gff_download_status` column still reads "direct file paths unverified". Add the bundle paths and checksums at download time (Step 1).
 - Analysis status: no genomes downloaded, BUSCO not run, no searches run (software environments are now set up). In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 

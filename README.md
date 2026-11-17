@@ -42,16 +42,9 @@ tools/                    Fetched third-party tools (ignored by Git)
 
 Large downloads go in `data/raw/`, intermediate files in `data/interim/` or `work/`, and run outputs in `results/test_run/<run_id>/`. These generated locations are ignored by Git. Keep reviewed notes and small curation decisions in the repository. See the [data guide](data/README.md).
 
-## Preparation helpers
+## Running steps
 
-From the repository root, rebuild the existing metadata and reference products:
-
-```sh
-python scripts/inventory/build_gaga_inventory.py
-python scripts/references/prepare_reference_sequences.py
-```
-
-Both use committed snapshots and Python's standard library. They do not run the biological analyses. The optional network check and helper details are in [scripts/README.md](scripts/README.md).
+Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a methods-style `README.md`. Run a step from the repository root with `make sNN`; `make help` lists the targets. For example, `make s00` rebuilds the inventory and reference tables from committed snapshots ([s00_preparation](scripts/s00_preparation/README.md)).
 
 ## Current status
 

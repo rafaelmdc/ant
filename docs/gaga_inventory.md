@@ -96,6 +96,6 @@ The other 37 bundles' contents have not been listed. The bundle paths are not ye
 3. Resolve sample/accession details for records that do not match the two NCBI projects by isolate. Do not silently equate a newer assembly or a species-name match with the study sample.
 4. Review the proposed sample with classmates, including low-completeness representatives and provisional species names.
 
-Rebuild and validate the tables with `python scripts/inventory/build_gaga_inventory.py`. This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
+Rebuild and validate the tables with `make s00` (runs `scripts/s00_preparation/build_gaga_inventory.py`). This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
 
-Run `python scripts/inventory/check_inventory_urls.py` to refresh the endpoint checks. ERDA connection attempts failed throughout 5 November and succeeded on 16 November. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell and are no longer needed as an alternative route.
+Run `python scripts/s00_preparation/check_inventory_urls.py` (in `ant-py`) to refresh the endpoint checks. ERDA connection attempts failed throughout 5 November and succeeded on 16 November. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell and are no longer needed as an alternative route.

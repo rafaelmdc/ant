@@ -1,12 +1,12 @@
 {
   "step": "s00_preparation",
-  "run_id": "20261117T194226Z",
-  "started_utc": "2026-11-17T19:42:26.574471+00:00",
+  "run_id": "20261117T194345Z",
+  "started_utc": "2026-11-17T19:43:45.633938+00:00",
   "command": [
     "bash",
     "scripts/s00_preparation/run.sh"
   ],
-  "git_commit": "49c3b2b5f1300241017bb77ea5fded67e72fd454",
+  "git_commit": "21c6a183d3c20118b031ad4b19bcef002e1ed241",
   "git_dirty": false,
   "params_sha256": "432263a9fed4be810c8410aa471cae2e36900712cb995aac899d26177b0aac3a",
   "params": {
@@ -15,7 +15,7 @@
       "threads": 8
     }
   },
-  "finished_utc": "2026-11-17T19:42:30.877721+00:00",
+  "finished_utc": "2026-11-17T19:43:51.473410+00:00",
   "status": "success",
   "exit_code": 0,
   "inputs": [

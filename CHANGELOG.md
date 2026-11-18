@@ -2,6 +2,13 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-18
+
+### Changed: `s01_download` reads each file once (#40)
+- **[scripts/s01_download/](scripts/s01_download/README.md):** GAGA bundles are checked, unpacked and hashed in one streaming pass (before: three decompressions and two re-reads); files are hashed while they download; re-verification reuses hashes already computed; each genome is read once, in 4 MB blocks, for both the ID check and the GAGA vs RefSeq comparison. The checks and their results are unchanged.
+- **Benchmark (synthetic 250 Mbp genome):** new GAGA download verified in 1.9 s instead of 4.2 s; ID check 1.6 s instead of 2.3 s; check and comparison of a compared genome 2.5 s instead of 8.8 s. 39 new tests, 147 in total.
+- **Pending:** a `FORCE=1 make s01` run on the real data, to confirm the report tables and `raw.sha256` are unchanged.
+
 ## 2026-11-17
 
 ### Added: `s01_download` (Step 1, #13)

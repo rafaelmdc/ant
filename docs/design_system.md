@@ -94,6 +94,8 @@ Keep it short. No run logs, no results narrative and no repetition of this docum
 - `inputs` and `outputs`, each a list of `{path, sha256}`, plus `missing_inputs` and `missing_outputs`. A declared path that does not exist gets `sha256: null`.
 - `environments`: each environment used, with the SHA-256 of its lock file and whether the installed environment matches that lock (`matches_lock`).
 
+A step whose inputs or outputs run to thousands of files declares a checksum manifest of them (like `raw.sha256` for raw data) instead of the folder, so the record stays small enough to commit.
+
 Commit the provenance record of every run whose outputs are used. Cite a result by step and `run_id`, for example `s05_gene_trees/20261201T101500Z`.
 
 ## 7. Raw data

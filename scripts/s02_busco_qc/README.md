@@ -17,6 +17,7 @@ The step first verified every raw file against `raw.sha256`. `isoforms.py` then 
 - The gene set comes from `s01`, pinned in `raw.sha256`, and BUSCO runs offline — no silent update of the gene set.
 - `--opt-out-run-stats` — without it BUSCO 6.1.0 uploads each run's statistics to its developers and looks up the machine's IP address, even with `--offline`.
 - `datasets_version` (`odb10`) is recorded for reference; with a local gene set, BUSCO uses the given directory.
+- The gene set is not declared as an input file by file — `raw.sha256`, which is declared, already pins its 11,993 files; listing them and the 420,000 kept BUSCO files made each provenance record 85 MB.
 - Raw `hmmer_output/` tables are not kept in the cache — they are large and nothing downstream reads them.
 
 ## Outputs
@@ -25,6 +26,7 @@ The step first verified every raw file against `raw.sha256`. `isoforms.py` then 
 - `results/s02_busco_qc/annotation_comparison.tsv`: GAGA and RefSeq complete, duplicated, fragmented and missing (%) for the 13 ants with both, and the RefSeq minus GAGA difference in complete %.
 - `results/s02_busco_qc/published_agreement.tsv`: difference from published values per source and published BUSCO version (n, mean, range, number within 0.5 points).
 - `results/s02_busco_qc/busco/<source>_<key>/`: BUSCO summaries, `full_table.tsv` and `single_copy_busco_sequences/` (read by Step 7).
+- `results/s02_busco_qc/busco.sha256`: the checksum of every file in `busco/` (about 420,000), declared as the step's output in place of the files themselves so the provenance record stays small.
 - `data/cache/s02_busco_qc/<key>/`: the BUSCO runs (ignored by Git).
 
 ## Run

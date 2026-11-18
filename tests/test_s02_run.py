@@ -157,6 +157,19 @@ def test_comparison_tables_are_written(repo, tmp_path):
     assert (out / "published_agreement.tsv").is_file()
 
 
+def test_kept_busco_files_are_declared_through_a_checksum_manifest(repo, tmp_path):
+    result = run(repo, tmp_path)
+    assert result.returncode == 0, result.stderr
+    declared = (result.run_dir / "outputs.txt").read_text().split()
+    out = "results/s02_busco_qc"
+    assert f"{out}/busco.sha256" in declared and f"{out}/busco_summary.tsv" in declared
+    assert out not in declared and f"{out}/busco" not in declared  # not file by file
+    manifest = (repo / out / "busco.sha256").read_text()
+    assert f"{out}/busco/gaga_GAGA-0001/single_copy_busco_sequences/1at7399.faa" in manifest
+    inputs = (result.run_dir / "inputs.txt").read_text().split()
+    assert "data/raw/busco" not in inputs  # pinned through raw.sha256
+
+
 def test_busco_log_is_not_left_in_the_repository(repo, tmp_path):
     run(repo, tmp_path, FAKE_BUSCO_FAIL="1")
     assert not list(repo.glob("busco_*.log"))

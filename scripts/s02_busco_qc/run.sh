@@ -5,7 +5,8 @@
 source "$ANT_ROOT/scripts/lib/common.sh"
 here="$ANT_ROOT/scripts/s02_busco_qc"
 
-step_input config/params.toml data/checksums/raw.sha256 data/raw/busco \
+# The BUSCO gene set in data/raw/busco is pinned through raw.sha256, so it is not listed file by file.
+step_input config/params.toml data/checksums/raw.sha256 \
   data/inventory/download_manifest.tsv data/inventory/gaga_species_inventory.tsv \
   data/sources/sample/ncbi_refseq_assemblies.json envs/ant-busco.linux-64.lock.txt
 
@@ -57,4 +58,7 @@ done < <(tail -n +2 "$OUT_DIR/isoform_selection.tsv")
 ant_py "$here/summarise.py" --root "$ANT_ROOT" --out-dir "$OUT_DIR" --cache-dir "$cache" --keys "$keys"
 ant_py "$here/compare.py" --summary "$OUT_DIR/busco_summary.tsv" --out-dir "$OUT_DIR"
 
-step_output "$OUT_DIR"
+# busco/ holds about 420,000 files; one checksum manifest of them keeps the provenance record small.
+ant_py -m antpipe.checksums write "$OUT_DIR/busco.sha256" "$OUT_DIR/busco"
+step_output "$OUT_DIR"/{isoform_selection,busco_summary,annotation_comparison,published_agreement}.tsv \
+  "$OUT_DIR/busco.sha256"

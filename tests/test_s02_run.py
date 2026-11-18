@@ -149,6 +149,14 @@ def test_finished_job_is_reused(repo, tmp_path):
     assert len((second.run_dir / "cache_hits.tsv").read_text().splitlines()) == 2  # header + 1
 
 
+def test_comparison_tables_are_written(repo, tmp_path):
+    result = run(repo, tmp_path)
+    assert result.returncode == 0, result.stderr
+    out = repo / "results/s02_busco_qc"
+    assert (out / "annotation_comparison.tsv").is_file()
+    assert (out / "published_agreement.tsv").is_file()
+
+
 def test_busco_log_is_not_left_in_the_repository(repo, tmp_path):
     run(repo, tmp_path, FAKE_BUSCO_FAIL="1")
     assert not list(repo.glob("busco_*.log"))

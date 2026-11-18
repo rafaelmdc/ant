@@ -55,5 +55,6 @@ while IFS=$'\t' read -r dataset_id role source key _; do
 done < <(tail -n +2 "$OUT_DIR/isoform_selection.tsv")
 
 ant_py "$here/summarise.py" --root "$ANT_ROOT" --out-dir "$OUT_DIR" --cache-dir "$cache" --keys "$keys"
+ant_py "$here/compare.py" --summary "$OUT_DIR/busco_summary.tsv" --out-dir "$OUT_DIR"
 
 step_output "$OUT_DIR"

@@ -167,3 +167,58 @@ def test_check_unpacked_rejects_missing_member(tmp_path):
     (dest / "d/b.txt").unlink()
     with pytest.raises(verify.VerifyError, match="missing"):
         verify.check_unpacked(tar, dest)
+
+
+def test_check_gzip_accepts_multi_member_file(tmp_path):
+    path = tmp_path / "a.gz"
+    path.write_bytes(gzip.compress(b"ACGT\n") + gzip.compress(b"TTTT\n"))
+    verify.check_gzip(path)
+
+
+def test_check_gzip_accepts_empty_file(tmp_path):
+    path = tmp_path / "a.gz"
+    path.write_bytes(b"")
+    verify.check_gzip(path)
+
+
+def test_check_bundle_rejects_bad_crc_after_tar_end(tmp_path):
+    """The tar end marker comes before the gzip trailer; the trailer must still be checked."""
+    tar = _tar(tmp_path / "b.tar.gz", [("a.bin", bytes(range(256)) * 400)])
+    data = bytearray(tar.read_bytes())
+    data[-6] ^= 0xFF  # inside the CRC32 trailer
+    tar.write_bytes(bytes(data))
+    with pytest.raises(verify.VerifyError, match="unreadable"):
+        verify.check_bundle(tar, tar.stat().st_size)
+
+
+def test_unpack_bundle_returns_member_sha256(tmp_path):
+    payload = gzip.compress(b">s\nACGT\n")
+    tar = _tar(tmp_path / "b.tar.gz", [("d/a.fa.gz", payload), ("d/b.txt", b"y")])
+    dest = tmp_path / "out"
+    hashes = verify.unpack_bundle(tar, dest, tar.stat().st_size, check_members=True)
+    assert hashes == {
+        dest / "d/a.fa.gz": hashlib.sha256(payload).hexdigest(),
+        dest / "d/b.txt": hashlib.sha256(b"y").hexdigest(),
+    }
+    assert (dest / "d/a.fa.gz").read_bytes() == payload
+
+
+def test_unpack_bundle_rejects_corrupt_gz_member(tmp_path):
+    bad = bytearray(gzip.compress(b"ACGT\n" * 100))
+    bad[-6] ^= 0xFF
+    tar = _tar(tmp_path / "b.tar.gz", [("d/a.fa.gz", bytes(bad))])
+    with pytest.raises(verify.VerifyError, match="gzip"):
+        verify.unpack_bundle(tar, tmp_path / "out", check_members=True)
+
+
+def test_unpack_bundle_writes_nothing_for_unsafe_member(tmp_path):
+    tar = _tar(tmp_path / "b.tar.gz", [("../evil.txt", b"x")])
+    with pytest.raises(verify.VerifyError, match="unsafe"):
+        verify.unpack_bundle(tar, tmp_path / "out")
+    assert not (tmp_path / "evil.txt").exists()
+
+
+def test_check_unpacked_uses_given_hashes(tmp_path):
+    tar, dest = _unpacked(tmp_path)
+    with pytest.raises(verify.VerifyError, match="differs"):
+        verify.check_unpacked(tar, dest, {tar.name}, hashes={"d/b.txt": "0" * 64})

@@ -10,13 +10,21 @@ import hashlib
 import sys
 from pathlib import Path
 
+CHUNK = 1 << 20
+
+
+def hash_file(path: Path, *algorithms: str) -> dict[str, str]:
+    """Hex digests of one file for each algorithm (default sha256), in a single read."""
+    digests = {name: hashlib.new(name) for name in algorithms or ("sha256",)}
+    with Path(path).open("rb") as handle:
+        while block := handle.read(CHUNK):
+            for digest in digests.values():
+                digest.update(block)
+    return {name: digest.hexdigest() for name, digest in digests.items()}
+
 
 def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
-        for block in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    return hash_file(path, "sha256")["sha256"]
 
 
 def expand(paths: list[Path]) -> list[Path]:

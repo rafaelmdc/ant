@@ -169,3 +169,82 @@ def test_accepted_column_is_explicit(tmp_path):
     with (out / "consistency.tsv").open() as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
     assert rows[0]["accepted"] == "no"
+
+
+def test_scan_fasta_ids_and_digests_in_one_read(tmp_path):
+    fa = gz(tmp_path / "g.fa.gz", ">s1 x\nac\ngt\n>s2\nAAAA\n")
+    ids, digests = consistency.scan_fasta(fa, digests=True)
+    assert ids == ["s1", "s2"]
+    assert digests["s1"] == (4, hashlib.md5(b"ACGT").hexdigest())
+    assert consistency.scan_fasta(fa, digests=False) == (ids, {})
+
+
+def test_main_compares_gaga_and_refseq_genomes(tmp_path):
+    root, out = _root(tmp_path, ["GAGA-0001"])
+    stem = "GCF_000000001.1_T"
+    refseq = root / "data/raw/refseq/GCF_000000001.1"
+    gz(refseq / f"{stem}_protein.faa.gz", ">XP_1.1\nMKV\n")
+    gz(refseq / f"{stem}_cds_from_genomic.fna.gz", ">c [protein_id=XP_1.1]\nATG\n")
+    gz(refseq / f"{stem}_genomic.gff.gz", "NC_1\tx\tgene\t1\t3\t.\t+\t.\tID=g1\n")
+    gz(refseq / f"{stem}_genomic.fna.gz", ">NC_1\nACGTACGT\n")
+    manifest = root / "data/inventory/download_manifest.tsv"
+    with manifest.open("a", newline="") as handle:
+        writer = csv.DictWriter(handle, MANIFEST_FIELDS, delimiter="\t", lineterminator="\n")
+        writer.writerow(
+            {
+                "dataset_id": "GAGA-0001",
+                "role": "refseq_comparison",
+                "source": "NCBI RefSeq",
+                "assembly_accession": "GCF_000000001.1",
+                "annotation": "x",
+                "protein_url": "u",
+                "cds_url": "u",
+                "gff_url": "u",
+                "genome_url": "http://x/g.gz",
+            }  # fmt: skip
+        )
+    with (out / "download_report.tsv").open("a") as handle:
+        handle.write("GAGA-0001\trefseq\tdownloaded\n")  # keyed by (source, dataset_id)
+    consistency.main(["--root", str(root), "--out-dir", str(out)])
+    with (out / "genome_comparison.tsv").open() as handle:
+        (row,) = list(csv.DictReader(handle, delimiter="\t"))
+    assert row["status"] == "compared"
+    assert row["identical_sequences"] == "1"
+    assert row["pct_gaga_bp_identical"] == "100.0"
+
+
+def _reference_scan(text):
+    """Line-by-line reading of a FASTA: the behaviour the block scanner must reproduce."""
+    ids, digests, name = [], {}, None
+    for line in text.splitlines():
+        if line.startswith(">"):
+            name = line[1:].split(maxsplit=1)[0]
+            ids.append(name)
+            digests[name] = [0, hashlib.md5()]
+        elif name is not None:
+            line = line.strip().upper()
+            digests[name][0] += len(line)
+            digests[name][1].update(line.encode())
+    return ids, {k: (n, d.hexdigest()) for k, (n, d) in digests.items()}
+
+
+@pytest.mark.parametrize("block_size", [1, 2, 3, 7, 64, 1 << 22])
+@pytest.mark.parametrize("seed", range(5))
+def test_scan_fasta_matches_line_reading_at_any_block_boundary(tmp_path, block_size, seed):
+    import random
+
+    rng = random.Random(seed)
+    records = []
+    for i in range(rng.randint(1, 6)):
+        sequence = "".join(rng.choice("acgtnACGTN") for _ in range(rng.randint(0, 300)))
+        width = rng.choice([7, 60, 80, 10_000])  # 10_000: one unwrapped line
+        lines = [sequence[j : j + width] for j in range(0, len(sequence), width)]
+        records.append(f">seq{i} desc{i} x>y\n" + "".join(f"{x}\n" for x in lines))
+    text = "".join(records)
+    if seed % 2:
+        text = text.replace("\n", "\r\n")
+    if seed == 4:
+        text = text.rstrip("\n")  # no final newline
+    fa = gz(tmp_path / "g.fa.gz", text)
+    assert consistency.scan_fasta(fa, True, block_size) == _reference_scan(text)
+    assert consistency.scan_fasta(fa, False, block_size)[0] == _reference_scan(text)[0]

@@ -21,6 +21,7 @@ These locations are created by the step scripts (see the [design system](../docs
   - `raw/gaga/<dataset_id>/`: the ERDA bundle, unchanged, and its contents unpacked next to it.
   - `raw/busco/<lineage>.<release>/`: the BUSCO gene set used by `s02`, tarball and unpacked contents.
   - `raw/refseq/<accession>/`: protein, CDS, GFF3 and genome files with NCBI's names, plus NCBI's `md5checksums.txt` (and `annotation_hashes.txt` where NCBI has one).
+- `cache/<step>/<key>/`: results of long jobs (for example BUSCO runs), keyed by their exact inputs and reused across runs (design system §3). Ignored by Git.
 - `checksums/raw.sha256`: SHA-256 manifest of `raw/`, committed. Later steps verify it before reading raw data.
 - `interim/<step>/`: large intermediate files. Ignored by Git.
 

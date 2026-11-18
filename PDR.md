@@ -54,7 +54,7 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 † in both the proposal and Rafael's 38-ant GAGA sample. ‡ from the proposal only. Unmarked: from the GAGA sample only. GAGA lists *Mycetomoellerius zeteki* as *Trachymyrmex zeteki*.
 
 - **Outgroups (RefSeq):** *Vespula vulgaris* GCF_905475345.1, *Polistes canadensis* GCF_001313835.1, *Apis mellifera* GCF_003254395.2 and *Nasonia vitripennis* GCF_009193385.2. *Drosophila* is no longer used.
-- **Quality exceptions:** see [inventory findings](docs/gaga_inventory.md#quality-exceptions-and-identity-checks). These are the Proceratiinae (protein BUSCO 81–84%), the fragmented *Leptanilla* and *Typhlomyrmex*, and provisional names. They stay in the sample. The Step 2 rule (BUSCO below 90% means absences are unreliable until verified) applies to them.
+- **Quality exceptions:** see [inventory findings](docs/gaga_inventory.md#quality-exceptions-and-identity-checks). These are the Proceratiinae (protein BUSCO 81–84%), the fragmented *Leptanilla* and *Typhlomyrmex*, and provisional names. They stay in the sample. The Step 2 rule (BUSCO below 90% means absences are unreliable until verified) applies to them. Step 2 found exactly two datasets below 90%, *Proceratium* GAGA-0537 (83.0%) and *Probolomyrmex* GAGA-0580 (80.7%); all others are at 91.7% or above ([report](docs/reports/s02_busco_qc/busco_completeness.md)).
 - **Effect on the proposal's limitations:**
   - Myrmeciinae, Ectatomminae and the poneroid subfamilies are now represented.
   - Dolichoderinae has 4 species instead of 1, which strengthens the Formicinae-vs-Dolichoderinae comparison in Q3.
@@ -69,7 +69,7 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 - **RefSeq (6 ants + 4 outgroups).** From the NCBI FTP server, with NCBI's original filenames and MD5 checksums (decided 17 November 2026, instead of the proposal's NCBI Datasets tool, which renames files; see the [s01 README](scripts/s01_download/README.md)).
   - Step 9 must keep this second annotation source in mind when classifying absences.
   - **Accessions are pinned** in [config/taxa_selection.tsv](config/taxa_selection.tsv) (decided 17 November 2026). The proposal names the six RefSeq ants by species only. A download by species name gets whatever NCBI lists as the reference that day, which changes without notice, so each species was pinned to NCBI's reference assembly on 17 November 2026. An accession pins the assembly but not its annotation, which NCBI can update in place, so the manifest also records the annotation release and date, and the downloaded files' checksums are the lasting record.
-- **RefSeq comparison set (13 ants, decided 17 November 2026).** The 13 ants in both sources also get their RefSeq annotation downloaded, only to measure how much the annotation method changes Ag5 and PLA1 copy counts. GAGA's annotation stays the one used in the analysis. After download, a sequence-by-sequence comparison showed that ten of the 13 share the RefSeq assembly (93.6–100% of the GAGA genome in identical sequences), so for them a difference measures the annotation method alone; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous RefSeq assembly. See the [sample datasets](docs/reports/s00_preparation/sample_datasets.md) and [download](docs/reports/s01_download/download_and_consistency.md) reports.
+- **RefSeq comparison set (13 ants, decided 17 November 2026).** The 13 ants in both sources also get their RefSeq annotation downloaded, only to measure how much the annotation method changes Ag5 and PLA1 copy counts. GAGA's annotation stays the one used in the analysis. After download, a sequence-by-sequence comparison showed that ten of the 13 share the RefSeq assembly (93.6–100% of the GAGA genome in identical sequences), so for them a difference measures the annotation method alone; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous RefSeq assembly. In the ten sharing an assembly, RefSeq and GAGA BUSCO completeness differ by −0.1 to +0.8 points, so the two annotation methods are about equally complete ([report](docs/reports/s02_busco_qc/busco_completeness.md)). See the [sample datasets](docs/reports/s00_preparation/sample_datasets.md) and [download](docs/reports/s01_download/download_and_consistency.md) reports.
 - **Datasets:** 73 in total (50 GAGA bundles, 23 RefSeq assemblies), listed with URLs in the [download manifest](data/inventory/download_manifest.tsv).
 - **Isoforms.** Use the **full** GAGA gene set, not GAGA's `*_noparpse_representative.*` files.
   - In *S. invicta*, the representative file picked a truncated Ag5 model (198 aa) and an extended PLA1 model (577 aa). The full set also contains models matching Sol i 3 (234 aa, 98.3% identical) and Sol i 1 (346 aa, identical).
@@ -102,8 +102,8 @@ The project remains informative if Ag5 is retained in stingless lineages.
 
 ## Computing and feasibility
 
-- The group has 16-core PCs. No runtime or memory benchmark has been run yet.
-- The GAGA bundles total about 5.2 GB for the 38 originally proposed ants; the 12 added GAGA ants are not yet sized.
+- The group has 16-core PCs. Step 2 gives the first runtime figure: BUSCO took 13–15 minutes per proteome with 8 threads on an 8-core machine with about 10 GB of memory, about 16 hours for all 73.
+- The 73 downloaded datasets take 16.3 GB on disk, 13.7 GB of it the 50 GAGA datasets with their unpacked bundles (Step 1).
 - With 56 ants and 4 outgroups, the Ag5 and PLA1 alignments may exceed the roughly 200 sequences for which the proposal chose MAFFT L-INS-i. MrBayes run time also grows. Check both once Step 3 gives the real sequence counts.
 
 ## Implementation phases
@@ -132,7 +132,7 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 
 1. Confirm the revised scope with the professor.
 2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)) is done: all 73 datasets are in `data/raw/`, verified, read-only and pinned in `data/checksums/raw.sha256`, and pass the ID consistency checks (`s01_download/20261117T212152Z`; [report](docs/reports/s01_download/download_and_consistency.md)).
-3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)), as `scripts/s02_busco_qc/`: BUSCO protein mode with `hymenoptera_odb10` on the 60 sample proteomes, and on the 13 comparison proteomes.
+3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)) is done: BUSCO 6.1.0 protein mode with `hymenoptera_odb10` (release 2024-01-08, downloaded by Step 1) on all 73 proteomes, longest protein per gene (`s02_busco_qc/20261118T201132Z`; [report](docs/reports/s02_busco_qc/busco_completeness.md)). Two datasets are flagged below 90%, and single-copy BUSCO sequences are kept for Step 7.
 4. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources

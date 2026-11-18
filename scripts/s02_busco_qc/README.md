@@ -1,19 +1,28 @@
 # s02_busco_qc
 
 ## Purpose
-BUSCO completeness for proposal Step 2 (#31). Work in progress.
+Measures how complete each annotation's gene set is, so that later steps know which gene absences can be trusted, and keeps the single-copy BUSCO genes for the species tree. Implements proposal Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)).
 
 ## Inputs
-To be written.
+- `data/raw/` (from `s01_download`): the 73 proteomes and their annotations, verified against `data/checksums/raw.sha256` before use, and the BUSCO gene set `data/raw/busco/hymenoptera_odb10.2024-01-08/`.
+- `data/inventory/download_manifest.tsv` and `gaga_species_inventory.tsv` (from `s00_preparation`): the datasets, and GAGA's published protein BUSCO values.
+- `data/sources/sample/ncbi_refseq_assemblies.json`: NCBI's published BUSCO values for the RefSeq annotations.
 
 ## Method
-To be written.
+The step first verified every raw file against `raw.sha256`. `isoforms.py` then kept one protein per gene, the longest (ties: the first in the file), for the 60 sample proteomes and the 13 RefSeq comparison proteomes. GAGA proteins were assigned to genes through the `Parent` of their mRNA in the GFF, RefSeq proteins through the `gene` and `protein_id` fields of the CDS headers; a protein with no assignment was treated as its own gene. BUSCO 6.1.0 was run on each reduced proteome in `s02_busco_qc.mode` (proteins) against `s02_busco_qc.lineage` (`hymenoptera_odb10`, release 2024-01-08, 5,991 genes), offline, with `global.threads` threads, one proteome at a time. Each finished run was kept in `data/cache/s02_busco_qc/`, keyed by the proteome's checksum, the gene-set release, the BUSCO version and the mode, and reused when all four were unchanged. `summarise.py` read each run's summary, flagged datasets below `s02_busco_qc.min_complete_pct` (90%), and set each result beside its published value: GAGA's study table for GAGA annotations, NCBI's annotation report for RefSeq ones (whose BUSCO version is recorded). All Python ran in `ant-py` (Python 3.13, standard library only).
 
 ## Decisions
-To be written.
+- Longest protein per gene — scoring all isoforms would count alternative isoforms as duplicated BUSCOs; the Ag5/PLA1 isoform rule belongs to Step 3.
+- 73 proteomes, not 60 — the 13 RefSeq comparison sets are scored with the same BUSCO version and isoform rule as GAGA, so completeness differences reflect the annotations, not the tools (decided 17 November 2026).
+- The gene set comes from `s01`, pinned in `raw.sha256`, and BUSCO runs offline — no silent update of the gene set.
+- `datasets_version` (`odb10`) is recorded for reference; with a local gene set, BUSCO uses the given directory.
+- Raw `hmmer_output/` tables are not kept in the cache — they are large and nothing downstream reads them.
 
 ## Outputs
-To be written.
+- `results/s02_busco_qc/isoform_selection.tsv`: proteins, genes, selected and unassigned proteins per dataset.
+- `results/s02_busco_qc/busco_summary.tsv`: complete, single-copy, duplicated, fragmented and missing (%), versions, flag, published value and difference per dataset.
+- `results/s02_busco_qc/busco/<source>_<key>/`: BUSCO summaries, `full_table.tsv` and `single_copy_busco_sequences/` (read by Step 7).
+- `data/cache/s02_busco_qc/<key>/`: the BUSCO runs (ignored by Git).
 
 ## Run
-`make s02`
+`make s02` (about 4–8 hours the first time). It can be interrupted: finished BUSCO runs are kept in the cache, and `FORCE=1 make s02` reruns only what is missing. Cache hits are listed in `logs/s02_busco_qc/<run_id>/cache_hits.tsv`.

@@ -28,17 +28,49 @@ LINEAGE = "hymenoptera_odb10.2024-01-08"
 def test_cache_key_is_stable_and_covers_every_input(tmp_path):
     faa = tmp_path / "a.faa"
     faa.write_text(">a\nMKV\n")
-    base = cache.cache_key(faa, LINEAGE, "6.1.0", "proteins")
-    assert base == cache.cache_key(faa, LINEAGE, "6.1.0", "proteins")
+    base = cache.cache_key(faa, "lineage-digest", "tool-digest", "-m proteins")
+    assert base == cache.cache_key(faa, "lineage-digest", "tool-digest", "-m proteins")
     assert len(base) == 64
     variants = {
-        cache.cache_key(faa, "hymenoptera_odb10.2025-01-01", "6.1.0", "proteins"),
-        cache.cache_key(faa, LINEAGE, "6.2.0", "proteins"),
-        cache.cache_key(faa, LINEAGE, "6.1.0", "genome"),
+        cache.cache_key(faa, "other-lineage", "tool-digest", "-m proteins"),
+        cache.cache_key(faa, "lineage-digest", "other-tools", "-m proteins"),
+        cache.cache_key(faa, "lineage-digest", "tool-digest", "-m genome"),
     }
     faa.write_text(">a\nMKVL\n")
-    variants.add(cache.cache_key(faa, LINEAGE, "6.1.0", "proteins"))
+    variants.add(cache.cache_key(faa, "lineage-digest", "tool-digest", "-m proteins"))
     assert base not in variants and len(variants) == 4
+
+
+def test_lineage_digest_covers_the_lineage_files(tmp_path):
+    manifest = tmp_path / "raw.sha256"
+    lines = [
+        "aa  data/raw/busco/hymenoptera_odb10.2024-01-08/hymenoptera_odb10/dataset.cfg\n",
+        "bb  data/raw/busco/hymenoptera_odb10.2024-01-08/hymenoptera_odb10.2024-01-08.tar.gz\n",
+        "cc  data/raw/gaga/GAGA-0001/x.gz\n",
+    ]
+    manifest.write_text("".join(lines))
+    rel = "data/raw/busco/hymenoptera_odb10.2024-01-08"
+    first = cache.lineage_digest(manifest, rel)
+    manifest.write_text("".join(lines[:2]) + "dd  data/raw/gaga/GAGA-0001/x.gz\n")
+    assert cache.lineage_digest(manifest, rel) == first  # other datasets do not count
+    manifest.write_text(lines[0].replace("aa", "ee") + "".join(lines[1:]))
+    assert cache.lineage_digest(manifest, rel) != first
+
+
+def test_lineage_digest_requires_listed_files(tmp_path):
+    manifest = tmp_path / "raw.sha256"
+    manifest.write_text("cc  data/raw/gaga/GAGA-0001/x.gz\n")
+    with pytest.raises(ValueError, match="hymenoptera"):
+        cache.lineage_digest(manifest, "data/raw/busco/hymenoptera_odb10.2024-01-08")
+
+
+def test_tool_digest_covers_lock_file_and_version(tmp_path):
+    lock = tmp_path / "ant-busco.linux-64.lock.txt"
+    lock.write_text("hmmer-3.4\n")
+    first = cache.tool_digest(lock, "6.1.0")
+    assert cache.tool_digest(lock, "6.2.0") != first
+    lock.write_text("hmmer-3.5\n")
+    assert cache.tool_digest(lock, "6.1.0") != first
 
 
 def _busco_tmp(tmp_path, name="gaga_GAGA-0001"):
@@ -156,3 +188,32 @@ def test_main_writes_summary_and_keeps_single_copy_sequences(tmp_path):
 def test_missing_result_fails(tmp_path):
     args, _ = _root(tmp_path, with_result=False)
     assert summarise.main(args) == 1
+
+
+def test_gaga_and_refseq_rows_of_one_ant_get_their_own_published_values(tmp_path):
+    args, out = _root(tmp_path)
+    root = tmp_path / "root"
+    (root / "data/sources/sample/ncbi_refseq_assemblies.json").write_text(
+        json.dumps(
+            {
+                "reports": [
+                    {
+                        "accession": "GCF_000000001.1",
+                        "annotation_info": {"busco": {"complete": 0.5, "busco_ver": "5.7.1"}},
+                    }
+                ]
+            }
+        )
+    )
+    keys = tmp_path / "keys.tsv"
+    keys.write_text(
+        keys.read_text()
+        + "refseq\tGAGA-0001\trefseq_comparison\tGCF_000000001.1\tk2\trefseq_GCF_000000001.1\n"
+    )
+    cache.commit(_busco_tmp(tmp_path / "second", "refseq_GCF_000000001.1"), tmp_path / "cache/k2")
+    assert summarise.main(args) == 0
+    with (out / "busco_summary.tsv").open() as handle:
+        rows = {(r["source"], r["dataset_id"]): r for r in csv.DictReader(handle, delimiter="\t")}
+    assert rows[("gaga", "GAGA-0001")]["published_complete"] == "95.0"
+    assert rows[("refseq", "GAGA-0001")]["published_complete"] == "50.0"
+    assert rows[("refseq", "GAGA-0001")]["published_busco_version"] == "5.7.1"

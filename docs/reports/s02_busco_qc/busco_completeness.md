@@ -7,7 +7,7 @@ Produced by four runs of `s02_busco_qc`, all from a clean working tree:
 - `20261118T200024Z` (commit `49d03ea`) took all 73 BUSCO results from the cache and added the comparison tables.
 - `20261118T201132Z` (commit `4d26493`) again took all 73 BUSCO results from the cache. It declares the kept BUSCO files through a checksum manifest, so its record is 4 KB. The tables here are from this run and are byte-identical to the previous run's.
 
-The records of `040827Z` and `200024Z` list the checksum of every kept file and are 85 MB each, too large to commit. The committed records are `011023Z` and `201132Z`. The BUSCO results are reused from the cache only when every input that affects them matches, so `201132Z` stands for the results of all four runs.
+The records of `040827Z` and `200024Z` listed the checksum of every kept file and were 85 MB each, too large to commit; they were deleted on 19 November 2026. The committed records are `011023Z` and `201132Z`. The BUSCO results are reused from the cache only when every input that affects them matches, so `201132Z` stands for the results of all four runs.
 
 Tables:
 

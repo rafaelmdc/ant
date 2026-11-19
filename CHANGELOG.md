@@ -2,10 +2,20 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
-## 2026-11-18
+## 2026-11-19
 
 ### Decided
-- **Use of the RefSeq comparison set (19 November 2026).** GAGA's annotation stays the one analysed for all 13 ants with both. Step 3 first counts Ag5 and PLA1 in both annotations of the 13. In the ten that share an assembly, disagreements are resolved at the locus, and their rate estimates the annotation error elsewhere in the sample. In the other three, a disagreement is a warning, and GAGA absences go to Step 9. BUSCO cannot answer this, because it measures conserved single-copy genes, not fast-evolving multi-copy families ([PDR](PDR.md#data-and-annotation)).
+- **Step 3 rules ([PDR](PDR.md#step-3-rules)).** Ag5 and PLA1 gene sets are defined by rules written in advance, with no case judged by hand, so they are reproducible.
+  - A family is the smallest group of an exploratory tree that contains its in-anchors and none of its out-anchors. Ag5: Sol i 3 and Ves v 5 in, human GLIPR1 and GAPR-1 out. PLA1: Sol i 1 and Ves v 1 in, human pancreatic lipase and lipoprotein lipase out.
+  - The defining split needs ultrafast bootstrap support of at least 95%.
+  - Candidates must carry the family's Pfam domain and no other, checked against the full Pfam library, which Step 1 downloads and pins.
+  - SignalP 6.0 marks secreted proteins.
+  - One protein per gene: complete domain, then best match to the query.
+  - Literature for each rule is listed in the PDR's Sources.
+- **Use of the RefSeq comparison set.** GAGA's annotation stays the one analysed for all 13 ants with both. Step 3 first counts Ag5 and PLA1 in both annotations of the 13. In the ten that share an assembly, disagreements are classified at the locus by rule, and their rate estimates the annotation error elsewhere in the sample. In the other three, a disagreement is a warning, and GAGA absences go to Step 9. BUSCO cannot answer this, because it measures conserved single-copy genes, not fast-evolving multi-copy families ([PDR](PDR.md#data-and-annotation)).
+- **Corrected:** the PDR said disagreements between GAGA and RefSeq would be "resolved" at the locus. Under the rules above they are classified, not resolved by hand: GAGA's count stays, and RefSeq-only copies go to Step 9.
+
+## 2026-11-18
 
 ### Changed: `s01_download` reads each file once (#40)
 - **[scripts/s01_download/](scripts/s01_download/README.md):** GAGA bundles are checked, unpacked and hashed in one streaming pass (before: three decompressions and two re-reads); files are hashed while they download; re-verification reuses hashes already computed; each genome is read once, in 4 MB blocks, for both the ID check and the GAGA vs RefSeq comparison. The checks and their results are unchanged.

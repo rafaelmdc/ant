@@ -32,6 +32,18 @@ For every dataset, each GFF sequence ID was required to be in the genome FASTA, 
 | *Linepithema humile* | 2,973 | 15 | 0.0% |
 | *Pogonomyrmex barbatus* | 4,615 | 106 | 0.0% |
 
+## Additions: the BUSCO gene set and Pfam
+
+Two reference datasets were added to the manifest after the genome downloads. Each was downloaded by `s01` and pinned in `raw.sha256`, so later steps run offline on a fixed copy.
+
+- **BUSCO gene set** (`s01_download/20261117T234856Z`, for Step 2). `hymenoptera_odb10`, release 2024-01-08. The tarball matched the MD5 in BUSCO's file index, passed the archive checks used for GAGA bundles, and was unpacked into 11,993 files (2.24 GB).
+- **Pfam 39.0** (`s01_download/20261119T134533Z`, for Step 3).
+  - Files: `Pfam-A.hmm.gz` (the profile models, 658,389,433 bytes) and `Pfam-A.clans.tsv.gz` (each family's clan, 809,944 bytes).
+  - Checks: both matched the MD5s in the release's `md5_checksums` and were read to the end (gzip CRC). They are kept gzipped, as published.
+  - The same run re-verified the other 74 datasets against `raw.sha256` and reran the consistency checks: all 73 genome datasets pass, and the consistency and genome-comparison tables are byte-identical to the ones above.
+
+[download_report.tsv](download_report.tsv) is now from `20261119T134533Z` and lists all 75 datasets.
+
 ## Interpretation
 
 - **Ten ants share the RefSeq assembly.** In these, 93.6–100% of the GAGA genome is in sequences identical to RefSeq sequences. This settles *F. exsecta* and *W. auropunctata*, which the s00 N50 comparison left open: every GAGA sequence is in RefSeq, and RefSeq has more, shorter sequences, consistent with GAGA removing short scaffolds. In *M. pharaonis* two sequences (6.4% of the genome) differ and in *N. fulva* nine (1.3%); a few edited sequences, not different assemblies.

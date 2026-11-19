@@ -1,0 +1,146 @@
+"""Tests for scripts/s03_homologs/candidates.py and tables.py on the tiny s03 repository."""
+
+import csv
+import hashlib
+import importlib.util
+import sys
+
+from tests import s03_fixture as fx
+from tests.conftest import ROOT
+
+
+def _load(name, path):
+    sys.path.insert(0, str(path.parent))
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+candidates = _load("s03_candidates", ROOT / "scripts/s03_homologs/candidates.py")
+tables = _load("s03_tables", ROOT / "scripts/s03_homologs/tables.py")
+
+
+def rows(path):
+    with path.open(newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def pipeline(tmp_path, tree=fx.TREE):
+    root = fx.repo(tmp_path)
+    interim, out = root / "data/interim/s03_homologs", root / "results/s03_homologs"
+    common = ["--root", str(root), "--interim-dir", str(interim), "--family", "ag5"]
+    fx.tool_outputs(root, interim, tree)
+    assert candidates.main(["extract", *common]) == 0
+    assert candidates.main(["filter", *common]) == 0
+    code = candidates.main(["finish", *common, "--out-dir", str(out)])
+    return root, out, code
+
+
+def test_every_hit_gets_a_status_and_rule(tmp_path):
+    _, out, code = pipeline(tmp_path)
+    assert code == 0
+    log = rows(out / "ag5/candidates.tsv")
+    assert len(log) == 8 and all(r["status"] and r["rule"] for r in log)
+    status = {r["protein"]: r["status"] for r in log}
+    assert status == {
+        "g1_i1": "included", "g1_i2": "excluded:other_isoform",
+        "g2_i1": "excluded:extra_domain_in_family", "g3_i1": "excluded:no_domain",
+        "g4_i1": "excluded:not_secreted", "g5_i1": "excluded:outside_clade",
+        "XP_1.1": "included", "XP_2.1": "included",
+    }  # fmt: skip
+
+
+def test_extract_writes_candidates_with_safe_names(tmp_path):
+    root = fx.repo(tmp_path)
+    interim = root / "data/interim/s03_homologs"
+    fx.tool_outputs(root, interim)
+    common = ["--root", str(root), "--interim-dir", str(interim), "--family", "ag5"]
+    assert candidates.main(["extract", *common]) == 0
+    names = [line[1:].strip() for line in (interim / "ag5/candidates.faa").read_text().splitlines()
+             if line.startswith(">")]  # fmt: skip
+    assert names == sorted(names) and "GAGA-0001__refseq__XP_1.1" in names and len(names) == 8
+
+
+def test_comparison_rows_kept_out_of_family_fasta(tmp_path):
+    _, out, _ = pipeline(tmp_path)
+    headers = [line for line in (out / "ag5/ag5.faa").read_text().splitlines() if line[0] == ">"]
+    assert headers == [">GAGA-0001__gaga__g1_i1"]
+
+
+def test_tree_input_has_selected_then_anchors(tmp_path):
+    root, _, _ = pipeline(tmp_path)
+    text = (root / "data/interim/s03_homologs/ag5/tree_input.faa").read_text()
+    names = [line[1:] for line in text.splitlines() if line.startswith(">")]
+    assert names[-4:] == ["ANCHOR__P1", "ANCHOR__P2", "ANCHOR__H1", "ANCHOR__H2"]
+    assert "GAGA-0001__gaga__g1_i2" not in names and "GAGA-0001__gaga__g3_i1" not in names
+
+
+def test_anchor_error_writes_log_and_exits_2(tmp_path):
+    _, out, code = pipeline(tmp_path, fx.BAD_TREE)
+    assert code == 2
+    status = {r["protein"]: r["status"] for r in rows(out / "ag5/candidates.tsv")}
+    assert status["g3_i1"] == "excluded:no_domain" and status["g1_i1"] == "selected"
+
+
+def test_extra_domain_member_not_in_fasta_but_counted(tmp_path):
+    root, out, _ = pipeline(tmp_path)
+    assert tables.main(["--root", str(root), "--out-dir", str(out)]) == 0
+    counts = {(r["dataset_id"], r["source"]): r for r in rows(out / "copy_number.tsv")}
+    assert counts[("GAGA-0001", "gaga")]["members"] == "1"
+    assert counts[("GAGA-0001", "gaga")]["extra_domain_members"] == "1"
+    assert counts[("GAGA-0001", "refseq")]["members"] == "2"
+    queue = {(r["dataset_id"], r["reason"], r["item"]) for r in rows(out / "step9_queue.tsv")}
+    assert ("GAGA-0001", "extra_domain_in_family", "g2_i1") in queue
+
+
+def test_dataset_without_hits_is_absent(tmp_path):
+    root, out, _ = pipeline(tmp_path)
+    tables.main(["--root", str(root), "--out-dir", str(out)])
+    counts = {(r["dataset_id"], r["source"]): r for r in rows(out / "copy_number.tsv")}
+    assert counts[("GAGA-0002", "gaga")]["members"] == "0"
+    assert counts[("GAGA-0002", "gaga")]["busco_below_threshold"] == "yes"
+    queue = {(r["dataset_id"], r["reason"]) for r in rows(out / "step9_queue.tsv")}
+    assert ("GAGA-0002", "absent") in queue
+
+
+def test_annotation_and_locus_comparison(tmp_path):
+    root, out, _ = pipeline(tmp_path)
+    tables.main(["--root", str(root), "--out-dir", str(out)])
+    [pair] = rows(out / "annotation_comparison.tsv")
+    assert (pair["gaga_members"], pair["refseq_members"], pair["shared_assembly"]) == (
+        "1",
+        "2",
+        "yes",
+    )
+    loci = {
+        (r["gaga_genes"], r["refseq_genes"], r["class"]) for r in rows(out / "locus_comparison.tsv")
+    }
+    assert loci == {("g1;g2", "GeneID:11", "split_in_gaga"), ("", "GeneID:12", "refseq_only")}
+    queue = {(r["reason"], r["item"]) for r in rows(out / "step9_queue.tsv")}
+    assert ("refseq_only_locus", "GeneID:12") in queue
+
+
+def test_names_vs_homology_lists_refseq_names(tmp_path):
+    root, out, _ = pipeline(tmp_path)
+    tables.main(["--root", str(root), "--out-dir", str(out)])
+    names = {r["protein"]: (r["product"], r["status"]) for r in rows(out / "names_vs_homology.tsv")}
+    assert names == {
+        "XP_1.1": ("venom allergen 3", "included"),
+        "XP_2.1": ("venom allergen 5-like", "included"),
+    }
+
+
+def test_outputs_byte_identical_on_rerun(tmp_path):
+    def digest(out):
+        return {
+            str(p.relative_to(out)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(out.rglob("*"))
+            if p.is_file()
+        }
+
+    root, out, _ = pipeline(tmp_path / "a")
+    tables.main(["--root", str(root), "--out-dir", str(out)])
+    root2, out2, _ = pipeline(tmp_path / "b")
+    tables.main(["--root", str(root2), "--out-dir", str(out2)])
+    assert digest(out) == digest(out2)

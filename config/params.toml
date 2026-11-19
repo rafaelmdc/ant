@@ -23,6 +23,15 @@ blastp_evalue = 1e-5
 hmmscan_cutoff = "--cut_ga"
 pfam = { ag5 = "PF00188", pla1 = "PF00151" }
 pfam_release = "39.0"     # Pfam models and clan table, downloaded and pinned by s01
+families = ["ag5", "pla1"]   # core families run now (config/families.tsv has all four)
+min_domain_coverage = 0.8    # a domain is complete when its best copy covers this share of the model
+domain_copy_overlap = 0.5    # family hits overlapping this share of the shorter HMM range are two copies
+signalp_mode = "fast"        # SignalP 6.0 model
+n_terminus_window = 30       # BLAST alignment starting after this query position: N-terminus incomplete
+shared_assembly_min_pct = 90 # GAGA bp in identical RefSeq sequences for the locus comparison
+exploratory_model = "MFP"    # IQ-TREE ModelFinder for the exploratory tree
+exploratory_ufboot = 1000    # ultrafast bootstrap replicates
+exploratory_threads = 8      # IQ-TREE -T, pinned: its result depends on the thread count
 
 [s04_alignment]          # proposal Step 4
 mafft_args = ["--localpair", "--maxiterate", "1000"]   # MAFFT L-INS-i

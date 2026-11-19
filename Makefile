@@ -10,7 +10,7 @@ ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
 PY := source scripts/lib/common.sh && in_env ant-py python
 FETCH := scripts/s00_preparation/fetch
-FETCH_TARGETS := fetch-erda fetch-ncbi-datasets fetch-busco fetch-pfam fetch-uniprot
+FETCH_TARGETS := fetch-erda fetch-ncbi-datasets fetch-busco fetch-pfam fetch-uniprot fetch-ncbi-eutils
 
 help: ## List the available targets
 	@grep -E '^[a-z0-9 -]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 12
@@ -43,6 +43,9 @@ fetch-pfam: ## Snapshot the Pfam release's MD5 list (network)
 
 fetch-uniprot: ## Snapshot UniProt reference records; ACCESSIONS="..." for some only (network)
 	@$(PY) $(FETCH)/uniprot.py $(ACCESSIONS)
+
+fetch-ncbi-eutils: ## Snapshot NCBI protein records of the references (network)
+	@$(PY) $(FETCH)/ncbi_eutils.py
 
 sources: $(FETCH_TARGETS) ## Refresh every s00 snapshot (network)
 

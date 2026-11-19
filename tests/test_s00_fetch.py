@@ -21,6 +21,7 @@ def _load(name, path):
 
 snapshot = _load("s00_fetch_snapshot", FETCH / "snapshot.py")
 uniprot = _load("s00_fetch_uniprot", FETCH / "uniprot.py")
+eutils = _load("s00_fetch_ncbi_eutils", FETCH / "ncbi_eutils.py")
 
 
 def _folder(tmp_path, name, entries):
@@ -71,3 +72,31 @@ def test_uniprot_accessions_skip_ncbi_records():
     assert "Q05110" in accessions and "P35778" in accessions
     assert not [a for a in accessions if "_" in a]  # NP_/XP_ records are NCBI's
     assert len(accessions) == 11
+
+
+def test_ncbi_accessions_are_the_refseq_protein_records():
+    accessions = eutils.ncbi_accessions(ROOT / "data/references/reference_decisions.tsv")
+    assert accessions == [
+        "NP_001291520.1", "XP_014469499.1", "XP_014477282.1", "XP_014477391.1", "XP_014479089.1",
+    ]  # fmt: skip
+
+
+def test_gis_come_from_the_genpept_records():
+    xml = (
+        "<GBSet><GBSeq><GBSeq_other-seqids><GBSeqid>ref|NP_1.1|</GBSeqid>"
+        "<GBSeqid>gi|752507723</GBSeqid></GBSeq_other-seqids></GBSeq>"
+        "<GBSeq><GBSeq_other-seqids><GBSeqid>gi|951531328</GBSeqid></GBSeq_other-seqids>"
+        "</GBSeq></GBSet>"
+    )
+    assert eutils.gis(xml.encode()) == ["752507723", "951531328"]
+
+
+def test_urls_match_the_recorded_snapshots():
+    recorded = {
+        e["path"].rsplit("/", 1)[1]: e["url"]
+        for e in json.loads((ROOT / "data/sources/references/sources.json").read_text())
+    }
+    accessions = eutils.ncbi_accessions(ROOT / "data/references/reference_decisions.tsv")
+    assert eutils.efetch_url(accessions) == recorded["ncbi_candidates.xml"]
+    xml = (ROOT / "data/sources/references/ncbi_candidates.xml").read_bytes()
+    assert eutils.esummary_url(eutils.gis(xml)) == recorded["ncbi_status.json"]

@@ -8,7 +8,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Step 3 rules ([PDR](PDR.md#step-3-rules)).** Ag5 and PLA1 gene sets are defined by rules written in advance, with no case judged by hand, so they are reproducible.
   - A family is the smallest group of an exploratory tree that contains its in-anchors and none of its out-anchors. Ag5: Sol i 3 and Ves v 5 in, human GLIPR1 and GAPR-1 out. PLA1: Sol i 1 and Ves v 1 in, human pancreatic lipase and lipoprotein lipase out.
   - The defining split needs ultrafast bootstrap support of at least 95%.
-  - Candidates must carry the family's Pfam domain and no other, checked against the full Pfam library, which Step 1 downloads and pins.
+  - Candidates must carry the family's Pfam domain, checked against the full Pfam library, which Step 1 downloads and pins with its clan table. An extra domain is one that does not overlap the family domain and is not from the same Pfam clan. The single-domain rule is applied after the tree: an extra-domain protein inside the family is left out of the analysed set, but counted and listed for Step 9. A protein with two family domains is flagged as a possible merge of neighbouring copies.
   - SignalP 6.0 marks secreted proteins.
   - One protein per gene: complete domain, then best match to the query.
   - Literature for each rule is listed in the PDR's Sources.

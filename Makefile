@@ -4,7 +4,7 @@ SHELL := /bin/bash
 STEPS := s00 s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11
 ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
 
-.PHONY: help envs check $(STEPS) sources refresh check-urls $(FETCH_TARGETS)
+.PHONY: help envs check check-signalp $(STEPS) sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -25,6 +25,9 @@ envs: ## Create the conda environments from their lock files and fetch Notung
 
 check: ## Run pre-commit hooks and the test suite in ant-py
 	@source scripts/lib/common.sh && in_env ant-py pre-commit run --all-files && in_env ant-py pytest -q
+
+check-signalp: ## Check an installed SignalP 6.0 against UniProt's signal peptides (envs/signalp_check.tsv)
+	@bash envs/check_signalp.sh
 
 $(STEPS):
 	@bash scripts/lib/run_step.sh $@

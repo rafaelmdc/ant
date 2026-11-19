@@ -70,6 +70,7 @@ bash envs/fetch_notung.sh
 
    ```sh
    conda activate ant-signalp
+   pip install "torch==1.13.1" --index-url https://download.pytorch.org/whl/cpu   # CPU build; SignalP needs torch < 2
    pip install signalp-6-package/
    pip install "numpy<2"        # required for version 6.0h
    SIGNALP_DIR=$(python3 -c "import signalp, os; print(os.path.dirname(signalp.__file__))")
@@ -78,7 +79,9 @@ bash envs/fetch_notung.sh
 
 3. Run with `signalp6 --fastafile candidates.faa --organism eukarya --output_dir signalp_out --format none --mode fast`.
 
-Record the SignalP version (for example 6.0h) in the `s03_homologs` README Method section; the lock file does not cover it.
+4. Check it with `make check-signalp`: it predicts the eight Step 3 anchor proteins and compares each call with the signal peptide UniProt records, writing [envs/signalp_check.tsv](../envs/signalp_check.tsv).
+
+The SignalP version is not in the lock file: `s03_homologs` reads it from the installed package (`signalp6`) into its cache key, and its README records it. The CPU build of PyTorch avoids about 2 GB of GPU libraries that the default build bundles and this machine does not use.
 
 ## What was tested
 
@@ -91,7 +94,7 @@ On 16 November 2026, on Linux (8 cores, 9 GB RAM):
 - **`ant-py` (17 November):** the pinned Python, pandas, Biopython, pytest, ruff, ShellCheck and pre-commit versions were reported in a clean shell, and the environment was rebuilt from its lock file.
 - **Lock files:** all four analysis environments were rebuilt from their lock files, BUSCO and IQ-TREE were run from the rebuilt copies, and the test copies were removed. All packages come from conda-forge and bioconda.
 
-No biological data has been analysed with these environments yet. SignalP 6.0 has not been installed or tested, because it needs each user's licence.
+- **SignalP 6.0 (19 November 2026):** version 6.0h (fast model, `signalp6` 6.0+h) installed into `ant-signalp` with PyTorch 1.13.1 (CPU build) and numpy 1.26.4. `make check-signalp` agreed with UniProt for all eight anchor proteins: a signal peptide for the seven UniProt annotates with one, none for GAPR-1, which UniProt annotates without one. The predicted cleavage site matched UniProt's exactly for four and was within two residues for the rest. Prediction took about 1 second per sequence on 4 cores.
 
 Smaller analyses run on this machine. The concatenated species tree (Step 7b) and MrBayes (Step 5) will probably need the group's 16-core PCs.
 

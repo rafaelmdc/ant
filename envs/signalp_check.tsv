@@ -1,0 +1,9 @@
+accession	signalp_version	prediction	signalp_cleavage_after	uniprot_signal	agrees
+P35778	6.0+h	SP	22	1-22	yes
+Q05110	6.0+h	SP	23	1-23	yes
+P48060	6.0+h	SP	21	1-21	yes
+Q9H4G4	6.0+h	OTHER		none	yes
+Q68KK0	6.0+h	SP	24	1-26	yes
+P49369	6.0+h	SP	25	1-27	yes
+P16233	6.0+h	SP	16	1-16	yes
+P06858	6.0+h	SP	28	1-27	yes

@@ -36,7 +36,7 @@ For every dataset, each GFF sequence ID was required to be in the genome FASTA, 
 
 Two reference datasets were added to the manifest after the genome downloads. Each was downloaded by `s01` and pinned in `raw.sha256`, so later steps run offline on a fixed copy.
 
-- **BUSCO gene set** (`s01_download/20261117T234856Z`, for Step 2). `hymenoptera_odb10`, release 2024-01-08. The tarball matched the MD5 in BUSCO's file index, passed the archive checks used for GAGA bundles, and was unpacked into 11,993 files (2.24 GB).
+- **BUSCO gene set** (`s01_download/20261117T234856Z`, for Step 2). `hymenoptera_odb10`, release 2024-01-08. The tarball matched the MD5 in BUSCO's file index, passed the archive checks used for GAGA bundles, and was unpacked beside it: 11,993 files with the tarball, 2.24 GB.
 - **Pfam 39.0** (`s01_download/20261119T134533Z`, for Step 3).
   - Files: `Pfam-A.hmm.gz` (the profile models, 658,389,433 bytes) and `Pfam-A.clans.tsv.gz` (each family's clan, 809,944 bytes).
   - Checks: both matched the MD5s in the release's `md5_checksums` and were read to the end (gzip CRC). They are kept gzipped, as published.

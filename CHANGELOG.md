@@ -4,6 +4,26 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-19
 
+### Fixed: `s03_homologs` review findings (before its first run)
+- **Truncated gene models** ([PDR](PDR.md#step-3-rules)): a protein without a signal peptide escapes the secretion filter only if it lacks the region before its BLAST match, not merely because the match starts late in the query.
+  - Signal peptides share little sequence (von Heijne 1990), so the first rule would have exempted most homologs.
+  - BLAST output gains `sstart`.
+- **Step 9 queue:** gains `refseq_surplus` (a different RefSeq assembly with more members) and `fragment_in_gaga` (a GAGA fragment beside a complete RefSeq copy). This completes the PDR rule that a copy absent or fragmented in GAGA but intact in RefSeq goes to Step 9.
+- **Exploratory tree:** ModelFinder is limited to LG, WAG and JTT with gamma rates, and IQ-TREE is capped at 8 GB (decided by the user). Full model selection on ~1,500–2,500 sequences would have taken hours and several GB.
+- **Robustness:**
+  - an unlabelled defining split no longer crashes;
+  - a tree missing a selected sequence, or listing one twice, is an error;
+  - two partial copies merged into one gene model are flagged as a repeated domain;
+  - SignalP writes no per-sequence plots.
+- **Deferred minor findings, for the user:**
+  - tool outputs are not validated before caching;
+  - the extra-domain overlap test uses 1 bp;
+  - the SignalP guard does not check the model weights;
+  - an unused `hmmscan_cutoff` parameter, a key string, MAFFT stderr;
+  - count consistency between the two comparison tables;
+  - absences listed for the comparison annotations;
+  - `.iqtree` byte-identity holds only through the cache.
+
 ### Added: `s03_homologs` pipeline (Step 3, #14; not yet run)
 - **[scripts/s03_homologs/](scripts/s03_homologs/README.md):** builds the Ag5 and PLA1 gene sets by the [Step 3 rules](PDR.md#step-3-rules). The steps are BLASTp per proteome, clan-aware Pfam domain calls, SignalP 6.0, one protein per gene, and family membership from the anchored clade of an exploratory MAFFT + IQ-TREE tree.
   - Every BLAST hit ends in a decision log with its status and the rule that set it.

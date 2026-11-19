@@ -29,7 +29,10 @@ domain_copy_overlap = 0.5    # family hits overlapping this share of the shorter
 signalp_mode = "fast"        # SignalP 6.0 model
 n_terminus_window = 30       # BLAST alignment starting after this query position: N-terminus incomplete
 shared_assembly_min_pct = 90 # GAGA bp in identical RefSeq sequences for the locus comparison
-exploratory_model = "MFP"    # IQ-TREE ModelFinder for the exploratory tree
+exploratory_model = "MFP"    # IQ-TREE ModelFinder for the exploratory tree, limited to:
+exploratory_mset = "LG,WAG,JTT"  # standard protein replacement matrices
+exploratory_mrate = "G"      # with gamma-distributed rates
+exploratory_mem = "8G"       # IQ-TREE memory cap (about 10 GB machine)
 exploratory_ufboot = 1000    # ultrafast bootstrap replicates
 exploratory_threads = 8      # IQ-TREE -T, pinned: its result depends on the thread count
 

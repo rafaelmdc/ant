@@ -1,12 +1,12 @@
 {
   "step": "s00_preparation",
-  "run_id": "20261119T134009Z",
-  "started_utc": "2026-11-19T13:40:09.101379+00:00",
+  "run_id": "20261119T140433Z",
+  "started_utc": "2026-11-19T14:04:33.749457+00:00",
   "command": [
     "bash",
     "scripts/s00_preparation/run.sh"
   ],
-  "git_commit": "f7c2a8e31dffe668b5e2462d43a0b07939d32441",
+  "git_commit": "5694f58db419e735700ec1be2f0a690b6b932264",
   "git_dirty": false,
   "params_sha256": "812325077565e1ebe2de740443b3c9e26f0d0ae150de2a077492c1eb65b6aee5",
   "params": {
@@ -15,7 +15,7 @@
       "threads": 8
     }
   },
-  "finished_utc": "2026-11-19T13:40:13.338741+00:00",
+  "finished_utc": "2026-11-19T14:04:38.007811+00:00",
   "status": "success",
   "exit_code": 0,
   "inputs": [
@@ -235,11 +235,11 @@
     },
     {
       "path": "data/inventory/url_checks.tsv",
-      "sha256": "951b6b980277bd884bb50da965dbcccc16392e086aaafeaad9cc76d4a5f9e71e"
+      "sha256": "d800475bb76f784f4afc7de407395fc441f20da877dd7987d481c6671c496435"
     },
     {
       "path": "data/references/README.md",
-      "sha256": "7e369719d31ffee2ee54b2fbf0d684b7ba199756beafb26d610cf205a95012c9"
+      "sha256": "cd796fab69d5797fb43aba928a706e53969e2391a40073dc038adb2830700c3d"
     },
     {
       "path": "data/references/anchors/ag5.faa",

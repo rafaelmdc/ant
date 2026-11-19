@@ -41,6 +41,7 @@ Two reference datasets were added to the manifest after the genome downloads. Ea
   - Files: `Pfam-A.hmm.gz` (the profile models, 658,389,433 bytes) and `Pfam-A.clans.tsv.gz` (each family's clan, 809,944 bytes).
   - Checks: both matched the MD5s in the release's `md5_checksums` and were read to the end (gzip CRC). They are kept gzipped, as published.
   - The same run re-verified the other 74 datasets against `raw.sha256` and reran the consistency checks: all 73 genome datasets pass, and the consistency and genome-comparison tables are byte-identical to the ones above.
+  - Its record names commit `6ab1a49`, which a later rebase of the branch replaced with `1ab00f9`: the scripts are identical, only PDR.md and CHANGELOG.md differ. `s01_download/20261119T140446Z` re-verified all 75 datasets at commit `5694f58`, on the branch, with the same results.
 
 [download_report.tsv](download_report.tsv) is now from `20261119T134533Z` and lists all 75 datasets.
 

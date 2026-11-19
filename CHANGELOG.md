@@ -11,7 +11,10 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - Run through make: `make fetch-<service>` for one, `make sources` for all, `make refresh` for the chain fetch → `s00` → URL check.
   - They replace `fetch_sample_sources.py`. The E-utilities script gives the 5 November NCBI protein snapshots a fetch script for the first time.
   - Design system §3 now states that steps never use the network.
-- **Runs:** `s00_preparation/20261119T134009Z` (rebuild with the anchors and the Pfam row) and `make check-urls`: 180/180 endpoints available.
+- **Runs:**
+  - `s00_preparation/20261119T140433Z`: rebuild with the anchors and the Pfam row.
+  - `make check-urls`: 180/180 endpoints available.
+  - `s01_download/20261119T140446Z`: all 75 datasets re-verified at the merged branch's code, because rebasing the branch replaced the commit named by the download run's record.
 
 ### Decided
 - **Step 3 rules ([PDR](PDR.md#step-3-rules)).** Ag5 and PLA1 gene sets are defined by rules written in advance, with no case judged by hand, so they are reproducible.

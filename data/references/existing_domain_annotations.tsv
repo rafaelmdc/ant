@@ -99,3 +99,79 @@ XP_014479089.1	NCBI GenPept existing feature	Protein	1..773	venom dipeptidyl pep
 XP_014479089.1	NCBI GenPept existing feature	Region	113..482	DPPIV_N; Dipeptidyl peptidase IV (DPP IV) N-terminal region; pfam00930	CDD:395744
 XP_014479089.1	NCBI GenPept existing feature	Region	565..770	Peptidase_S9; Prolyl oligopeptidase family; pfam00326	CDD:459761
 XP_014479089.1	NCBI GenPept existing feature	CDS	1..773		GeneID:106746725
+Q05110	UniProt existing cross-reference	InterPro		Allrgn_V5/Tpx1_CS	IPR018244
+Q05110	UniProt existing cross-reference	InterPro		CAP_dom	IPR014044
+Q05110	UniProt existing cross-reference	InterPro		CAP_sf	IPR035940
+Q05110	UniProt existing cross-reference	InterPro		CRISP-related	IPR001283
+Q05110	UniProt existing cross-reference	InterPro		V5_allergen-like	IPR002413
+Q05110	UniProt existing cross-reference	Pfam		CAP	PF00188
+Q05110	UniProt existing cross-reference	PROSITE		CRISP_1	PS01009
+Q05110	UniProt existing cross-reference	PROSITE		CRISP_2	PS01010
+Q05110	UniProt existing feature	Signal	1..23		PubMed:8454859:ECO:0000305
+Q05110	UniProt existing feature	Chain	24..227	Venom allergen 5	PubMed:8454859:ECO:0000305
+Q05110	UniProt existing feature	Domain	68..212	SCP	::ECO:0000255
+Q05110	UniProt existing feature	Sequence conflict	109..109	in Ref. 3; CAB42887	::ECO:0000305
+Q05110	UniProt existing feature	Sequence conflict	118..118	in Ref. 2; AAA30333	::ECO:0000305
+Q05110	UniProt existing feature	Sequence conflict	173..173	in Ref. 2; AAA30333	::ECO:0000305
+Q05110	UniProt existing feature	Sequence conflict	219..219	in Ref. 2; AAA30333	::ECO:0000305
+P48060	UniProt existing cross-reference	InterPro		Allrgn_V5/Tpx1_CS	IPR018244
+P48060	UniProt existing cross-reference	InterPro		CAP_dom	IPR014044
+P48060	UniProt existing cross-reference	InterPro		CAP_sf	IPR035940
+P48060	UniProt existing cross-reference	InterPro		CRISP-related	IPR001283
+P48060	UniProt existing cross-reference	InterPro		SCP_GLIPR-1-like	IPR034121
+P48060	UniProt existing cross-reference	InterPro		V5_allergen-like	IPR002413
+P48060	UniProt existing cross-reference	Pfam		CAP	PF00188
+P48060	UniProt existing cross-reference	PROSITE		CRISP_1	PS01009
+P48060	UniProt existing cross-reference	PROSITE		CRISP_2	PS01010
+P48060	UniProt existing feature	Signal	1..21		::ECO:0000255
+P48060	UniProt existing feature	Chain	22..266	Glioma pathogenesis-related protein 1	
+P48060	UniProt existing feature	Domain	38..175	SCP	
+P48060	UniProt existing feature	Sequence conflict	257..257	in Ref. 3; CAA63005	::ECO:0000305
+Q9H4G4	UniProt existing cross-reference	InterPro		Allrgn_V5/Tpx1_CS	IPR018244
+Q9H4G4	UniProt existing cross-reference	InterPro		CAP_dom	IPR014044
+Q9H4G4	UniProt existing cross-reference	InterPro		CAP_sf	IPR035940
+Q9H4G4	UniProt existing cross-reference	InterPro		CRISP-related	IPR001283
+Q9H4G4	UniProt existing cross-reference	InterPro		SCP_GAPR1-like	IPR034113
+Q9H4G4	UniProt existing cross-reference	Pfam		CAP	PF00188
+Q9H4G4	UniProt existing cross-reference	PROSITE		CRISP_1	PS01009
+Q9H4G4	UniProt existing feature	Chain	2..154	Golgi-associated plant pathogenesis-related protein 1	
+Q9H4G4	UniProt existing feature	Domain	14..132	SCP	
+Q9H4G4	UniProt existing feature	Sequence conflict	37..37	in Ref. 1; AA sequence	::ECO:0000305
+Q9H4G4	UniProt existing feature	Sequence conflict	87..90	in Ref. 5; AAH17918	::ECO:0000305
+Q9H4G4	UniProt existing feature	Sequence conflict	101..154	in Ref. 3; BAC11019	::ECO:0000305
+P16233	UniProt existing cross-reference	InterPro		AB_hydrolase_fold	IPR029058
+P16233	UniProt existing cross-reference	InterPro		Lipase	IPR013818
+P16233	UniProt existing cross-reference	InterPro		Lipase_LIPH	IPR016272
+P16233	UniProt existing cross-reference	InterPro		Lipase_N	IPR033906
+P16233	UniProt existing cross-reference	InterPro		Lipase_panc	IPR002331
+P16233	UniProt existing cross-reference	InterPro		PLAT/LH2_dom	IPR001024
+P16233	UniProt existing cross-reference	InterPro		PLAT/LH2_dom_sf	IPR036392
+P16233	UniProt existing cross-reference	InterPro		TAG_lipase	IPR000734
+P16233	UniProt existing cross-reference	Pfam		Lipase	PF00151
+P16233	UniProt existing cross-reference	Pfam		PLAT	PF01477
+P16233	UniProt existing cross-reference	PROSITE		LIPASE_SER	PS00120
+P16233	UniProt existing cross-reference	PROSITE		PLAT	PS50095
+P16233	UniProt existing feature	Signal	1..16		
+P16233	UniProt existing feature	Chain	17..465	Pancreatic triacylglycerol lipase	
+P16233	UniProt existing feature	Domain	355..465	PLAT	PROSITE-ProRule:PRU00152:ECO:0000255
+P16233	UniProt existing feature	Active site	169..169	Nucleophile	UniProtKB:P54317:ECO:0000250
+P16233	UniProt existing feature	Active site	193..193	Charge relay system	UniProtKB:P54317:ECO:0000250
+P16233	UniProt existing feature	Active site	280..280	Charge relay system	UniProtKB:P54317:ECO:0000250
+P06858	UniProt existing cross-reference	InterPro		AB_hydrolase_fold	IPR029058
+P06858	UniProt existing cross-reference	InterPro		Lipase	IPR013818
+P06858	UniProt existing cross-reference	InterPro		Lipase_LIPH	IPR016272
+P06858	UniProt existing cross-reference	InterPro		Lipase_N	IPR033906
+P06858	UniProt existing cross-reference	InterPro		Lipo_Lipase	IPR002330
+P06858	UniProt existing cross-reference	InterPro		PLAT/LH2_dom	IPR001024
+P06858	UniProt existing cross-reference	InterPro		PLAT/LH2_dom_sf	IPR036392
+P06858	UniProt existing cross-reference	InterPro		TAG_lipase	IPR000734
+P06858	UniProt existing cross-reference	Pfam		Lipase	PF00151
+P06858	UniProt existing cross-reference	Pfam		PLAT	PF01477
+P06858	UniProt existing cross-reference	PROSITE		LIPASE_SER	PS00120
+P06858	UniProt existing cross-reference	PROSITE		PLAT	PS50095
+P06858	UniProt existing feature	Signal	1..27		PubMed:2340307:ECO:0000269
+P06858	UniProt existing feature	Chain	28..475	Lipoprotein lipase	
+P06858	UniProt existing feature	Domain	341..464	PLAT	PROSITE-ProRule:PRU00152:ECO:0000255
+P06858	UniProt existing feature	Active site	159..159	Nucleophile	PubMed:1371284:ECO:0000269;PubMed:30559189:ECO:0000269
+P06858	UniProt existing feature	Active site	183..183	Charge relay system	PubMed:1371284:ECO:0000269;PubMed:30559189:ECO:0000305
+P06858	UniProt existing feature	Active site	268..268	Charge relay system	PubMed:1371284:ECO:0000269;PubMed:30559189:ECO:0000305

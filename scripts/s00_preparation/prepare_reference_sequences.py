@@ -207,6 +207,49 @@ def write_fasta(path, rows, records):
             handle.write(textwrap.fill(record["sequence"], 60) + "\n")
 
 
+def anchor_sets(
+    families: list[dict], decisions: dict[str, dict], records: dict[str, dict]
+) -> dict[str, list[tuple[str, str, str]]]:
+    """Step 3 anchors per family, from config/families.tsv: [(role, accession, sequence)].
+
+    In-anchors come first, each group in the order listed. Every anchor must be a validated
+    reference of the same family, and no accession may be both an in- and an out-anchor.
+    """
+    sets = {}
+    for row in families:
+        roles = {
+            role: [a for a in row.get(f"{role}_anchors", "").split(";") if a]
+            for role in ("in", "out")
+        }
+        if not roles["in"] and not roles["out"]:
+            continue
+        both = sorted(set(roles["in"]) & set(roles["out"]))
+        if both:
+            raise ValueError(f"{row['family']}: both in- and out-anchor: {', '.join(both)}")
+        sets[row["family"]] = []
+        for role, accessions in roles.items():
+            for accession in accessions:
+                if accession not in decisions:
+                    raise ValueError(f"{row['family']}: anchor {accession} is not a reference")
+                if decisions[accession]["family"] != row["family"]:
+                    raise ValueError(
+                        f"{row['family']}: anchor {accession} is a "
+                        f"{decisions[accession]['family']} reference"
+                    )
+                sets[row["family"]].append((role, accession, records[accession]["sequence"]))
+    return sets
+
+
+def write_anchors(directory: Path, sets: dict, records: dict) -> None:
+    directory.mkdir(exist_ok=True)
+    for family, anchors in sets.items():
+        with (directory / f"{family}.faa").open("w") as handle:
+            for role, accession, sequence in anchors:
+                species = records[accession]["species"].replace(" ", "_")
+                handle.write(f">{accession} family={family} role={role} species={species}\n")
+                handle.write(textwrap.fill(sequence, 60) + "\n")
+
+
 def main():
     for source in json.loads((SOURCES / "sources.json").read_text()):
         if hashlib.sha256((ROOT / source["path"]).read_bytes()).hexdigest() != source["sha256"]:
@@ -329,6 +372,9 @@ def main():
         [r for r in decisions if r["decision"] == "duplicate_alias"],
         records,
     )
+    families = list(csv.DictReader((ROOT / "config/families.tsv").open(), delimiter="\t"))
+    by_accession = {r["accession"]: r for r in decisions}
+    write_anchors(OUT / "anchors", anchor_sets(families, by_accession, records), records)
     write_tsv(OUT / "reference_catalog.tsv", catalog)
     write_tsv(OUT / "existing_domain_annotations.tsv", annotations)
     write_tsv(OUT / "sequence_qc.tsv", qc)

@@ -64,6 +64,8 @@ def published(source: str, dataset_id: str, key: str, inventory: dict, reports: 
 def _source(manifest_source: str) -> str:
     if manifest_source.startswith("GAGA"):
         return "gaga"
+    if manifest_source.startswith("Pfam"):
+        return "pfam"
     return "busco" if manifest_source.startswith("BUSCO") else "refseq"
 
 

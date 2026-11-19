@@ -269,3 +269,24 @@ def test_scan_fasta_matches_line_reading_at_any_block_boundary(tmp_path, block_s
     fa = gz(tmp_path / "g.fa.gz", text)
     assert consistency.scan_fasta(fa, True, block_size) == _reference_scan(text)
     assert consistency.scan_fasta(fa, False, block_size)[0] == _reference_scan(text)[0]
+
+
+def test_pfam_library_is_not_checked(tmp_path):
+    root, out = _root(tmp_path, ["GAGA-0001"])
+    manifest = root / "data/inventory/download_manifest.tsv"
+    with manifest.open("a", newline="") as handle:
+        csv.DictWriter(handle, MANIFEST_FIELDS, delimiter="\t", lineterminator="\n").writerow(
+            {
+                "dataset_id": "Pfam-A",
+                "role": "pfam_library",
+                "source": "Pfam (EBI)",
+                "annotation": "39.0",
+                "bundle_url": "http://x/Pfam-A.hmm.gz;http://x/Pfam-A.clans.tsv.gz",
+                "md5": "Pfam-A.hmm.gz=" + "0" * 32 + ";Pfam-A.clans.tsv.gz=" + "1" * 32,
+            }  # fmt: skip
+        )
+    with (out / "download_report.tsv").open("a") as handle:
+        handle.write("Pfam-A\tpfam\tdownloaded\n")
+    assert consistency.main(["--root", str(root), "--out-dir", str(out)]) == 0
+    with (out / "consistency.tsv").open() as handle:
+        assert [r["dataset_id"] for r in csv.DictReader(handle, delimiter="\t")] == ["GAGA-0001"]

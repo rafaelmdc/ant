@@ -143,6 +143,23 @@ class Site:
         self.busco_md5 = md5 or hashlib.md5(self.lineage.read_bytes()).hexdigest()
         self.write_manifest()
 
+    def add_pfam(self, md5: str | None = None, corrupt: bool = False) -> None:
+        """Serve the two small gzipped Pfam files and list them in the manifest."""
+        folder = self.served / "pfam"
+        folder.mkdir(parents=True)
+        self.pfam = {
+            "Pfam-A.hmm.gz": gz("HMMER3/f [3.4]\nNAME  CAP\nACC   PF00188.31\n//\n"),
+            "Pfam-A.clans.tsv.gz": gz("PF00188\tCL0659\tCAP\tCAP\tCAP domain\n"),
+        }
+        if corrupt:
+            data = bytearray(self.pfam["Pfam-A.hmm.gz"])
+            data[-6] ^= 0xFF  # inside the CRC32 trailer
+            self.pfam["Pfam-A.hmm.gz"] = bytes(data)
+        for name, data in self.pfam.items():
+            (folder / name).write_bytes(data)
+        self.pfam_md5 = {n: md5 or hashlib.md5(d).hexdigest() for n, d in self.pfam.items()}
+        self.write_manifest()
+
     def write_manifest(self, annotation: str = ANNOTATION, bundle_size: int | None = None) -> None:
         ftp = f"{self.url}/{FTP_DIR}/{STEM}"
         rows = [
@@ -171,6 +188,17 @@ class Site:
                     "annotation": "2024-01-08",
                     "bundle_url": f"{self.url}/busco/{self.lineage.name}",
                     "md5": self.busco_md5,
+                }  # fmt: skip
+            )
+        if getattr(self, "pfam", None):
+            rows.append(
+                {
+                    "dataset_id": "Pfam-A",
+                    "role": "pfam_library",
+                    "source": "Pfam (EBI)",
+                    "annotation": "39.0",
+                    "bundle_url": ";".join(f"{self.url}/pfam/{n}" for n in self.pfam),
+                    "md5": ";".join(f"{n}={m}" for n, m in self.pfam_md5.items()),
                 }  # fmt: skip
             )
         path = self.root / "data/inventory/download_manifest.tsv"
@@ -424,3 +452,53 @@ def test_unexpected_busco_directory_fails(site):
     raw(site, "busco", "insecta_odb10.2024-01-08").mkdir(parents=True)
     assert download.main(site.args) == 1
     assert site.status("insecta_odb10.2024-01-08") == "unexpected_in_raw"
+
+
+PFAM = "Pfam-A.39.0"
+
+
+def test_pfam_downloads_and_locks(site):
+    site.add_pfam()
+    assert download.main(site.args) == 0
+    pfam = raw(site, "pfam", PFAM)
+    assert site.status("Pfam-A") == "downloaded"
+    assert sorted(p.name for p in pfam.iterdir()) == ["Pfam-A.clans.tsv.gz", "Pfam-A.hmm.gz"]
+    assert (pfam / "Pfam-A.hmm.gz").read_bytes() == site.pfam["Pfam-A.hmm.gz"]  # not unpacked
+    assert not os.access(pfam, os.W_OK)
+    listed = (site.root / "data/checksums/raw.sha256").read_text()
+    assert f"data/raw/pfam/{PFAM}/Pfam-A.hmm.gz" in listed
+    assert download.main(site.args) == 0
+    assert site.status("Pfam-A") == "skipped_verified"
+
+
+def test_pfam_wrong_md5_fails(site):
+    site.add_pfam(md5="0" * 32)
+    assert download.main(site.args) == 1
+    assert site.status("Pfam-A") == "failed:md5"
+    assert not raw(site, "pfam", PFAM).exists()
+
+
+def test_pfam_corrupt_gzip_fails(site):
+    site.add_pfam(corrupt=True)
+    assert download.main(site.args) == 1
+    assert site.status("Pfam-A") == "failed:verify"
+
+
+def test_unlisted_pfam_dir_with_substituted_file_is_rejected(site):
+    site.add_pfam()
+    assert download.main(site.args) == 0
+    (site.root / "data/checksums/raw.sha256").unlink()
+    _replace(raw(site, "pfam", PFAM, "Pfam-A.clans.tsv.gz"), gz("PF00188\tCL9999\n"))
+    assert download.main(site.args) == 1
+    assert site.status("Pfam-A") == "failed:md5"
+
+
+def test_unlisted_pfam_dir_with_extra_file_is_rejected(site):
+    site.add_pfam()
+    assert download.main(site.args) == 0
+    (site.root / "data/checksums/raw.sha256").unlink()
+    pfam = raw(site, "pfam", PFAM)
+    subprocess.run(["chmod", "u+w", str(pfam)], check=True)
+    (pfam / "extra.txt").write_text("x")
+    assert download.main(site.args) == 1
+    assert site.status("Pfam-A").startswith("failed:")

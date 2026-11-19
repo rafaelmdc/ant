@@ -241,10 +241,10 @@ def main(argv: list[str] | None = None) -> int:
             (r["source"], r["dataset_id"]): r["status"]
             for r in csv.DictReader(handle, delimiter="\t")
         }
-    # Only genome datasets are checked; the BUSCO lineage has no annotation to compare.
+    # Only genome datasets are checked; the BUSCO lineage and Pfam have no annotation to compare.
     ready = [
         d for d in datasets
-        if d.source != "busco" and status.get((d.source, d.dataset_id)) in OK
+        if d.source in ("gaga", "refseq") and status.get((d.source, d.dataset_id)) in OK
     ]  # fmt: skip
     gaga = {d.dataset_id: d for d in ready if d.source == "gaga"}
     ready_keys = {(d.source, d.key) for d in ready}

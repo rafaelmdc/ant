@@ -174,3 +174,13 @@ def test_gaga_fragment_beside_complete_refseq_goes_to_step9(tmp_path, monkeypatc
 
 def test_gaga_fragment_in_a_shared_locus_goes_to_step9(tmp_path, monkeypatch):
     assert ("fragment_in_gaga", "g1_i1") in _queue_with(tmp_path, monkeypatch, True, True)
+
+
+def test_family_edge_without_support_label_does_not_crash(tmp_path):
+    unlabelled = fx.TREE[: -len(")100);")] + "));"
+    root, out, code = pipeline(tmp_path, unlabelled)
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["defining_ufboot"] == "" and summary["weakly_supported"] == "yes"
+    rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
+    assert "no support label" in rules["g1_i1"]

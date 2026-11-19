@@ -139,9 +139,19 @@ def anchored_family(
     root: Node, known: set[str], in_anchors: set[str], out_anchors: set[str]
 ) -> Family:
     names, sides = _sides(root)
+    repeated = (
+        sorted({n for n in names if names.count(n) > 1}) if len(set(names)) < len(names) else []
+    )
+    if repeated:
+        raise ValueError(f"tree leaves listed twice: {', '.join(repeated[:5])}")
     unknown = sorted(set(names) - known)
     if unknown:
         raise ValueError(f"tree leaves the step did not write: {', '.join(unknown[:5])}")
+    absent = sorted(known - set(names))
+    if absent:
+        raise ValueError(
+            f"sequences the step wrote are missing from the tree: {', '.join(absent[:5])}"
+        )
     missing = sorted((in_anchors | out_anchors) - set(names))
     if missing:
         raise ValueError(f"anchors missing from the tree: {', '.join(missing)}")

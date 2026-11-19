@@ -203,7 +203,11 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
             )
         else:
             r["status"] = "included"
-            r["rule"] = f"in the anchored clade (defining UFBoot {fam.support:g})"
+            r["rule"] = "in the anchored clade (" + (
+                f"defining UFBoot {fam.support:g})"
+                if fam.support is not None
+                else "defining split has no support label)"
+            )
     _write_log(target, rows)
     sequences = dict(read_fasta(folder / "candidates.faa"))
     members = sorted(

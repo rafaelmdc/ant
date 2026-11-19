@@ -4,8 +4,10 @@ Reads `hmmscan --cut_ga --domtblout` (HMMER 3.4; target = Pfam family, query = s
 
 - Family-domain hits are grouped into *copies*: walking the hits in sequence order, a hit joins
   the current copy unless its HMM range overlaps some hit already in it by at least
-  `copy_overlap` times the shorter range, i.e. covers the same part of the model, in which case it
-  starts a new copy. Hits covering different parts are pieces of one domain split by an insertion.
+  `copy_overlap` times the shorter range, i.e. covers the same part of the model, or starts no
+  further along the model than the copy's pieces do, in which case it starts a new copy. Hits that
+  advance along the model are pieces of one domain split by an insertion; a hit that goes back
+  along the model is a second, partial copy (two partial copies merged into one gene model).
 - `coverage`: the best copy's union of HMM positions over the model length.
 - `repeated`: two or more copies, a possible merge of neighbouring gene copies.
 - `extra`: other families whose envelope overlaps no family-domain hit and whose clan differs from
@@ -71,7 +73,9 @@ def domain_call(
         return DomainCall(False, 0.0, False, ())
     copies: list[list[DomHit]] = [[]]
     for hit in family:
-        if any(_same_part(hit, other, copy_overlap) for other in copies[-1]):
+        current = copies[-1]
+        backwards = current and hit.hmm_from <= max(h.hmm_from for h in current)
+        if backwards or any(_same_part(hit, other, copy_overlap) for other in current):
             copies.append([])
         copies[-1].append(hit)
     model = family[0].hmm_len

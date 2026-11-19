@@ -76,3 +76,10 @@ def test_separate_other_clan_domain_is_extra():
 
 def test_sequence_absent_from_domtbl_has_no_domain():
     assert call([]) == domains.DomainCall(False, 0.0, False, ())
+
+
+def test_partial_copies_in_reverse_model_order_are_repeated():
+    # Two partial copies merged into one model: the second starts earlier in the HMM than the
+    # first, so it cannot be a later piece of the same domain.
+    result = call([D("PF00188", 70, 150, 150, 10, 90), D("PF00188", 1, 60, 150, 100, 160)])
+    assert result.repeated

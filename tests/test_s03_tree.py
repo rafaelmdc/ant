@@ -105,3 +105,16 @@ def test_deep_ladder_tree_of_thousands_of_leaves():
     fam = tree.anchored_family(root, known, {"I1", "I2"}, {"O1", "O2"})
     assert len(fam.members) == n + 2
     assert tree.uncertain(root, fam, {"I1", "I2"}, 95) == set()
+
+
+def test_selected_leaf_missing_from_tree_is_an_error():
+    root = tree.parse_newick("((O1,O2)100,(I1,I2)100,c1);")
+    known = {"O1", "O2", "I1", "I2", "c1", "c2"}
+    with pytest.raises(ValueError, match="c2"):
+        tree.anchored_family(root, known, {"I1", "I2"}, {"O1", "O2"})
+
+
+def test_duplicate_leaf_is_an_error():
+    root = tree.parse_newick("((O1,O2)100,(I1,I2)100,c1,c1);")
+    with pytest.raises(ValueError, match="c1"):
+        tree.anchored_family(root, {"O1", "O2", "I1", "I2", "c1"}, {"I1", "I2"}, {"O1", "O2"})

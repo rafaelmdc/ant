@@ -191,3 +191,9 @@ def test_tree_uses_standard_models_and_a_memory_cap(repo, tmp_path):
     [tree] = calls(tmp_path, "iqtree2")
     for flag in ("-m MFP", "--mset LG,WAG,JTT", "--mrate G", "--mem 8G", "-B 1000", "-T 8"):
         assert flag in tree, flag
+
+
+def test_signalp_writes_no_per_sequence_plots(repo, tmp_path):
+    assert run(repo, tmp_path).returncode == 0
+    [signalp] = calls(tmp_path, "signalp6")
+    assert "--format none" in signalp and "--organism eukarya" in signalp

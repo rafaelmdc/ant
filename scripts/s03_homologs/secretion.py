@@ -1,6 +1,7 @@
 """Secretion calls for s03_homologs (PDR, Step 3 rules). Standard library only.
 
-SignalP 6.0 (`--organism eukarya --format txt`) writes `prediction_results.txt`: `#` header
+SignalP 6.0 (`--organism eukarya --format none`, so no per-sequence plots) writes
+`prediction_results.txt`: `#` header
 lines, then one tab-separated row per sequence whose first column is the FASTA header and second
 the prediction ("SP" or "OTHER" for eukaryotes).
 

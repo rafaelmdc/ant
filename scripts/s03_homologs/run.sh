@@ -85,7 +85,7 @@ scan_job() { # CANDIDATES (--cpu does not change hmmscan's output)
 
 signalp_job() { # CANDIDATES
   in_env ant-signalp signalp6 --fastafile "$1" --organism eukarya --output_dir "$tmp" \
-    --format txt --mode "$signalp_mode" >/dev/null
+    --format none --mode "$signalp_mode" >/dev/null
 }
 
 tree_job() { # TREE_INPUT (MAFFT single-threaded and IQ-TREE's -T pinned, for reproducibility)

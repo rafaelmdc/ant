@@ -4,6 +4,9 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-18
 
+### Decided
+- **Use of the RefSeq comparison set (19 November 2026).** GAGA's annotation stays the one analysed for all 13 ants with both. Step 3 first counts Ag5 and PLA1 in both annotations of the 13. In the ten that share an assembly, disagreements are resolved at the locus, and their rate estimates the annotation error elsewhere in the sample. In the other three, a disagreement is a warning, and GAGA absences go to Step 9. BUSCO cannot answer this, because it measures conserved single-copy genes, not fast-evolving multi-copy families ([PDR](PDR.md#data-and-annotation)).
+
 ### Changed: `s01_download` reads each file once (#40)
 - **[scripts/s01_download/](scripts/s01_download/README.md):** GAGA bundles are checked, unpacked and hashed in one streaming pass (before: three decompressions and two re-reads); files are hashed while they download; re-verification reuses hashes already computed; each genome is read once, in 4 MB blocks, for both the ID check and the GAGA vs RefSeq comparison. The checks and their results are unchanged.
 - **Benchmark (synthetic 250 Mbp genome):** new GAGA download verified in 1.9 s instead of 4.2 s; ID check 1.6 s instead of 2.3 s; check and comparison of a compared genome 2.5 s instead of 8.8 s. 39 new tests, 147 in total.

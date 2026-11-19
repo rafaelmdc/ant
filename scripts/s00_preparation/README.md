@@ -16,7 +16,7 @@ The snapshots come from one fetch script per outside service in `fetch/` (networ
 
 `prepare_reference_sequences.py` verified the reference snapshots, checked accession, length, amino-acid alphabet and existing domain annotations for 16 NCBI/UniProt records, and wrote one default query per family, optional supporting queries, the Step 3 anchor sets listed in `config/families.tsv`, audit FASTAs, a reference catalogue and QC tables. Five of the records, the Step 3 anchors Ves v 5 and four human proteins, were saved by `fetch/uniprot.py` on 19 November 2026. The NCBI protein records (`ncbi_candidates.xml`, `ncbi_status.json`, 5 November 2026) predate the fetch scripts; their URLs are in `sources.json`, but no script in the repository fetches them.
 
-All scripts use only the Python standard library and ran in `ant-py`. `check_inventory_urls.py` (network, `make check-urls`) sent HEAD requests, without downloading, to every manifest endpoint and NCBI genome candidate, and recorded availability in `data/inventory/url_checks.tsv`; last run 17 November 2026, 177/177 available.
+All scripts use only the Python standard library and ran in `ant-py`. `check_inventory_urls.py` (network, `make check-urls`) sent HEAD requests, without downloading, to every manifest endpoint and NCBI genome candidate, and recorded availability in `data/inventory/url_checks.tsv`; last run 19 November 2026, 180/180 available.
 
 ## Decisions
 - RefSeq accessions are pinned in the selection table, not looked up at download time — NCBI's reference for a species changes without notice. Each was NCBI's reference on 17 November 2026.

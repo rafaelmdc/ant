@@ -161,3 +161,39 @@ def test_compare_assemblies_different_n50():
         "scaffold_n50_ratio": 2.0,
         "assessment": "different scaffold N50",
     }
+
+
+BUSCO_INDEX = (
+    "hymenoptera_odb10\t2024-01-08\t9d10047e5500f51c48104c9784baf6e5\tEukaryota\tlineages\n"
+    "hymenoptera_odb12\t2026-05-22\t6586c18cd70b91da94cc26cb5b9be486\tEukaryota\tlineages\n"
+)
+
+
+def test_busco_lineage_reads_release_md5_and_url():
+    assert sample.busco_lineage(BUSCO_INDEX, "hymenoptera_odb10") == {
+        "release": "2024-01-08",
+        "md5": "9d10047e5500f51c48104c9784baf6e5",
+        "url": "https://busco-data.ezlab.org/v5/data/lineages/hymenoptera_odb10.2024-01-08.tar.gz",
+    }
+
+
+def test_busco_lineage_absent_raises():
+    with pytest.raises(ValueError, match="insecta_odb10"):
+        sample.busco_lineage(BUSCO_INDEX, "insecta_odb10")
+
+
+def test_busco_lineage_listed_twice_raises():
+    with pytest.raises(ValueError, match="hymenoptera_odb10"):
+        sample.busco_lineage(BUSCO_INDEX + BUSCO_INDEX.splitlines(True)[0], "hymenoptera_odb10")
+
+
+def test_manifest_lists_the_busco_gene_set():
+    import csv
+
+    with (ROOT / "data/inventory/download_manifest.tsv").open() as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    assert len(rows) == 74
+    lineage = [r for r in rows if r["role"] == "busco_lineage"]
+    assert len(lineage) == 1
+    index = (ROOT / "data/sources/sample/busco_file_versions.tsv").read_text()
+    assert lineage[0]["md5"] == sample.busco_lineage(index, "hymenoptera_odb10")["md5"]

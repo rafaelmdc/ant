@@ -4,10 +4,25 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-18
 
+### Decided
+- **Use of the RefSeq comparison set (19 November 2026).** GAGA's annotation stays the one analysed for all 13 ants with both. Step 3 first counts Ag5 and PLA1 in both annotations of the 13. In the ten that share an assembly, disagreements are resolved at the locus, and their rate estimates the annotation error elsewhere in the sample. In the other three, a disagreement is a warning, and GAGA absences go to Step 9. BUSCO cannot answer this, because it measures conserved single-copy genes, not fast-evolving multi-copy families ([PDR](PDR.md#data-and-annotation)).
+
 ### Changed: `s01_download` reads each file once (#40)
 - **[scripts/s01_download/](scripts/s01_download/README.md):** GAGA bundles are checked, unpacked and hashed in one streaming pass (before: three decompressions and two re-reads); files are hashed while they download; re-verification reuses hashes already computed; each genome is read once, in 4 MB blocks, for both the ID check and the GAGA vs RefSeq comparison. The checks and their results are unchanged.
 - **Benchmark (synthetic 250 Mbp genome):** new GAGA download verified in 1.9 s instead of 4.2 s; ID check 1.6 s instead of 2.3 s; check and comparison of a compared genome 2.5 s instead of 8.8 s. 39 new tests, 147 in total.
 - **Pending:** a `FORCE=1 make s01` run on the real data, to confirm the report tables and `raw.sha256` are unchanged.
+
+### Added: `s02_busco_qc` (Step 2, #31)
+- **[scripts/s02_busco_qc/](scripts/s02_busco_qc/README.md):** keeps the longest protein per gene for all 73 proteomes, and runs BUSCO 6.1.0 in protein mode against `hymenoptera_odb10` (release 2024-01-08). BUSCO runs offline, with its run-statistics upload turned off, from `data/interim/` so its files stay out of the repository. The step then flags datasets below 90% complete and compares each result with GAGA's or NCBI's published value, and the GAGA and RefSeq annotations of the 13 ants with both. Parameters are in `[s02_busco_qc]`. There are 29 tests, 7 of them end to end with a stand-in BUSCO.
+- **Gene set via `s01`:** the BUSCO gene set is now a manifest dataset (role `busco_lineage`): `s00` takes its release and MD5 from BUSCO's file index, and `s01` downloads, verifies and pins it in `raw.sha256`. Nothing is fetched at analysis time.
+- **Design system §3, cached long jobs:** a step may keep finished long jobs in `data/cache/<step>/<key>/` (ignored by Git). The key covers every input that changes the result, so an interrupted run resumes and `FORCE=1` reruns only what is missing.
+- **Run:** `s02_busco_qc/20261118T011023Z` (4 jobs, interrupted when its session ended), `20261118T040827Z` (the other 69; 15.8 hours), then `20261118T200024Z` and `20261118T201132Z` (all 73 from the cache, plus the comparison tables). Only `011023Z` and `201132Z` have committed records: the other two list the checksum of every kept file and are 85 MB each. The step now declares those files through one checksum manifest, `busco.sha256`, which design system §6 makes the rule for steps with thousands of files.
+- **Findings ([report](docs/reports/s02_busco_qc/busco_completeness.md)):**
+  - two datasets fall below 90% complete: GAGA-0537 *Proceratium* (83.0%) and GAGA-0580 *Probolomyrmex* (80.7%). The other 71 are at 91.7% or above;
+  - in the ten ants sharing an assembly, RefSeq is −0.1 to +0.8 points from GAGA. *P. barbatus*, with a different assembly, is +4.5;
+  - *T. curvispinosus* (RefSeq) has 6.0% duplicated BUSCOs, about twice any other dataset;
+  - the results reproduce GAGA's published values within 0.5 points for 43 of 50, and NCBI's exactly where NCBI used BUSCO 4.x. Where NCBI used 5.7.1, the results are 0.5–0.6 points higher.
+- **Telemetry:** BUSCO 6.1.0 uploads run statistics unless `--opt-out-run-stats` is given, even with `--offline`. Two or three jobs of an earlier, discarded run sent them before the flag was added.
 
 ## 2026-11-17
 

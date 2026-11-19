@@ -45,6 +45,7 @@ class Dataset:
     urls: tuple[str, ...]
     bundle_size: int | None
     annotation: str
+    md5: str = ""  # published MD5 of the bundle (BUSCO lineages)
 
 
 class AnnotationChanged(Exception):
@@ -59,6 +60,20 @@ def load_manifest(path: Path) -> list[Dataset]:
     datasets, accessions = [], set()
     with Path(path).open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
+            if row["source"].startswith("BUSCO"):
+                datasets.append(
+                    Dataset(
+                        row["dataset_id"],
+                        row["role"],
+                        "busco",
+                        f"{row['dataset_id']}.{row['annotation']}",
+                        (row["bundle_url"],),
+                        None,
+                        row["annotation"],
+                        row["md5"],
+                    )  # fmt: skip
+                )
+                continue
             if row["source"].startswith("GAGA"):
                 datasets.append(
                     Dataset(
@@ -197,6 +212,26 @@ def verify_gaga(
     return {}
 
 
+def verify_busco(
+    path: Path,
+    d: Dataset,
+    unpack: bool,
+    hashes: dict[str, str] | None = None,
+    md5: str | None = None,
+) -> dict[Path, str]:
+    """Check a BUSCO lineage tarball against its published MD5, then like a GAGA bundle.
+
+    `md5` reuses the digest taken while downloading or hashing; `hashes` as in verify_gaga.
+    """
+    bundle = path / d.urls[0].rsplit("/", 1)[1]
+    if (md5 or verify.md5(bundle)) != d.md5:
+        raise verify.VerifyError(f"md5: {bundle.name} does not match the published checksum")
+    if unpack:
+        return verify.unpack_bundle(bundle, path)
+    verify.check_unpacked(bundle, path, {bundle.name}, hashes)
+    return {}
+
+
 def _reason(error: Exception) -> str:
     if isinstance(error, ConnectionError):
         return "failed:http"
@@ -216,7 +251,8 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
         if target.exists():
             listed = ctx["listed"].get(row["raw_path"], {})
             refseq_unlisted = d.source == "refseq" and not listed
-            tree = hash_tree(target, root, "sha256", *(["md5"] if refseq_unlisted else []))
+            needs_md5 = not listed and d.source in ("refseq", "busco")
+            tree = hash_tree(target, root, "sha256", *(["md5"] if needs_md5 else []))
             hashes = {rel: digests["sha256"] for rel, digests in tree.items()}
             if listed:
                 if hashes != listed:
@@ -232,7 +268,12 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
                     row["annotation_source"] = verify_refseq(target, d, md5s)
                 else:
                     prefix = len(row["raw_path"]) + 1
-                    verify_gaga(target, d, False, {rel[prefix:]: h for rel, h in hashes.items()})
+                    relative = {rel[prefix:]: h for rel, h in hashes.items()}
+                    if d.source == "busco":
+                        bundle = f"{row['raw_path']}/{d.urls[0].rsplit('/', 1)[1]}"
+                        verify_busco(target, d, False, relative, tree.get(bundle, {}).get("md5"))
+                    else:
+                        verify_gaga(target, d, False, relative)
                 row["detail"] = "not in raw.sha256; re-verified from source information"
             lock(target)
             row["status"] = "skipped_verified"
@@ -255,7 +296,12 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
                 md5s = {name: digests["md5"] for name, digests in fetched.items()}
                 row["annotation_source"] = verify_refseq(partial, d, md5s)
             else:
-                for file, digest in verify_gaga(partial, d, unpack=True).items():
+                if d.source == "busco":
+                    bundle = d.urls[0].rsplit("/", 1)[1]
+                    unpacked = verify_busco(partial, d, True, md5=fetched[bundle]["md5"])
+                else:
+                    unpacked = verify_gaga(partial, d, unpack=True)
+                for file, digest in unpacked.items():
                     sha[file.relative_to(partial).as_posix()] = digest
             on_disk = {p.relative_to(partial).as_posix() for p in partial.rglob("*") if p.is_file()}
             if on_disk != set(sha):
@@ -285,6 +331,8 @@ def required_bytes(datasets: list[Dataset], raw: Path, url_sizes: dict[str, int]
         if not dataset_dir(raw, d).exists():
             if d.source == "gaga":
                 need += 2 * d.bundle_size
+            elif d.source == "busco":
+                need += 2 * url_sizes.get(d.urls[0], 0)
             else:
                 need += sum(url_sizes.get(u, 0) for u in d.urls)
     return need
@@ -346,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = [row for row, _ in results]
     keys = {(d.source, d.key) for d in datasets}
-    for source in ("gaga", "refseq"):
+    for source in ("gaga", "refseq", "busco"):
         for child in sorted((raw / source).glob("*")) if (raw / source).is_dir() else []:
             if (source, child.name) not in keys:
                 rows.append(

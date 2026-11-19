@@ -33,6 +33,7 @@ Generated locations:
 | `data/raw/` | written only by `s01`; read-only afterwards | no |
 | `data/checksums/raw.sha256` | checksum manifest for `data/raw/` | yes |
 | `data/interim/sNN_<name>/` | large intermediate files | no |
+| `data/cache/sNN_<name>/<key>/` | results of long jobs, reused when every input is unchanged | no |
 | `results/sNN_<name>/` | step outputs; `.done` marks a finished step | no |
 | `logs/sNN_<name>/<run_id>/provenance.json` | provenance record for each run | yes |
 | `logs/sNN_<name>/<run_id>/*.log` and other files | tool logs and run declarations | no |
@@ -51,6 +52,7 @@ Each step:
 - **Must** write only to `$OUT_DIR` (`results/<step>/`), `$INTERIM_DIR` (`data/interim/<step>/`) and `$RUN_DIR`. Two steps are exceptions: `s00` writes the committed tables in `data/inventory/` and `data/references/`, and `s01` writes `data/raw/` and `data/checksums/raw.sha256`.
 - **Never** modifies `data/raw/` after `s01` has written it.
 - **Is idempotent.** `run_step.sh` skips a step whose `results/<step>/.done` exists. `FORCE=1 make sNN` reruns it, and the rerun gets a new provenance record. Whenever a step actually runs, `run_step.sh` first empties `results/<step>/` and `data/interim/<step>/`, so files from an earlier run are never recorded as this run's.
+- **May cache long jobs.** A step whose jobs take hours may keep each job's result in `data/cache/<step>/<key>/`, which `run_step.sh` does not empty. The key is a SHA-256 over every input file, parameter and tool version that affects the result, so a changed input gets a new key and is recomputed. An entry is written under a temporary name and renamed only when the job succeeds, and is never edited afterwards. Every reused entry is listed in `$RUN_DIR/cache_hits.tsv`.
 - **Fails visibly.** A failed or interrupted run (Ctrl-C) gets a provenance record with `status: "failed"` and no `.done` marker. A step that exits 0 without creating a declared output is recorded as failed, and missing paths are listed under `missing_inputs` and `missing_outputs`.
 
 ## 4. Step README format
@@ -91,6 +93,8 @@ Keep it short. No run logs, no results narrative and no repetition of this docum
 - `params_sha256`, plus the step's own parameters and the `global` parameters;
 - `inputs` and `outputs`, each a list of `{path, sha256}`, plus `missing_inputs` and `missing_outputs`. A declared path that does not exist gets `sha256: null`.
 - `environments`: each environment used, with the SHA-256 of its lock file and whether the installed environment matches that lock (`matches_lock`).
+
+A step whose inputs or outputs run to thousands of files declares a checksum manifest of them (like `raw.sha256` for raw data) instead of the folder, so the record stays small enough to commit.
 
 Commit the provenance record of every run whose outputs are used. Cite a result by step and `run_id`, for example `s05_gene_trees/20261201T101500Z`.
 

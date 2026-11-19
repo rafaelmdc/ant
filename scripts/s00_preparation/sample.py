@@ -101,3 +101,15 @@ def compare_assemblies(gaga_size: int, gaga_n50: int, refseq_size: int, refseq_n
         "scaffold_n50_ratio": round(refseq_n50 / gaga_n50, 2),
         "assessment": "same scaffold N50" if gaga_n50 == refseq_n50 else "different scaffold N50",
     }
+
+
+BUSCO_LINEAGES = "https://busco-data.ezlab.org/v5/data/lineages"
+
+
+def busco_lineage(index_text: str, lineage: str) -> dict:
+    """Release, MD5 and URL of one lineage in BUSCO's file_versions.tsv index."""
+    hits = [line.split("\t") for line in index_text.splitlines() if line.split("\t")[0] == lineage]
+    if len(hits) != 1:
+        raise ValueError(f"expected {lineage} once in the BUSCO index, found {len(hits)}")
+    _, release, md5, *_ = hits[0]
+    return {"release": release, "md5": md5, "url": f"{BUSCO_LINEAGES}/{lineage}.{release}.tar.gz"}

@@ -1,0 +1,64 @@
+{
+ "parameters": {
+  "out_path": "<path>",
+  "cpu": "8",
+  "force": "False",
+  "restart": "False",
+  "quiet": "True",
+  "download_path": "<path>",
+  "datasets_version": "odb10",
+  "offline": "True",
+  "download_base_url": "https://busco-data.ezlab.org/v5/data/",
+  "auto-lineage": "False",
+  "auto-lineage-prok": "False",
+  "auto-lineage-euk": "False",
+  "use_augustus": "False",
+  "use_miniprot": "False",
+  "use_metaeuk": "False",
+  "skip_bbtools": "False",
+  "batch_mode": "False",
+  "tar": "False",
+  "opt-out-run-stats": "False",
+  "plot_percentages": "False",
+  "in": "<path>",
+  "out": "probe",
+  "mode": "proteins",
+  "lineage_dataset": "<path>",
+  "main_out": "<path>",
+  "lineage_results_dir": "run_hymenoptera_odb10",
+  "domain": "eukaryota",
+  "orthodb_version": "10.1"
+ },
+ "lineage_dataset": {
+  "name": "hymenoptera_odb10",
+  "creation_date": "2024-01-08",
+  "number_of_buscos": "5991",
+  "number_of_species": "40"
+ },
+ "versions": {
+  "python": [
+   3,
+   13,
+   16,
+   "final",
+   0
+  ],
+  "busco": "6.1.0",
+  "hmmsearch": 3.4
+ },
+ "results": {
+  "one_line_summary": "C:98.7%[S:98.6%,D:0.1%],F:0.4%,M:0.9%,n:5991",
+  "Complete percentage": 98.7,
+  "Complete BUSCOs": 5913,
+  "Single copy percentage": 98.6,
+  "Single copy BUSCOs": 5907,
+  "Multi copy percentage": 0.1,
+  "Multi copy BUSCOs": 6,
+  "Fragmented percentage": 0.4,
+  "Fragmented BUSCOs": 24,
+  "Missing percentage": 0.9,
+  "Missing BUSCOs": 54,
+  "n_markers": 5991,
+  "domain": "eukaryota"
+ }
+}

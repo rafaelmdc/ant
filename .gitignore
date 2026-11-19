@@ -6,6 +6,7 @@
 # Downloaded datasets and generated analysis outputs
 /data/raw/
 /data/interim/
+/data/cache/
 /results/
 /work/
 /logs/**

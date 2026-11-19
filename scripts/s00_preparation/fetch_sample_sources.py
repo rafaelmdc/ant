@@ -28,6 +28,7 @@ ERDA_LISTING = (
 )
 NCBI_API = "https://api.ncbi.nlm.nih.gov/datasets/v2/genome"
 HEADERS = {"User-Agent": "ant-s00-fetch/1.0"}
+BUSCO_INDEX = "https://busco-data.ezlab.org/v5/data/file_versions.tsv"
 
 
 def get(url: str) -> bytes:
@@ -54,8 +55,33 @@ def save(name: str, url: str, data: dict, retrieved: str) -> dict:
     }
 
 
+def fetch_busco_index(retrieved: str) -> dict:
+    """Save BUSCO's dataset index (lineage releases and MD5s) as a snapshot."""
+    path = OUT / "busco_file_versions.tsv"
+    path.write_bytes(get(BUSCO_INDEX))
+    return {
+        "path": str(path.relative_to(ROOT)),
+        "url": BUSCO_INDEX,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "retrieved_utc": retrieved,
+    }
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    if "--busco-only" in sys.argv[1:]:
+        # Refresh only the BUSCO index; keep every other snapshot as it is.
+        retrieved = datetime.datetime.now(datetime.UTC).replace(microsecond=0).isoformat()
+        index = OUT / "sources.json"
+        sources = [
+            s
+            for s in json.loads(index.read_text())
+            if not s["path"].endswith("busco_file_versions.tsv")
+        ]
+        sources.append(fetch_busco_index(retrieved))
+        index.write_text(json.dumps(sources, indent=1) + "\n", encoding="utf-8")
+        print(f"BUSCO index saved; retrieved {retrieved}")
+        return
     rows = sample.load_selection(ROOT / "config/taxa_selection.tsv")
     sample.validate_selection(rows)
     retrieved = datetime.datetime.now(datetime.UTC).replace(microsecond=0).isoformat()
@@ -89,6 +115,7 @@ def main() -> None:
         )
     )
 
+    sources.append(fetch_busco_index(retrieved))
     (OUT / "sources.json").write_text(json.dumps(sources, indent=1) + "\n", encoding="utf-8")
     print(
         f"ERDA files listed: {len(files)}; RefSeq accessions: {len(accessions)}; "

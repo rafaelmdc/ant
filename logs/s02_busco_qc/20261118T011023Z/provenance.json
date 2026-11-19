@@ -1,0 +1,24 @@
+{
+  "step": "s02_busco_qc",
+  "run_id": "20261118T011023Z",
+  "started_utc": "2026-11-18T01:10:23.349849+00:00",
+  "command": [
+    "bash",
+    "scripts/s02_busco_qc/run.sh"
+  ],
+  "git_commit": "d8b3eaa83afe70e1b8a8aaf0f18d47dd98487807",
+  "git_dirty": false,
+  "params_sha256": "5601c4dd0c44def1af6ea2e70325f4aa98aaa3497bd7c4d69661c61bf2da2a97",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s02_busco_qc": {
+      "lineage": "hymenoptera_odb10",
+      "datasets_version": "odb10",
+      "mode": "proteins",
+      "min_complete_pct": 90.0
+    }
+  }
+}

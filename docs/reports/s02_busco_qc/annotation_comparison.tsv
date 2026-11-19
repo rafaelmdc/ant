@@ -1,0 +1,14 @@
+dataset_id	species	refseq_accession	gaga_complete	refseq_complete	gaga_duplicated	refseq_duplicated	gaga_fragmented	refseq_fragmented	gaga_missing	refseq_missing	complete_difference
+NCBI-0007	Dinoponera quadriceps	GCF_001313825.1	98.1	98.4	0.4	0.3	0.7	0.9	1.2	0.8	0.3
+NCBI-0009	Harpegnathos saltator	GCF_003227715.2	98.9	99.2	1.1	0.8	0.4	0.3	0.7	0.5	0.3
+NCBI-0011	Odontomachus brunneus	GCF_010583005.1	98.9	98.9	1.0	0.8	0.3	0.1	0.8	1.0	0.0
+NCBI-0001	Ooceraea biroi	GCF_003672135.2	98.6	98.5	1.9	1.9	0.4	0.4	1.0	1.1	-0.1
+NCBI-0010	Linepithema humile	GCF_040581485.1	98.4	99.1	0.5	0.5	0.7	0.1	0.9	0.8	0.7
+NCBI-0005	Camponotus floridanus	GCF_003227725.1	99.3	99.3	0.9	0.7	0.2	0.1	0.5	0.6	0.0
+NCBI-0008	Formica exsecta	GCF_003651465.1	97.2	97.5	2.7	2.5	1.4	1.2	1.3	1.4	0.3
+GAGA-0341	Nylanderia fulva	GCF_048542155.1	98.5	99.0	1.3	1.3	0.4	0.2	1.2	0.8	0.5
+NCBI-0002	Solenopsis invicta	GCF_016802725.1	99.1	99.1	2.7	0.8	0.4	0.2	0.6	0.7	0.0
+NCBI-0012	Pogonomyrmex barbatus	GCF_055798465.1	95.0	99.5	0.3	0.2	3.0	0.2	2.0	0.3	4.5
+GAGA-0245	Monomorium pharaonis	GCF_013373865.1	98.3	99.1	2.6	3.0	0.7	0.3	1.1	0.6	0.8
+NCBI-0014	Wasmannia auropunctata	GCF_000956235.1	97.7	98.4	0.4	0.4	1.2	1.1	1.1	0.6	0.7
+GAGA-0014	Acromyrmex echinatior	GCF_024713525.1	99.2	99.4	0.4	0.3	0.3	0.2	0.5	0.4	0.2

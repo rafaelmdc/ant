@@ -192,8 +192,46 @@ def test_manifest_lists_the_busco_gene_set():
 
     with (ROOT / "data/inventory/download_manifest.tsv").open() as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
-    assert len(rows) == 74
+    assert len(rows) == 75
     lineage = [r for r in rows if r["role"] == "busco_lineage"]
     assert len(lineage) == 1
     index = (ROOT / "data/sources/sample/busco_file_versions.tsv").read_text()
     assert lineage[0]["md5"] == sample.busco_lineage(index, "hymenoptera_odb10")["md5"]
+
+
+PFAM_MD5S = (
+    "11111111111111111111111111111111  Pfam-A.hmm.gz\n"
+    "22222222222222222222222222222222  Pfam-A.clans.tsv.gz\n"
+    "33333333333333333333333333333333  Pfam-A.fasta.gz\n"
+)
+PFAM_BASE = "https://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam39.0/"
+
+
+def test_pfam_release_reads_both_md5s():
+    assert sample.pfam_release(PFAM_MD5S, "39.0") == {
+        "release": "39.0",
+        "urls": [f"{PFAM_BASE}Pfam-A.hmm.gz", f"{PFAM_BASE}Pfam-A.clans.tsv.gz"],
+        "md5s": {
+            "Pfam-A.hmm.gz": "11111111111111111111111111111111",
+            "Pfam-A.clans.tsv.gz": "22222222222222222222222222222222",
+        },
+        "landing_url": PFAM_BASE,
+    }
+
+
+def test_pfam_release_missing_file_raises():
+    with pytest.raises(ValueError, match="Pfam-A.clans.tsv.gz"):
+        sample.pfam_release(PFAM_MD5S.replace("Pfam-A.clans.tsv.gz", "other.gz"), "39.0")
+
+
+def test_manifest_lists_the_pfam_library():
+    import csv
+
+    with (ROOT / "data/inventory/download_manifest.tsv").open() as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    pfam = [r for r in rows if r["role"] == "pfam_library"]
+    assert len(pfam) == 1
+    md5s = (ROOT / "data/sources/sample/pfam_md5_checksums.txt").read_text()
+    release = sample.pfam_release(md5s, pfam[0]["annotation"])
+    assert pfam[0]["bundle_url"] == ";".join(release["urls"])
+    assert pfam[0]["md5"] == ";".join(f"{n}={m}" for n, m in release["md5s"].items())

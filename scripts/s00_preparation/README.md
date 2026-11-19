@@ -12,11 +12,11 @@ Prepares the species inventory, the agreed sample with a source for every datase
 ## Method
 `build_gaga_inventory.py` verified the snapshot checksums, joined the GAGA genome-quality table (163 datasets) to the dated reference tree, the orthology species list and NCBI BioProject metadata, and applied the taxon selection. It wrote the full inventory, the 56 selected ants with their study metrics and subfamily counts.
 
-`fetch_sample_sources.py` (network, run by hand) saved the ERDA listing of GAGA's per-species bundles and NCBI Datasets v2 reports for every pinned RefSeq accession and for each RefSeq-annotated ant's current reference assembly; last run 17 November 2026. `build_sample_manifest.py` verified those snapshots and the sample (56 ants in 12 subfamilies, 4 outgroups), matched each GAGA ant to one bundle by dataset ID, built NCBI FTP URLs for each RefSeq assembly, checked RefSeq species names and that each pinned ant accession was NCBI's reference, and compared GAGA and RefSeq assembly size and scaffold N50 for the 13 ants with both. It also listed the BUSCO gene set for `s02` (`s02_busco_qc.lineage`), with the release and MD5 from BUSCO's file index (snapshot `busco_file_versions.tsv`, fetched with `fetch_sample_sources.py --busco-only` on 17 November 2026).
+The snapshots come from one fetch script per outside service in `fetch/` (network, run by hand through `make`; see Run). Each refreshes only its own files and `sources.json` entries. `fetch/erda.py` saved the ERDA listing of GAGA's per-species bundles, and `fetch/ncbi_datasets.py` the NCBI Datasets v2 reports for every pinned RefSeq accession and for each RefSeq-annotated ant's current reference assembly; both last run 17 November 2026. `build_sample_manifest.py` verified those snapshots and the sample (56 ants in 12 subfamilies, 4 outgroups), matched each GAGA ant to one bundle by dataset ID, built NCBI FTP URLs for each RefSeq assembly, checked RefSeq species names and that each pinned ant accession was NCBI's reference, and compared GAGA and RefSeq assembly size and scaffold N50 for the 13 ants with both. It also listed the BUSCO gene set for `s02` (`s02_busco_qc.lineage`), with the release and MD5 from BUSCO's file index (snapshot `busco_file_versions.tsv`, saved by `fetch/busco.py` on 17 November 2026). It also listed the Pfam library for `s03` (`s03_homologs.pfam_release`, 39.0): the profile models and clan table, with MD5s from the release's checksum list (snapshot `pfam_md5_checksums.txt`, saved by `fetch/pfam.py` on 19 November 2026).
 
-`prepare_reference_sequences.py` verified the reference snapshots, checked accession, length, amino-acid alphabet and existing domain annotations for 16 NCBI/UniProt records, and wrote one default query per family, optional supporting queries, the Step 3 anchor sets listed in `config/families.tsv`, audit FASTAs, a reference catalogue and QC tables. Five of the records, the Step 3 anchors Ves v 5 and four human proteins, were saved by `fetch_reference_sources.py` (network, run by hand) on 19 November 2026.
+`prepare_reference_sequences.py` verified the reference snapshots, checked accession, length, amino-acid alphabet and existing domain annotations for 16 NCBI/UniProt records, and wrote one default query per family, optional supporting queries, the Step 3 anchor sets listed in `config/families.tsv`, audit FASTAs, a reference catalogue and QC tables. Five of the records, the Step 3 anchors Ves v 5 and four human proteins, were saved by `fetch/uniprot.py` on 19 November 2026. The NCBI protein records (`ncbi_candidates.xml`, `ncbi_status.json`, 5 November 2026) predate the fetch scripts; their URLs are in `sources.json`, but no script in the repository fetches them.
 
-All scripts use only the Python standard library and ran in `ant-py`. `check_inventory_urls.py` (network, run by hand) sent HEAD requests, without downloading, to every manifest endpoint and NCBI genome candidate, and recorded availability in `data/inventory/url_checks.tsv`; last run 17 November 2026, 177/177 available.
+All scripts use only the Python standard library and ran in `ant-py`. `check_inventory_urls.py` (network, `make check-urls`) sent HEAD requests, without downloading, to every manifest endpoint and NCBI genome candidate, and recorded availability in `data/inventory/url_checks.tsv`; last run 17 November 2026, 177/177 available.
 
 ## Decisions
 - RefSeq accessions are pinned in the selection table, not looked up at download time — NCBI's reference for a species changes without notice. Each was NCBI's reference on 17 November 2026.
@@ -35,10 +35,17 @@ All scripts use only the Python standard library and ran in `ant-py`. `check_inv
 These tables are committed. A rebuild must be byte-identical (`tests/test_s00_reproducible.py`).
 
 ## Run
-`make s00` (rerun with `FORCE=1 make s00`). The network commands, run in a subshell so `common.sh`'s strict mode does not affect your terminal:
+`make s00` (rerun with `FORCE=1 make s00`) rebuilds every table offline from the committed snapshots. The network commands:
 
-```sh
-bash -c 'source scripts/lib/common.sh && in_env ant-py python scripts/s00_preparation/fetch_reference_sources.py ACCESSION...'   # reference snapshots; then FORCE=1 make s00
-bash -c 'source scripts/lib/common.sh && in_env ant-py python scripts/s00_preparation/fetch_sample_sources.py'   # then FORCE=1 make s00
-bash -c 'source scripts/lib/common.sh && in_env ant-py python scripts/s00_preparation/check_inventory_urls.py'   # after make s00
-```
+| Command | Refreshes |
+| --- | --- |
+| `make fetch-erda` | GAGA's ERDA bundle listing |
+| `make fetch-ncbi-datasets` | NCBI Datasets reports for the RefSeq assemblies |
+| `make fetch-busco` | BUSCO's lineage index |
+| `make fetch-pfam` | the Pfam release's MD5 list |
+| `make fetch-uniprot` | UniProt reference records (`ACCESSIONS="..."` for some only) |
+| `make sources` | all of the above |
+| `make check-urls` | HEAD checks of every manifest endpoint, after `make s00` |
+| `make refresh` | the whole chain: `sources`, then `FORCE=1 make s00`, then `check-urls` |
+
+After a fetch, run `FORCE=1 make s00` and review the diff of the committed tables.

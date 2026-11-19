@@ -113,3 +113,26 @@ def busco_lineage(index_text: str, lineage: str) -> dict:
         raise ValueError(f"expected {lineage} once in the BUSCO index, found {len(hits)}")
     _, release, md5, *_ = hits[0]
     return {"release": release, "md5": md5, "url": f"{BUSCO_LINEAGES}/{lineage}.{release}.tar.gz"}
+
+
+PFAM_RELEASES = "https://ftp.ebi.ac.uk/pub/databases/Pfam/releases"
+PFAM_FILES = ("Pfam-A.hmm.gz", "Pfam-A.clans.tsv.gz")  # profile models, then each family's clan
+
+
+def pfam_release(md5_text: str, release: str) -> dict:
+    """URLs and MD5s of the two Pfam files Step 3 needs, from a release's md5_checksums."""
+    listed = {}
+    for line in md5_text.splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            listed[parts[1]] = parts[0]
+    missing = [name for name in PFAM_FILES if name not in listed]
+    if missing:
+        raise ValueError(f"Pfam {release} md5_checksums lacks {', '.join(missing)}")
+    base = f"{PFAM_RELEASES}/Pfam{release}/"
+    return {
+        "release": release,
+        "urls": [base + name for name in PFAM_FILES],
+        "md5s": {name: listed[name] for name in PFAM_FILES},
+        "landing_url": base,
+    }

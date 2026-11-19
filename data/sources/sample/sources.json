@@ -22,5 +22,11 @@
   "url": "https://busco-data.ezlab.org/v5/data/file_versions.tsv",
   "sha256": "c2615b6ec8b7a65d70ab5c995180e16d5d8b9898b8ff69e620cddb8e9e7f91f5",
   "retrieved_utc": "2026-11-17T23:35:33+00:00"
+ },
+ {
+  "path": "data/sources/sample/pfam_md5_checksums.txt",
+  "url": "https://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam39.0/md5_checksums",
+  "sha256": "2366a57065115e843aa30de3a8de0823c236a01010d55f323f70ba0af543a4b6",
+  "retrieved_utc": "2026-11-19T13:38:06+00:00"
  }
 ]

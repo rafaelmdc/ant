@@ -34,5 +34,5 @@ Downloads the genome, proteins, CDS and gene annotation of every dataset in the 
 ## Run
 `make s01`. It needs the network and about 17 GB of disk; it can be interrupted (Ctrl-C lets the downloads in progress finish first), and a rerun fetches only what is missing. A failed dataset is listed at the end of the run; rerun `make s01` once the cause is fixed.
 
-- **`annotation_changed`:** rerun `fetch_sample_sources.py` and `FORCE=1 make s00` (see the s00 README), review the new annotation in the manifest diff, record the decision in PDR.md and CHANGELOG.md, then `make s01`.
+- **`annotation_changed`:** rerun `make fetch-ncbi-datasets` and `FORCE=1 make s00` (see the s00 README), review the new annotation in the manifest diff, record the decision in PDR.md and CHANGELOG.md, then `make s01`.
 - **A corrupted or wrong raw dataset (`failed:altered`):** `chmod -R u+w data/raw/<source>/<id>`, remove the directory, record why in CHANGELOG.md, then `make s01`.

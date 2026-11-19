@@ -57,12 +57,12 @@ def main():
     with (OUT / "download_manifest.tsv").open() as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             for field in ("bundle_url", "protein_url", "cds_url", "gff_url", "genome_url"):
-                if row[field]:
+                for url in filter(None, row[field].split(";")):  # Pfam lists two files
                     checks.append(
                         dict(
                             dataset_id=row["dataset_id"],
                             resource=f"{row['role']}:{row['source']}:{field}",
-                            url=row[field],
+                            url=url,
                         )
                     )
     for url in (

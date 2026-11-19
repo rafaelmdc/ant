@@ -1,5 +1,5 @@
-family	scope	default_query_fasta	optional_supporting_query_fasta
-ag5	core	data/references/queries/ag5.faa	data/references/supporting/ag5.faa
-pla1	core	data/references/queries/pla1.faa	data/references/supporting/pla1.faa
-hyaluronidase	extension	data/references/queries/hyaluronidase.faa	data/references/supporting/hyaluronidase.faa
-dpp_iv	extension	data/references/queries/dpp_iv.faa	data/references/supporting/dpp_iv.faa
+family	scope	in_anchors	out_anchors	default_query_fasta	optional_supporting_query_fasta
+ag5	core	P35778;Q05110	P48060;Q9H4G4	data/references/queries/ag5.faa	data/references/supporting/ag5.faa
+pla1	core	Q68KK0;P49369	P16233;P06858	data/references/queries/pla1.faa	data/references/supporting/pla1.faa
+hyaluronidase	extension			data/references/queries/hyaluronidase.faa	data/references/supporting/hyaluronidase.faa
+dpp_iv	extension			data/references/queries/dpp_iv.faa	data/references/supporting/dpp_iv.faa

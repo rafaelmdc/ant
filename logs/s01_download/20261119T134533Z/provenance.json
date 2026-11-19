@@ -1,0 +1,84 @@
+{
+  "step": "s01_download",
+  "run_id": "20261119T134533Z",
+  "started_utc": "2026-11-19T13:45:33.701787+00:00",
+  "command": [
+    "bash",
+    "scripts/s01_download/run.sh"
+  ],
+  "git_commit": "6ab1a4957be8c894c2668484ac930980f22f7dcf",
+  "git_dirty": false,
+  "params_sha256": "812325077565e1ebe2de740443b3c9e26f0d0ae150de2a077492c1eb65b6aee5",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s01_download": {
+      "parallel": 4,
+      "retries": 3,
+      "timeout_s": 300,
+      "accepted_id_mismatches": []
+    }
+  },
+  "finished_utc": "2026-11-19T13:51:59.940868+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "data/sources/sample/busco_file_versions.tsv",
+      "sha256": "c2615b6ec8b7a65d70ab5c995180e16d5d8b9898b8ff69e620cddb8e9e7f91f5"
+    },
+    {
+      "path": "data/sources/sample/erda_genome_bundles.json",
+      "sha256": "8de2277e5342b1c4850ac894a73328857f81816f4670774ee00adf26673df229"
+    },
+    {
+      "path": "data/sources/sample/ncbi_reference_lookup.json",
+      "sha256": "6da554f4b67ddb67f4d13d13e0d9dac2f03caba205d36118e46cf621523c228a"
+    },
+    {
+      "path": "data/sources/sample/ncbi_refseq_assemblies.json",
+      "sha256": "8246eeaebcf7b311f41deec97576d5ecfdb3a5bea28f1483e7a3f7f2a085f237"
+    },
+    {
+      "path": "data/sources/sample/pfam_md5_checksums.txt",
+      "sha256": "2366a57065115e843aa30de3a8de0823c236a01010d55f323f70ba0af543a4b6"
+    },
+    {
+      "path": "data/sources/sample/sources.json",
+      "sha256": "b68ab2dad2868854c98c88c0421e97960a8d887767f21a432da027026575400c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/checksums/raw.sha256",
+      "sha256": "24d9eca2f9961960eeaa3104f7f90e4b512caa2d5c42e5b0d1c04617ef2ef40b"
+    },
+    {
+      "path": "results/s01_download/consistency.tsv",
+      "sha256": "3c3d76047b2f9c89a9069a71ce1f719b4c70fdee52bd5374c212351c2113b8df"
+    },
+    {
+      "path": "results/s01_download/download_report.tsv",
+      "sha256": "c52c746339a4d61a365fb271c57f7800c07984c6846b541cc0674bf31e496030"
+    },
+    {
+      "path": "results/s01_download/genome_comparison.tsv",
+      "sha256": "2a82784252f3db5d121b4300f99e5fa323d7f9a9de9981c9a6c6230bbfb262a8"
+    }
+  ],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    }
+  ]
+}

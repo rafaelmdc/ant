@@ -40,12 +40,12 @@ REPORT_FIELDS = [
 class Dataset:
     dataset_id: str
     role: str
-    source: str  # "gaga" | "refseq"
+    source: str  # "gaga" | "refseq" | "busco" | "pfam"
     key: str  # dataset_id for GAGA, accession for RefSeq
     urls: tuple[str, ...]
     bundle_size: int | None
     annotation: str
-    md5: str = ""  # published MD5 of the bundle (BUSCO lineages)
+    md5: str = ""  # published MD5: the bundle (BUSCO), or "name=md5;..." per file (Pfam)
 
 
 class AnnotationChanged(Exception):
@@ -68,6 +68,21 @@ def load_manifest(path: Path) -> list[Dataset]:
                         "busco",
                         f"{row['dataset_id']}.{row['annotation']}",
                         (row["bundle_url"],),
+                        None,
+                        row["annotation"],
+                        row["md5"],
+                    )  # fmt: skip
+                )
+                continue
+            if row["source"].startswith("Pfam"):
+                urls = tuple(row["bundle_url"].split(";"))
+                datasets.append(
+                    Dataset(
+                        row["dataset_id"],
+                        row["role"],
+                        "pfam",
+                        f"{row['dataset_id']}.{row['annotation']}",
+                        urls,
                         None,
                         row["annotation"],
                         row["md5"],
@@ -232,6 +247,25 @@ def verify_busco(
     return {}
 
 
+def verify_pfam(path: Path, d: Dataset, md5s: dict[str, str] | None = None) -> None:
+    """Check the Pfam files against their published MD5s and read each gzip stream to the end.
+
+    The files are kept gzipped, as published. `md5s` (file name -> MD5) reuses digests taken
+    while downloading or hashing. The directory must hold exactly the listed files.
+    """
+    expected = dict(item.split("=", 1) for item in d.md5.split(";"))
+    present = {p.name for p in path.iterdir()}
+    if present != set(expected):
+        raise verify.VerifyError(
+            f"files differ from the manifest: {sorted(present ^ set(expected))}"
+        )
+    for name, md5 in expected.items():
+        actual = md5s[name] if md5s and name in md5s else verify.md5(path / name)
+        if actual != md5:
+            raise verify.VerifyError(f"md5: {name} does not match the published checksum")
+        verify.check_gzip(path / name)
+
+
 def _reason(error: Exception) -> str:
     if isinstance(error, ConnectionError):
         return "failed:http"
@@ -251,7 +285,7 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
         if target.exists():
             listed = ctx["listed"].get(row["raw_path"], {})
             refseq_unlisted = d.source == "refseq" and not listed
-            needs_md5 = not listed and d.source in ("refseq", "busco")
+            needs_md5 = not listed and d.source in ("refseq", "busco", "pfam")
             tree = hash_tree(target, root, "sha256", *(["md5"] if needs_md5 else []))
             hashes = {rel: digests["sha256"] for rel, digests in tree.items()}
             if listed:
@@ -272,6 +306,9 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
                     if d.source == "busco":
                         bundle = f"{row['raw_path']}/{d.urls[0].rsplit('/', 1)[1]}"
                         verify_busco(target, d, False, relative, tree.get(bundle, {}).get("md5"))
+                    elif d.source == "pfam":
+                        md5s = {Path(rel).name: digests["md5"] for rel, digests in tree.items()}
+                        verify_pfam(target, d, md5s)
                     else:
                         verify_gaga(target, d, False, relative)
                 row["detail"] = "not in raw.sha256; re-verified from source information"
@@ -295,6 +332,8 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
             if d.source == "refseq":
                 md5s = {name: digests["md5"] for name, digests in fetched.items()}
                 row["annotation_source"] = verify_refseq(partial, d, md5s)
+            elif d.source == "pfam":  # kept gzipped as published: nothing to unpack
+                verify_pfam(partial, d, {name: digests["md5"] for name, digests in fetched.items()})
             else:
                 if d.source == "busco":
                     bundle = d.urls[0].rsplit("/", 1)[1]
@@ -325,7 +364,11 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
 
 
 def required_bytes(datasets: list[Dataset], raw: Path, url_sizes: dict[str, int]) -> int:
-    """Disk needed for datasets not yet in raw: GAGA bundles twice (unpacking), RefSeq files."""
+    """Disk needed for datasets not yet in raw.
+
+    GAGA bundles and the BUSCO lineage count twice (bundle plus unpacked files); RefSeq and Pfam
+    files count once (kept as downloaded).
+    """
     need = 0
     for d in datasets:
         if not dataset_dir(raw, d).exists():
@@ -394,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = [row for row, _ in results]
     keys = {(d.source, d.key) for d in datasets}
-    for source in ("gaga", "refseq", "busco"):
+    for source in ("gaga", "refseq", "busco", "pfam"):
         for child in sorted((raw / source).glob("*")) if (raw / source).is_dir() else []:
             if (source, child.name) not in keys:
                 rows.append(

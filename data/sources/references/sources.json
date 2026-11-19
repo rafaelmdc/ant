@@ -82,5 +82,65 @@
     "url": "https://rest.uniprot.org/uniprotkb/B1A4F7.fasta",
     "retrieved_on": "2026-11-05",
     "sha256": "1934f017997d6b5d8600a7fa6355a2a10ff28d7252d9a82e1e28f92e37512e57"
+  },
+  {
+    "path": "data/sources/references/Q05110.json",
+    "url": "https://rest.uniprot.org/uniprotkb/Q05110.json",
+    "retrieved_on": "2026-11-19",
+    "sha256": "d29cb91b2f0125a932b2a532979d69bab159465e8f076557dc960506f77805f6"
+  },
+  {
+    "path": "data/sources/references/Q05110.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/Q05110.fasta",
+    "retrieved_on": "2026-11-19",
+    "sha256": "bee387a6ff713faabe13a32b2ea481d3a086ed9b1d625eb6368559c2d8ef2cc5"
+  },
+  {
+    "path": "data/sources/references/P48060.json",
+    "url": "https://rest.uniprot.org/uniprotkb/P48060.json",
+    "retrieved_on": "2026-11-19",
+    "sha256": "26ee3672d1b4ef57319e76eae34b8bfb8b2816a13cb91b761527187ddba2167e"
+  },
+  {
+    "path": "data/sources/references/P48060.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/P48060.fasta",
+    "retrieved_on": "2026-11-19",
+    "sha256": "084fc1c69071e688f1fe232201cfe10c6c42e14ded92139f51ea4cf2ff21ea60"
+  },
+  {
+    "path": "data/sources/references/Q9H4G4.json",
+    "url": "https://rest.uniprot.org/uniprotkb/Q9H4G4.json",
+    "retrieved_on": "2026-11-19",
+    "sha256": "08d7906f485c3fe48eb769a2141ea6f94be7e223915a930ffcd8dbde650def3c"
+  },
+  {
+    "path": "data/sources/references/Q9H4G4.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/Q9H4G4.fasta",
+    "retrieved_on": "2026-11-19",
+    "sha256": "43b97ec8907eb1e4d4caa1b35c3da02967d5f974ce5aae4fb9c3fefd386782b9"
+  },
+  {
+    "path": "data/sources/references/P16233.json",
+    "url": "https://rest.uniprot.org/uniprotkb/P16233.json",
+    "retrieved_on": "2026-11-19",
+    "sha256": "5af7498e6d72b4732bb935415d3350206736b76405666136494beb11ad7cb857"
+  },
+  {
+    "path": "data/sources/references/P16233.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/P16233.fasta",
+    "retrieved_on": "2026-11-19",
+    "sha256": "63d10e61e92f785a0d159a92f93c5fb1587f9cde317988a4c8ded2749f5a366b"
+  },
+  {
+    "path": "data/sources/references/P06858.json",
+    "url": "https://rest.uniprot.org/uniprotkb/P06858.json",
+    "retrieved_on": "2026-11-19",
+    "sha256": "f706d01a568032296e8a12b3e01ecafd1440fc0f5fade6835b1c650380a74cff"
+  },
+  {
+    "path": "data/sources/references/P06858.fasta",
+    "url": "https://rest.uniprot.org/uniprotkb/P06858.fasta",
+    "retrieved_on": "2026-11-19",
+    "sha256": "c23444ca2134e5705ba3239ad7ad50e942682be019b2b368a0ceecb14ea9d1a8"
   }
 ]

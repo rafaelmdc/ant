@@ -2,7 +2,7 @@
 """Build the download manifest and the GAGA vs RefSeq assembly comparison (offline).
 
 Reads config/taxa_selection.tsv, data/inventory/gaga_species_inventory.tsv (written by
-build_gaga_inventory.py) and the snapshots in data/sources/sample/ (fetch_sample_sources.py).
+build_gaga_inventory.py) and the snapshots in data/sources/sample/ (fetch/*.py, run via make).
 Writes data/inventory/download_manifest.tsv and data/inventory/gaga_refseq_comparison.tsv.
 """
 
@@ -160,6 +160,19 @@ def main() -> None:
             "bundle_url": busco["url"],
             "md5": busco["md5"],
             "landing_url": "https://busco-data.ezlab.org/v5/data/",
+        }  # fmt: skip
+    )
+    release = tomllib.loads((ROOT / "config/params.toml").read_text())["s03_homologs"]
+    pfam = sample.pfam_release(snapshots["pfam_md5_checksums.txt"], release["pfam_release"])
+    manifest.append(
+        {
+            "dataset_id": "Pfam-A",
+            "role": "pfam_library",
+            "source": "Pfam (EBI)",
+            "annotation": pfam["release"],
+            "bundle_url": ";".join(pfam["urls"]),
+            "md5": ";".join(f"{name}={md5}" for name, md5 in pfam["md5s"].items()),
+            "landing_url": pfam["landing_url"],
         }  # fmt: skip
     )
     write_tsv("download_manifest.tsv", manifest, MANIFEST_FIELDS)

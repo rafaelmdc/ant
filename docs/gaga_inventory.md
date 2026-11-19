@@ -98,4 +98,4 @@ The other bundles' contents have not been listed. **Update, 17 November 2026:** 
 
 Rebuild and validate the tables with `make s00` (see the [s00 README](../scripts/s00_preparation/README.md)). This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
 
-Run `python scripts/s00_preparation/check_inventory_urls.py` (in `ant-py`) to refresh the endpoint checks. ERDA connection attempts failed throughout 5 November and succeeded on 16 November. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell and are no longer needed as an alternative route.
+Run `make check-urls` to refresh the endpoint checks. ERDA connection attempts failed throughout 5 November and succeeded on 16 November. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell and are no longer needed as an alternative route.

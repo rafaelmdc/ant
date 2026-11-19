@@ -12441,6 +12441,8 @@ e84686540c0f65289ccb9a7bfd2e9aa9acb197f076dad8161a822fd7bfe24d22  data/raw/gaga/
 3cb36f397afadde37978b92e5009b23b2a2d0c5c1bbf0c1a59088eb95a21330d  data/raw/gaga/NCBI-0017/NCBI-0017/NCBI-0017_final_annotation_repfilt_addreannot_noparpse_representative_v3fixed.gff3.gz
 726ee231e7bc816da197dc69efbbec87848002c47d560273de329e926491192d  data/raw/gaga/NCBI-0017/NCBI-0017/NCBI-0017_final_annotation_repfilt_addreannot_v3fixed.gff3.gz
 9e336da33186758aa6c6044c5f17cd51c239ec2e0daf4424ccb37ff0a3ad82e5  data/raw/gaga/NCBI-0017/NCBI-0017_Paratrachymyrmex_cornetzi.tar.gz
+69b2cfad70b4b0e201826b32d97a27bffa6f1cdf7b33d951a9e3a98fd020be20  data/raw/pfam/Pfam-A.39.0/Pfam-A.clans.tsv.gz
+277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e  data/raw/pfam/Pfam-A.39.0/Pfam-A.hmm.gz
 77971e9c9b03ee0d8b80f739897860d8743ae7568d46006cb071cb6f15e20e5a  data/raw/refseq/GCF_000956235.1/GCF_000956235.1_wasmannia.A_1.0_cds_from_genomic.fna.gz
 c6cca57cfe756f2a1613c56434feb05f7d4b543abf618fd8c4dff7387fb7be72  data/raw/refseq/GCF_000956235.1/GCF_000956235.1_wasmannia.A_1.0_genomic.fna.gz
 abdfdcc1e2fbd60c4752bcd070ebe21fb8ac6f6a30a90e4e875506967b5702a7  data/raw/refseq/GCF_000956235.1/GCF_000956235.1_wasmannia.A_1.0_genomic.gff.gz

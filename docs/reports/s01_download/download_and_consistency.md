@@ -1,6 +1,6 @@
 # Download, integrity and consistency of the 73 datasets
 
-Produced by three runs: `s01_download/20261117T203331Z` downloaded 71 datasets and stopped two on an annotation-header style (below); `20261117T210924Z` downloaded those two and ran the checks; `20261117T212152Z`, after the code review's fixes, re-verified all 73 against `raw.sha256` and reran the checks with the same results. The tables are from the last run: [download_report.tsv](download_report.tsv) (status and annotation line per dataset), [consistency.tsv](consistency.tsv), [genome_comparison.tsv](genome_comparison.tsv); checksums: [raw.sha256](../../../data/checksums/raw.sha256). Method and decisions: [s01 README](../../../scripts/s01_download/README.md).
+Produced by three runs: `s01_download/20261117T203331Z` downloaded 71 datasets and stopped two on an annotation-header style (below); `20261117T210924Z` downloaded those two and ran the checks; `20261117T212152Z`, after the code review's fixes, re-verified all 73 against `raw.sha256` and reran the checks with the same results. [consistency.tsv](consistency.tsv) and [genome_comparison.tsv](genome_comparison.tsv) are from `20261117T212152Z`; [download_report.tsv](download_report.tsv) (status and annotation line per dataset) is from `20261119T134533Z`, which added Pfam (see Additions); checksums: [raw.sha256](../../../data/checksums/raw.sha256). Method and decisions: [s01 README](../../../scripts/s01_download/README.md).
 
 ## Methods
 
@@ -31,6 +31,19 @@ For every dataset, each GFF sequence ID was required to be in the genome FASTA, 
 | *Solenopsis invicta* | 1,690 | 219 | 0.0% |
 | *Linepithema humile* | 2,973 | 15 | 0.0% |
 | *Pogonomyrmex barbatus* | 4,615 | 106 | 0.0% |
+
+## Additions: the BUSCO gene set and Pfam
+
+Two reference datasets were added to the manifest after the genome downloads. Each was downloaded by `s01` and pinned in `raw.sha256`, so later steps run offline on a fixed copy.
+
+- **BUSCO gene set** (`s01_download/20261117T234856Z`, for Step 2). `hymenoptera_odb10`, release 2024-01-08. The tarball matched the MD5 in BUSCO's file index, passed the archive checks used for GAGA bundles, and was unpacked beside it: 11,993 files with the tarball, 2.24 GB.
+- **Pfam 39.0** (`s01_download/20261119T134533Z`, for Step 3).
+  - Files: `Pfam-A.hmm.gz` (the profile models, 658,389,433 bytes) and `Pfam-A.clans.tsv.gz` (each family's clan, 809,944 bytes).
+  - Checks: both matched the MD5s in the release's `md5_checksums` and were read to the end (gzip CRC). They are kept gzipped, as published.
+  - The same run re-verified the other 74 datasets against `raw.sha256` and reran the consistency checks: all 73 genome datasets pass, and the consistency and genome-comparison tables are byte-identical to the ones above.
+  - Its record names commit `6ab1a49`, which a later rebase of the branch replaced with `1ab00f9`: the scripts are identical, only PDR.md and CHANGELOG.md differ. `s01_download/20261119T140446Z` re-verified all 75 datasets at commit `5694f58`, on the branch, with the same results.
+
+[download_report.tsv](download_report.tsv) is now from `20261119T134533Z` and lists all 75 datasets.
 
 ## Interpretation
 

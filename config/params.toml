@@ -22,6 +22,7 @@ min_complete_pct = 90.0      # below this, absences are unreliable until Step 9
 blastp_evalue = 1e-5
 hmmscan_cutoff = "--cut_ga"
 pfam = { ag5 = "PF00188", pla1 = "PF00151" }
+pfam_release = "39.0"     # Pfam models and clan table, downloaded and pinned by s01
 
 [s04_alignment]          # proposal Step 4
 mafft_args = ["--localpair", "--maxiterate", "1000"]   # MAFFT L-INS-i

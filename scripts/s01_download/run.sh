@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# s01_download: download, verify and lock the 73 manifest datasets, then check their IDs.
+# s01_download: download, verify and lock the manifest datasets, then check the genomes' IDs.
 # Run with: make s01. Needs the network; resumable (a rerun fetches only what is missing).
 # shellcheck source=../lib/common.sh
 source "$ANT_ROOT/scripts/lib/common.sh"

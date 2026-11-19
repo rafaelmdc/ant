@@ -1,0 +1,334 @@
+{
+  "step": "s00_preparation",
+  "run_id": "20261119T140433Z",
+  "started_utc": "2026-11-19T14:04:33.749457+00:00",
+  "command": [
+    "bash",
+    "scripts/s00_preparation/run.sh"
+  ],
+  "git_commit": "5694f58db419e735700ec1be2f0a690b6b932264",
+  "git_dirty": false,
+  "params_sha256": "812325077565e1ebe2de740443b3c9e26f0d0ae150de2a077492c1eb65b6aee5",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    }
+  },
+  "finished_utc": "2026-11-19T14:04:38.007811+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "data/sources/gaga/additional_refseq_annotations.json",
+      "sha256": "0a21718b40f341548006acdadbd97b8cdc05e62962dea839698aae5d3df7785d"
+    },
+    {
+      "path": "data/sources/gaga/archive_datacite.json",
+      "sha256": "bbc2d4a6c1c3e3fb545c5ef8d0fe299d97d90a497e973b86112c1de716aa5852"
+    },
+    {
+      "path": "data/sources/gaga/assembly_README.md",
+      "sha256": "2ed58f07632c784ff6fe14be913d256e9922d56d82d4efc6b268a1649278a557"
+    },
+    {
+      "path": "data/sources/gaga/genome_stats.xlsx",
+      "sha256": "cca260cec19e240a69739af2d765b96f06e54ca843a60995565eb07ccb419030"
+    },
+    {
+      "path": "data/sources/gaga/ncbi_Drosophila_melanogaster.json",
+      "sha256": "9e1d4e9576e80362b8ae220d6137fb7bbc51b416dbb29eec9a69ddb57fc38519"
+    },
+    {
+      "path": "data/sources/gaga/ncbi_PRJNA1159026.json",
+      "sha256": "ea5547542c7554bdd89c18523440de2661d3e8d75c20eb48c862812cfeca97af"
+    },
+    {
+      "path": "data/sources/gaga/ncbi_PRJNA1172379.json",
+      "sha256": "eb87aecaf8e45f1d9856f2cf554bb4e3ca2b01f3730856eb1eb11672a02566d4"
+    },
+    {
+      "path": "data/sources/gaga/orthology_README.md",
+      "sha256": "1697ce47a38045db75d6c3588d0825cf74df58f98b1ffb3153f040d41a325a88"
+    },
+    {
+      "path": "data/sources/gaga/orthology_species.txt",
+      "sha256": "223a63fc840c985d9502085504c81f353c3bf5f9e604874f078c54afb78b0c65"
+    },
+    {
+      "path": "data/sources/gaga/reference_tree.tre",
+      "sha256": "af432e21878323683f51a4ae2da65525b7a5b0f7b97ea346cb36936f3190ea42"
+    },
+    {
+      "path": "data/sources/gaga/sources.json",
+      "sha256": "7305bf732b8c89c1b3b994030097c52239bc8e2fd6e5565e7e8cf6122f3a6114"
+    },
+    {
+      "path": "data/sources/gaga/species_names.tsv",
+      "sha256": "aac8885e0791902bc0a364b054a11b17a5629c04c6b5e027061ceaf981a3e688"
+    },
+    {
+      "path": "data/sources/gaga/subfamily_nodes.tsv",
+      "sha256": "dbd96d3df78b93e62592883d396f2676fdfd5997368202cd64df0ca655fb39fd"
+    },
+    {
+      "path": "data/sources/references/B1A4F7.fasta",
+      "sha256": "1934f017997d6b5d8600a7fa6355a2a10ff28d7252d9a82e1e28f92e37512e57"
+    },
+    {
+      "path": "data/sources/references/B1A4F7.json",
+      "sha256": "cfe66be1935006702f4cc381a270888243a1318b22eafab6320703bd699bdab5"
+    },
+    {
+      "path": "data/sources/references/P06858.fasta",
+      "sha256": "c23444ca2134e5705ba3239ad7ad50e942682be019b2b368a0ceecb14ea9d1a8"
+    },
+    {
+      "path": "data/sources/references/P06858.json",
+      "sha256": "f706d01a568032296e8a12b3e01ecafd1440fc0f5fade6835b1c650380a74cff"
+    },
+    {
+      "path": "data/sources/references/P16233.fasta",
+      "sha256": "63d10e61e92f785a0d159a92f93c5fb1587f9cde317988a4c8ded2749f5a366b"
+    },
+    {
+      "path": "data/sources/references/P16233.json",
+      "sha256": "5af7498e6d72b4732bb935415d3350206736b76405666136494beb11ad7cb857"
+    },
+    {
+      "path": "data/sources/references/P35778.fasta",
+      "sha256": "32c380e9a7a82eb33147f2a15f596b284a565d0935ce23374c45230b756ed275"
+    },
+    {
+      "path": "data/sources/references/P35778.json",
+      "sha256": "f1636e7870bfdd2244fda3598fd01bb67d2855e95f78770edbfb79fb800d5a80"
+    },
+    {
+      "path": "data/sources/references/P48060.fasta",
+      "sha256": "084fc1c69071e688f1fe232201cfe10c6c42e14ded92139f51ea4cf2ff21ea60"
+    },
+    {
+      "path": "data/sources/references/P48060.json",
+      "sha256": "26ee3672d1b4ef57319e76eae34b8bfb8b2816a13cb91b761527187ddba2167e"
+    },
+    {
+      "path": "data/sources/references/P49369.fasta",
+      "sha256": "0c0b68ee6a164e7a098a0e8cbf7ecaedfb358a2f0312e297ec9ed238d58c9f33"
+    },
+    {
+      "path": "data/sources/references/P49369.json",
+      "sha256": "2b3a579131040e3dc93294e508763fefd8e52a07933c375b37d84a77e615d9e0"
+    },
+    {
+      "path": "data/sources/references/P49370.fasta",
+      "sha256": "b553bee9963fe0b0736981094cf789b1c294e85b7d7dd2422cc1c1a48886bd9d"
+    },
+    {
+      "path": "data/sources/references/P49370.json",
+      "sha256": "8a58460a3958e36a8d75a6e65b9aaedba674b246a80e22309df102fd710eb8aa"
+    },
+    {
+      "path": "data/sources/references/Q05110.fasta",
+      "sha256": "bee387a6ff713faabe13a32b2ea481d3a086ed9b1d625eb6368559c2d8ef2cc5"
+    },
+    {
+      "path": "data/sources/references/Q05110.json",
+      "sha256": "d29cb91b2f0125a932b2a532979d69bab159465e8f076557dc960506f77805f6"
+    },
+    {
+      "path": "data/sources/references/Q08169.fasta",
+      "sha256": "8f447541055307cf78eff4b9f1d06a0ca6004c51108947f965f7cae73e624111"
+    },
+    {
+      "path": "data/sources/references/Q08169.json",
+      "sha256": "a08a3e2cadd0afa4ba75cacfaebcbf4418ebc05429c1adb5813cb6f1f58934d7"
+    },
+    {
+      "path": "data/sources/references/Q68KK0.fasta",
+      "sha256": "60c6d35751976ac449e36d24d645035b6f21b1cf41cb228b51a044def60b89d6"
+    },
+    {
+      "path": "data/sources/references/Q68KK0.json",
+      "sha256": "a61f6820f3504e02b613a22ae6d28aa8f983e02706f7f89299e7a43bd8b517f6"
+    },
+    {
+      "path": "data/sources/references/Q9H4G4.fasta",
+      "sha256": "43b97ec8907eb1e4d4caa1b35c3da02967d5f974ce5aae4fb9c3fefd386782b9"
+    },
+    {
+      "path": "data/sources/references/Q9H4G4.json",
+      "sha256": "08d7906f485c3fe48eb769a2141ea6f94be7e223915a930ffcd8dbde650def3c"
+    },
+    {
+      "path": "data/sources/references/ncbi_candidates.xml",
+      "sha256": "f4d77148ce5c515ddb95af2e4125a39ecaf10354d45c2e0abfe145a65b8a8ec4"
+    },
+    {
+      "path": "data/sources/references/ncbi_status.json",
+      "sha256": "1fc9a37d0ab35c0c47ced34a816a73760c380fd0107dae8da74ce37efd4a1771"
+    },
+    {
+      "path": "data/sources/references/sources.json",
+      "sha256": "02d384809dbbe9a2fde2676ecf186a4251d8c9333f1e6ccc6c78a1290a7e27cd"
+    },
+    {
+      "path": "data/sources/sample/busco_file_versions.tsv",
+      "sha256": "c2615b6ec8b7a65d70ab5c995180e16d5d8b9898b8ff69e620cddb8e9e7f91f5"
+    },
+    {
+      "path": "data/sources/sample/erda_genome_bundles.json",
+      "sha256": "8de2277e5342b1c4850ac894a73328857f81816f4670774ee00adf26673df229"
+    },
+    {
+      "path": "data/sources/sample/ncbi_reference_lookup.json",
+      "sha256": "6da554f4b67ddb67f4d13d13e0d9dac2f03caba205d36118e46cf621523c228a"
+    },
+    {
+      "path": "data/sources/sample/ncbi_refseq_assemblies.json",
+      "sha256": "8246eeaebcf7b311f41deec97576d5ecfdb3a5bea28f1483e7a3f7f2a085f237"
+    },
+    {
+      "path": "data/sources/sample/pfam_md5_checksums.txt",
+      "sha256": "2366a57065115e843aa30de3a8de0823c236a01010d55f323f70ba0af543a4b6"
+    },
+    {
+      "path": "data/sources/sample/sources.json",
+      "sha256": "b68ab2dad2868854c98c88c0421e97960a8d887767f21a432da027026575400c"
+    },
+    {
+      "path": "config/taxa_selection.tsv",
+      "sha256": "a39fa30e53c4149bf5af2f582b1b27569d20d30ed1c62cd55020ba720c251cb1"
+    },
+    {
+      "path": "config/families.tsv",
+      "sha256": "43670a86a558dcb46a577eeaa5ea9f14249c7c82103225ec4377d4d0bf212e37"
+    },
+    {
+      "path": "data/references/reference_decisions.tsv",
+      "sha256": "b9e2cc7e2e93dd5c06db0d25df9b401193c42c552885ad71122d3ffabc5557b0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/inventory/README.md",
+      "sha256": "f08ee694668087b34b369d960effb474e3c900b4b956841b6404912ff5d9d97e"
+    },
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "data/inventory/gaga_refseq_comparison.tsv",
+      "sha256": "28bcd77f311420160aec2725f59041e6c4756c1dfe8a3e552943a24876f3e2bb"
+    },
+    {
+      "path": "data/inventory/gaga_species_inventory.tsv",
+      "sha256": "d00428701c723aa578003012fc1764bfd8ce299514238e63740ba2663c1581cf"
+    },
+    {
+      "path": "data/inventory/proposed_taxa.tsv",
+      "sha256": "194f2d3a5a721e6237123adee1c171903092c1e1802f50c8cba7708ea82b09ca"
+    },
+    {
+      "path": "data/inventory/subfamily_summary.tsv",
+      "sha256": "d204d7acc0979e1f1e1c5c226c40b8c35405f2a4b2c35421785f939c4c7e5ab2"
+    },
+    {
+      "path": "data/inventory/url_checks.tsv",
+      "sha256": "d800475bb76f784f4afc7de407395fc441f20da877dd7987d481c6671c496435"
+    },
+    {
+      "path": "data/references/README.md",
+      "sha256": "cd796fab69d5797fb43aba928a706e53969e2391a40073dc038adb2830700c3d"
+    },
+    {
+      "path": "data/references/anchors/ag5.faa",
+      "sha256": "c3e648eca4196f5733fdb949d1f6cd3b5fb613dfcef16cd0e03d78689383532e"
+    },
+    {
+      "path": "data/references/anchors/pla1.faa",
+      "sha256": "20728cfc92b26901d18360b1ca84e7866b058cb0c3c41558ca177f6203c94932"
+    },
+    {
+      "path": "data/references/audit/all_retrieved_records.faa",
+      "sha256": "f175ba2e51f7f493193e9d0699f7269a89fcc53da78442ddc29ace96a2124b75"
+    },
+    {
+      "path": "data/references/audit/duplicate_aliases.faa",
+      "sha256": "43b1e3c0fa83bab3158301219bfc4f53812f564d05333553319fdde7cf1bd4d0"
+    },
+    {
+      "path": "data/references/audit/flagged_candidates.faa",
+      "sha256": "f5950d3d8cb5b1b945d75b93fbee7becdc55a6cbf2cbf930314d7de3c9b660f4"
+    },
+    {
+      "path": "data/references/audit/validated_references.faa",
+      "sha256": "6fe1afbddc6170a4c4782207ccd56dacf7e0411b6596e3e7bc452d25ca17fa24"
+    },
+    {
+      "path": "data/references/existing_domain_annotations.tsv",
+      "sha256": "de9792d6ef44665cedc62d6f7ff2e77c595a9e825e12c73ffc6f67276eae5d98"
+    },
+    {
+      "path": "data/references/queries/ag5.faa",
+      "sha256": "699cc35850d0f6921c7ceeb1da1146a9e79d2eaf92e6f7f69a6f0c9433de5e34"
+    },
+    {
+      "path": "data/references/queries/all_queries.faa",
+      "sha256": "c577498d4c3af300a6693cae6679b372cb1b070518e7d169caafefcbb1af9eb8"
+    },
+    {
+      "path": "data/references/queries/dpp_iv.faa",
+      "sha256": "2cad3fce63de6cb8b08cd143b0d4541f8ce484b9432bf8f4d4265f38153cc395"
+    },
+    {
+      "path": "data/references/queries/hyaluronidase.faa",
+      "sha256": "87c1320db390debebefb34c8eff693f703d2c7ae7040c8902c5486ee8064c1b1"
+    },
+    {
+      "path": "data/references/queries/pla1.faa",
+      "sha256": "2c2a2489f07815567af612fd9951186d819476dfb720b526bcaa6dacae581b13"
+    },
+    {
+      "path": "data/references/reference_catalog.tsv",
+      "sha256": "b2ad18f9956bde592676534020a2c770ccb9ab866c413c74b3ab820f0bf6ae7c"
+    },
+    {
+      "path": "data/references/reference_decisions.tsv",
+      "sha256": "b9e2cc7e2e93dd5c06db0d25df9b401193c42c552885ad71122d3ffabc5557b0"
+    },
+    {
+      "path": "data/references/sequence_qc.tsv",
+      "sha256": "fc1ebce0a3f57898e570aad9afb708735ba957452eb99366cbf9889427ff7d5b"
+    },
+    {
+      "path": "data/references/supporting/ag5.faa",
+      "sha256": "349b89b290d22cce478da066c4943095c27768624e29f7903dc9e5615da34250"
+    },
+    {
+      "path": "data/references/supporting/all_supporting_queries.faa",
+      "sha256": "297cc703be17e52eeefce6628cb45ee062a228935090f229d597c5ff5eaef8a4"
+    },
+    {
+      "path": "data/references/supporting/dpp_iv.faa",
+      "sha256": "2eb98146a2c2abdf53c660db564a16f3d90e8a5c7901c5223462c2aac4a1e221"
+    },
+    {
+      "path": "data/references/supporting/hyaluronidase.faa",
+      "sha256": "5f87b935c2f8b4504827d53aa99af889bfddd4cebb5f18f104353fffde0683f2"
+    },
+    {
+      "path": "data/references/supporting/pla1.faa",
+      "sha256": "c9684d9fd8268564d77fbe25e4016cded206f616f78ecb5b2b310e62e9e60daa"
+    }
+  ],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    }
+  ]
+}

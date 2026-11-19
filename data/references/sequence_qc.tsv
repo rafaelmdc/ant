@@ -10,3 +10,8 @@ P49370	hyaluronidase	approved_secondary	yes	yes	0	no	yes	mature_chain	E109	yes	n
 XP_014477391.1	hyaluronidase	held_model_conflict	yes	yes	0	yes	yes	full_length_model_with_conflicting_architecture	not_assessed	yes	no
 B1A4F7	dpp_iv	approved_primary	yes	yes	0	yes	yes	precursor	S638;D717;H749	none_recorded	no
 XP_014479089.1	dpp_iv	approved_secondary	yes	yes	0	yes	yes	predicted_precursor	not_assessed	yes	no
+Q05110	ag5	in_anchor	yes	yes	0	yes	yes	precursor	not_assessed	yes	no
+P48060	ag5	out_anchor	yes	yes	0	yes	yes	precursor	not_assessed	yes	no
+Q9H4G4	ag5	out_anchor	yes	yes	0	yes	yes	precursor	not_assessed	yes	no
+P16233	pla1	out_anchor	yes	yes	0	yes	yes	precursor	not_assessed	none_recorded	no
+P06858	pla1	out_anchor	yes	yes	0	yes	yes	precursor	not_assessed	none_recorded	no

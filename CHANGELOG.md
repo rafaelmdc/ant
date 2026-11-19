@@ -4,6 +4,18 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-19
 
+### Added: Step 3 inputs in `s00` and `s01` (#14)
+- **Anchor proteins:** Ves v 5 Q05110 (Ag5 in-anchor) and the out-anchors human GLIPR1 P48060, GAPR-1 Q9H4G4, pancreatic lipase P16233 and lipoprotein lipase P06858. They are validated like the other references, listed in [config/families.tsv](config/families.tsv), and written to [data/references/anchors/](data/references/README.md#anchors-for-step-3). Sol i 3, Sol i 1 and Ves v 1 were already references.
+- **Pfam 39.0** (September 2026): the profile models and clan table, listed in the manifest with their published MD5s (`[s03_homologs] pfam_release`). Downloaded and pinned by `s01_download/20261119T134533Z` (659 MB, kept gzipped); the other 74 datasets were re-verified unchanged ([report](docs/reports/s01_download/download_and_consistency.md#additions-the-busco-gene-set-and-pfam)).
+- **Fetch scripts by service:** network snapshots now come from [scripts/s00_preparation/fetch/](scripts/s00_preparation/README.md#run), one script per outside service: ERDA, NCBI Datasets, NCBI E-utilities, BUSCO, Pfam and UniProt. Each refreshes only its own `sources.json` entries.
+  - Run through make: `make fetch-<service>` for one, `make sources` for all, `make refresh` for the chain fetch → `s00` → URL check.
+  - They replace `fetch_sample_sources.py`. The E-utilities script gives the 5 November NCBI protein snapshots a fetch script for the first time.
+  - Design system §3 now states that steps never use the network.
+- **Runs:**
+  - `s00_preparation/20261119T140433Z`: rebuild with the anchors and the Pfam row.
+  - `make check-urls`: 180/180 endpoints available.
+  - `s01_download/20261119T140446Z`: all 75 datasets re-verified at the merged branch's code, because rebasing the branch replaced the commit named by the download run's record.
+
 ### Decided
 - **Step 3 rules ([PDR](PDR.md#step-3-rules)).** Ag5 and PLA1 gene sets are defined by rules written in advance, with no case judged by hand, so they are reproducible.
   - A family is the smallest group of an exploratory tree that contains its in-anchors and none of its out-anchors. Ag5: Sol i 3 and Ves v 5 in, human GLIPR1 and GAPR-1 out. PLA1: Sol i 1 and Ves v 1 in, human pancreatic lipase and lipoprotein lipase out.

@@ -72,3 +72,5 @@ GCF_905475345.1	outgroup	refseq	data/raw/refseq/GCF_905475345.1	skipped_verified
 GCF_001313835.1	outgroup	refseq	data/raw/refseq/GCF_001313835.1	skipped_verified	6	80073651	matches raw.sha256	NCBI Polistes canadensis Annotation Release 100
 GCF_003254395.2	outgroup	refseq	data/raw/refseq/GCF_003254395.2	skipped_verified	6	92389770	matches raw.sha256	NCBI Apis mellifera Annotation Release 104
 GCF_009193385.2	outgroup	refseq	data/raw/refseq/GCF_009193385.2	skipped_verified	6	115650093	matches raw.sha256	NCBI Nasonia vitripennis Annotation Release 104
+hymenoptera_odb10	busco_lineage	busco	data/raw/busco/hymenoptera_odb10.2024-01-08	skipped_verified	11993	2240965847	matches raw.sha256	
+Pfam-A	pfam_library	pfam	data/raw/pfam/Pfam-A.39.0	downloaded	2	659199377		

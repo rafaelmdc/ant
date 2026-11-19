@@ -23,7 +23,7 @@ def cand(protein, gene="g", bitscore=100.0, coverage=0.95, extra=(), length=200,
     fields = dict(
         dataset_id="GAGA-0001", source="gaga", role="ant", protein=protein, gene=gene,
         gene_source="annotation", length=length, file_index=index,
-        hit=Hit(1e-20, bitscore, 1, 0.9), domain=DomainCall(True, coverage, False, extra),
+        hit=Hit(1e-20, bitscore, 1, 0.9, 1), domain=DomainCall(True, coverage, False, extra),
         signal_peptide=True, n_incomplete=False,
     )  # fmt: skip
     fields.update(kw)

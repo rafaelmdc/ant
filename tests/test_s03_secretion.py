@@ -29,10 +29,17 @@ def test_parse_signalp_sp_and_other(tmp_path):
 
 
 def test_incomplete_without_methionine():
-    assert secretion.n_terminus_incomplete("KVLLA", qstart=1, window=30)
-    assert not secretion.n_terminus_incomplete("MKVLL", qstart=1, window=30)
+    assert secretion.n_terminus_incomplete("KVLLA", qstart=1, sstart=1, window=30)
+    assert not secretion.n_terminus_incomplete("MKVLL", qstart=1, sstart=1, window=30)
 
 
-def test_incomplete_when_alignment_starts_late():
-    assert secretion.n_terminus_incomplete("MKVLL", qstart=31, window=30)
-    assert not secretion.n_terminus_incomplete("MKVLL", qstart=30, window=30)
+def test_full_length_homolog_matching_only_its_domain_is_complete():
+    # Signal peptides are poorly conserved: the match starts late in the query (60), but the
+    # protein has 49 residues before it, so SignalP can judge it.
+    assert not secretion.n_terminus_incomplete("M" * 300, qstart=60, sstart=50, window=30)
+
+
+def test_model_starting_inside_the_domain_is_incomplete():
+    # The match starts late in the query, and the protein has almost nothing before it.
+    assert secretion.n_terminus_incomplete("M" * 200, qstart=60, sstart=3, window=30)
+    assert not secretion.n_terminus_incomplete("M" * 200, qstart=30, sstart=3, window=30)

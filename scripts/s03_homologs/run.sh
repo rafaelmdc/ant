@@ -32,7 +32,7 @@ ufboot="$(param s03_homologs.exploratory_ufboot)"
 tree_threads="$(param s03_homologs.exploratory_threads)"
 pfam="data/raw/pfam/Pfam-A.$(param s03_homologs.pfam_release)/Pfam-A.hmm.gz"
 # BLAST runs single-threaded so its output order, and so tie-breaking, never depends on threads.
-blast_format="6 sseqid evalue bitscore qstart qend qlen"
+blast_format="6 sseqid evalue bitscore qstart qend qlen sstart"
 blast_args="blastp -evalue $evalue -seg no -max_target_seqs all -num_threads 1 -outfmt $blast_format"
 signalp_version="$(in_env ant-signalp python -c \
   'import importlib.metadata as m; print(m.version("signalp6"))' 2>/dev/null || echo unknown)"

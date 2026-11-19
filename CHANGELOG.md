@@ -4,6 +4,17 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-19
 
+### Added: `s03_homologs` pipeline (Step 3, #14; not yet run)
+- **[scripts/s03_homologs/](scripts/s03_homologs/README.md):** builds the Ag5 and PLA1 gene sets by the [Step 3 rules](PDR.md#step-3-rules). The steps are BLASTp per proteome, clan-aware Pfam domain calls, SignalP 6.0, one protein per gene, and family membership from the anchored clade of an exploratory MAFFT + IQ-TREE tree.
+  - Every BLAST hit ends in a decision log with its status and the rule that set it.
+  - Members with an extra domain are counted but left out of the analysed set.
+  - The GAGA vs RefSeq comparison classes each locus in the ten shared-assembly ants.
+  - A Step 9 queue lists absences, extra-domain and repeated-domain members, and RefSeq-only loci.
+- **Caching:** tool jobs are cached by every result-affecting input. `antpipe.cache` is the generic helper. MAFFT and IQ-TREE thread counts are pinned in the parameters.
+- **SignalP:** the step stops before any search if SignalP 6.0 is not installed.
+- **Tests:** 74 new tests, 6 of them end to end with stand-in tools.
+- **Not yet run:** the real run needs SignalP 6.0, which each user installs under the DTU licence.
+
 ### Added: Step 3 inputs in `s00` and `s01` (#14)
 - **Anchor proteins:** Ves v 5 Q05110 (Ag5 in-anchor) and the out-anchors human GLIPR1 P48060, GAPR-1 Q9H4G4, pancreatic lipase P16233 and lipoprotein lipase P06858. They are validated like the other references, listed in [config/families.tsv](config/families.tsv), and written to [data/references/anchors/](data/references/README.md#anchors-for-step-3). Sol i 3, Sol i 1 and Ves v 1 were already references.
 - **Pfam 39.0** (September 2026): the profile models and clan table, listed in the manifest with their published MD5s (`[s03_homologs] pfam_release`). Downloaded and pinned by `s01_download/20261119T134533Z` (659 MB, kept gzipped); the other 74 datasets were re-verified unchanged ([report](docs/reports/s01_download/download_and_consistency.md#additions-the-busco-gene-set-and-pfam)).

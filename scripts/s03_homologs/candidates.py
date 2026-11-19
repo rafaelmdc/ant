@@ -239,13 +239,24 @@ def _write_log(target: Path, rows: list[dict]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["extract", "filter", "finish"])
+    parser.add_argument("stage", choices=["datasets", "query", "extract", "filter", "finish"])
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--interim-dir", type=Path, required=True)
+    parser.add_argument("--interim-dir", type=Path)
     parser.add_argument("--out-dir", type=Path)
-    parser.add_argument("--family", required=True)
+    parser.add_argument("--family")
     args = parser.parse_args(argv)
     ctx = context.load(args.root)
+    if args.stage == "datasets":  # for run.sh's BLAST loop: <source>_<key> TAB proteome
+        for d in ctx.datasets:
+            print(f"{context.name(d)}\t{context.files(ctx, d)['protein']}")
+        return 0
+    if args.family is None:
+        parser.error(f"{args.stage} needs --family")
+    if args.stage == "query":
+        print(ctx.root / ctx.families[args.family]["default_query_fasta"])
+        return 0
+    if args.interim_dir is None:
+        parser.error(f"{args.stage} needs --interim-dir")
     if args.stage == "extract":
         return extract(ctx, args.interim_dir, args.family)
     if args.stage == "filter":

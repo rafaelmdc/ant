@@ -8,6 +8,7 @@ data/checksums/raw.sha256 and never overwritten. See scripts/s01_download/README
 
 import argparse
 import csv
+import hashlib
 import os
 import shutil
 import stat
@@ -15,6 +16,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verify  # noqa: E402
 from antpipe import params  # noqa: E402
-from antpipe.checksums import sha256  # noqa: E402
+from antpipe.checksums import hash_file  # noqa: E402
 
 HEADERS = {"User-Agent": "ant-s01-download/1.0"}
 REFSEQ_FIELDS = ("protein_url", "cds_url", "gff_url", "genome_url")
@@ -110,20 +112,29 @@ def dataset_dir(raw: Path, d: Dataset) -> Path:
     return Path(raw) / d.source / d.key
 
 
-def fetch(url: str, dest: Path, retries: int, timeout: int, optional: bool = False) -> bool:
-    """Stream url to dest. Return False for a missing optional file; raise after retries."""
+def fetch(
+    url: str, dest: Path, retries: int, timeout: int, optional: bool = False
+) -> dict[str, str] | None:
+    """Stream url to dest, hashing it on the way; return its MD5 and SHA-256.
+
+    Return None for a missing optional file; raise after retries.
+    """
     for attempt in range(1, retries + 1):
         try:
             request = urllib.request.Request(url, headers=HEADERS)
+            digests = {"md5": hashlib.md5(), "sha256": hashlib.sha256()}
             with (
                 urllib.request.urlopen(request, timeout=timeout) as response,
                 dest.open("wb") as out,
             ):
-                shutil.copyfileobj(response, out, verify.CHUNK)
-            return True
+                while block := response.read(verify.CHUNK):
+                    out.write(block)
+                    for digest in digests.values():
+                        digest.update(block)
+            return {name: digest.hexdigest() for name, digest in digests.items()}
         except urllib.error.HTTPError as error:
             if optional and error.code == 404:
-                return False
+                return None
             last = error
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             last = error
@@ -145,12 +156,20 @@ def unlock(path: Path) -> None:
         child.chmod(child.stat().st_mode | stat.S_IWUSR)
 
 
-def hash_tree(path: Path, root: Path) -> dict[str, str]:
-    return {str(p.relative_to(root)): sha256(p) for p in sorted(path.rglob("*")) if p.is_file()}
+def hash_tree(path: Path, root: Path, *algorithms: str) -> dict[str, dict[str, str]]:
+    """Path relative to root -> {algorithm: digest} for every file under path, one read each."""
+    return {
+        str(p.relative_to(root)): hash_file(p, *algorithms)
+        for p in sorted(path.rglob("*"))
+        if p.is_file()
+    }
 
 
-def verify_refseq(path: Path, d: Dataset) -> str:
-    """Check every file against NCBI's MD5s and the annotation release; return the GFF line."""
+def verify_refseq(path: Path, d: Dataset, md5s: dict[str, str] | None = None) -> str:
+    """Check every file against NCBI's MD5s and the annotation release; return the GFF line.
+
+    `md5s` (file name -> MD5) reuses digests computed while downloading or hashing.
+    """
     required = [u.rsplit("/", 1)[1] for u in d.urls if u.rsplit("/", 1)[1] not in OPTIONAL]
     missing = [name for name in required if not (path / name).is_file()]
     if missing:
@@ -161,7 +180,8 @@ def verify_refseq(path: Path, d: Dataset) -> str:
             continue
         if file.name not in expected:
             raise verify.VerifyError(f"md5: {file.name} is not in md5checksums.txt")
-        if verify.md5(file) != expected[file.name]:
+        actual = md5s[file.name] if md5s and file.name in md5s else verify.md5(file)
+        if actual != expected[file.name]:
             raise verify.VerifyError(f"md5: {file.name} does not match NCBI's checksum")
     gff = path / d.urls[REFSEQ_FIELDS.index("gff_url")].rsplit("/", 1)[1]
     found = verify.annotation_source(gff)
@@ -177,39 +197,39 @@ def verify_refseq(path: Path, d: Dataset) -> str:
     return found
 
 
-def verify_gaga(path: Path, d: Dataset, unpack: bool) -> None:
-    """Check the bundle; then unpack it (new download) or compare the unpacked files with it."""
-    bundle = path / d.urls[0].rsplit("/", 1)[1]
-    verify.check_bundle(bundle, d.bundle_size)
-    if not unpack:
-        verify.check_unpacked(bundle, path, ignore={bundle.name})
-        return
-    for member in verify.unpack_bundle(bundle, path):
-        if member.name.endswith(".gz"):
-            verify.check_gzip(member)
+def verify_gaga(
+    path: Path, d: Dataset, unpack: bool, hashes: dict[str, str] | None = None
+) -> dict[Path, str]:
+    """Check the bundle and unpack it (new download) or compare the unpacked files with it.
 
-
-def verify_busco(path: Path, d: Dataset, unpack: bool) -> None:
-    """Check a BUSCO lineage tarball against its published MD5, then like a GAGA bundle."""
+    Either way the bundle is read once. Unpacking returns each extracted file's SHA-256;
+    comparing reuses `hashes` (path relative to `path` -> SHA-256) of the files on disk.
+    """
     bundle = path / d.urls[0].rsplit("/", 1)[1]
-    if verify.md5(bundle) != d.md5:
-        raise verify.VerifyError(f"md5: {bundle.name} does not match the published checksum")
-    verify.check_bundle(bundle, None)
     if unpack:
-        verify.unpack_bundle(bundle, path)
-    else:
-        verify.check_unpacked(bundle, path, ignore={bundle.name})
+        return verify.unpack_bundle(bundle, path, d.bundle_size, check_members=True)
+    verify.check_unpacked(bundle, path, {bundle.name}, hashes, d.bundle_size)
+    return {}
 
 
-def verify_dataset(path: Path, d: Dataset, unpack: bool) -> str:
-    """Verify one dataset directory by its source; return the GFF annotation line (RefSeq)."""
-    if d.source == "refseq":
-        return verify_refseq(path, d)
-    if d.source == "busco":
-        verify_busco(path, d, unpack)
-    else:
-        verify_gaga(path, d, unpack)
-    return ""
+def verify_busco(
+    path: Path,
+    d: Dataset,
+    unpack: bool,
+    hashes: dict[str, str] | None = None,
+    md5: str | None = None,
+) -> dict[Path, str]:
+    """Check a BUSCO lineage tarball against its published MD5, then like a GAGA bundle.
+
+    `md5` reuses the digest taken while downloading or hashing; `hashes` as in verify_gaga.
+    """
+    bundle = path / d.urls[0].rsplit("/", 1)[1]
+    if (md5 or verify.md5(bundle)) != d.md5:
+        raise verify.VerifyError(f"md5: {bundle.name} does not match the published checksum")
+    if unpack:
+        return verify.unpack_bundle(bundle, path)
+    verify.check_unpacked(bundle, path, {bundle.name}, hashes)
+    return {}
 
 
 def _reason(error: Exception) -> str:
@@ -229,9 +249,11 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
     }  # fmt: skip
     try:
         if target.exists():
-            prefix = row["raw_path"] + "/"
-            listed = {k: v for k, v in ctx["listed"].items() if k.startswith(prefix)}
-            hashes = hash_tree(target, root)
+            listed = ctx["listed"].get(row["raw_path"], {})
+            refseq_unlisted = d.source == "refseq" and not listed
+            needs_md5 = not listed and d.source in ("refseq", "busco")
+            tree = hash_tree(target, root, "sha256", *(["md5"] if needs_md5 else []))
+            hashes = {rel: digests["sha256"] for rel, digests in tree.items()}
             if listed:
                 if hashes != listed:
                     changed = sorted(set(hashes.items()) ^ set(listed.items()))
@@ -241,7 +263,17 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
                     gff = target / d.urls[REFSEQ_FIELDS.index("gff_url")].rsplit("/", 1)[1]
                     row["annotation_source"] = verify.annotation_source(gff)
             else:
-                row["annotation_source"] = verify_dataset(target, d, unpack=False)
+                if refseq_unlisted:
+                    md5s = {Path(rel).name: digests["md5"] for rel, digests in tree.items()}
+                    row["annotation_source"] = verify_refseq(target, d, md5s)
+                else:
+                    prefix = len(row["raw_path"]) + 1
+                    relative = {rel[prefix:]: h for rel, h in hashes.items()}
+                    if d.source == "busco":
+                        bundle = f"{row['raw_path']}/{d.urls[0].rsplit('/', 1)[1]}"
+                        verify_busco(target, d, False, relative, tree.get(bundle, {}).get("md5"))
+                    else:
+                        verify_gaga(target, d, False, relative)
                 row["detail"] = "not in raw.sha256; re-verified from source information"
             lock(target)
             row["status"] = "skipped_verified"
@@ -251,14 +283,33 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
                 unlock(partial)
                 shutil.rmtree(partial)
             partial.mkdir(parents=True)
+            fetched = {}
             for url in d.urls:
                 name = url.rsplit("/", 1)[1]
-                fetch(url, partial / name, ctx["retries"], ctx["timeout"], name in OPTIONAL)
-            row["annotation_source"] = verify_dataset(partial, d, unpack=True)
+                got = fetch(url, partial / name, ctx["retries"], ctx["timeout"], name in OPTIONAL)
+                if got:
+                    fetched[name] = got
+            # Every file's SHA-256 is taken while it is written (download or unpacking), so the
+            # dataset is not read again to build raw.sha256.
+            sha = {name: digests["sha256"] for name, digests in fetched.items()}
+            if d.source == "refseq":
+                md5s = {name: digests["md5"] for name, digests in fetched.items()}
+                row["annotation_source"] = verify_refseq(partial, d, md5s)
+            else:
+                if d.source == "busco":
+                    bundle = d.urls[0].rsplit("/", 1)[1]
+                    unpacked = verify_busco(partial, d, True, md5=fetched[bundle]["md5"])
+                else:
+                    unpacked = verify_gaga(partial, d, unpack=True)
+                for file, digest in unpacked.items():
+                    sha[file.relative_to(partial).as_posix()] = digest
+            on_disk = {p.relative_to(partial).as_posix() for p in partial.rglob("*") if p.is_file()}
+            if on_disk != set(sha):
+                raise verify.VerifyError(f"unhashed files: {sorted(on_disk ^ set(sha))[:5]}")
             target.parent.mkdir(parents=True, exist_ok=True)
             os.rename(partial, target)
             lock(target)
-            hashes = hash_tree(target, root)
+            hashes = {f"{row['raw_path']}/{rel}": digest for rel, digest in sha.items()}
             row["status"] = "downloaded"
     except AnnotationChanged as error:
         row.update(status="annotation_changed", detail=str(error))
@@ -285,6 +336,14 @@ def required_bytes(datasets: list[Dataset], raw: Path, url_sizes: dict[str, int]
             else:
                 need += sum(url_sizes.get(u, 0) for u in d.urls)
     return need
+
+
+def by_dataset(entries: dict[str, str]) -> dict[str, dict[str, str]]:
+    """Group raw.sha256 entries by dataset folder (data/raw/<source>/<key>), in one pass."""
+    groups = defaultdict(dict)
+    for rel, digest in entries.items():
+        groups["/".join(rel.split("/", 4)[:4])][rel] = digest
+    return groups
 
 
 def read_listed(manifest: Path) -> dict[str, str]:
@@ -326,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ctx = {
         "root": root, "raw": raw, "partial": args.interim_dir.resolve() / "partial",
-        "listed": read_listed(checksums),
+        "listed": by_dataset(read_listed(checksums)),
         "retries": params.get("s01_download.retries", config),
         "timeout": params.get("s01_download.timeout_s", config),
     }  # fmt: skip
@@ -351,12 +410,11 @@ def main(argv: list[str] | None = None) -> int:
     # Start from the previous manifest, so a dataset that fails this run keeps its old entries
     # (an altered dataset must stay failed, not be re-verified next run); replace the entries of
     # every dataset that passed. Written atomically.
-    hashes = dict(ctx["listed"])
+    groups = dict(ctx["listed"])
     for row, h in results:
         if row["status"] in OK:
-            prefix = row["raw_path"] + "/"
-            hashes = {k: v for k, v in hashes.items() if not k.startswith(prefix)}
-            hashes.update(h)
+            groups[row["raw_path"]] = h
+    hashes = {rel: digest for group in groups.values() for rel, digest in group.items()}
     checksums.parent.mkdir(parents=True, exist_ok=True)
     temporary = checksums.with_suffix(".sha256.tmp")
     temporary.write_text("".join(f"{hashes[rel]}  {rel}\n" for rel in sorted(hashes)))

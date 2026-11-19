@@ -4,6 +4,11 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-18
 
+### Changed: `s01_download` reads each file once (#40)
+- **[scripts/s01_download/](scripts/s01_download/README.md):** GAGA bundles are checked, unpacked and hashed in one streaming pass (before: three decompressions and two re-reads); files are hashed while they download; re-verification reuses hashes already computed; each genome is read once, in 4 MB blocks, for both the ID check and the GAGA vs RefSeq comparison. The checks and their results are unchanged.
+- **Benchmark (synthetic 250 Mbp genome):** new GAGA download verified in 1.9 s instead of 4.2 s; ID check 1.6 s instead of 2.3 s; check and comparison of a compared genome 2.5 s instead of 8.8 s. 39 new tests, 147 in total.
+- **Pending:** a `FORCE=1 make s01` run on the real data, to confirm the report tables and `raw.sha256` are unchanged.
+
 ### Added: `s02_busco_qc` (Step 2, #31)
 - **[scripts/s02_busco_qc/](scripts/s02_busco_qc/README.md):** keeps the longest protein per gene for all 73 proteomes, and runs BUSCO 6.1.0 in protein mode against `hymenoptera_odb10` (release 2024-01-08). BUSCO runs offline, with its run-statistics upload turned off, from `data/interim/` so its files stay out of the repository. The step then flags datasets below 90% complete and compares each result with GAGA's or NCBI's published value, and the GAGA and RefSeq annotations of the 13 ants with both. Parameters are in `[s02_busco_qc]`. There are 29 tests, 7 of them end to end with a stand-in BUSCO.
 - **Gene set via `s01`:** the BUSCO gene set is now a manifest dataset (role `busco_lineage`): `s00` takes its release and MD5 from BUSCO's file index, and `s01` downloads, verifies and pins it in `raw.sha256`. Nothing is fetched at analysis time.

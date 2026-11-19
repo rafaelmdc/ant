@@ -4,7 +4,8 @@
 For every downloaded dataset: each GFF sequence ID must be in the genome FASTA, and each protein
 must have a CDS. For the ants with both a GAGA and a RefSeq dataset, the two genomes are
 compared sequence by sequence (MD5 of the upper-cased sequence, so soft-masking is ignored).
-Standard library only.
+Each genome is read once, in large blocks: the same pass collects its IDs for the check and,
+for a compared genome, its sequence digests. Standard library only.
 """
 
 import argparse
@@ -66,40 +67,68 @@ def dataset_files(path: Path, source: str) -> dict[str, Path]:
     return found
 
 
-def _records(path: Path):
-    """Yield (header, sequence lines) for each record of a gzipped FASTA."""
-    header, lines = None, []
-    with gzip.open(path, "rt", encoding="utf-8", errors="replace") as handle:
-        for line in handle:
-            if line.startswith(">"):
+BLOCK = 1 << 22
+_UPPER = bytes.maketrans(b"abcdefghijklmnopqrstuvwxyz", b"ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+_WHITESPACE = b" \t\n\r\x0b\x0c"
+
+
+def scan_fasta(
+    path: Path, digests: bool, block_size: int = BLOCK
+) -> tuple[list[str], dict[str, tuple[int, str]]]:
+    """One read of a gzipped FASTA: its IDs (first header word) and, with `digests`, each
+    sequence's (length, MD5 of the upper-cased sequence, whitespace removed).
+
+    The file is scanned in large blocks with C-level find/translate rather than line by line,
+    and sequences are hashed as they stream by, so no sequence is held in memory.
+    """
+    ids, found = [], {}
+    name, digest, length = None, None, 0
+    header = None  # a header line still being read, without its ">"
+    at_line_start = True
+
+    def start_record(line: bytes) -> None:
+        nonlocal name, digest, length
+        if name is not None and digests:
+            found[name] = (length, digest.hexdigest())
+        name = line.split(maxsplit=1)[0].decode("utf-8", errors="replace")
+        digest, length = (hashlib.md5() if digests else None), 0
+        ids.append(name)
+
+    with gzip.open(path, "rb") as handle:
+        while block := handle.read(block_size):
+            pos, end = 0, len(block)
+            while pos < end:
                 if header is not None:
-                    yield header, lines
-                header, lines = line[1:].rstrip("\n"), []
-            else:
-                lines.append(line.strip())
+                    newline = block.find(b"\n", pos)
+                    if newline < 0:
+                        header += block[pos:]
+                        break
+                    start_record(header + block[pos:newline])
+                    header, pos, at_line_start = None, newline + 1, True
+                elif at_line_start and block[pos] == 0x3E:  # ">"
+                    header, pos = b"", pos + 1
+                else:
+                    gt = block.find(b"\n>", pos)
+                    stop = gt + 1 if gt >= 0 else end
+                    if digests and name is not None:
+                        sequence = block[pos:stop].translate(_UPPER, _WHITESPACE)
+                        digest.update(sequence)
+                        length += len(sequence)
+                    pos, at_line_start = stop, gt >= 0 or block.endswith(b"\n")
     if header is not None:
-        yield header, lines
+        start_record(header)
+    if name is not None and digests:
+        found[name] = (length, digest.hexdigest())
+    return ids, found
 
 
 def fasta_ids(path: Path) -> list[str]:
-    ids = []
-    with gzip.open(path, "rt", encoding="utf-8", errors="replace") as handle:
-        for line in handle:
-            if line.startswith(">"):
-                ids.append(line[1:].split(maxsplit=1)[0])
-    return ids
+    return scan_fasta(path, digests=False)[0]
 
 
 def fasta_digests(path: Path) -> dict[str, tuple[int, str]]:
     """First header word -> (length, MD5 of the upper-cased sequence)."""
-    digests = {}
-    for header, lines in _records(path):
-        digest, length = hashlib.md5(), 0
-        for line in lines:
-            digest.update(line.upper().encode())
-            length += len(line)
-        digests[header.split(maxsplit=1)[0]] = (length, digest.hexdigest())
-    return digests
+    return scan_fasta(path, digests=True)[1]
 
 
 def gff_seqids(path: Path) -> set[str]:
@@ -127,9 +156,14 @@ def protein_cds_pairs(cds: Path, source: str) -> set[str]:
         }
 
 
-def check_dataset(path: Path, source: str) -> dict:
+def check_dataset(path: Path, source: str, digests: dict | None = None) -> dict:
+    """ID checks for one dataset. Pass a dict as `digests` to also fill it with the genome's
+    sequence digests from the same read (for the GAGA vs RefSeq comparison)."""
     files = dataset_files(path, source)
-    genome = set(fasta_ids(files["genome"]))
+    ids, found = scan_fasta(files["genome"], digests is not None)
+    if digests is not None:
+        digests.update(found)
+    genome = set(ids)
     seqids = gff_seqids(files["gff"])
     proteins = fasta_ids(files["protein"])
     with_cds = protein_cds_pairs(files["cds"], source)
@@ -147,8 +181,11 @@ def check_dataset(path: Path, source: str) -> dict:
 
 
 def compare_genomes(gaga: Path, refseq: Path) -> dict:
-    g, r = fasta_digests(gaga), fasta_digests(refseq)
-    refseq_digests = {v for v in r.values()}
+    return compare_digests(fasta_digests(gaga), fasta_digests(refseq))
+
+
+def compare_digests(g: dict[str, tuple[int, str]], r: dict[str, tuple[int, str]]) -> dict:
+    refseq_digests = set(r.values())
     identical = [length for length, digest in g.values() if (length, digest) in refseq_digests]
     gaga_bp = sum(length for length, _ in g.values())
     return {
@@ -163,15 +200,13 @@ def compare_genomes(gaga: Path, refseq: Path) -> dict:
 
 
 def _check(job):
-    path, source = job
+    """Check one dataset; return (result, genome digests or None if not requested)."""
+    path, source, want_digests = job
+    digests = {} if want_digests else None
     try:
-        return check_dataset(path, source)
+        return check_dataset(path, source, digests), digests
     except ValueError as error:
-        return {"examples": str(error), "ok": False}
-
-
-def _compare(job):
-    return compare_genomes(*job)
+        return {"examples": str(error), "ok": False}, None
 
 
 def _run(function, jobs, workers):
@@ -211,10 +246,23 @@ def main(argv: list[str] | None = None) -> int:
         d for d in datasets
         if d.source != "busco" and status.get((d.source, d.dataset_id)) in OK
     ]  # fmt: skip
+    gaga = {d.dataset_id: d for d in ready if d.source == "gaga"}
+    ready_keys = {(d.source, d.key) for d in ready}
+    pairs = [
+        (gaga[d.dataset_id], d)
+        for d in datasets
+        if d.role == "refseq_comparison"
+        and d.dataset_id in gaga
+        and ("refseq", d.key) in ready_keys
+    ]
+    compared = {id(d) for pair in pairs for d in pair}
 
-    results = _run(_check, [(dataset_dir(raw, d), d.source) for d in ready], workers)
+    # One pool, one read per genome: the compared genomes' digests come from their ID check.
+    jobs = [(dataset_dir(raw, d), d.source, id(d) in compared) for d in ready]
+    results = _run(_check, jobs, workers)
+    digests = {id(d): found for d, (_, found) in zip(ready, results, strict=True)}
     rows = []
-    for d, result in zip(ready, results, strict=True):
+    for d, (result, _) in zip(ready, results, strict=True):
         rows.append(
             {
                 "dataset_id": d.dataset_id,
@@ -226,28 +274,20 @@ def main(argv: list[str] | None = None) -> int:
         )
     _write(args.out_dir / "consistency.tsv", rows, CONSISTENCY_FIELDS)
 
-    gaga = {d.dataset_id: d for d in ready if d.source == "gaga"}
-    ready_keys = {(d.source, d.key) for d in ready}
-    pairs, comparison = [], []
+    paired = {id(refseq): g for g, refseq in pairs}
+    comparison = []
     for d in datasets:
         if d.role != "refseq_comparison":
             continue
         row = {"dataset_id": d.dataset_id, "refseq_accession": d.key}
-        if d.dataset_id in gaga and ("refseq", d.key) in ready_keys:
-            pairs.append(
-                (
-                    dataset_files(dataset_dir(raw, gaga[d.dataset_id]), "gaga")["genome"],
-                    dataset_files(dataset_dir(raw, d), "refseq")["genome"],
-                )
-            )
-            row["status"] = "compared"
+        g_digests = digests.get(id(paired[id(d)])) if id(d) in paired else None
+        r_digests = digests.get(id(d))
+        if g_digests is not None and r_digests is not None:
+            row.update(status="compared", **compare_digests(g_digests, r_digests))
         else:
             row["status"] = "missing_dataset"
         comparison.append(row)
-    compared = iter(_run(_compare, pairs, workers))
-    for row in comparison:
-        if row["status"] == "compared":
-            row.update(next(compared))
+    n_compared = sum(r["status"] == "compared" for r in comparison)
     _write(args.out_dir / "genome_comparison.tsv", comparison, COMPARISON_FIELDS)
 
     failing = [r for r in rows if not r["ok"] and r["accepted"] == "no"]
@@ -255,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {r['dataset_id']} ({r['source']}): {r['examples']}", file=sys.stderr)
     print(
         f"consistency: {len(rows) - len(failing)}/{len(rows)} datasets pass or accepted; "
-        f"genomes compared: {len(pairs)}/{len(comparison)}"
+        f"genomes compared: {n_compared}/{len(comparison)}"
     )
     return 1 if failing else 0
 

@@ -364,7 +364,11 @@ def process(d: Dataset, ctx: dict) -> tuple[dict, dict[str, str]]:
 
 
 def required_bytes(datasets: list[Dataset], raw: Path, url_sizes: dict[str, int]) -> int:
-    """Disk needed for datasets not yet in raw: GAGA bundles twice (unpacking), RefSeq files."""
+    """Disk needed for datasets not yet in raw.
+
+    GAGA bundles and the BUSCO lineage count twice (bundle plus unpacked files); RefSeq and Pfam
+    files count once (kept as downloaded).
+    """
     need = 0
     for d in datasets:
         if not dataset_dir(raw, d).exists():

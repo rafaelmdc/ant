@@ -21,7 +21,7 @@ The bee and wasp sequences are reference queries, not additions to the selected 
 
 ## Anchors for Step 3
 
-Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../../PDR.md#step-3-rules)). In the exploratory tree, a family is the smallest group containing all its in-anchors and none of its out-anchors. Anchors are used only in that tree, not as BLAST queries. They are listed in [config/families.tsv](../../config/families.tsv) and written to [anchors/](anchors/).
+Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../../PDR.md#step-3-rules)). In the exploratory tree, a family is the smallest group containing all its in-anchors and none of its out-anchors. Sol i 3 and Sol i 1 are also the default BLAST queries; the other anchors are used only in that tree. They are listed in [config/families.tsv](../../config/families.tsv) and written to [anchors/](anchors/).
 
 | Family | Role | Accession | Protein | Species | Length |
 | --- | --- | --- | --- | --- | ---: |
@@ -36,7 +36,7 @@ Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../
 
 - **In-anchors:** one ant and one wasp protein per family, because ant and vespid allergens form separate clades (Baumann et al. 2018).
 - **Out-anchors:** vertebrate proteins of the same domain family but outside the venom family. The CAP proteins are from subfamilies separate from Ag5 (Gibbs et al. 2008). The lipases are vertebrate members of the pancreatic lipase gene family, to which venom PLA1s belong (Aoki et al. 2007).
-- **Validation:** the five new records (all but the existing Sol i 3, Sol i 1 and Ves v 1) are reviewed UniProt entries saved on 19 November 2026 by `make fetch-uniprot` (`scripts/s00_preparation/fetch/uniprot.py`), and checked like the other references (decisions `in_anchor` / `out_anchor`).
+- **Validation:** the five new records (all but the existing Sol i 3, Sol i 1 and Ves v 1) are reviewed UniProt entries saved on 19 November 2026 by `fetch_reference_sources.py`, since replaced by `make fetch-uniprot` (`scripts/s00_preparation/fetch/uniprot.py`), which reproduced the same files byte for byte, and checked like the other references (decisions `in_anchor` / `out_anchor`).
 - **Extra domains:** the two human lipases also carry a PLAT domain (PF01477). That does not matter for an anchor.
 
 ## Files to use

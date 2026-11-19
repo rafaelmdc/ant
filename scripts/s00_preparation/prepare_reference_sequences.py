@@ -207,13 +207,20 @@ def write_fasta(path, rows, records):
             handle.write(textwrap.fill(record["sequence"], 60) + "\n")
 
 
+ANCHOR_DECISIONS = {
+    "in": {"in_anchor", "approved_primary", "approved_secondary"},
+    "out": {"out_anchor"},
+}
+
+
 def anchor_sets(
     families: list[dict], decisions: dict[str, dict], records: dict[str, dict]
 ) -> dict[str, list[tuple[str, str, str]]]:
     """Step 3 anchors per family, from config/families.tsv: [(role, accession, sequence)].
 
     In-anchors come first, each group in the order listed. Every anchor must be a validated
-    reference of the same family, and no accession may be both an in- and an out-anchor.
+    reference of the same family whose decision allows its role: an out-anchor must be decided
+    `out_anchor`; an in-anchor `in_anchor` or an approved query. No accession may appear twice.
     """
     sets = {}
     for row in families:
@@ -223,9 +230,10 @@ def anchor_sets(
         }
         if not roles["in"] and not roles["out"]:
             continue
-        both = sorted(set(roles["in"]) & set(roles["out"]))
-        if both:
-            raise ValueError(f"{row['family']}: both in- and out-anchor: {', '.join(both)}")
+        listed = roles["in"] + roles["out"]
+        repeated = sorted({a for a in listed if listed.count(a) > 1})
+        if repeated:
+            raise ValueError(f"{row['family']}: anchor listed twice: {', '.join(repeated)}")
         sets[row["family"]] = []
         for role, accessions in roles.items():
             for accession in accessions:
@@ -235,6 +243,11 @@ def anchor_sets(
                     raise ValueError(
                         f"{row['family']}: anchor {accession} is a "
                         f"{decisions[accession]['family']} reference"
+                    )
+                if decisions[accession]["decision"] not in ANCHOR_DECISIONS[role]:
+                    raise ValueError(
+                        f"{row['family']}: {accession} is decided "
+                        f"{decisions[accession]['decision']}, not allowed as an {role}-anchor"
                     )
                 sets[row["family"]].append((role, accession, records[accession]["sequence"]))
     return sets

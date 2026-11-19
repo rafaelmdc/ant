@@ -22,7 +22,8 @@ prep = _load("s00_prepare_refs", ROOT / "scripts/s00_preparation/prepare_referen
 def _inputs(family_of=None):
     family_of = family_of or {}
     families = [{"family": "ag5", "in_anchors": "P1;P2", "out_anchors": "H1"}]
-    decisions = {a: {"family": family_of.get(a, "ag5")} for a in ("P1", "P2", "H1")}
+    kinds = {"P1": "approved_primary", "P2": "in_anchor", "H1": "out_anchor"}
+    decisions = {a: {"family": family_of.get(a, "ag5"), "decision": d} for a, d in kinds.items()}
     records = {a: {"sequence": f"M{a}"} for a in ("P1", "P2", "H1")}
     return families, decisions, records
 
@@ -54,5 +55,34 @@ def test_anchor_of_other_family_raises():
 def test_same_accession_in_and_out_raises():
     families, decisions, records = _inputs()
     families[0]["out_anchors"] = "P1"
+    with pytest.raises(ValueError, match="P1"):
+        prep.anchor_sets(families, decisions, records)
+
+
+def test_out_anchor_needs_an_out_anchor_decision():
+    families, decisions, records = _inputs()
+    families[0]["in_anchors"], families[0]["out_anchors"] = "P1", "P2;H1"
+    with pytest.raises(ValueError, match="P2"):
+        prep.anchor_sets(families, decisions, records)
+
+
+def test_in_anchor_rejects_a_flagged_model():
+    families, decisions, records = _inputs()
+    decisions["P2"]["decision"] = "flagged_partial"
+    with pytest.raises(ValueError, match="P2"):
+        prep.anchor_sets(families, decisions, records)
+
+
+def test_out_anchor_decision_cannot_be_an_in_anchor():
+    families, decisions, records = _inputs()
+    families[0]["in_anchors"] = "P1;P2;H1"
+    families[0]["out_anchors"] = ""
+    with pytest.raises(ValueError, match="H1"):
+        prep.anchor_sets(families, decisions, records)
+
+
+def test_duplicate_anchor_raises():
+    families, decisions, records = _inputs()
+    families[0]["in_anchors"] = "P1;P2;P1"
     with pytest.raises(ValueError, match="P1"):
         prep.anchor_sets(families, decisions, records)

@@ -23,14 +23,14 @@ search = _load("s03_search", ROOT / "scripts/s03_homologs/search.py")
 def test_best_hit_per_subject(tmp_path):
     table = tmp_path / "b.tsv"
     table.write_text(
-        "p1\t1e-30\t120.5\t20\t220\t234\n"
-        "p1\t1e-10\t60.0\t1\t50\t234\n"
-        "p2\t1e-8\t50.0\t31\t100\t234\n"
-        "p3\t1e-8\t50.0\t1\t100\t234\n"
-        "p3\t1e-9\t50.0\t5\t100\t234\n"
+        "p1\t1e-30\t120.5\t20\t220\t234\t15\n"
+        "p1\t1e-10\t60.0\t1\t50\t234\t1\n"
+        "p2\t1e-8\t50.0\t31\t100\t234\t40\n"
+        "p3\t1e-8\t50.0\t1\t100\t234\t1\n"
+        "p3\t1e-9\t50.0\t5\t100\t234\t2\n"
     )
     hits = search.parse_blast(table)
-    assert hits["p1"] == search.Hit(1e-30, 120.5, 20, round(201 / 234, 3))
+    assert hits["p1"] == search.Hit(1e-30, 120.5, 20, round(201 / 234, 3), 15)
     assert hits["p2"].qstart == 31
     assert hits["p3"].evalue == 1e-9  # equal bitscore: lower E-value wins
     assert list(hits) == ["p1", "p2", "p3"]

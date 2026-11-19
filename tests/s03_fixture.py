@@ -189,7 +189,7 @@ NOT_SECRETED = {"GAGA-0001__gaga__g4_i1", "GAGA-0001__gaga__g3_i1"}
 
 
 def blast_table(hits) -> str:
-    return "".join(f"{p}\t{e}\t{b}\t{q}\t200\t234\n" for p, e, b, q in hits)
+    return "".join(f"{p}\t{e}\t{b}\t{q}\t200\t234\t{q}\n" for p, e, b, q in hits)
 
 
 def domtbl(leaves: list[str]) -> str:

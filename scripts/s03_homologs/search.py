@@ -1,8 +1,8 @@
 """BLAST tables, safe sequence names and FASTA reading for s03_homologs. Standard library only.
 
-BLAST is run with `-outfmt "6 sseqid evalue bitscore qstart qend qlen"`. Sequence names in the
-exploratory tree are `{dataset_id}__{source}__{protein}` (anchors: `ANCHOR__{accession}`), built
-only from `[A-Za-z0-9_.-]` so no tool renames them.
+BLAST is run with `-outfmt "6 sseqid evalue bitscore qstart qend qlen sstart"`. Sequence names
+in the exploratory tree are `{dataset_id}__{source}__{protein}` (anchors: `ANCHOR__{accession}`),
+built only from `[A-Za-z0-9_.-]` so no tool renames them.
 """
 
 import gzip
@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from typing import NamedTuple
 
-BLAST_FORMAT = "6 sseqid evalue bitscore qstart qend qlen"
+BLAST_FORMAT = "6 sseqid evalue bitscore qstart qend qlen sstart"
 SEPARATOR = "__"
 SAFE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
@@ -20,6 +20,7 @@ class Hit(NamedTuple):
     bitscore: float
     qstart: int
     qcov: float
+    sstart: int  # where the match starts in the protein
 
 
 def parse_blast(path: Path) -> dict[str, Hit]:
@@ -28,12 +29,13 @@ def parse_blast(path: Path) -> dict[str, Hit]:
     for line in Path(path).read_text().splitlines():
         if not line.strip():
             continue
-        subject, evalue, bitscore, qstart, qend, qlen = line.split("\t")
+        subject, evalue, bitscore, qstart, qend, qlen, sstart = line.split("\t")
         hit = Hit(
             float(evalue),
             float(bitscore),
             int(qstart),
             round((int(qend) - int(qstart) + 1) / int(qlen), 3),
+            int(sstart),
         )
         best = hits.get(subject)
         if best is None or (hit.bitscore, -hit.evalue) > (best.bitscore, -best.evalue):

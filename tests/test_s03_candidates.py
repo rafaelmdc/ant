@@ -144,3 +144,43 @@ def test_outputs_byte_identical_on_rerun(tmp_path):
     root2, out2, _ = pipeline(tmp_path / "b")
     tables.main(["--root", str(root2), "--out-dir", str(out2)])
     assert digest(out) == digest(out2)
+
+
+def _queue_with(tmp_path, monkeypatch, shared: bool, fragment: bool):
+    if fragment:  # g1_i1 (and its shorter isoform) cover under 80% of the CAP model
+        domains = dict(fx.DOMAINS)
+        domains["GAGA-0001__gaga__g1_i1"] = [("PF00188", 1, 60, 126, 20, 90)]
+        monkeypatch.setattr(fx, "DOMAINS", domains)
+    root, out, _ = pipeline(tmp_path)
+    if not shared:
+        fx.tsv(
+            root / "results/s01_download/genome_comparison.tsv",
+            [{"dataset_id": "GAGA-0001", "refseq_accession": "GCF_000000001.1",
+              "status": "compared", "pct_gaga_bp_identical": "0.0"}],
+        )  # fmt: skip
+    assert tables.main(["--root", str(root), "--out-dir", str(out)]) == 0
+    return {(r["reason"], r["item"]) for r in rows(out / "step9_queue.tsv")}
+
+
+def test_refseq_surplus_in_a_different_assembly_goes_to_step9(tmp_path, monkeypatch):
+    queue = _queue_with(tmp_path, monkeypatch, shared=False, fragment=False)
+    assert {("refseq_surplus", "XP_1.1"), ("refseq_surplus", "XP_2.1")} <= queue
+    assert not any(reason == "refseq_only_locus" for reason, _ in queue)
+
+
+def test_gaga_fragment_beside_complete_refseq_goes_to_step9(tmp_path, monkeypatch):
+    assert ("fragment_in_gaga", "g1_i1") in _queue_with(tmp_path, monkeypatch, False, True)
+
+
+def test_gaga_fragment_in_a_shared_locus_goes_to_step9(tmp_path, monkeypatch):
+    assert ("fragment_in_gaga", "g1_i1") in _queue_with(tmp_path, monkeypatch, True, True)
+
+
+def test_family_edge_without_support_label_does_not_crash(tmp_path):
+    unlabelled = fx.TREE[: -len(")100);")] + "));"
+    root, out, code = pipeline(tmp_path, unlabelled)
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["defining_ufboot"] == "" and summary["weakly_supported"] == "yes"
+    rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
+    assert "no support label" in rules["g1_i1"]

@@ -28,11 +28,14 @@ seed="$(param global.seed)"
 evalue="$(param s03_homologs.blastp_evalue)"
 signalp_mode="$(param s03_homologs.signalp_mode)"
 model="$(param s03_homologs.exploratory_model)"
+mset="$(param s03_homologs.exploratory_mset)"
+mrate="$(param s03_homologs.exploratory_mrate)"
+mem="$(param s03_homologs.exploratory_mem)"
 ufboot="$(param s03_homologs.exploratory_ufboot)"
 tree_threads="$(param s03_homologs.exploratory_threads)"
 pfam="data/raw/pfam/Pfam-A.$(param s03_homologs.pfam_release)/Pfam-A.hmm.gz"
 # BLAST runs single-threaded so its output order, and so tie-breaking, never depends on threads.
-blast_format="6 sseqid evalue bitscore qstart qend qlen"
+blast_format="6 sseqid evalue bitscore qstart qend qlen sstart"
 blast_args="blastp -evalue $evalue -seg no -max_target_seqs all -num_threads 1 -outfmt $blast_format"
 signalp_version="$(in_env ant-signalp python -c \
   'import importlib.metadata as m; print(m.version("signalp6"))' 2>/dev/null || echo unknown)"
@@ -82,13 +85,14 @@ scan_job() { # CANDIDATES (--cpu does not change hmmscan's output)
 
 signalp_job() { # CANDIDATES
   in_env ant-signalp signalp6 --fastafile "$1" --organism eukarya --output_dir "$tmp" \
-    --format txt --mode "$signalp_mode" >/dev/null
+    --format none --mode "$signalp_mode" >/dev/null
 }
 
 tree_job() { # TREE_INPUT (MAFFT single-threaded and IQ-TREE's -T pinned, for reproducibility)
   in_env ant-phylo mafft --auto --thread 1 "$1" >"$tmp/tree_input.aln" 2>/dev/null
-  in_env ant-phylo iqtree2 -s "$tmp/tree_input.aln" -m "$model" -B "$ufboot" -seed "$seed" \
-    -T "$tree_threads" --prefix "$tmp/exploratory" -quiet >/dev/null
+  in_env ant-phylo iqtree2 -s "$tmp/tree_input.aln" -m "$model" --mset "$mset" --mrate "$mrate" \
+    -B "$ufboot" -seed "$seed" -T "$tree_threads" --mem "$mem" --prefix "$tmp/exploratory" \
+    -quiet >/dev/null
 }
 
 cached pfam "$(key "$pfam" "$phylo_lock" str:hmmpress)" press_job
@@ -124,7 +128,7 @@ for family in $(param s03_homologs.families); do
   ant_py "$here/candidates.py" filter --root "$ANT_ROOT" --interim-dir "$INTERIM_DIR" \
     --family "$family"
   cached "tree:$family" "$(key "$work/tree_input.faa" "$phylo_lock" \
-    "str:mafft --auto --thread 1; iqtree2 -m $model -B $ufboot -seed $seed -T $tree_threads")" \
+    "str:mafft --auto --thread 1; iqtree2 -m $model --mset $mset --mrate $mrate -B $ufboot -seed $seed -T $tree_threads")" \
     tree_job "$work/tree_input.faa"
   cp "$entry/exploratory.treefile" "$entry/exploratory.iqtree" "$entry/tree_input.aln" "$work/tree/"
 

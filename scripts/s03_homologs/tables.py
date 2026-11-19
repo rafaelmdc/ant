@@ -8,7 +8,9 @@
 - annotation_comparison.tsv: GAGA vs RefSeq member counts for the ants annotated by both.
 - locus_comparison.tsv: in the ants sharing an assembly, each locus classed as matching, split,
   merged, complex, GAGA-only, RefSeq-only or not comparable. No count is changed (PDR).
-- step9_queue.tsv: everything the Step 9 genome search must check, with a reason.
+- step9_queue.tsv: everything the Step 9 genome search must check, with a reason: absent,
+  extra_domain_in_family, repeated_domain, refseq_only_locus (shared assembly), refseq_surplus
+  (different assembly, RefSeq has more members), fragment_in_gaga (RefSeq has a complete copy).
 Standard library only.
 """
 
@@ -34,6 +36,10 @@ PAIR_FIELDS = [
 LOCUS_FIELDS = ["dataset_id", "family", "gaga_genes", "refseq_genes", "class"]
 QUEUE_FIELDS = ["dataset_id", "source", "family", "reason", "item", "detail"]
 COUNTED = ("included", "excluded:extra_domain_in_family")  # gene copies, analysed or not
+
+
+def _is(row: dict, flag: str) -> bool:
+    return flag in row["flags"].split(";")
 
 
 def _flagged(rows: list[dict], flag: str) -> int:
@@ -134,7 +140,27 @@ def main(argv: list[str] | None = None) -> int:
                     "shared_assembly": "yes" if shared else "no",
                 }  # fmt: skip
             )
+            base = {"dataset_id": d.dataset_id, "source": "gaga", "family": f}
+            g_inc = [r for r in g_rows if r["status"] == "included"]
+            r_inc = [r for r in r_rows if r["status"] == "included"]
+            r_complete = [r for r in r_inc if not _is(r, "fragment")]
             if not shared:
+                # PDR: a copy absent or fragmented in GAGA but intact in RefSeq goes to Step 9.
+                # With different assemblies the copies cannot be paired, so every RefSeq member
+                # is queued when RefSeq has more, and every GAGA fragment when RefSeq has a
+                # complete copy.
+                if r_n > g_n:
+                    queue += [
+                        {**base, "reason": "refseq_surplus", "item": r["protein"],
+                         "detail": f"RefSeq {r_n} vs GAGA {g_n} members (different assembly)"}
+                        for r in r_inc
+                    ]  # fmt: skip
+                if r_complete:
+                    queue += [
+                        {**base, "reason": "fragment_in_gaga", "item": g["protein"],
+                         "detail": "fragment in GAGA; RefSeq has a complete copy"}
+                        for g in g_inc if _is(g, "fragment")
+                    ]  # fmt: skip
                 continue
             g_files, r_files = context.files(ctx, d), context.files(ctx, r_dataset)
             if seqmap is None:
@@ -153,10 +179,18 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 if group.klass == "refseq_only":
                     queue += [
-                        {"dataset_id": d.dataset_id, "source": "gaga", "family": f,
-                         "reason": "refseq_only_locus", "item": gene,
+                        {**base, "reason": "refseq_only_locus", "item": gene,
                          "detail": "found only in RefSeq, on the shared assembly"}
                         for gene in group.refseq_genes
+                    ]  # fmt: skip
+                complete_here = [r for r in r_complete if r["gene"] in group.refseq_genes]
+                if complete_here:
+                    queue += [
+                        {**base, "reason": "fragment_in_gaga", "item": g["protein"],
+                         "detail": f"fragment in GAGA; RefSeq {complete_here[0]['gene']} is "
+                         "complete at the same locus"}
+                        for g in g_inc
+                        if g["gene"] in group.gaga_genes and _is(g, "fragment")
                     ]  # fmt: skip
 
     context.write_tsv(out / "copy_number.tsv", copies, COPY_FIELDS)

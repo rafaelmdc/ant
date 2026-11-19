@@ -108,7 +108,11 @@ Decided 19 November 2026. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/
   - **Extra domains.** The four references have one domain each, but relatives often have more: CRISPs, for example, carry CAP plus a CRISP domain (PF08562). A hit counts as an extra domain only if it does not overlap the family domain and its Pfam family is not in the family domain's clan (CAP CL0659, AB_hydrolase CL0028). `hmmscan` reports every model above its threshold, and the AB_hydrolase clan has many families that match the same stretch of a lipase, so overlapping or same-clan hits are the same domain seen twice. The clan table comes with the pinned Pfam release.
   - **The single-domain rule is applied after the tree, not before.** Candidates with an extra domain still enter the exploratory tree. Inside the family, they are left out of the analysed gene set, as the proposal asks, but counted in their own column and listed for Step 9 and the GAGA vs RefSeq locus comparison: they may be fused gene models, like the excluded *Dinoponera* hyaluronidase, or real fusions. Outside the family they are simply non-members. A gene copy is therefore never lost without a record of where it fell.
   - **Repeated family domain.** A protein with two or more non-overlapping family-domain hits is flagged as a possible merge of neighbouring copies, which annotation pipelines produce in tandem arrays. Its gene counts once, as annotated, and it is listed for Step 9 and the locus comparison.
-- **Secretion.** Signal peptides are predicted with SignalP 6.0 (Teufel et al. 2022), to keep secreted proteins as the proposal asks. Its licence means each user installs it ([environments](docs/environments.md)). How a gene model with an incomplete N-terminus is treated is fixed in the Step 3 design.
+- **Secretion.** Signal peptides are predicted with SignalP 6.0 (Teufel et al. 2022), to keep secreted proteins as the proposal asks. Its licence means each user installs it ([environments](docs/environments.md)).
+  - **Truncated gene models** (decided 19 November 2026, after review): a protein that lacks a signal peptide is excluded, unless its gene model is truncated at the N-terminus, in which case it is kept and flagged.
+  - A protein counts as truncated if it does not start with M, or if its BLAST match starts after query position 30 while the protein has no more than 30 residues before the match. Either way it lacks the region where a signal peptide would be, so SignalP cannot judge it.
+  - Signal peptides share a structure but little sequence (von Heijne 1990), so a full-length homolog often matches only over the domain. Sol i 3's signal peptide is residues 1–22 and its CAP domain starts around 69. Such a homolog still has its N-terminal region and is judged by SignalP like any other protein.
+  - The first version flagged every protein whose match started after position 30, which would have exempted most homologs from the filter.
 - **One protein per gene.** A GAGA gene is the `Parent` of its mRNAs, and a RefSeq gene is its NCBI GeneID, as in the proposal. Among a gene's proteins, keep the one with the complete target domain, then the best BLAST score to the family's query, then the longest, then the first in the file.
 - **Family = the anchored clade of an exploratory tree.** All candidates of a family are placed in one quick tree, together with *in-anchors* (known family members) and *out-anchors* (well-identified proteins known to lie outside the family).
   - The family is the smallest group of the tree that contains every in-anchor and no out-anchor. This is the same as rooting the tree on the out-anchors and taking the in-anchors' clade.
@@ -117,7 +121,17 @@ Decided 19 November 2026. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/
   - **Why one ant and one wasp in-anchor:** ant and vespid allergen sequences form separate clades (Baumann et al. 2018). With both, the family spans ants and wasps, and includes every gene descended from their common ancestral gene, venom-expressed or not.
   - **Why vertebrate out-anchors:** a vertebrate protein cannot descend from an ancestral aculeate gene, so it lies outside any true family clade. If the tree places an out-anchor inside the in-anchors' group, the tree is wrong there, and the step stops and reports it.
   - All six anchors besides Sol i 3 and Sol i 1 are reviewed UniProt entries carrying the expected Pfam domain (UniProt, checked 19 November 2026). The five not yet in the references (all but Ves v 1, already a supporting reference) are added through `s00`, which validates them like the existing references. Anchors enter only the exploratory tree, not the search.
+- **Exploratory tree** (decided 19 November 2026): MAFFT `--auto`, then IQ-TREE 2 (Minh et al. 2020) with ModelFinder (Kalyaanamoorthy et al. 2017) limited to the standard protein replacement matrices LG, WAG and JTT (Le & Gascuel 2008; Whelan & Goldman 2001; Jones et al. 1992), each with gamma-distributed rates, and 1000 ultrafast bootstraps.
+  - Why limited: full model selection on an estimated 1,500–2,500 sequences per family would take hours and several GB of memory on this machine.
+  - This tree only defines membership; the trees that are analysed are built in Steps 4–5 with the full method comparison.
+  - IQ-TREE is capped at 8 GB.
 - **Support.** The split that defines a family needs ultrafast bootstrap support of at least 95% (`min_ufboot`, Hoang et al. 2018). Below that, the family is still the anchored group, but it is reported as weakly supported, and members joined to it only through branches below 95% are marked uncertain.
+- **Step 9 queue.** Everything the genome search must check is listed with a reason:
+  - absent, with no member in a dataset;
+  - an extra-domain or repeated-domain member;
+  - a RefSeq-only locus, in a shared assembly;
+  - RefSeq members when RefSeq has more than GAGA, in a different assembly;
+  - a GAGA fragment beside a complete RefSeq copy.
 - **Names vs homology.** GAGA and RefSeq names are tabulated against the families, as the proposal asks, to show that names do not track homology.
 
 ## Interpretation limits
@@ -177,9 +191,15 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
   - Camacho C et al. (2009). BLAST+: architecture and applications. *BMC Bioinformatics* 10:421. [doi:10.1186/1471-2105-10-421](https://doi.org/10.1186/1471-2105-10-421)
   - Eddy SR (2011). Accelerated profile HMM searches. *PLoS Comput Biol* 7:e1002195. [doi:10.1371/journal.pcbi.1002195](https://doi.org/10.1371/journal.pcbi.1002195)
   - Gibbs GM, Roelants K, O'Bryan MK (2008). The CAP superfamily: cysteine-rich secretory proteins, antigen 5, and pathogenesis-related 1 proteins — roles in reproduction, cancer, and immune defense. *Endocr Rev* 29:865–897. [doi:10.1210/er.2008-0032](https://doi.org/10.1210/er.2008-0032)
+  - von Heijne G (1990). The signal peptide. *J Membr Biol* 115:195–201. [doi:10.1007/BF01868635](https://doi.org/10.1007/BF01868635)
   - Hoang DT, Chernomor O, von Haeseler A, Minh BQ, Vinh LS (2018). UFBoot2: improving the ultrafast bootstrap approximation. *Mol Biol Evol* 35:518–522. [doi:10.1093/molbev/msx281](https://doi.org/10.1093/molbev/msx281)
+  - Jones DT, Taylor WR, Thornton JM (1992). The rapid generation of mutation data matrices from protein sequences. *Comput Appl Biosci* 8:275–282. [doi:10.1093/bioinformatics/8.3.275](https://doi.org/10.1093/bioinformatics/8.3.275)
+  - Kalyaanamoorthy S, Minh BQ, Wong TKF, von Haeseler A, Jermiin LS (2017). ModelFinder: fast model selection for accurate phylogenetic estimates. *Nat Methods* 14:587–589. [doi:10.1038/nmeth.4285](https://doi.org/10.1038/nmeth.4285)
+  - Le SQ, Gascuel O (2008). An improved general amino acid replacement matrix. *Mol Biol Evol* 25:1307–1320. [doi:10.1093/molbev/msn067](https://doi.org/10.1093/molbev/msn067)
+  - Minh BQ et al. (2020). IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Mol Biol Evol* 37:1530–1534. [doi:10.1093/molbev/msaa015](https://doi.org/10.1093/molbev/msaa015)
   - Mistry J et al. (2021). Pfam: the protein families database in 2021. *Nucleic Acids Res* 49:D412–D419. [doi:10.1093/nar/gkaa913](https://doi.org/10.1093/nar/gkaa913)
   - Teufel F et al. (2022). SignalP 6.0 predicts all five types of signal peptides using protein language models. *Nat Biotechnol* 40:1023–1025. [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)
+  - Whelan S, Goldman N (2001). A general empirical model of protein evolution derived from multiple protein families using a maximum-likelihood approach. *Mol Biol Evol* 18:691–699. [doi:10.1093/oxfordjournals.molbev.a003851](https://doi.org/10.1093/oxfordjournals.molbev.a003851)
 - [Vizueta et al. (2025), Adaptive radiation and social evolution of the ants](https://pubmed.ncbi.nlm.nih.gov/40527318/), and its [code repository](https://github.com/schraderL/GAGA) and [data archive](https://doi.org/10.17894/ucph.79f0417a-4e15-44de-91db-3f150e59a5fc).
 - [NCBI annotated eukaryotic genomes](https://www.ncbi.nlm.nih.gov/refseq/annotation_euk/all/).
 - [AntWeb Formicidae classification](https://www.antweb.org/description.do?family=formicidae&museumCode=AFRC&rank=family).

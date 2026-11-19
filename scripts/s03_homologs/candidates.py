@@ -27,7 +27,7 @@ from tree import AnchorError, anchored_family, parse_newick, uncertain  # noqa: 
 
 HIT_FIELDS = [
     "leaf", "dataset_id", "source", "role", "protein", "length", "file_index", "evalue",
-    "bitscore", "qstart", "qcov",
+    "bitscore", "qstart", "qcov", "sstart",
 ]  # fmt: skip
 STAGE_FIELDS = HIT_FIELDS + [
     "gene", "gene_source", "has_domain", "domain_coverage", "repeated_domain", "extra_domains",
@@ -35,7 +35,7 @@ STAGE_FIELDS = HIT_FIELDS + [
 ]  # fmt: skip
 LOG_FIELDS = [
     "dataset_id", "source", "role", "protein", "gene", "gene_source", "length", "evalue",
-    "bitscore", "qstart", "qcov", "has_domain", "domain_coverage", "repeated_domain",
+    "bitscore", "qstart", "sstart", "qcov", "has_domain", "domain_coverage", "repeated_domain",
     "extra_domains", "signal_peptide", "n_terminus_incomplete", "in_family", "flags", "status",
     "rule",
 ]  # fmt: skip
@@ -79,6 +79,7 @@ def extract(ctx: context.Context, interim: Path, family: str) -> int:
                     "bitscore": hit.bitscore,
                     "qstart": hit.qstart,
                     "qcov": hit.qcov,
+                    "sstart": hit.sstart,
                 }  # fmt: skip
             )
             sequences.append((leaf, sequence))
@@ -119,13 +120,18 @@ def filter_(ctx: context.Context, interim: Path, family: str) -> int:
     cands, passing = {}, []
     for r in hits:
         gene, gene_source = gene_of(r["protein"], maps[(r["dataset_id"], r["source"])])
-        hit = Hit(float(r["evalue"]), float(r["bitscore"]), int(r["qstart"]), float(r["qcov"]))
+        hit = Hit(
+            float(r["evalue"]), float(r["bitscore"]), int(r["qstart"]), float(r["qcov"]),
+            int(r["sstart"]),
+        )  # fmt: skip
         c = Candidate(
             r["dataset_id"], r["source"], r["role"], r["protein"], gene, gene_source,
             int(r["length"]), int(r["file_index"]), hit,
             domain_call(domains.get(r["leaf"], []), pfam, clans, p["domain_copy_overlap"]),
             signal[r["leaf"]],
-            n_terminus_incomplete(sequences[r["leaf"]], hit.qstart, p["n_terminus_window"]),
+            n_terminus_incomplete(
+                sequences[r["leaf"]], hit.qstart, hit.sstart, p["n_terminus_window"]
+            ),
         )  # fmt: skip
         verdict = prefilter(c)
         if verdict:
@@ -197,7 +203,11 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
             )
         else:
             r["status"] = "included"
-            r["rule"] = f"in the anchored clade (defining UFBoot {fam.support:g})"
+            r["rule"] = "in the anchored clade (" + (
+                f"defining UFBoot {fam.support:g})"
+                if fam.support is not None
+                else "defining split has no support label)"
+            )
     _write_log(target, rows)
     sequences = dict(read_fasta(folder / "candidates.faa"))
     members = sorted(

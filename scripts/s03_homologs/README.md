@@ -21,9 +21,9 @@ For each family in `s03_homologs.families`:
    - Domain hits covering the same part of the model, overlapping by at least `domain_copy_overlap` (0.5) of the shorter range, were counted as two copies, a *repeated domain*.
    - Hits covering different parts were joined as pieces of one domain. A domain was complete when its best copy covered at least `min_domain_coverage` (0.8) of the model.
    - Another Pfam family counted as an *extra domain* only if it overlapped no family-domain hit and lay outside the family's Pfam clan (CAP CL0659, AB_hydrolase CL0028).
-3. **Secretion.** SignalP 6.0 (`--organism eukarya`, `signalp_mode` fast) was run on all candidates. A candidate without a signal peptide was excluded, unless its N-terminus was incomplete: it did not start with M, or its BLAST alignment began after query position `n_terminus_window` (30). Such a candidate was kept and flagged.
+3. **Secretion.** SignalP 6.0 (`--organism eukarya`, `signalp_mode` fast, no plots) was run on all candidates. A candidate without a signal peptide was excluded, unless its gene model was truncated at the N-terminus: it did not start with M, or its BLAST match started after query position `n_terminus_window` (30) while the protein had no more than 30 residues before the match. Such a candidate lacks the region where a signal peptide would be; it was kept and flagged. A full-length homolog matching only over the domain keeps its N-terminal region and was judged by SignalP.
 4. **One protein per gene.** A GAGA gene is the `Parent` of its mRNAs, and a RefSeq gene is its NCBI GeneID. A protein with neither is its own gene, and this is recorded. Of each gene's proteins, the one kept had a complete domain, then no extra domain, then the highest bitscore, then the greatest length, then the earliest place in the file.
-5. **Exploratory tree.** The kept proteins of all 73 proteomes and the family's anchors were aligned with MAFFT 7.525 (`--auto`, one thread). A tree was built with IQ-TREE 2.4.0: ModelFinder (`exploratory_model`), `exploratory_ufboot` (1000) ultrafast bootstraps, seed `global.seed`, `exploratory_threads` (8) threads. Both annotations of the 13 comparison ants are in the same tree.
+5. **Exploratory tree.** The kept proteins of all 73 proteomes and the family's anchors were aligned with MAFFT 7.525 (`--auto`, one thread). A tree was built with IQ-TREE 2.4.0: ModelFinder (`exploratory_model`) limited to LG, WAG and JTT (`exploratory_mset`) with gamma rates (`exploratory_mrate`), `exploratory_ufboot` (1000) ultrafast bootstraps, seed `global.seed`, `exploratory_threads` (8) threads and at most `exploratory_mem` (8 GB) of memory. Both annotations of the 13 comparison ants are in the same tree.
 6. **Family.** The family is the smallest group of the tree that contains every in-anchor and no out-anchor; equivalently, the in-anchors' clade when the tree is rooted on the out-anchors.
    - If an out-anchor fell among the in-anchors, the step stopped and named it.
    - The support of the defining split was recorded, and flagged as weak below `s05_gene_trees.min_ufboot` (95). A member was *uncertain* when it lay in no clade with support ≥ 95 that sits within the family and holds an in-anchor.
@@ -36,6 +36,7 @@ For each family in `s03_homologs.families`:
    - Two genes were linked when on paired scaffolds, on the same strand and overlapping.
    - Each linked group was classed as a match, a split or merge in GAGA, complex, GAGA-only, RefSeq-only or not comparable.
    - No count was changed: GAGA's is the one analysed, and RefSeq-only loci go to Step 9.
+   - In the ants with a different RefSeq assembly, loci cannot be paired. When RefSeq had more members than GAGA, every RefSeq member was listed for Step 9, and in every comparison ant a GAGA fragment beside a complete RefSeq copy was listed too (PDR: a copy absent or fragmented in GAGA but intact in RefSeq goes to Step 9).
 
 Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were cached in `data/cache/s03_homologs/` and reused only when every result-affecting input was unchanged (design system §3). The rules ran in `ant-py` (Python 3.13, standard library only), the tools in `ant-phylo` and `ant-signalp`.
 
@@ -45,6 +46,8 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 - **Extra domains judged after the tree** (decided 19 November 2026): a possibly fused gene model is placed before it is judged, so a gene copy is never dropped without a record of where it fell.
 - **SignalP on every candidate:** one run gives a complete column in the decision log; the rule still applies only after the domain check.
 - **The step stops without SignalP:** it never runs without the secretion rule. SignalP's licence means each user installs it ([environments](../../docs/environments.md)).
+- **Truncated gene models** (decided 19 November 2026, after review): judged by how much protein lies before the match, not by where the match starts in the query. Signal peptides share a structure but little sequence, so full-length homologs often match only over the domain; the first version would have exempted most of them from the secretion filter.
+- **Standard models for the exploratory tree** (decided 19 November 2026): LG, WAG and JTT with gamma rates, and an 8 GB cap. Full ModelFinder on an estimated 1,500–2,500 sequences would take hours and several GB; this tree only decides membership, and Steps 4–5 build the analysed trees.
 - **Pinned threads for MAFFT and IQ-TREE:** their results can depend on the thread count, so the counts are fixed in the parameters, not taken from the machine.
 - **BLAST and RefSeq genes:** BLAST is single-threaded (ties broken in a fixed order). RefSeq genes are grouped by NCBI GeneID, as the proposal says, not by gene symbol.
 - **Missing SignalP rows are an error:** a candidate with no SignalP row stops the step rather than being read as "no signal peptide".
@@ -57,7 +60,7 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 - `results/s03_homologs/copy_number.tsv`: members per dataset and family, with fragments, uncertain, repeated-domain and extra-domain counts, and BUSCO completeness.
 - `results/s03_homologs/names_vs_homology.tsv`: RefSeq product names against family status.
 - `results/s03_homologs/annotation_comparison.tsv` and `locus_comparison.tsv`: the GAGA vs RefSeq comparison.
-- `results/s03_homologs/step9_queue.tsv`: what the Step 9 genome search must check, with a reason: absent, extra domain in family, repeated domain, or RefSeq-only locus.
+- `results/s03_homologs/step9_queue.tsv`: what the Step 9 genome search must check, with a reason: `absent`, `extra_domain_in_family`, `repeated_domain`, `refseq_only_locus` (shared assembly), `refseq_surplus` (different assembly, RefSeq has more members) or `fragment_in_gaga` (a GAGA fragment beside a complete RefSeq copy).
 - `data/cache/s03_homologs/<key>/`: the tool jobs (ignored by Git).
 
 ## Run

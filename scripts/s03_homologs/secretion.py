@@ -1,10 +1,16 @@
 """Secretion calls for s03_homologs (PDR, Step 3 rules). Standard library only.
 
-SignalP 6.0 (`--organism eukarya --format txt`) writes `prediction_results.txt`: `#` header
+SignalP 6.0 (`--organism eukarya --format none`, so no per-sequence plots) writes
+`prediction_results.txt`: `#` header
 lines, then one tab-separated row per sequence whose first column is the FASTA header and second
-the prediction ("SP" or "OTHER" for eukaryotes). A protein that does not start with M, or whose
-BLAST alignment begins after the query's signal-peptide window, has an incomplete N-terminus; it
-cannot be judged for a signal peptide, so it is flagged rather than excluded.
+the prediction ("SP" or "OTHER" for eukaryotes).
+
+A protein's N-terminus is incomplete when it does not start with M, or when its BLAST match starts
+after the query's signal-peptide window (`window`) while the protein itself has no more than
+`window` residues before the match: the model then lacks the region where a signal peptide would
+be, so SignalP cannot judge it, and it is flagged rather than excluded. A full-length homolog that
+matches only over the domain (signal peptides are poorly conserved) keeps its N-terminal region
+and is judged by SignalP like any other protein.
 """
 
 from pathlib import Path
@@ -21,5 +27,5 @@ def parse_signalp(path: Path) -> dict[str, bool]:
     return calls
 
 
-def n_terminus_incomplete(sequence: str, qstart: int, window: int) -> bool:
-    return not sequence.startswith("M") or qstart > window
+def n_terminus_incomplete(sequence: str, qstart: int, sstart: int, window: int) -> bool:
+    return not sequence.startswith("M") or (qstart > window and sstart <= window)

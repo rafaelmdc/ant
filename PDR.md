@@ -13,7 +13,8 @@ The plan is the [project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf) w
 | Annotation source | RefSeq only | **GAGA study annotations for the 50 ants that have them**; RefSeq for the other 6 ants and the outgroups |
 | Gene families | Ag5; PLA1 optional | **Core: Ag5 and PLA1.** Extension, after the core: hyaluronidase and DPP-IV |
 | One protein per gene | Longest isoform per gene | **Choose by domain completeness and match to the reference**, using the full gene set (see below) |
-| Outgroups, methods, Steps 1–11 | As written | Unchanged |
+| Family definition (Step 3) | The clade containing Sol i 3 and Ves v 5 "plus its close relatives" | **The smallest group with all in-anchors and no out-anchors**, decided by written rules only, with no case judged by hand ([Step 3 rules](#step-3-rules)) |
+| Outgroups, methods, other steps | As written | Unchanged |
 
 ## Questions
 
@@ -73,13 +74,13 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 - **Use of the comparison set (decided 19 November 2026).** BUSCO counts conserved single-copy genes, which every pipeline annotates well. Ag5 and PLA1 are fast-evolving multi-copy families, often in tandem, where pipelines differ most: they merge neighbouring copies, split one gene, or miss a copy. BUSCO's agreement between GAGA and RefSeq therefore does not show that they agree on these two families; only counting them in both does.
   - GAGA's annotation stays the one analysed for all 13 ants. Switching some of them to RefSeq would confound annotation method with lineage, and BUSCO gives no completeness reason to switch ([s02 report](docs/reports/s02_busco_qc/busco_completeness.md)).
   - Step 3's first deliverable is Ag5 and PLA1 counted in both annotations of the 13 ants, before the search of all 73 proteomes.
-  - In the ten ants that share an assembly, both annotations lie on the same sequences, so each disagreement can be resolved at the locus as a split, merged, missing or real copy. The resolved count is used, and the disagreement rate estimates the annotation error in the 37 GAGA-only ants and how far the 6 RefSeq-only ants differ by method.
+  - In the ten ants that share an assembly, both annotations lie on the same sequences, so each disagreement is classified at the locus, by rule, as a matching, split, merged or missing copy. No count is changed by hand ([Step 3 rules](#step-3-rules)): GAGA's count is the one analysed, a copy found only in RefSeq goes to Step 9 as a possible GAGA miss, and the disagreement rate estimates the annotation error in the 37 GAGA-only ants and how far the 6 RefSeq-only ants differ by method.
   - In *S. invicta*, *L. humile* and *P. barbatus* a disagreement mixes assembly and annotation, so it is a warning, not a correction. A copy absent or fragmented in GAGA but intact in RefSeq goes to Step 9. This matters most for *P. barbatus*, whose GAGA gene set is 95.0% complete with 3.0% fragmented, against 99.5% in RefSeq.
 - **Datasets:** 73 in total (50 GAGA bundles, 23 RefSeq assemblies), listed with URLs in the [download manifest](data/inventory/download_manifest.tsv).
 - **Isoforms.** Use the **full** GAGA gene set, not GAGA's `*_noparpse_representative.*` files.
   - In *S. invicta*, the representative file picked a truncated Ag5 model (198 aa) and an extended PLA1 model (577 aa). The full set also contains models matching Sol i 3 (234 aa, 98.3% identical) and Sol i 1 (346 aa, identical).
   - The longest-isoform rule would also have picked the 577-aa PLA1 model.
-  - Step 3 therefore keeps one isoform per gene, chosen by complete target domain and best match to the reference, and records the choice.
+  - Step 3 therefore keeps one isoform per gene, chosen by complete target domain and best match to the reference, and records the choice ([Step 3 rules](#step-3-rules)).
 - **Reference queries** ([validated](data/references/README.md); family scope in [config/families.tsv](config/families.tsv)).
   - Core: Sol i 3 P35778 (identical to the proposal's NP_001291520.1) and Sol i 1 Q68KK0 (identical to NP_001291510.1).
   - Extension: Api m 2 Q08169 and Ves v 3 B1A4F7.
@@ -89,11 +90,35 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 
 - **Core: Ag5 and PLA1** go through proposal Steps 3–11 with every method comparison.
   - Ag5 is confirmed with Pfam CAP PF00188; PLA1 with Lipase PF00151.
-  - Distinguish PLA1 from other lipases using the tree-defined clade, as Step 3 does for Ag5.
+  - Distinguish PLA1 from other lipases using the tree-defined clade, as Step 3 does for Ag5. The rules are in [Step 3 rules](#step-3-rules).
 - **Extension: hyaluronidase and DPP-IV**, taken up after the core is complete. Whether they get the full method comparisons is decided then.
   - Hyaluronidase is confirmed with Glyco_hydro_56 PF01630; DPP-IV with DPPIV_N PF00930 plus Peptidase_S9 PF00326.
   - DPP-IV belongs to a large peptidase family with non-venom members, so defining it by clade is essential.
   - The *Dinoponera* hyaluronidase model with a length/domain conflict remains held out of the query sets.
+
+## Step 3 rules
+
+Decided 19 November 2026. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)) defines the Ag5 and PLA1 gene sets by rules written in advance, and records every keep or drop with the rule that made it. **No case is decided by hand.** This guarantees the gene sets are reproducible, and nobody in the group has the expertise to judge odd cases one by one. A case the rules cannot settle is reported as unresolved, not judged. Thresholds go in `[s03_homologs]` in `config/params.toml`; details beyond these rules are left to the Step 3 design.
+
+- **Search.** BLASTp of each family's default query (Sol i 3 P35778, Sol i 1 Q68KK0) against all proteomes, E ≤ 1e-5, as in the proposal (Camacho et al. 2009). The supporting references are not used as queries unless a recorded reason is added.
+- **Domains: full Pfam.** Candidates are scanned with `hmmscan --cut_ga` against the full Pfam-A library (Eddy 2011; Mistry et al. 2021). A pinned Pfam release is downloaded and checksummed by Step 1, like the BUSCO gene set.
+  - The downloaded annotations carry no domains: GAGA proteins have bare IDs, and RefSeq only product names.
+  - Names do not track homology: in *S. invicta*, Sol i 3 is named "venom allergen 3", next to an unrelated "venom allergen 2".
+  - A candidate must carry the family's domain: CAP PF00188 for Ag5, Lipase PF00151 for PLA1. A candidate without it is excluded before the tree.
+  - **Extra domains.** The four references have one domain each, but relatives often have more: CRISPs, for example, carry CAP plus a CRISP domain (PF08562). A hit counts as an extra domain only if it does not overlap the family domain and its Pfam family is not in the family domain's clan (CAP CL0659, AB_hydrolase CL0028). `hmmscan` reports every model above its threshold, and the AB_hydrolase clan has many families that match the same stretch of a lipase, so overlapping or same-clan hits are the same domain seen twice. The clan table comes with the pinned Pfam release.
+  - **The single-domain rule is applied after the tree, not before.** Candidates with an extra domain still enter the exploratory tree. Inside the family, they are left out of the analysed gene set, as the proposal asks, but counted in their own column and listed for Step 9 and the GAGA vs RefSeq locus comparison: they may be fused gene models, like the excluded *Dinoponera* hyaluronidase, or real fusions. Outside the family they are simply non-members. A gene copy is therefore never lost without a record of where it fell.
+  - **Repeated family domain.** A protein with two or more non-overlapping family-domain hits is flagged as a possible merge of neighbouring copies, which annotation pipelines produce in tandem arrays. Its gene counts once, as annotated, and it is listed for Step 9 and the locus comparison.
+- **Secretion.** Signal peptides are predicted with SignalP 6.0 (Teufel et al. 2022), to keep secreted proteins as the proposal asks. Its licence means each user installs it ([environments](docs/environments.md)). How a gene model with an incomplete N-terminus is treated is fixed in the Step 3 design.
+- **One protein per gene.** A GAGA gene is the `Parent` of its mRNAs, and a RefSeq gene is its NCBI GeneID, as in the proposal. Among a gene's proteins, keep the one with the complete target domain, then the best BLAST score to the family's query, then the longest, then the first in the file.
+- **Family = the anchored clade of an exploratory tree.** All candidates of a family are placed in one quick tree, together with *in-anchors* (known family members) and *out-anchors* (well-identified proteins known to lie outside the family).
+  - The family is the smallest group of the tree that contains every in-anchor and no out-anchor. This is the same as rooting the tree on the out-anchors and taking the in-anchors' clade.
+  - Ag5: in-anchors Sol i 3 P35778 (ant) and Ves v 5 Q05110 (wasp). Out-anchors: human GLIPR1 P48060 and GAPR-1/GLIPR2 Q9H4G4, CAP proteins from vertebrate subfamilies separate from Ag5. Within the CAP superfamily, Ag5 proteins form their own clade, found mainly in stinging and blood-feeding insects (Gibbs et al. 2008; Blank et al. 2020).
+  - PLA1: in-anchors Sol i 1 Q68KK0 (ant) and Ves v 1 P49369 (wasp). Out-anchors: human pancreatic lipase P16233 and lipoprotein lipase P06858. Venom-type PLA1s belong to the pancreatic lipase gene family (Aoki et al. 2007), and these two are well-characterised vertebrate members of it.
+  - **Why one ant and one wasp in-anchor:** ant and vespid allergen sequences form separate clades (Baumann et al. 2018). With both, the family spans ants and wasps, and includes every gene descended from their common ancestral gene, venom-expressed or not.
+  - **Why vertebrate out-anchors:** a vertebrate protein cannot descend from an ancestral aculeate gene, so it lies outside any true family clade. If the tree places an out-anchor inside the in-anchors' group, the tree is wrong there, and the step stops and reports it.
+  - All six anchors besides Sol i 3 and Sol i 1 are reviewed UniProt entries carrying the expected Pfam domain (UniProt, checked 19 November 2026). The five not yet in the references (all but Ves v 1, already a supporting reference) are added through `s00`, which validates them like the existing references. Anchors enter only the exploratory tree, not the search.
+- **Support.** The split that defines a family needs ultrafast bootstrap support of at least 95% (`min_ufboot`, Hoang et al. 2018). Below that, the family is still the anchored group, but it is reported as weakly supported, and members joined to it only through branches below 95% are marked uncertain.
+- **Names vs homology.** GAGA and RefSeq names are tabulated against the families, as the proposal asks, to show that names do not track homology.
 
 ## Interpretation limits
 
@@ -139,11 +164,22 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)) is done: all 73 datasets are in `data/raw/`, verified, read-only and pinned in `data/checksums/raw.sha256`, and pass the ID consistency checks (`s01_download/20261117T212152Z`; [report](docs/reports/s01_download/download_and_consistency.md)).
 3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)) is done: BUSCO 6.1.0 protein mode with `hymenoptera_odb10` (release 2024-01-08, downloaded by Step 1) on all 73 proteomes, longest protein per gene (`s02_busco_qc/20261118T201132Z`; [report](docs/reports/s02_busco_qc/busco_completeness.md)). Two datasets are flagged below 90%, and single-copy BUSCO sequences are kept for Step 7.
 4. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)), as `scripts/s03_homologs/`: first the 13-ant GAGA vs RefSeq comparison of Ag5 and PLA1, then the search of all proteomes (see [Use of the comparison set](#data-and-annotation)).
-5. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
+5. Install SignalP 6.0 into `ant-signalp` ([environments](docs/environments.md)); each user must do this under the DTU licence, and Step 3's secretion rule needs it.
+6. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources
 
 - [Project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf).
+- Literature for the [Step 3 rules](#step-3-rules):
+  - Aoki J, Inoue A, Makide K, Saiki N, Arai H (2007). Structure and function of extracellular phospholipase A1 belonging to the pancreatic lipase gene family. *Biochimie* 89:197–204. [doi:10.1016/j.biochi.2006.09.021](https://doi.org/10.1016/j.biochi.2006.09.021)
+  - Baumann K, Dashevsky D, Sunagar K, Fry BG (2018). Scratching the surface of an itch: molecular evolution of Aculeata venom allergens. *J Mol Evol* 86:484–500. [doi:10.1007/s00239-018-9860-x](https://doi.org/10.1007/s00239-018-9860-x)
+  - Blank S, Bazon ML, Grosch J, Schmidt-Weber CB, Brochetto-Braga MR, Bilò MB, Jakob T (2020). Antigen 5 allergens of Hymenoptera venoms and their role in diagnosis and therapy of venom allergy. *Curr Allergy Asthma Rep* 20:58. [doi:10.1007/s11882-020-00954-0](https://doi.org/10.1007/s11882-020-00954-0)
+  - Camacho C et al. (2009). BLAST+: architecture and applications. *BMC Bioinformatics* 10:421. [doi:10.1186/1471-2105-10-421](https://doi.org/10.1186/1471-2105-10-421)
+  - Eddy SR (2011). Accelerated profile HMM searches. *PLoS Comput Biol* 7:e1002195. [doi:10.1371/journal.pcbi.1002195](https://doi.org/10.1371/journal.pcbi.1002195)
+  - Gibbs GM, Roelants K, O'Bryan MK (2008). The CAP superfamily: cysteine-rich secretory proteins, antigen 5, and pathogenesis-related 1 proteins — roles in reproduction, cancer, and immune defense. *Endocr Rev* 29:865–897. [doi:10.1210/er.2008-0032](https://doi.org/10.1210/er.2008-0032)
+  - Hoang DT, Chernomor O, von Haeseler A, Minh BQ, Vinh LS (2018). UFBoot2: improving the ultrafast bootstrap approximation. *Mol Biol Evol* 35:518–522. [doi:10.1093/molbev/msx281](https://doi.org/10.1093/molbev/msx281)
+  - Mistry J et al. (2021). Pfam: the protein families database in 2021. *Nucleic Acids Res* 49:D412–D419. [doi:10.1093/nar/gkaa913](https://doi.org/10.1093/nar/gkaa913)
+  - Teufel F et al. (2022). SignalP 6.0 predicts all five types of signal peptides using protein language models. *Nat Biotechnol* 40:1023–1025. [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)
 - [Vizueta et al. (2025), Adaptive radiation and social evolution of the ants](https://pubmed.ncbi.nlm.nih.gov/40527318/), and its [code repository](https://github.com/schraderL/GAGA) and [data archive](https://doi.org/10.17894/ucph.79f0417a-4e15-44de-91db-3f150e59a5fc).
 - [NCBI annotated eukaryotic genomes](https://www.ncbi.nlm.nih.gov/refseq/annotation_euk/all/).
 - [AntWeb Formicidae classification](https://www.antweb.org/description.do?family=formicidae&museumCode=AFRC&rank=family).

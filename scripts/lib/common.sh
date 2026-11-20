@@ -75,3 +75,31 @@ _declare() {
 # step_input <paths...> / step_output <paths...>: declare files or folders for provenance.
 step_input() { _declare inputs.txt "$@"; }
 step_output() { _declare outputs.txt "$@"; }
+
+# Cache of long jobs (design system §3, "May cache long jobs").
+# cache_init [DIR]: use DIR (default data/cache/$STEP) and start $RUN_DIR/cache_hits.tsv.
+cache_init() {
+  cache="${1:-${ANT_ROOT}/data/cache/${STEP}}"
+  mkdir -p "${cache}"
+  printf 'name\tcache_key\n' >"${RUN_DIR}/cache_hits.tsv"
+}
+
+# cache_key ARGS...: SHA-256 over files and "str:" strings (antpipe.cache key).
+cache_key() { ant_py -m antpipe.cache key "$@"; }
+
+# cached NAME KEY JOB [ARGS...]: run JOB, which writes into "$tmp", unless KEY is already cached.
+# Afterwards "$entry" is the cache entry; reused entries are listed in cache_hits.tsv.
+cached() {
+  local name="$1" k="$2"
+  shift 2
+  entry="${cache}/${k}"
+  if [[ -d "${entry}" ]]; then
+    printf '%s\t%s\n' "${name}" "${k}" >>"${RUN_DIR}/cache_hits.tsv"
+    return 0
+  fi
+  tmp="${cache}/tmp.${k}"
+  rm -rf "${tmp}"
+  mkdir -p "${tmp}"
+  "$@"
+  ant_py -m antpipe.cache commit "${tmp}" "${entry}"
+}

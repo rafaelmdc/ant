@@ -1,14 +1,41 @@
 # Reviewed analysis results
 
-Small, reviewed outputs that the report uses: candidate summaries, curated alignments, trees, figures and tables, each with a short interpretation.
+One folder per step, each laid out the same way so that the manuscript can be written from them. The run each report uses is named by step and `run_id`; its provenance record in `logs/<step>/<run_id>/provenance.json` gives the commit, parameters, environments and input checksums ([design system](../design_system.md#6-provenance)).
 
-| Step | Report | Run used |
-| --- | --- | --- |
-| 0: preparation | [sample datasets](s00_preparation/sample_datasets.md) | |
-| 1: download | [download and consistency](s01_download/download_and_consistency.md) | `s01_download/20261117T212152Z` |
-| 2: BUSCO | [BUSCO completeness](s02_busco_qc/busco_completeness.md) | `s02_busco_qc/20261118T201132Z` |
-| 3: homologs | [Ag5 and PLA1 gene sets](s03_homologs/homologs.md), with Fig. S1; method checks: [exploratory trees](s03_homologs/exploratory_tree_runtime.md), [domain coverage](s03_homologs/domain_coverage.md), [family boundary](s03_homologs/family_boundary.md) | `s03_homologs/20261120T150035Z` |
+| Step | Report | Supplementary material | Method checks | Run used |
+| --- | --- | --- | --- | --- |
+| 0: preparation | [sample datasets](s00_preparation/README.md) | tables in [data/inventory/](../../data/inventory/) | | `s00_preparation/20261117T194345Z` |
+| 1: download | [download and consistency](s01_download/README.md) | [tables](s01_download/tables/) | | `s01_download/20261117T212152Z` |
+| 2: BUSCO | [BUSCO completeness](s02_busco_qc/README.md) | [tables](s02_busco_qc/tables/) | | `s02_busco_qc/20261118T201132Z` |
+| 3: homologs | [Ag5 and PLA1 gene sets](s03_homologs/README.md) | [Fig. S1](s03_homologs/figures/fig_s1/), [tables](s03_homologs/tables/), [gene sets](s03_homologs/gene_sets/) | [exploratory tree method](s03_homologs/checks/exploratory_tree_method.md), [complete-domain bar](s03_homologs/checks/domain_coverage.md), [family boundary](s03_homologs/checks/family_boundary.md), [run checks](s03_homologs/checks/run_checks.tsv) | `s03_homologs/20261120T150035Z` |
 
-Put each artifact in `docs/reports/<step>/` and name the run that produced it by step and `run_id` (for example `s05_gene_trees/20261201T101500Z`). Its provenance record in `logs/<step>/<run_id>/provenance.json` gives the commit, parameters, environments and input checksums. Bulk outputs stay in the ignored `results/` directory, and downloaded or intermediate data never belongs here. See the [design system](../design_system.md#6-provenance).
+## Writing the manuscript from these reports
+
+Each step report (`<step>/README.md`) has the same sections, so each part of the manuscript draws on the same place in every step:
+
+| Report section | Use in the manuscript |
+| --- | --- |
+| `## Summary` | Key numbers, for the Results and the Abstract. |
+| `## Methods` | Materials and methods: tools with versions and citations, parameters, rules. The step's [scripts README](../../scripts/) gives the same method with every parameter key and the decisions behind it. |
+| `## Results` | Results text, tables and figures. |
+| `## Interpretation` | Points for the Discussion, with their caveats. |
+| `## Files` | Where each table, figure and data file is. |
+| `## Sources` | References cited by the step. |
+
+Decisions that changed the plan, with their reasons, are in the [project decision record](../../PDR.md). A method check's opening gives its question and answer, which is enough for a supplementary note or a reply to a reviewer.
+
+## Layout of a step folder
+
+```text
+docs/reports/<step>/
+  README.md       the step's report
+  tables/         result tables cited by the report (copied from results/<step>/)
+  figures/        one folder per figure, with the tables it was drawn from
+  checks/         <check>.md, one per method check, with its data in <check>/;
+                  run_checks.tsv, the checks on the run itself
+  <deliverable>/  curated outputs that later steps or readers need (Step 3: gene_sets/)
+```
+
+`tests/test_report_layout.py` enforces this layout. Bulk outputs stay in the ignored `results/` directory, and downloaded or intermediate data never belongs here.
 
 Planning documents and data findings are in [gaga_inventory.md](../gaga_inventory.md) and the [project decision record](../../PDR.md).

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Score each family's anchors with the step's hmmscan call, then compare known complete proteins
-# with the fragment rule (domain_coverage.py). See docs/reports/s03_homologs/domain_coverage.md.
+# with the fragment rule (domain_coverage.py). See docs/reports/s03_homologs/checks/domain_coverage.md.
 #
 #   domain_coverage.sh PRESSED_PFAM_HMM OUT_DIR
 #

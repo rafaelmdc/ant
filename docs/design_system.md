@@ -71,6 +71,17 @@ Every `scripts/sNN_<name>/README.md` has exactly these headings, in this order (
 
 Keep it short. No run logs, no results narrative and no repetition of this document. Results belong in `docs/reports/`.
 
+### Step reports
+
+Results go in `docs/reports/<step>/`, laid out the same way for every step so that the manuscript can be written from them ([reports index](reports/README.md)):
+
+- `README.md` is the report. Its headings are `## Summary` (key numbers), `## Methods` (materials-and-methods prose, with tool versions and citations), `## Results`, `## Interpretation` (points for the discussion, with caveats) and `## Files`, in this order, optionally followed by `## Sources`. It opens with the run it reports, by step and `run_id`.
+- `tables/` holds the result tables the report cites, copied from `results/<step>/`.
+- `figures/` holds one folder per figure, with the tables it was drawn from.
+- `checks/` holds one `<check>.md` per method check (section 1, "No unrecorded checks"), opening with its question, answer, script and data, with the check's data in `checks/<check>/`. The checks on the run itself go in `checks/run_checks.tsv`.
+- A step may add one folder for a curated deliverable that later steps or readers need, such as Step 3's `gene_sets/`.
+- No other files sit beside `README.md`. `tests/test_report_layout.py` enforces the layout and the headings.
+
 ## 5. Parameters and seeds
 
 - **One file.** Every threshold, option, model and seed lives in `config/params.toml`, in a table named after the step folder. Read values with `param <step.key>` in Bash or `antpipe.params.get("step.key")` in Python.
@@ -130,7 +141,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Before a PR:** run `make check` (pre-commit hooks plus the pytest suite). CI runs the same checks on every PR and on `main`.
 - **Tests:** Python logic gets tests in `tests/`. A bug fix starts with a test that reproduces the bug.
-- **Enforcement:** `tests/test_step_layout.py` checks step folder names and README headings. `tests/test_docs_links.py` checks every relative link in the Markdown files.
+- **Enforcement:** `tests/test_step_layout.py` checks step folder names and README headings. `tests/test_report_layout.py` checks the layout and headings of the step reports. `tests/test_docs_links.py` checks every relative link in the Markdown files.
 - **Workflow:** branches and PRs follow [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 11. Adding a step

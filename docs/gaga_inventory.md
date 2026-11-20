@@ -87,7 +87,7 @@ Take exact filenames from the share listing. Some follow the species label liter
   - the soft-masked genome assembly and the repeat GFF.
 - The archive README describes the same layout for every species, and how each representative isoform was chosen. Other folders hold functional annotations, orthogroups (including a set with eight Apoidea outgroups), species trees, BUSCO alignments and the dated phylogeny.
 
-The other bundles' contents have not been listed. **Update, 17 November 2026:** the bundles of all 50 GAGA-annotated ants in the agreed sample, including the 12 added from the proposal, are in the [download manifest](../data/inventory/download_manifest.tsv), with sizes from the ERDA listing (90–223 MB, 6.86 GB in total); all answered HTTP 200. See the [sample datasets report](reports/s00_preparation/sample_datasets.md).
+The other bundles' contents have not been listed. **Update, 17 November 2026:** the bundles of all 50 GAGA-annotated ants in the agreed sample, including the 12 added from the proposal, are in the [download manifest](../data/inventory/download_manifest.tsv), with sizes from the ERDA listing (90–223 MB, 6.86 GB in total); all answered HTTP 200. See the [sample datasets report](reports/s00_preparation/README.md).
 
 ## Remaining retrieval work
 

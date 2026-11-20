@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare a family's members in two exploratory trees by protein and by gene.
 
-Used when a rule change swaps isoforms in the tree input (docs/reports/s03_homologs/
+Used when a rule change swaps isoforms in the tree input (docs/reports/s03_homologs/checks/
 domain_coverage.md): both trees' families are the anchored clade (tree.py); a gene is a leaf
 without its GAGA isoform suffix (`_i<N>`).
 

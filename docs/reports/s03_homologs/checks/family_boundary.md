@@ -1,8 +1,10 @@
-# Step 3: how robust each family's boundary is
+# Step 3 check: how robust each family's boundary is
 
-**Why** (20 November 2026): PLA1's exploratory tree is FastTree with no IQ-TREE reference. On Ag5, fast trees erred at one spot: GAPR-1, an out-anchor, sat just outside the family and flipped inside ([validation](exploratory_tree_runtime.md#validation-on-ag5)). This check asks whether either family's final tree has such a fragile spot.
+**Question** (20 November 2026): PLA1's exploratory tree is FastTree with no IQ-TREE reference. On Ag5, fast trees erred at one spot: GAPR-1, an out-anchor, sat just outside the family and flipped inside ([validation](exploratory_tree_method.md#validation-on-ag5)). This check asks whether either family's final tree has such a fragile spot.
 
-**Script:** `scripts/s03_homologs/boundary_margin.py`, run on run `20261120T150035Z`'s trees (commands below). Outputs are in [`family_boundary/`](family_boundary/).
+**Answer.** Ag5 has one fragile spot: GAPR-1 sits just outside the family, held out only by the defining edge (UFBoot 97). PLA1 has none. Both of its out-anchors are at least two edges away, past a defining edge with SH-like support 1.0, and no RefSeq protein named PLA1 lies near the boundary. Four other fast tree methods give exactly the same 138 PLA1 members. PLA1 still has no full IQ-TREE search, which remains a stated limitation.
+
+**Script and data.** `scripts/s03_homologs/boundary_margin.py`, run on run `20261120T150035Z`'s trees (commands below). Outputs, and the PLA1 tree variants below, are in [`family_boundary/`](family_boundary/).
 
 - For each out-anchor, it reports the edges on the path from the family to that anchor, with their supports, the defining edge first. A tree error would have to cross each of them to draw the anchor into the family.
 - For each RefSeq protein outside the family whose product name says it belongs to the family, it reports the smallest group holding that protein and the family. A protein excluded only narrowly would sit in a small group.
@@ -34,7 +36,7 @@
 
 ## PLA1 across fast tree methods
 
-To see whether PLA1's membership depends on the tree method, `scripts/s03_homologs/tree_variants.sh` built four more PLA1 trees from the run's alignments and scored each with `compare_trees.py` against the run's FastTree tree (138 members). The full IQ-TREE search was left out: 83 minutes on Ag5, so hours on PLA1. Results are in [`pla1_tree_variants/variants.tsv`](pla1_tree_variants/variants.tsv).
+To see whether PLA1's membership depends on the tree method, `scripts/s03_homologs/tree_variants.sh` built four more PLA1 trees from the run's alignments and scored each with `compare_trees.py` against the run's FastTree tree (138 members). The full IQ-TREE search was left out: 83 minutes on Ag5, so hours on PLA1. Results are in [`family_boundary/pla1_variants/variants.tsv`](family_boundary/pla1_variants/variants.tsv).
 
 | Variant | Alignment | Wall time | Members (shared) | Defining support | Agrees |
 | --- | --- | --- | --- | --- | --- |
@@ -43,7 +45,7 @@ To see whether PLA1's membership depends on the tree method, `scripts/s03_homolo
 | FastTree, slower search | untrimmed | 6 min 56 s | 138 (138) | SH-like 1.0 | yes |
 | IQ-TREE `--fast`, SH-aLRT 1000 (JTT+G4 by BIC) | trimmed | 8 min 7 s | 138 (138) | SH-aLRT 100 | yes |
 
-All four give exactly the run's family: the same 138 proteins, none gained or lost, and a defining split at the top of each support scale. In each tree, the smallest group holding every anchor has 435 leaves, as in the run's tree. On Ag5, the same variants all disagreed with IQ-TREE ([validation](exploratory_tree_runtime.md#validation-on-ag5)). PLA1's membership is therefore stable across tree methods and alignment trimming, which Ag5's was not.
+All four give exactly the run's family: the same 138 proteins, none gained or lost, and a defining split at the top of each support scale. In each tree, the smallest group holding every anchor has 435 leaves, as in the run's tree. On Ag5, the same variants all disagreed with IQ-TREE ([validation](exploratory_tree_method.md#validation-on-ag5)). PLA1's membership is therefore stable across tree methods and alignment trimming, which Ag5's was not.
 
 ## Commands
 
@@ -56,7 +58,7 @@ scripts/s03_homologs/tree_variants.sh pla1 $A $A/exploratory.treefile data/inter
 Boundary measurements:
 
 ```
-R=results/s03_homologs; O=docs/reports/s03_homologs/family_boundary
+R=results/s03_homologs; O=docs/reports/s03_homologs/checks/family_boundary
 scripts/s03_homologs/boundary_margin.py --tree $R/pla1/exploratory.treefile --family pla1 \
   --in-anchors ANCHOR__Q68KK0,ANCHOR__P49369 --out-anchors ANCHOR__P16233,ANCHOR__P06858 \
   --names $R/names_vs_homology.tsv --name-pattern 'phospholipase a1|venom' > $O/pla1_boundary_and_names.tsv

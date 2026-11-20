@@ -1,12 +1,16 @@
-# Step 3 exploratory tree: runtime, trimming and FastTree
+# Step 3 check: the exploratory tree method
 
-Why the exploratory tree trims near-empty columns and uses FastTree instead of IQ-TREE (decided by the user, 20 November 2026; [PDR, Step 3 rules](../../../PDR.md#step-3-rules)), and the check that FastTree gives the same Ag5 family.
+**Question.** Which method can build each family's exploratory tree within the project's time, and does it give the same family as a full IQ-TREE search?
+
+**Answer.** Ag5 keeps the full IQ-TREE search (12 h 16 min; defining split UFBoot 97). None of six faster variants reproduced it: five placed the out-anchor GAPR-1 inside the family, and the sixth left the defining split at SH-like 0.127. For PLA1 (1,035 sequences), IQ-TREE was projected at 12–21 h even on a trimmed alignment. PLA1 therefore uses FastTree on an alignment without its near-empty columns. Its checks are in [family_boundary.md](family_boundary.md). Decided by the user on 20 November 2026 ([PDR, Step 3 rules](../../../../PDR.md#step-3-rules)).
+
+**Script and data.** In [exploratory_tree_method/](exploratory_tree_method/): the first run's tree and alignment summaries, the second run's progress lines, and the Ag5 tree variants. Scripts: `tree_runtime.py`, `tree_variants.sh` and `compare_trees.py`.
 
 ## First full run
 
 Run `s03_homologs/20261119T173357Z` (commit `187515b`, `git_dirty: false`) used the tree settings approved on 19 November: MAFFT `--auto` on all selected candidates plus anchors, then IQ-TREE 2.4.0 with LG/WAG/JTT + G, 1000 ultrafast bootstraps, 8 threads, and no trimming or iteration cap. It was stopped on 20 November at 09:54 UTC (exit 143), as the PLA1 tree started, by the user's decision. Everything before the trees is cached and is reused unchanged by the next run.
 
-The Ag5 tree finished. Its IQ-TREE log is summarised in [first_run_tree.tsv](first_run_tree.tsv), and its untrimmed alignment in [first_run_columns.tsv](first_run_columns.tsv):
+The Ag5 tree finished. Its IQ-TREE log is summarised in [first_run_tree.tsv](exploratory_tree_method/first_run_tree.tsv), and its untrimmed alignment in [first_run_columns.tsv](exploratory_tree_method/first_run_columns.tsv):
 
 ```
 ant_py scripts/s03_homologs/tree_runtime.py logs ag5=<cache entry>/exploratory.log
@@ -38,7 +42,7 @@ PLA1 had 1,035 sequences in its tree input (1,031 selected candidates and 4 anch
 
 ## Second run: trimmed alignment, IQ-TREE capped at 300 iterations
 
-Run `s03_homologs/20261120T100125Z` (commit `ef6f229`, `git_dirty: false`) added trimAl `-gt 0.1` and IQ-TREE `-nm 300`. It was stopped at 10:27 UTC during the Ag5 tree (exit 143), once the speed was measured; its IQ-TREE log was not kept, and the lines read from it are in [second_run_tree_progress.txt](second_run_tree_progress.txt).
+Run `s03_homologs/20261120T100125Z` (commit `ef6f229`, `git_dirty: false`) added trimAl `-gt 0.1` and IQ-TREE `-nm 300`. It was stopped at 10:27 UTC during the Ag5 tree (exit 143), once the speed was measured; its IQ-TREE log was not kept, and the lines read from it are in [second_run_tree_progress.txt](exploratory_tree_method/second_run_tree_progress.txt).
 
 - Trimming took Ag5 from 2,262 to 359 columns (all distinct patterns). ModelFinder took 41 s and again chose WAG+G4.
 - Iterations 10 and 20 were reached at 6 min 33 s and 10 min 46 s, about 25 s per iteration against about 45 s untrimmed. Trimming made each iteration only about 1.8 times faster, because much of an iteration's work is tree rearrangement over 342 sequences and updating 1000 bootstrap trees.
@@ -63,7 +67,7 @@ Alternatives considered:
 
 The third run (`logs/s03_homologs/20261120T103611Z/`, commit `6bca33f`, clean tree) built the Ag5 FastTree tree in seconds and then stopped at the family rule: GAPR-1 (Q9H4G4, an out-anchor) sits inside the in-anchors' group, so the step exits with an anchor error (exit 2). **FastTree failed the validation.**
 
-To see whether a modest change would pass, `scripts/s03_homologs/tree_variants.sh` built six more Ag5 trees from the same alignments and scored each against the first run's IQ-TREE tree (cache entry `6f43c233…`; 151 members, defining UFBoot 97) with `scripts/s03_homologs/compare_trees.py`. Results are in [`ag5_tree_variants/variants.tsv`](ag5_tree_variants/variants.tsv).
+To see whether a modest change would pass, `scripts/s03_homologs/tree_variants.sh` built six more Ag5 trees from the same alignments and scored each against the first run's IQ-TREE tree (cache entry `6f43c233…`; 151 members, defining UFBoot 97) with `scripts/s03_homologs/compare_trees.py`. Results are in [`exploratory_tree_method/ag5_variants/variants.tsv`](exploratory_tree_method/ag5_variants/variants.tsv).
 
 | Variant | Alignment | Wall time | Result | Smallest test side holding the reference family |
 | --- | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-# BUSCO completeness of the 73 proteomes
+# Step 2: BUSCO completeness of the 73 proteomes
 
 Produced by four runs of `s02_busco_qc`, all from a clean working tree:
 
@@ -9,14 +9,15 @@ Produced by four runs of `s02_busco_qc`, all from a clean working tree:
 
 The records of `040827Z` and `200024Z` listed the checksum of every kept file and were 85 MB each, too large to commit; they were deleted on 19 November 2026. The committed records are `011023Z` and `201132Z`. The BUSCO results are reused from the cache only when every input that affects them matches, so `201132Z` stands for the results of all four runs.
 
-Tables:
-
-- [busco_summary.tsv](busco_summary.tsv): one row per dataset.
-- [annotation_comparison.tsv](annotation_comparison.tsv): GAGA and RefSeq side by side.
-- [published_agreement.tsv](published_agreement.tsv): differences from published values.
-- [isoform_selection.tsv](isoform_selection.tsv): proteins per gene.
-
 Method and decisions: [s02 README](../../../scripts/s02_busco_qc/README.md).
+
+## Summary
+
+- **Method.** BUSCO 6.1.0 in protein mode against `hymenoptera_odb10` on all 73 proteomes, each reduced to one protein per gene.
+- **Completeness** ranged from 80.7% to 99.5%. Two datasets are below the 90% flag, both Proceratiinae: *Proceratium* cf. *bruelheidei* (83.0%) and *Probolomyrmex* sp. (80.7%). The other 58 sample datasets are at 91.7% or above.
+- **Annotation method.** In the ten ants that share an assembly, RefSeq and GAGA differ by −0.1 to +0.8 points. *P. barbatus*, with a different assembly, differs by +4.5.
+- **Published values** are reproduced within 0.5 points for 43 of 50 GAGA datasets. NCBI's are reproduced within 0.1 points where NCBI used BUSCO 4.x; where it used 5.7.1, they are 0.5–0.6 points lower than here.
+- The single-copy BUSCO sequences are kept for the species tree (Step 7).
 
 ## Methods
 
@@ -109,3 +110,10 @@ The seven GAGA datasets more than 0.5 points away are all higher here: *O. brunn
   - **_S. invicta_:** completeness is equal but GAGA has more duplicated BUSCOs (2.7% vs 0.8%), again with a different assembly.
 - **Reproducing published values.** GAGA's published values are reproduced to within 0.5 points for 43 of 50 datasets. The seven larger differences are all upward, by at most 1.0 point, consistent with a newer BUSCO version than the one GAGA used. NCBI's values are reproduced exactly (±0.1) where NCBI used BUSCO 4.x. Where NCBI used 5.7.1, they are 0.5–0.6 points lower than here in all nine. The cause of that consistent offset was not investigated; the BUSCO version and the gene-set release NCBI used are the likely candidates. These differences do not change which datasets are flagged.
 - **For Step 7.** The single-copy BUSCO sequences of all 73 runs are kept in `results/s02_busco_qc/busco/` for the species tree ([#16](https://github.com/rafaelmdc/ant/issues/16)).
+
+## Files
+
+- [busco_summary.tsv](tables/busco_summary.tsv): one row per dataset.
+- [annotation_comparison.tsv](tables/annotation_comparison.tsv): GAGA and RefSeq side by side.
+- [published_agreement.tsv](tables/published_agreement.tsv): differences from published values.
+- [isoform_selection.tsv](tables/isoform_selection.tsv): proteins per gene.

@@ -6,7 +6,7 @@ Course project on the duplication and loss of venom allergen genes across ants, 
 - **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. No download, BUSCO, BLAST or tree analysis has been run yet.
+Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–3 have been run; their reports are in [docs/reports/](docs/reports/README.md).
 
 ## Start here
 
@@ -40,7 +40,8 @@ docs/
   environments.md         Software installation guide
   gaga_inventory.md       GAGA data findings
   proposals/              Project proposal v2
-  reports/                Reviewed results cited by step and run_id
+  reports/                One report per step (summary, methods, results, interpretation),
+                          with its tables, figures and method checks
 workflow/                 Plan for the later modular Nextflow implementation
 tools/                    Fetched third-party tools (ignored by Git)
 ```

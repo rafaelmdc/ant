@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks on a finished s03_homologs run, from its outputs (design system §1; PDR, Step 3 rules).
 
-    checks.py --root . --run logs/s03_homologs/<run_id> --out docs/reports/s03_homologs/checks.tsv
+    checks.py --root . --run logs/s03_homologs/<run_id> \\
+        --out docs/reports/s03_homologs/checks/run_checks.tsv
 
 One row per check: what is checked, what is expected, what was found, and pass or fail. Rows with
 pass "info" only count. Exits 1 if any check fails. Standard library only.

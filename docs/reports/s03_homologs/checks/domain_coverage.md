@@ -1,8 +1,10 @@
-# Step 3: domain coverage of complete proteins against the fragment rule
+# Step 3 check: the complete-domain bar
 
-**Check** (20 November 2026, after run `20261120T144042Z`): a family member is flagged `fragment` when its best family-domain copy covers less than `min_domain_coverage` (0.8) of the Pfam model. In that run, 118 of PLA1's 138 members were flagged. Most of them are 300–399 aa long, the length of the venom PLA1s. This check applies the same domain call to proteins known to be complete, the family's anchors (reviewed UniProt entries).
+**Question** (20 November 2026, after run `20261120T144042Z`): does the fragment rule hold for proteins known to be complete? A family member is flagged `fragment` when its best family-domain copy covers less than `min_domain_coverage` (0.8) of the Pfam model. In that run, 118 of PLA1's 138 members were flagged. Most of them are 300–399 aa long, the length of the venom PLA1s. This check applies the same domain call to proteins known to be complete, the family's anchors (reviewed UniProt entries).
 
-**Script:** `scripts/s03_homologs/domain_coverage.sh "$PWD/data/cache/s03_homologs/<pfam entry>/Pfam-A.hmm" docs/reports/s03_homologs/domain_coverage`. It runs the step's `hmmscan --cut_ga` on `data/references/anchors/<family>.faa` and scores the hits with `domains.py` through `domain_coverage.py`. Outputs are in [`domain_coverage/`](domain_coverage/).
+**Answer.** It holds for Ag5 and misfires for PLA1. Sol i 1, a complete venom PLA1, covers only 53% of the Pfam Lipase model, so the flat 0.8 bar flagged 118 of PLA1's 138 members. The bar is now 0.8 times the lowest in-anchor coverage: 0.8 for Ag5 and 0.424 for PLA1. With it, 5 PLA1 members are flagged, and the family keeps the same 138 genes. Decided by the user on 20 November 2026.
+
+**Script and data.** `scripts/s03_homologs/domain_coverage.sh "$PWD/data/cache/s03_homologs/<pfam entry>/Pfam-A.hmm" docs/reports/s03_homologs/checks/domain_coverage`. It runs the step's `hmmscan --cut_ga` on `data/references/anchors/<family>.faa` and scores the hits with `domains.py` through `domain_coverage.py`. Outputs are in [`domain_coverage/`](domain_coverage/).
 
 ## Anchors
 
@@ -49,6 +51,6 @@ Alternatives considered:
 Run `logs/s03_homologs/20261120T150035Z/` (`77de960`, clean tree) succeeded.
 
 - **Ag5:** unchanged. Its bar is still 0.8 and its tree input is identical, so the IQ-TREE tree was reused from the cache: 151 members, 7 fragments.
-  - **The FastTree validation still holds.** The FastTree cache key from the new tree input is `be44edcb…`, the failed third run's. Rerunning FastTree with the same seed on that alignment gives a byte-identical tree, so the result is still GAPR-1 inside the in-anchors' group. The six variants in [the runtime report](exploratory_tree_runtime.md#validation-on-ag5) used the same alignments, so they are unaffected.
+  - **The FastTree validation still holds.** The FastTree cache key from the new tree input is `be44edcb…`, the failed third run's. Rerunning FastTree with the same seed on that alignment gives a byte-identical tree, so the result is still GAPR-1 inside the in-anchors' group. The six variants in [the runtime report](exploratory_tree_method.md#validation-on-ag5) used the same alignments, so they are unaffected.
 - **PLA1:** 5 members flagged as fragments, down from 118. Six isoforms changed in the tree input, so FastTree rebuilt the tree. The family has the same 138 genes, and only two members are now a different isoform of the same gene ([before and after](domain_coverage/pla1_family_before_after.tsv), from `scripts/s03_homologs/compare_family_genes.py`).
 - **Step 9 queue:** 51 items, down from 54. The 3 PLA1 "fragment in GAGA beside a complete RefSeq copy" items are gone.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Exploratory-tree variants for one family's Step 3 alignments, each scored against a reference
 # tree by compare_trees.py. Used to choose the Step 3 tree method; see
-# docs/reports/s03_homologs/exploratory_tree_runtime.md.
+# docs/reports/s03_homologs/checks/exploratory_tree_method.md.
 #
 #   tree_variants.sh FAMILY ALIGNMENT_DIR REFERENCE_TREEFILE OUT_DIR [REFERENCE_MIN [VARIANT...]]
 #

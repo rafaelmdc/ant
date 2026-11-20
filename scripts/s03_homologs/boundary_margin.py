@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """How far a family's boundary lies from each out-anchor in its exploratory tree.
 
-The Ag5 validation (docs/reports/s03_homologs/exploratory_tree_runtime.md) showed fast trees err
-where an out-anchor sits just outside the family. For each out-anchor this reports the smallest
+The Ag5 validation (docs/reports/s03_homologs/checks/exploratory_tree_method.md) showed fast trees
+err where an out-anchor sits just outside the family. For each out-anchor this reports the smallest
 side of the tree holding the family (with its in-anchors) and that out-anchor, how many other
 leaves that side adds, and the edges on the path from the family to the out-anchor, with their
 supports, the defining edge first. Each is an edge a tree error would have to cross to draw the

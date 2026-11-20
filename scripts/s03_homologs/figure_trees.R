@@ -26,12 +26,13 @@ family_col <- "#0072B2"  # Okabe-Ito blue
 out_col <- "#D55E00"     # Okabe-Ito vermillion
 other_col <- "grey65"
 wedge_col <- adjustcolor(family_col, alpha.f = 0.10)
-# Ring colours (Paul Tol's muted scheme, kept clear of the branch colours). The six largest
-# subfamilies by datasets get their own colour; the six with one or two datasets share one.
+# Ring colours: eight hues spread round the colour wheel and in lightness, none of them the
+# family blue or the out-anchor orange. The six largest subfamilies by datasets get their own
+# colour; the six with one or two datasets share one.
 ring_cols <- c(
-  Myrmicinae = "#DDCC77", Formicinae = "#CC6677", Ponerinae = "#117733",
-  Dolichoderinae = "#882255", Dorylinae = "#999933", Pseudomyrmecinae = "#44AA99",
-  "other ant subfamilies" = "#AA4499", "outgroups (not ants)" = "black"
+  Myrmicinae = "#E6AB02", Formicinae = "#E7298A", Ponerinae = "#1B9E77",
+  Dolichoderinae = "#7570B3", Dorylinae = "#8C510A", Pseudomyrmecinae = "#56B4E9",
+  "other ant subfamilies" = "#A6A6A6", "outgroups (not ants)" = "black"
 )
 comparison_alpha <- 0.35
 

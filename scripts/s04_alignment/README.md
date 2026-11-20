@@ -36,3 +36,5 @@ A column of the untrimmed alignment was taken as a conserved cysteine when at le
 ## Run
 
 `make s04` (after `make s03`).
+
+After a run, `bash -c 'source scripts/lib/common.sh && ant_py scripts/s04_alignment/checks.py --root . --run logs/s04_alignment/<run_id> --out docs/reports/s04_alignment/checks/run_checks.tsv'` checks the outputs: every gene-set sequence in every alignment, equal row lengths, and the untrimmed alignment unchanged from the gene set. It exits 1 on any failure.

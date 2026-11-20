@@ -6,6 +6,7 @@ Produced by run `s04_alignment/20261120T191238Z` (commit `f725b2a`, clean workin
 
 - **Alignments.** MAFFT L-INS-i aligned the 128 Ag5 and 108 PLA1 sequences in 25 and 35 seconds. The untrimmed alignments are long and mostly gaps: 1,125 columns (80% gaps) for Ag5 and 1,344 (74%) for PLA1.
 - **Trimming is severe.** trimAl `-gappyout` keeps 120 Ag5 and 258 PLA1 columns; `-automated1` keeps 78 and 179. No sequence is left without residues.
+- **Checks.** All 17 [checks](checks/run_checks.tsv) on the run pass: every alignment holds every gene-set sequence once, rows are of equal length, and the untrimmed alignment without gaps is the gene set unchanged (`scripts/s04_alignment/checks.py`).
 - **Conserved cysteines.** Ag5 has 8 conserved cysteine columns and PLA1 11. 30 of 128 Ag5 sequences and 46 of 108 PLA1 sequences lack at least one of them.
 
 ## Methods
@@ -51,6 +52,7 @@ A column of the untrimmed alignment was taken as a conserved cysteine when at le
 ## Files
 
 - [alignments/](alignments/): the six alignments with the gene-set names, `<family>/<version>.aln` (FASTA).
+- [checks/run_checks.tsv](checks/run_checks.tsv): the checks on the run.
 - [tables/](tables/): [alignment_summary.tsv](tables/alignment_summary.tsv), [cysteine_columns.tsv](tables/cysteine_columns.tsv) (1-based columns of the untrimmed alignment) and [cysteines.tsv](tables/cysteines.tsv) (per sequence: conserved columns, cysteines present, columns lacking one).
 
 ## Sources

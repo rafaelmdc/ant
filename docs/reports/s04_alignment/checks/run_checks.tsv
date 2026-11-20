@@ -1,0 +1,18 @@
+family	check	expected	observed	pass
+	run succeeded from a clean tree	status success, git_dirty False	status success, git_dirty False	yes
+ag5	names table maps the gene set	128	128	yes
+ag5	untrimmed holds every gene-set sequence	128	128	yes
+ag5	untrimmed rows have equal length	1	1	yes
+ag5	gappyout holds every gene-set sequence	128	128	yes
+ag5	gappyout rows have equal length	1	1	yes
+ag5	automated1 holds every gene-set sequence	128	128	yes
+ag5	automated1 rows have equal length	1	1	yes
+ag5	untrimmed without gaps is the gene set	0	0	yes
+pla1	names table maps the gene set	108	108	yes
+pla1	untrimmed holds every gene-set sequence	108	108	yes
+pla1	untrimmed rows have equal length	1	1	yes
+pla1	gappyout holds every gene-set sequence	108	108	yes
+pla1	gappyout rows have equal length	1	1	yes
+pla1	automated1 holds every gene-set sequence	108	108	yes
+pla1	automated1 rows have equal length	1	1	yes
+pla1	untrimmed without gaps is the gene set	0	0	yes

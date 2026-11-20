@@ -1,0 +1,237 @@
+family	name	conserved_columns	cysteines	missing
+ag5	GAGA-0014__gaga__Aech_g01012_i1	8	8	
+ag5	GAGA-0025__gaga__Mana_g05678_i1	8	8	
+ag5	GAGA-0028__gaga__Mrub_g01435_i1	8	8	
+ag5	GAGA-0028__gaga__Mrub_g11533_i1	8	8	
+ag5	GAGA-0028__gaga__Mrub_g11534_i1	8	8	
+ag5	GAGA-0028__gaga__Mrub_g11535_i1	8	8	
+ag5	GAGA-0028__gaga__Mrub_g11536_i1	8	8	
+ag5	GAGA-0028__gaga__Mrub_g11537_i2	8	8	
+ag5	GAGA-0080__gaga__Ppal_g10891_i1	8	8	
+ag5	GAGA-0080__gaga__Ppal_g10892_i1	8	6	292,316
+ag5	GAGA-0080__gaga__Ppal_g10894_i1	8	8	
+ag5	GAGA-0080__gaga__Ppal_g10895_i1	8	8	
+ag5	GAGA-0223__gaga__Tlon_g15295_i1	8	8	
+ag5	GAGA-0223__gaga__Tlon_g17874_i1	8	5	316,350,448
+ag5	GAGA-0223__gaga__Tlon_g17875_i3	8	8	
+ag5	GAGA-0224__gaga__Tame_g14612_i4	8	8	
+ag5	GAGA-0234__gaga__Trog_g02637_i1	8	8	
+ag5	GAGA-0234__gaga__Trog_g02638_i1	8	8	
+ag5	GAGA-0234__gaga__Trog_g02639_i1	8	6	567,606
+ag5	GAGA-0234__gaga__Trog_g02640_i1	8	8	
+ag5	GAGA-0245__gaga__Mpha_g01322_i3	8	8	
+ag5	GAGA-0245__gaga__Mpha_g01323_i2	8	8	
+ag5	GAGA-0306__gaga__Gbic_g16713_i3	8	8	
+ag5	GAGA-0306__gaga__Gbic_g16714_i3	8	8	
+ag5	GAGA-0306__gaga__Gbic_g16715_i1	8	8	
+ag5	GAGA-0306__gaga__Gbic_g16716_i1	8	8	
+ag5	GAGA-0306__gaga__Gbic_g17555_i1	8	8	
+ag5	GAGA-0333__gaga__Tbic_g11150_i2	8	4	292,298,316,350
+ag5	GAGA-0333__gaga__Tbic_g11515_i1	8	8	
+ag5	GAGA-0333__gaga__Tbic_g11516_i3	8	5	292,298,316
+ag5	GAGA-0333__gaga__Tbic_g11517_i1	8	8	
+ag5	GAGA-0333__gaga__Tbic_g11625_i1	8	8	
+ag5	GAGA-0337__gaga__Tmel_g08698_i1	8	8	
+ag5	GAGA-0337__gaga__Tmel_g08699_i3	8	8	
+ag5	GAGA-0337__gaga__Tmel_g08700_i1	8	8	
+ag5	GAGA-0343__gaga__Pspi_g12104_i1	8	6	292,298
+ag5	GAGA-0343__gaga__Pspi_g12105_i1	8	8	
+ag5	GAGA-0363__gaga__Ianc_g01887_i1	8	8	
+ag5	GAGA-0363__gaga__Ianc_g01888_i1	8	8	
+ag5	GAGA-0365__gaga__Truf_g13088_i1	8	8	
+ag5	GAGA-0365__gaga__Truf_g13089_i1	8	8	
+ag5	GAGA-0379__gaga__Csul_g00372_i1	8	8	
+ag5	GAGA-0379__gaga__Csul_g00373_i1	8	8	
+ag5	GAGA-0379__gaga__Csul_g00374_i1	8	8	
+ag5	GAGA-0391__gaga__Stsp_g05656_i1	8	8	
+ag5	GAGA-0391__gaga__Stsp_g05662_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g00053_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g01635_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g04324_i1	8	5	292,298,316
+ag5	GAGA-0392__gaga__Lesp_g04327_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g04886_i1	8	4	292,298,316,350
+ag5	GAGA-0392__gaga__Lesp_g11252_i1	8	4	292,298,316,350
+ag5	GAGA-0392__gaga__Lesp_g11771_i1	8	5	292,298,316
+ag5	GAGA-0392__gaga__Lesp_g11772_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g11773_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g12283_i1	8	4	292,298,316,350
+ag5	GAGA-0392__gaga__Lesp_g12859_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g13235_i1	8	8	
+ag5	GAGA-0392__gaga__Lesp_g14888_i1	8	8	
+ag5	GAGA-0404__gaga__Mcam_g09830_i1	8	6	292,316
+ag5	GAGA-0404__gaga__Mcam_g09831_i1	8	6	292,316
+ag5	GAGA-0510__gaga__Tnyl_g05068_i1	8	3	292,298,316,567,606
+ag5	GAGA-0510__gaga__Tnyl_g15494_i1	8	8	
+ag5	GAGA-0515__gaga__Cobs_g02733_i1	8	8	
+ag5	GAGA-0517__gaga__Mpil_g01239_i1	8	8	
+ag5	GAGA-0517__gaga__Mpil_g01240_i1	8	8	
+ag5	GAGA-0517__gaga__Mpil_g01244_i1	8	8	
+ag5	GAGA-0522__gaga__Mcr2_g06731_i1	8	6	292,298
+ag5	GAGA-0522__gaga__Mcr2_g06732_i1	8	8	
+ag5	GAGA-0522__gaga__Mcr2_g06733_i1	8	8	
+ag5	GAGA-0522__gaga__Mcr2_g06737_i1	8	8	
+ag5	GAGA-0528__gaga__Lmic_g11116_i1	8	8	
+ag5	GAGA-0528__gaga__Lmic_g11117_i1	8	8	
+ag5	GAGA-0528__gaga__Lmic_g11118_i1	8	8	
+ag5	GAGA-0534__gaga__Dori_g10008_i1	8	8	
+ag5	GAGA-0534__gaga__Dori_g10009_i1	8	8	
+ag5	GAGA-0537__gaga__Pbru_g03175_i1	8	8	
+ag5	GAGA-0537__gaga__Pbru_g08145_i1	8	8	
+ag5	GAGA-0552__gaga__Pcla_g04427_i3	8	8	
+ag5	GAGA-0552__gaga__Pcla_g08274_i1	8	8	
+ag5	GAGA-0580__gaga__Prsp_g00878_i1	8	4	292,298,316,350
+ag5	GAGA-0580__gaga__Prsp_g07795_i1	8	5	292,316,350
+ag5	GCF_002006095.1__refseq__XP_020284652.1	8	8	
+ag5	GCF_002006095.1__refseq__XP_020284653.1	8	8	
+ag5	GCF_002006095.1__refseq__XP_020284654.1	8	8	
+ag5	GCF_003070985.1__refseq__XP_024876528.1	8	4	292,298,316,350
+ag5	GCF_003070985.1__refseq__XP_024889087.1	8	8	
+ag5	GCF_003070985.1__refseq__XP_024889111.1	8	6	298,316
+ag5	GCF_009193385.2__refseq__NP_001155154.1	8	7	423
+ag5	GCF_009193385.2__refseq__XP_001603551.4	8	8	
+ag5	GCF_009193385.2__refseq__XP_031786258.1	8	8	
+ag5	GCF_009193385.2__refseq__XP_031786283.1	8	7	298
+ag5	GCF_009193385.2__refseq__XP_031786448.1	8	8	
+ag5	GCF_009193385.2__refseq__XP_032452574.1	8	4	292,298,316,350
+ag5	GCF_905475345.1__refseq__XP_050851915.1	8	7	350
+ag5	NCBI-0001__gaga__Obir_g02315_i2	8	4	423,448,567,606
+ag5	NCBI-0001__gaga__Obir_g02317_i1	8	8	
+ag5	NCBI-0001__gaga__Obir_g02318_i1	8	8	
+ag5	NCBI-0002__gaga__Sinv_g12582_i1	8	8	
+ag5	NCBI-0002__gaga__Sinv_g12583_i1	8	8	
+ag5	NCBI-0002__gaga__Sinv_g12585_i2	8	8	
+ag5	NCBI-0003__gaga__Acep_g00161_i1	8	8	
+ag5	NCBI-0004__gaga__Acol_g06413_i1	8	8	
+ag5	NCBI-0006__gaga__Ccos_g10962_i1	8	8	
+ag5	NCBI-0007__gaga__Dqua_g03340_i1	8	8	
+ag5	NCBI-0009__gaga__Hsal_g07516_i1	8	4	350,423,448,606
+ag5	NCBI-0010__gaga__Lhum_g08341_i1	8	8	
+ag5	NCBI-0010__gaga__Lhum_g08342_i1	8	4	292,298,316,350
+ag5	NCBI-0011__gaga__Obru_g01493_i1	8	8	
+ag5	NCBI-0012__gaga__Pbar_g12888_i1	8	8	
+ag5	NCBI-0013__gaga__Vene_g04377_i3	8	8	
+ag5	NCBI-0013__gaga__Vene_g09826_i1	8	8	
+ag5	NCBI-0013__gaga__Vene_g09827_i3	8	8	
+ag5	NCBI-0013__gaga__Vene_g09828_i2	8	8	
+ag5	NCBI-0013__gaga__Vene_g09829_i1	8	8	
+ag5	NCBI-0013__gaga__Vene_g09830_i4	8	8	
+ag5	NCBI-0014__gaga__Waur_g12834_i1	8	8	
+ag5	NCBI-0014__gaga__Waur_g13870_i1	8	7	316
+ag5	NCBI-0014__gaga__Waur_g13876_i1	8	4	292,298,316,350
+ag5	NCBI-0014__gaga__Waur_g14454_i1	8	5	292,316,350
+ag5	NCBI-0014__gaga__Waur_g14594_i1	8	8	
+ag5	NCBI-0014__gaga__Waur_g14595_i1	8	5	292,316,350
+ag5	NCBI-0014__gaga__Waur_g14642_i1	8	8	
+ag5	NCBI-0015__gaga__Tzet_g14211_i1	8	8	
+ag5	NCBI-0015__gaga__Tzet_g14212_i1	8	8	
+ag5	NCBI-0016__gaga__Tsep_g05641_i1	8	8	
+ag5	NCBI-0016__gaga__Tsep_g05649_i1	8	8	
+ag5	NCBI-0017__gaga__Tcor_g01840_i1	8	8	
+pla1	GAGA-0014__gaga__Aech_g05847_i1	11	11	
+pla1	GAGA-0014__gaga__Aech_g10129_i1	11	9	663,668
+pla1	GAGA-0014__gaga__Aech_g10130_i2	11	9	663,668
+pla1	GAGA-0014__gaga__Aech_g10131_i1	11	10	910
+pla1	GAGA-0024__gaga__Lfla_g12326_i1	11	11	
+pla1	GAGA-0024__gaga__Lfla_g12327_i1	11	11	
+pla1	GAGA-0024__gaga__Lfla_g16755_i1	11	11	
+pla1	GAGA-0025__gaga__Mana_g04798_i2	11	11	
+pla1	GAGA-0025__gaga__Mana_g04799_i3	11	10	910
+pla1	GAGA-0025__gaga__Mana_g04801_i1	11	7	433,544,599,663
+pla1	GAGA-0028__gaga__Mrub_g01805_i2	11	11	
+pla1	GAGA-0028__gaga__Mrub_g19020_i5	11	11	
+pla1	GAGA-0080__gaga__Ppal_g09864_i1	11	9	760,832
+pla1	GAGA-0080__gaga__Ppal_g09865_i1	11	11	
+pla1	GAGA-0080__gaga__Ppal_g09866_i1	11	11	
+pla1	GAGA-0080__gaga__Ppal_g17906_i1	11	10	832
+pla1	GAGA-0199__gaga__Agra_g13897_i1	11	9	760,882
+pla1	GAGA-0223__gaga__Tlon_g03776_i1	11	10	433
+pla1	GAGA-0223__gaga__Tlon_g13947_i2	11	11	
+pla1	GAGA-0224__gaga__Tame_g13762_i2	11	11	
+pla1	GAGA-0234__gaga__Trog_g04741_i1	11	11	
+pla1	GAGA-0245__gaga__Mpha_g05833_i1	11	9	832,910
+pla1	GAGA-0245__gaga__Mpha_g12514_i1	11	11	
+pla1	GAGA-0306__gaga__Gbic_g08297_i3	11	11	
+pla1	GAGA-0333__gaga__Tbic_g01131_i4	11	9	663,668
+pla1	GAGA-0333__gaga__Tbic_g02447_i1	11	9	663,668
+pla1	GAGA-0333__gaga__Tbic_g13709_i2	11	9	663,668
+pla1	GAGA-0333__gaga__Tbic_g14636_i2	11	11	
+pla1	GAGA-0336__gaga__Osma_g07254_i1	11	11	
+pla1	GAGA-0337__gaga__Tmel_g16324_i1	11	9	832,882
+pla1	GAGA-0341__gaga__Nful_g09704_i2	11	11	
+pla1	GAGA-0343__gaga__Pspi_g00137_i3	11	11	
+pla1	GAGA-0343__gaga__Pspi_g07590_i1	11	10	760
+pla1	GAGA-0352__gaga__Ldim_g04300_i5	11	11	
+pla1	GAGA-0354__gaga__Caen_g06984_i2	11	11	
+pla1	GAGA-0354__gaga__Caen_g12368_i1	11	11	
+pla1	GAGA-0363__gaga__Ianc_g05411_i1	11	9	599,882
+pla1	GAGA-0365__gaga__Truf_g05509_i2	11	10	760
+pla1	GAGA-0365__gaga__Truf_g12275_i13	11	11	
+pla1	GAGA-0379__gaga__Csul_g09016_i2	11	10	599
+pla1	GAGA-0379__gaga__Csul_g09043_i4	11	11	
+pla1	GAGA-0391__gaga__Stsp_g03943_i3	11	10	599
+pla1	GAGA-0392__gaga__Lesp_g08522_i1	11	8	433,832,882
+pla1	GAGA-0404__gaga__Mcam_g16084_i2	11	10	599
+pla1	GAGA-0510__gaga__Tnyl_g03789_i2	11	11	
+pla1	GAGA-0510__gaga__Tnyl_g17703_i2	11	11	
+pla1	GAGA-0515__gaga__Cobs_g11635_i4	11	11	
+pla1	GAGA-0517__gaga__Mpil_g09718_i1	11	11	
+pla1	GAGA-0517__gaga__Mpil_g09719_i1	11	10	433
+pla1	GAGA-0522__gaga__Mcr2_g04523_i2	11	11	
+pla1	GAGA-0522__gaga__Mcr2_g04524_i2	11	10	433
+pla1	GAGA-0528__gaga__Lmic_g10051_i1	11	11	
+pla1	GAGA-0534__gaga__Dori_g01667_i1	11	10	599
+pla1	GAGA-0537__gaga__Pbru_g12415_i1	11	10	433
+pla1	GAGA-0580__gaga__Prsp_g11088_i1	11	11	
+pla1	GCF_001313835.1__refseq__XP_014608405.1	11	9	599,910
+pla1	GCF_001313835.1__refseq__XP_014608406.1	11	9	599,910
+pla1	GCF_001313835.1__refseq__XP_014608407.1	11	9	599,910
+pla1	GCF_001313835.1__refseq__XP_014608408.1	11	9	599,910
+pla1	GCF_001313835.1__refseq__XP_014608409.1	11	9	599,910
+pla1	GCF_002006095.1__refseq__XP_020285636.1	11	11	
+pla1	GCF_002006095.1__refseq__XP_020292132.1	11	11	
+pla1	GCF_002006095.1__refseq__XP_020293193.1	11	11	
+pla1	GCF_003070985.1__refseq__XP_024877206.1	11	11	
+pla1	GCF_003070985.1__refseq__XP_024881893.1	11	11	
+pla1	GCF_021464435.1__refseq__XP_050455096.1	11	11	
+pla1	GCF_021464435.1__refseq__XP_050455239.1	11	11	
+pla1	GCF_025532165.1__refseq__XP_082939892.1	11	11	
+pla1	GCF_030444845.1__refseq__XP_082888486.1	11	11	
+pla1	GCF_030449975.1__refseq__XP_070149425.1	11	11	
+pla1	GCF_905475345.1__refseq__XP_050856744.1	11	9	599,910
+pla1	GCF_905475345.1__refseq__XP_050856748.1	11	9	599,910
+pla1	NCBI-0001__gaga__Obir_g01305_i1	11	10	599
+pla1	NCBI-0002__gaga__Sinv_g00065_i2	11	9	433,760
+pla1	NCBI-0002__gaga__Sinv_g04017_i3	11	11	
+pla1	NCBI-0002__gaga__Sinv_g04038_i2	11	11	
+pla1	NCBI-0003__gaga__Acep_g10321_i1	11	11	
+pla1	NCBI-0004__gaga__Acol_g07201_i1	11	11	
+pla1	NCBI-0005__gaga__Cflo_g04639_i1	11	11	
+pla1	NCBI-0005__gaga__Cflo_g04641_i1	11	11	
+pla1	NCBI-0006__gaga__Ccos_g00384_i1	11	10	433
+pla1	NCBI-0006__gaga__Ccos_g00385_i1	11	11	
+pla1	NCBI-0006__gaga__Ccos_g13299_i1	11	11	
+pla1	NCBI-0007__gaga__Dqua_g07312_i2	11	10	599
+pla1	NCBI-0008__gaga__Fexs_g01768_i1	11	11	
+pla1	NCBI-0010__gaga__Lhum_g02443_i1	11	9	760,882
+pla1	NCBI-0011__gaga__Obru_g02038_i2	11	11	
+pla1	NCBI-0012__gaga__Pbar_g07743_i2	11	11	
+pla1	NCBI-0013__gaga__Vene_g06575_i1	11	7	760,832,882,910
+pla1	NCBI-0013__gaga__Vene_g08372_i2	11	10	433
+pla1	NCBI-0013__gaga__Vene_g15416_i2	11	11	
+pla1	NCBI-0013__gaga__Vene_g15422_i1	11	8	832,882,910
+pla1	NCBI-0013__gaga__Vene_g15423_i2	11	11	
+pla1	NCBI-0013__gaga__Vene_g15937_i1	11	9	832,910
+pla1	NCBI-0014__gaga__Waur_g02220_i1	11	11	
+pla1	NCBI-0014__gaga__Waur_g08475_i1	11	11	
+pla1	NCBI-0014__gaga__Waur_g11164_i1	11	10	433
+pla1	NCBI-0014__gaga__Waur_g13848_i2	11	11	
+pla1	NCBI-0015__gaga__Tzet_g00838_i1	11	10	433
+pla1	NCBI-0015__gaga__Tzet_g01932_i2	11	8	433,832,882
+pla1	NCBI-0015__gaga__Tzet_g13262_i1	11	10	663
+pla1	NCBI-0016__gaga__Tsep_g05041_i1	11	11	
+pla1	NCBI-0016__gaga__Tsep_g05042_i1	11	10	433
+pla1	NCBI-0016__gaga__Tsep_g12018_i1	11	11	
+pla1	NCBI-0017__gaga__Tcor_g04781_i1	11	11	
+pla1	NCBI-0017__gaga__Tcor_g13235_i1	11	11	
+pla1	NCBI-0017__gaga__Tcor_g13630_i2	11	11	
+pla1	NCBI-0017__gaga__Tcor_g13631_i2	11	11	

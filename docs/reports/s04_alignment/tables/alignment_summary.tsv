@@ -1,0 +1,7 @@
+family	version	sequences	columns	empty_sequences	gap_fraction	seconds
+ag5	untrimmed	128	1125	0	0.8008	25
+ag5	gappyout	128	120	0	0.0239	0
+ag5	automated1	128	78	0	0.0583	1
+pla1	untrimmed	108	1344	0	0.7388	35
+pla1	gappyout	108	258	0	0.0131	1
+pla1	automated1	108	179	0	0.0418	0

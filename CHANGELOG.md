@@ -4,6 +4,15 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-20
 
+### Changed: `s03_homologs` complete-domain bar follows the family's in-anchors
+- **Decided by the user** after a check (`5cd5c67`; [report](docs/reports/s03_homologs/domain_coverage.md)) found that the flat 0.8 rule flagged complete ant PLA1s. Sol i 1, an in-anchor, covers only 53% of Pfam Lipase.
+- **The rule** (`77de960`): the bar is `min_domain_coverage` × the lowest in-anchor coverage, with the anchors scanned by the same cached `hmmscan` call. Ag5 stays at 0.8, and PLA1's bar is 0.424.
+- **Run `20261120T150035Z`:**
+  - Ag5 is unchanged.
+  - PLA1 has the same 138 genes (two isoform swaps), with 5 fragments instead of 118.
+  - The Step 9 queue has 51 items instead of 54.
+- **Docs:** PDR (Step 3 rules), step README, report.
+
 ### Changed: `s03_homologs` exploratory tree is IQ-TREE for Ag5 and FastTree for PLA1
 - **Decided by the user** after the first full run (`s03_homologs/20261119T173357Z`, stopped at the PLA1 tree). IQ-TREE took 12 h 16 min for Ag5's 342 sequences (975 iterations; UFBoot never converged), and PLA1's 1,035 sequences would have taken days.
 - **A first attempt**, trimming plus an IQ-TREE 300-iteration cap (`ef6f229`, run `20261120T100125Z`), measured about 25 s per Ag5 iteration. That projected 12–21 h for PLA1, so it was superseded.

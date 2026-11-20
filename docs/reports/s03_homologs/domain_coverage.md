@@ -37,4 +37,17 @@
 
 ## Decision
 
-Pending (the user).
+The user decided on 20 November (`77de960`) to measure each family against its own in-anchors. A domain is complete when its best copy covers at least `min_domain_coverage` × the lowest in-anchor coverage: 0.8 × 1.0 = 0.8 for Ag5, and 0.8 × 0.53 = 0.424 for PLA1. The bar is recorded in `family.tsv` (`complete_domain_coverage`), and an in-anchor without the family domain stops the step.
+
+Alternatives considered:
+
+- Judge fragments by length relative to the in-anchors, for example 80% of Sol i 1's 346 aa, which flags 9 PLA1 members. It would change the measure for both families.
+- Keep the flat rule and state that PLA1's fragment counts are not meaningful.
+
+## Rerun with the new bar
+
+Run `logs/s03_homologs/20261120T150035Z/` (`77de960`, clean tree) succeeded.
+
+- **Ag5:** unchanged. Its bar is still 0.8 and its tree input is identical, so the IQ-TREE tree was reused from the cache: 151 members, 7 fragments.
+- **PLA1:** 5 members flagged as fragments, down from 118. Six isoforms changed in the tree input, so FastTree rebuilt the tree. The family has the same 138 genes, and only two members are now a different isoform of the same gene ([before and after](domain_coverage/pla1_family_before_after.tsv), from `scripts/s03_homologs/compare_family_genes.py`).
+- **Step 9 queue:** 51 items, down from 54. The 3 PLA1 "fragment in GAGA beside a complete RefSeq copy" items are gone.

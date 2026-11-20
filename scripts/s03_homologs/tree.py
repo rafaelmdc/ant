@@ -35,7 +35,10 @@ def _support(label: str) -> float | None:
     label = label.strip()
     if not label:
         return None
-    return float(label.split("/")[-1])  # IQ-TREE writes "SH-aLRT/UFBoot"; the last value is used
+    try:  # IQ-TREE writes "SH-aLRT/UFBoot"; the last value is used
+        return float(label.split("/")[-1])
+    except ValueError:  # e.g. NA, which ape/phangorn write for a split with no bootstrap value
+        return None
 
 
 def parse_newick(text: str) -> Node:

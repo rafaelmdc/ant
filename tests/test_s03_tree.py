@@ -149,3 +149,11 @@ def test_midpoint_side_splits_the_longest_path():
     # Longest path e (4) ... b (2): length 4 + 0.5 + 2 = 6.5; its midpoint lies on e's edge,
     # so the midpoint root separates e from the rest.
     assert tree.midpoint_side(tree.parse_newick(UNROOTED)) == frozenset({"e"})
+
+
+def test_a_label_that_is_not_a_number_has_no_support():
+    # ape/phangorn write NA for a split with no bootstrap value; the label is kept as written.
+    root = tree.parse_newick("((a:1,b:1)NA:1,(c:1,d:1)95:1);")
+    first, second = root.children
+    assert (first.support, first.label) == (None, "NA")
+    assert second.support == 95.0

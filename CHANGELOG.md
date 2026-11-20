@@ -12,6 +12,8 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - Step 9 queue: 51 items.
 - **Checks** (`scripts/s03_homologs/checks.py`; [checks.tsv](docs/reports/s03_homologs/checks.tsv)): all 34 rows pass. They cover anchors, support, the decision log, FASTA and copy-number consistency, and the *S. invicta* Sol i 3 and Sol i 1 models in both annotations at full length.
 - **Fig. S1** (`scripts/s03_homologs/figure.sh`: `figure_tips.py`, then `figure_trees.R` with ape in `ant-r`): the two exploratory trees, each family, its anchors and its defining support.
+  - Redrawn with one large panel per family (`fig_s1a_ag5.png`, `fig_s1b_pla1.png`; the PDF has one per page). Each panel shades the family's wedge, marks the defining split with its support, and labels each anchor as a venom reference or a non-venom relative. The legend counts the members and the candidates outside the family.
+  - The report now explains what the exploratory tree is for.
 - **Docs:**
   - copies of the step's tables, decision logs, FASTAs and trees in `docs/reports/s03_homologs/`;
   - reports index;

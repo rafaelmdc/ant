@@ -19,7 +19,7 @@ NCBI-0002__refseq__XP_025993104.1	other
 GAGA-0028__gaga__Mrub_g09266_i2	other	
 GAGA-0392__gaga__Lesp_g09652_i2	other	
 GCF_009193385.2__refseq__XP_008212240.1	other	
-ANCHOR__P16233	out_anchor	pancreatic lipase (P16233)
+ANCHOR__P16233	out_anchor	pancreatic lipase, human, not venom (P16233)
 GAGA-0343__gaga__Pspi_g01151_i3	other	
 GAGA-0391__gaga__Stsp_g03407_i2	other	
 GAGA-0404__gaga__Mcam_g08508_i1	other	
@@ -60,7 +60,7 @@ GAGA-0352__gaga__Ldim_g01309_i2	other
 GAGA-0025__gaga__Mana_g05588_i2	other	
 NCBI-0009__gaga__Hsal_g06179_i2	other	
 NCBI-0007__gaga__Dqua_g08120_i2	other	
-ANCHOR__P06858	out_anchor	lipoprotein lipase (P06858)
+ANCHOR__P06858	out_anchor	lipoprotein lipase, human, not venom (P06858)
 GCF_009193385.2__refseq__XP_003424938.1	other	
 GCF_009193385.2__refseq__XP_031778248.1	other	
 GCF_009193385.2__refseq__XP_031783896.1	other	
@@ -142,7 +142,7 @@ GCF_009193385.2__refseq__XP_031786653.1	other
 GCF_009193385.2__refseq__XP_016838373.1	other	
 GCF_009193385.2__refseq__XP_031780494.1	other	
 GCF_905475345.1__refseq__XP_050856744.1	member	
-ANCHOR__P49369	in_anchor	Ves v 1 (P49369)
+ANCHOR__P49369	in_anchor	Ves v 1, wasp venom (P49369)
 GCF_905475345.1__refseq__XP_050856748.1	member	
 GCF_001313835.1__refseq__XP_014608406.1	member	
 GCF_001313835.1__refseq__XP_014608407.1	member	
@@ -258,7 +258,7 @@ GAGA-0245__gaga__Mpha_g12514_i1	member
 GAGA-0245__refseq__XP_012534382.2	member	
 NCBI-0002__gaga__Sinv_g04017_i3	member	
 NCBI-0002__refseq__NP_001291510.1	member	
-ANCHOR__Q68KK0	in_anchor	Sol i 1 (Q68KK0)
+ANCHOR__Q68KK0	in_anchor	Sol i 1, fire ant venom (Q68KK0)
 NCBI-0002__refseq__XP_011163016.1	member	
 NCBI-0002__gaga__Sinv_g04038_i2	member	
 NCBI-0002__refseq__XP_011163015.1	member	

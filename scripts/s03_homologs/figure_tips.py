@@ -4,8 +4,8 @@
     figure_tips.py --root . --family ag5 --results results/s03_homologs --out TIPS.tsv
 
 writes one row per leaf: tip, class (member, in_anchor, out_anchor, other) and label (the anchor's
-reference name from its FASTA header, empty otherwise). Members are the anchored clade (tree.py),
-so the figure shows exactly the family the step used. Standard library only.
+name and what it is, empty otherwise). Members are the anchored clade (tree.py), so the figure
+shows exactly the family the step used. Standard library only.
 """
 
 import argparse
@@ -16,11 +16,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import context  # noqa: E402
 from tree import anchored_family, leaf_names, parse_newick  # noqa: E402
 
-NAMES = {  # short names of the anchors (PDR, Step 3 rules)
-    "P35778": "Sol i 3", "Q05110": "Ves v 5", "P48060": "GLIPR1", "Q9H4G4": "GAPR-1",
-    "Q68KK0": "Sol i 1", "P49369": "Ves v 1", "P16233": "pancreatic lipase",
-    "P06858": "lipoprotein lipase",
+NAMES = {  # what each anchor is (PDR, Step 3 rules): venom references in, non-venom relatives out
+    "P35778": "Sol i 3, fire ant venom", "Q05110": "Ves v 5, wasp venom",
+    "P48060": "GLIPR1, human, not venom", "Q9H4G4": "GAPR-1, human, not venom",
+    "Q68KK0": "Sol i 1, fire ant venom", "P49369": "Ves v 1, wasp venom",
+    "P16233": "pancreatic lipase, human, not venom",
+    "P06858": "lipoprotein lipase, human, not venom",
 }  # fmt: skip
+
+
+def anchor_label(accession: str) -> str:
+    return f"{NAMES.get(accession, accession)} ({accession})"
 
 
 def tips(ctx: context.Context, newick: str, family: str) -> list[dict]:
@@ -34,7 +40,7 @@ def tips(ctx: context.Context, newick: str, family: str) -> list[dict]:
     for leaf in names:
         role, accession = roles.get(leaf, ("", ""))
         kind = f"{role}_anchor" if role else ("member" if leaf in members else "other")
-        label = f"{NAMES.get(accession, accession)} ({accession})" if accession else ""
+        label = anchor_label(accession) if accession else ""
         rows.append({"tip": leaf, "class": kind, "label": label})
     return rows
 

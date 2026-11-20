@@ -108,7 +108,7 @@ NCBI-0009__gaga__Hsal_g09586_i1	other
 NCBI-0009__refseq__XP_019698612.1	other	
 GAGA-0352__gaga__Ldim_g01707_i1	other	
 GCF_009193385.2__refseq__XP_001602209.1	other	
-ANCHOR__P48060	out_anchor	GLIPR1 (P48060)
+ANCHOR__P48060	out_anchor	GLIPR1, human, not venom (P48060)
 GAGA-0024__gaga__Lfla_g19308_i1	other	
 GAGA-0341__refseq__XP_029170961.2	other	
 GCF_030444845.1__refseq__XP_082904402.1	other	
@@ -181,7 +181,7 @@ GAGA-0363__gaga__Ianc_g02722_i1	other
 NCBI-0010__gaga__Lhum_g12156_i3	other	
 GCF_009193385.2__refseq__XP_001605605.1	other	
 GAGA-0028__gaga__Mrub_g13276_i8	other	
-ANCHOR__Q9H4G4	out_anchor	GAPR-1 (Q9H4G4)
+ANCHOR__Q9H4G4	out_anchor	GAPR-1, human, not venom (Q9H4G4)
 GCF_009193385.2__refseq__XP_008203511.1	other	
 GCF_905475345.1__refseq__XP_050853173.1	other	
 NCBI-0009__gaga__Hsal_g04298_i1	other	
@@ -203,7 +203,7 @@ GAGA-0392__gaga__Lesp_g14888_i1	member
 GAGA-0392__gaga__Lesp_g11773_i1	member	
 GAGA-0392__gaga__Lesp_g04324_i1	member	
 GCF_905475345.1__refseq__XP_050851915.1	member	
-ANCHOR__Q05110	in_anchor	Ves v 5 (Q05110)
+ANCHOR__Q05110	in_anchor	Ves v 5, wasp venom (Q05110)
 GAGA-0391__gaga__Stsp_g05656_i1	member	
 GAGA-0391__gaga__Stsp_g05662_i1	member	
 GAGA-0404__gaga__Mcam_g09830_i1	member	
@@ -264,7 +264,7 @@ GAGA-0510__gaga__Tnyl_g15494_i1	member
 GAGA-0245__refseq__XP_012524131.1	member	
 NCBI-0002__gaga__Sinv_g12585_i2	member	
 NCBI-0002__refseq__NP_001291520.1	member	
-ANCHOR__P35778	in_anchor	Sol i 3 (P35778)
+ANCHOR__P35778	in_anchor	Sol i 3, fire ant venom (P35778)
 NCBI-0013__gaga__Vene_g09830_i4	member	
 NCBI-0014__gaga__Waur_g13870_i1	member	
 NCBI-0014__refseq__XP_011704838.1	member	

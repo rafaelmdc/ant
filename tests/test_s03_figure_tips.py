@@ -22,3 +22,9 @@ def test_tips_are_classed_by_the_anchored_family(tmp_path):
     assert rows["GAGA-0001__gaga__g5_i1"]["class"] == "other"  # outside the clade
     members = [t for t, r in rows.items() if r["class"] == "member"]
     assert sorted(members) == sorted(fx.FAMILY_LEAVES)
+
+
+def test_anchor_labels_say_what_each_reference_is():
+    assert figure_tips.anchor_label("P35778") == "Sol i 3, fire ant venom (P35778)"
+    assert figure_tips.anchor_label("Q9H4G4") == "GAPR-1, human, not venom (Q9H4G4)"
+    assert figure_tips.anchor_label("X1") == "X1 (X1)"  # unknown accessions keep the bare form

@@ -1,0 +1,3 @@
+file	letter	name	method	measure	support	domain	tree	tips
+fig_s1a_ag5	A	Ag5	IQ-TREE	UFBoot	97.0	CAP	results/s03_homologs/ag5/exploratory.treefile	docs/reports/s03_homologs/fig_s1/ag5_tips.tsv
+fig_s1b_pla1	B	PLA1	FastTree	SH-like	1.0	Lipase	results/s03_homologs/pla1/exploratory.treefile	docs/reports/s03_homologs/fig_s1/pla1_tips.tsv

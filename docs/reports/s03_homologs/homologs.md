@@ -116,16 +116,44 @@ RefSeq product names, crossed with family membership ([names_vs_homology.tsv](na
 
 ## Supplementary Fig. S1
 
-![Fig. S1](fig_s1/fig_s1_exploratory_trees.png)
+### What the exploratory tree is for
 
-**Fig. S1. Exploratory trees defining the Ag5 and PLA1 families.**
+The search cannot separate a family from its relatives on its own.
 
-- **(A) Ag5:** IQ-TREE (LG/WAG/JTT + G by ModelFinder, 1000 ultrafast bootstraps) on 342 sequences.
-- **(B) PLA1:** FastTree (LG + gamma) on 1,035 sequences, after removing columns with residues in fewer than 10% of sequences.
+- BLAST with a venom Ag5 or PLA1 also finds its relatives that share the domain. For Ag5 that is the CAP superfamily, to which non-venom proteins such as human GLIPR1 and GAPR-1 also belong. For PLA1 it is the lipase family, to which pancreatic and lipoprotein lipases also belong.
+- The domain and secretion filters keep all of these. After them, 338 Ag5 candidates and 1,031 PLA1 candidates remain in the 73 proteomes. Of these, 187 (55%) and 893 (87%) fall outside the family.
+- The names do not settle it either: 60–66% of the RefSeq proteins named for a family fall outside it ([names against homology](#names-against-homology)).
 
-Each tree contains the candidates kept from all 73 proteomes and the four anchors. It is rooted on the edge that defines the family, and drawn as a fan without tip labels. Blue branches are the family: the smallest group with both in-anchors (blue circles) and neither out-anchor (orange triangles). The defining split's support is in each panel title. The trees, and the member counts in the legends (151 and 138), include the RefSeq annotations of the 13 comparison ants. The gene sets above count only the 60 sample datasets (128 and 108).
+The exploratory tree settles it by ancestry. It holds every candidate from all 73 proteomes in one tree, with four reference proteins of known identity:
 
-The trees only define membership; the analysed gene trees are built in Steps 4–5. Drawn with ape 5.8.1 (Paradis & Schliep 2019) by `scripts/s03_homologs/figure.sh` ([PDF](fig_s1/fig_s1_exploratory_trees.pdf)).
+- two venom references (the in-anchors);
+- two non-venom relatives (the out-anchors).
+
+The family is the smallest clade that holds both venom references and neither non-venom relative. Each candidate is then in or out by where it sits, and one rule decides all of them at once. The support of the edge that defines the family measures how sure that boundary is.
+
+The tree has no other use. It is not the gene tree analysed later. Steps 4–5 align the family members of the 60 sample datasets again, alone and with MAFFT L-INS-i, and build the gene trees from that alignment ([PDR](../../../PDR.md)).
+
+### The figure
+
+![Fig. S1A. Ag5 exploratory tree](fig_s1/fig_s1a_ag5.png)
+
+![Fig. S1B. PLA1 exploratory tree](fig_s1/fig_s1b_pla1.png)
+
+**Fig. S1. The exploratory trees that define the Ag5 and PLA1 families.**
+
+- **(A) Ag5:** IQ-TREE (LG/WAG/JTT + G by ModelFinder, 1000 ultrafast bootstraps) on 338 candidates and 4 anchors.
+- **(B) PLA1:** FastTree (LG + gamma) on 1,031 candidates and 4 anchors, after removing alignment columns with residues in fewer than 10% of sequences.
+
+How to read each panel:
+
+- The tree is drawn as a fan without tip labels and rooted on the edge that defines the family. The family is therefore one wedge, shaded blue, with blue branches. Grey branches are candidates outside the family.
+- Labelled symbols mark the reference proteins: blue circles for the venom references (in-anchors) and orange triangles for the non-venom relatives (out-anchors).
+- The black diamond is the family's root, and its label gives the support of the defining split.
+- Branch lengths are in substitutions per site (scale bar).
+
+The trees, and the member counts in the legends (151 and 138), include the RefSeq annotations of the 13 comparison ants. The gene sets above count only the 60 sample datasets (128 and 108).
+
+The figure was drawn with ape 5.8.1 (Paradis & Schliep 2019) by `scripts/s03_homologs/figure.sh` ([PDF](fig_s1/fig_s1_exploratory_trees.pdf), one panel per page).
 
 ## Interpretation
 

@@ -1,0 +1,42 @@
+dataset_id	family	gaga_genes	refseq_genes	class
+NCBI-0007	ag5	Dqua_g03340	GeneID:106741736	match
+NCBI-0007	pla1	Dqua_g07312	GeneID:106745833	match
+NCBI-0009	ag5	Hsal_g07516		gaga_only
+NCBI-0011	ag5	Obru_g01493	GeneID:116854077	match
+NCBI-0011	pla1	Obru_g02038	GeneID:116840438	match
+NCBI-0001	ag5	Obir_g02315		gaga_only
+NCBI-0001	ag5	Obir_g02317	GeneID:105278932	match
+NCBI-0001	ag5	Obir_g02318	GeneID:105278931	match
+NCBI-0001	pla1	Obir_g01305	GeneID:105278024	match
+NCBI-0005	pla1	Cflo_g04639	GeneID:112637393	match
+NCBI-0005	pla1	Cflo_g04641	GeneID:105249043	match
+NCBI-0008	pla1	Fexs_g01768	GeneID:115245712	match
+NCBI-0008	pla1		GeneID:115239339	refseq_only
+GAGA-0341	pla1	Nful_g09704	GeneID:114939428	match
+GAGA-0245	ag5	Mpha_g01322;Mpha_g01323	GeneID:105829658	split_in_gaga
+GAGA-0245	ag5		GeneID:105829655	refseq_only
+GAGA-0245	pla1	Mpha_g05833	GeneID:105832294	match
+GAGA-0245	pla1	Mpha_g12514	GeneID:105835535	match
+NCBI-0014	ag5	Waur_g12834	GeneID:105458833	match
+NCBI-0014	ag5	Waur_g13870	GeneID:105460092;GeneID:105460094	merged_in_gaga
+NCBI-0014	ag5	Waur_g13876	GeneID:105460101	match
+NCBI-0014	ag5	Waur_g14454	GeneID:105461196	match
+NCBI-0014	ag5	Waur_g14594		gaga_only
+NCBI-0014	ag5	Waur_g14595	GeneID:105461464	match
+NCBI-0014	ag5	Waur_g14642	GeneID:105461530	match
+NCBI-0014	ag5		GeneID:105452615	refseq_only
+NCBI-0014	ag5		GeneID:105460530	refseq_only
+NCBI-0014	ag5		GeneID:105461531	refseq_only
+NCBI-0014	pla1	Waur_g02220		gaga_only
+NCBI-0014	pla1	Waur_g08475	GeneID:105453933	match
+NCBI-0014	pla1	Waur_g11164	GeneID:105456931	match
+NCBI-0014	pla1	Waur_g13848	GeneID:105460047	match
+NCBI-0014	pla1		GeneID:105455689	refseq_only
+NCBI-0014	pla1		GeneID:105456326	refseq_only
+NCBI-0014	pla1		GeneID:105460082	refseq_only
+GAGA-0014	ag5	Aech_g01012	GeneID:105145951	match
+GAGA-0014	pla1	Aech_g05847	GeneID:105148961	match
+GAGA-0014	pla1	Aech_g10129	GeneID:105150580	match
+GAGA-0014	pla1	Aech_g10130	GeneID:105150574	match
+GAGA-0014	pla1	Aech_g10131	GeneID:105150565	match
+GAGA-0014	pla1		GeneID:105151546	refseq_only

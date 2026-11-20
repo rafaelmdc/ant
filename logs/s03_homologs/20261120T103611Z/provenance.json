@@ -1,0 +1,136 @@
+{
+  "step": "s03_homologs",
+  "run_id": "20261120T103611Z",
+  "started_utc": "2026-11-20T10:36:11.921896+00:00",
+  "command": [
+    "bash",
+    "scripts/s03_homologs/run.sh"
+  ],
+  "git_commit": "6bca33f5253ac3c9526c9903130a766b3d85445c",
+  "git_dirty": false,
+  "params_sha256": "f2f3ee9d4e89d002472406b5fc716afdd8052bd0ed109045f69d813f5d23c994",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s03_homologs": {
+      "blastp_evalue": 1e-05,
+      "hmmscan_cutoff": "--cut_ga",
+      "pfam": {
+        "ag5": "PF00188",
+        "pla1": "PF00151"
+      },
+      "pfam_release": "39.0",
+      "families": [
+        "ag5",
+        "pla1"
+      ],
+      "min_domain_coverage": 0.8,
+      "domain_copy_overlap": 0.5,
+      "signalp_mode": "fast",
+      "n_terminus_window": 30,
+      "shared_assembly_min_pct": 90,
+      "exploratory_trim_gap": 0.1,
+      "exploratory_fasttree_args": [
+        "-lg",
+        "-gamma"
+      ],
+      "min_sh_support": 0.95
+    }
+  },
+  "finished_utc": "2026-11-20T10:41:12.141458+00:00",
+  "status": "failed",
+  "exit_code": 2,
+  "inputs": [
+    {
+      "path": "config/params.toml",
+      "sha256": "f2f3ee9d4e89d002472406b5fc716afdd8052bd0ed109045f69d813f5d23c994"
+    },
+    {
+      "path": "config/families.tsv",
+      "sha256": "43670a86a558dcb46a577eeaa5ea9f14249c7c82103225ec4377d4d0bf212e37"
+    },
+    {
+      "path": "data/checksums/raw.sha256",
+      "sha256": "24d9eca2f9961960eeaa3104f7f90e4b512caa2d5c42e5b0d1c04617ef2ef40b"
+    },
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "data/references/anchors/ag5.faa",
+      "sha256": "c3e648eca4196f5733fdb949d1f6cd3b5fb613dfcef16cd0e03d78689383532e"
+    },
+    {
+      "path": "data/references/anchors/pla1.faa",
+      "sha256": "20728cfc92b26901d18360b1ca84e7866b058cb0c3c41558ca177f6203c94932"
+    },
+    {
+      "path": "data/references/queries/ag5.faa",
+      "sha256": "699cc35850d0f6921c7ceeb1da1146a9e79d2eaf92e6f7f69a6f0c9433de5e34"
+    },
+    {
+      "path": "data/references/queries/all_queries.faa",
+      "sha256": "c577498d4c3af300a6693cae6679b372cb1b070518e7d169caafefcbb1af9eb8"
+    },
+    {
+      "path": "data/references/queries/dpp_iv.faa",
+      "sha256": "2cad3fce63de6cb8b08cd143b0d4541f8ce484b9432bf8f4d4265f38153cc395"
+    },
+    {
+      "path": "data/references/queries/hyaluronidase.faa",
+      "sha256": "87c1320db390debebefb34c8eff693f703d2c7ae7040c8902c5486ee8064c1b1"
+    },
+    {
+      "path": "data/references/queries/pla1.faa",
+      "sha256": "2c2a2489f07815567af612fd9951186d819476dfb720b526bcaa6dacae581b13"
+    },
+    {
+      "path": "results/s02_busco_qc/busco_summary.tsv",
+      "sha256": "6067903be17278203c6d6e1a30f2281598270d01727c0111dd60740edd8b8d33"
+    },
+    {
+      "path": "results/s01_download/genome_comparison.tsv",
+      "sha256": "2a82784252f3db5d121b4300f99e5fa323d7f9a9de9981c9a6c6230bbfb262a8"
+    },
+    {
+      "path": "envs/ant-phylo.linux-64.lock.txt",
+      "sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e"
+    },
+    {
+      "path": "envs/ant-signalp.linux-64.lock.txt",
+      "sha256": "4c00cb7e4d0e63e7129c03b5fa495c30181447d7011655b70d09b49bd65e9e04"
+    },
+    {
+      "path": "envs/ant-busco.linux-64.lock.txt",
+      "sha256": "7e7f0d04081396d1aa85e16d18eee62e79736c9674a973cc5c2e81e141ee61d5"
+    }
+  ],
+  "outputs": [],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-signalp",
+      "lock_sha256": "4c00cb7e4d0e63e7129c03b5fa495c30181447d7011655b70d09b49bd65e9e04",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-phylo",
+      "lock_sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-busco",
+      "lock_sha256": "7e7f0d04081396d1aa85e16d18eee62e79736c9674a973cc5c2e81e141ee61d5",
+      "matches_lock": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+variant	alignment	wall_seconds	family	reference_members	test_members	shared	only_reference	only_test	jaccard	reference_support	test_support	test_min	test_anchor_error	test_side_with_reference	test_side_out_anchors	test_side_with_anchors	agrees
+fasttree_trimmed	tree_input.trimmed.aln	10	ag5	151						97.0		0.95	Q9H4G4	162	Q9H4G4	271	no
+fasttree_untrimmed	tree_input.aln	38	ag5	151						97.0		0.95	Q9H4G4	162	Q9H4G4	271	no
+fasttree_accurate_trimmed	tree_input.trimmed.aln	20	ag5	151	145	145	6	0	0.9603	97.0	0.127	0.95		162	Q9H4G4	271	no
+fasttree_accurate_untrimmed	tree_input.aln	89	ag5	151						97.0		0.95	Q9H4G4	162	Q9H4G4	271	no
+iqtree_fast_trimmed	tree_input.trimmed.aln	49	ag5	151						97.0		80.0	Q9H4G4	199	Q9H4G4	271	no
+iqtree_alrt_trimmed	tree_input.trimmed.aln	4996	ag5	151						97.0		80.0	Q9H4G4	162	Q9H4G4	271	no

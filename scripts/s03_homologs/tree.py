@@ -1,12 +1,12 @@
 """Family membership from the exploratory tree (PDR, Step 3 rules). Standard library only.
 
 The tree is treated as unrooted. Every edge splits the leaves into two sides; its support is the
-UFBoot label of the node below it. A family is the smallest side that contains every in-anchor
-and no out-anchor, which is the in-anchors' clade when the tree is rooted on the out-anchors. If
-no side qualifies, an out-anchor sits among the in-anchors: the tree contradicts biology there,
-and AnchorError names it. A member is *uncertain* when no side with support of at least
-`min_support` lies within the family, contains an in-anchor and contains the member, i.e. its
-membership rests only on weak nodes.
+label of the node below it (IQ-TREE's UFBoot or FastTree's SH-like support). A family is the
+smallest side that contains every in-anchor and no out-anchor, which is the in-anchors' clade when
+the tree is rooted on the out-anchors. If no side qualifies, an out-anchor sits among the
+in-anchors: the tree contradicts biology there, and AnchorError names it. A member is *uncertain*
+when no side with support of at least `min_support` lies within the family, contains an in-anchor
+and contains the member, i.e. its membership rests only on weak nodes.
 """
 
 from dataclasses import dataclass, field
@@ -26,14 +26,14 @@ class Node:
 
 class Family(NamedTuple):
     members: frozenset[str]  # leaf names, in-anchors included
-    support: float | None  # UFBoot of the edge that defines the family
+    support: float | None  # support of the edge that defines the family
 
 
 def _support(label: str) -> float | None:
     label = label.strip()
     if not label:
         return None
-    return float(label.split("/")[-1])  # "SH-aLRT/UFBoot" when both were run; UFBoot is last
+    return float(label.split("/")[-1])  # IQ-TREE writes "SH-aLRT/UFBoot"; the last value is used
 
 
 def parse_newick(text: str) -> Node:

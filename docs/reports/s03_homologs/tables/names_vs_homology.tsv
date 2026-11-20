@@ -1,0 +1,1029 @@
+dataset_id	protein	product	family	status
+NCBI-0007	XP_014469499.1	PREDICTED: venom allergen 3-like	ag5	included
+NCBI-0007	XP_014471136.1	PREDICTED: uncharacterized protein LOC106742563 isoform X1	ag5	excluded:not_secreted
+NCBI-0007	XP_014471137.1	PREDICTED: uncharacterized protein LOC106742563 isoform X2	ag5	excluded:not_secreted
+NCBI-0007	XP_014471138.1	PREDICTED: uncharacterized protein LOC106742563 isoform X2	ag5	excluded:not_secreted
+NCBI-0007	XP_014471139.1	PREDICTED: uncharacterized protein LOC106742563 isoform X2	ag5	excluded:not_secreted
+NCBI-0007	XP_014471140.1	PREDICTED: uncharacterized protein LOC106742563 isoform X3	ag5	excluded:not_secreted
+NCBI-0007	XP_014471141.1	PREDICTED: repressed by EFG1 protein 1-like isoform X4	ag5	excluded:not_secreted
+NCBI-0007	XP_014479478.1	PREDICTED: venom allergen 3-like	ag5	excluded:outside_clade
+NCBI-0007	XP_014481233.1	PREDICTED: uncharacterized protein LOC106747822	ag5	excluded:not_secreted
+NCBI-0007	XP_014484388.1	PREDICTED: venom allergen 5-like	ag5	excluded:outside_clade
+NCBI-0007	XP_014485291.1	PREDICTED: cysteine-rich secretory protein 2-like	ag5	excluded:outside_clade
+NCBI-0007	XP_014472007.1	PREDICTED: pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0007	XP_014473566.1	PREDICTED: uncharacterized protein LOC106743854	pla1	excluded:outside_clade
+NCBI-0007	XP_014475140.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+NCBI-0007	XP_014475450.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0007	XP_014475796.1	PREDICTED: pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+NCBI-0007	XP_014475982.1	PREDICTED: pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:outside_clade
+NCBI-0007	XP_014475983.1	PREDICTED: pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:other_isoform
+NCBI-0007	XP_014477282.1	PREDICTED: phospholipase A1 2-like, partial	pla1	included
+NCBI-0007	XP_014478475.1	PREDICTED: pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:outside_clade
+NCBI-0007	XP_014478476.1	PREDICTED: pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:other_isoform
+NCBI-0007	XP_014479296.1	PREDICTED: pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:other_isoform
+NCBI-0007	XP_014479297.1	PREDICTED: pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:outside_clade
+NCBI-0007	XP_014479346.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+NCBI-0007	XP_014479688.1	PREDICTED: uncharacterized protein LOC106746986	pla1	excluded:not_secreted
+NCBI-0007	XP_014483236.1	PREDICTED: phospholipase A1-like	pla1	excluded:outside_clade
+NCBI-0007	XP_014483301.1	PREDICTED: lipase member H-A-like	pla1	excluded:outside_clade
+NCBI-0007	XP_014484958.1	PREDICTED: pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+NCBI-0009	XP_011145536.1	probable pathogenesis-related protein CaO19.6200	ag5	excluded:not_secreted
+NCBI-0009	XP_011148558.1	venom allergen 5 isoform X1	ag5	excluded:outside_clade
+NCBI-0009	XP_011148559.1	CRISP/Allergen/PR-1 isoform X2	ag5	excluded:not_secreted
+NCBI-0009	XP_011153392.1	uncharacterized protein LOC105191579 isoform X4	ag5	excluded:not_secreted
+NCBI-0009	XP_019698612.1	cysteine-rich venom protein pseudecin isoform X2	ag5	excluded:outside_clade
+NCBI-0009	XP_019700824.1	uncharacterized protein LOC105191579 isoform X1	ag5	excluded:not_secreted
+NCBI-0009	XP_019700826.1	uncharacterized protein LOC105191579 isoform X3	ag5	excluded:not_secreted
+NCBI-0009	XP_025154100.1	Golgi-associated plant pathogenesis-related protein 1-like	ag5	excluded:outside_clade
+NCBI-0009	XP_025154828.1	uncharacterized protein LOC105191579 isoform X2	ag5	excluded:not_secreted
+NCBI-0009	XP_025156412.1	venom allergen 5	ag5	excluded:not_secreted
+NCBI-0009	XP_025157987.1	cysteine-rich venom protein pseudecin isoform X1	ag5	excluded:not_secreted
+NCBI-0009	XP_025157988.1	cysteine-rich venom protein pseudecin isoform X2	ag5	excluded:other_isoform
+NCBI-0009	XP_025160014.1	venom allergen 3-like	ag5	excluded:not_secreted
+NCBI-0009	XP_025163156.1	venom allergen 3-like	ag5	excluded:not_secreted
+NCBI-0009	XP_011139807.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:outside_clade
+NCBI-0009	XP_011141264.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+NCBI-0009	XP_011141682.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0009	XP_011146750.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+NCBI-0009	XP_011146751.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+NCBI-0009	XP_011148620.2	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0009	XP_011149494.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0009	XP_011149496.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0009	XP_011149497.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+NCBI-0009	XP_011149498.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:outside_clade
+NCBI-0009	XP_011149499.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+NCBI-0009	XP_011150248.2	lipase member H-B	pla1	excluded:not_secreted
+NCBI-0009	XP_011152193.1	uncharacterized protein LOC105190890 isoform X2	pla1	excluded:outside_clade
+NCBI-0009	XP_011152194.2	uncharacterized protein LOC105190890 isoform X1	pla1	excluded:other_isoform
+NCBI-0009	XP_011154958.3	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0009	XP_019699440.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0009	XP_025155364.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+NCBI-0009	XP_025155365.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+NCBI-0009	XP_025158819.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+NCBI-0009	XP_025159128.1	uncharacterized protein LOC105182041	pla1	excluded:outside_clade
+NCBI-0009	XP_025159129.1	uncharacterized protein LOC105182041	pla1	excluded:other_isoform
+NCBI-0009	XP_025159613.1	uncharacterized protein LOC105190890 isoform X3	pla1	excluded:not_secreted
+NCBI-0009	XP_025159617.1	uncharacterized protein LOC105190890 isoform X3	pla1	excluded:not_secreted
+NCBI-0009	XP_025161589.1	phospholipase A1 member A-like	pla1	excluded:outside_clade
+NCBI-0011	XP_032674257.1	cysteine-rich secretory protein 2-like	ag5	excluded:outside_clade
+NCBI-0011	XP_032674258.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+NCBI-0011	XP_032674259.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+NCBI-0011	XP_032674260.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+NCBI-0011	XP_032674261.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+NCBI-0011	XP_032674263.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+NCBI-0011	XP_032674399.1	cell wall protein PRY3-like	ag5	excluded:not_secreted
+NCBI-0011	XP_032679245.1	uncharacterized protein LOC116847875 isoform X1	ag5	excluded:not_secreted
+NCBI-0011	XP_032679246.1	uncharacterized protein LOC116847875 isoform X2	ag5	excluded:not_secreted
+NCBI-0011	XP_032679247.1	uncharacterized protein LOC116847875 isoform X3	ag5	excluded:not_secreted
+NCBI-0011	XP_032679248.1	venom allergen 5-like isoform X4	ag5	excluded:outside_clade
+NCBI-0011	XP_032679257.1	venom allergen 5-like	ag5	excluded:not_secreted
+NCBI-0011	XP_032679258.1	venom allergen 5-like	ag5	excluded:not_secreted
+NCBI-0011	XP_032679259.1	venom allergen 5-like	ag5	excluded:not_secreted
+NCBI-0011	XP_032679261.1	venom allergen 5-like	ag5	excluded:not_secreted
+NCBI-0011	XP_032679262.1	venom allergen 5-like	ag5	excluded:not_secreted
+NCBI-0011	XP_032679263.1	venom allergen 5-like	ag5	excluded:not_secreted
+NCBI-0011	XP_032690131.1	protein PRY1-like isoform X1	ag5	excluded:not_secreted
+NCBI-0011	XP_032690137.1	protein PRY1-like isoform X2	ag5	excluded:not_secreted
+NCBI-0011	XP_032690143.1	repressed by EFG1 protein 1-like isoform X3	ag5	excluded:not_secreted
+NCBI-0011	XP_032690153.1	uncharacterized protein LOC116853257 isoform X4	ag5	excluded:not_secreted
+NCBI-0011	XP_032690161.1	repressed by EFG1 protein 1-like isoform X5	ag5	excluded:not_secreted
+NCBI-0011	XP_032690168.1	repressed by EFG1 protein 1-like isoform X5	ag5	excluded:not_secreted
+NCBI-0011	XP_032690174.1	repressed by EFG1 protein 1-like isoform X5	ag5	excluded:not_secreted
+NCBI-0011	XP_032691506.1	venom allergen 3 homolog	ag5	included
+NCBI-0011	XP_032663027.1	phospholipase A1-like	pla1	included
+NCBI-0011	XP_032669421.1	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+NCBI-0011	XP_032670704.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:not_secreted
+NCBI-0011	XP_032670705.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:not_secreted
+NCBI-0011	XP_032670870.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:outside_clade
+NCBI-0011	XP_032670871.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+NCBI-0011	XP_032670872.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+NCBI-0011	XP_032671696.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0011	XP_032672754.1	uncharacterized protein LOC116844814	pla1	excluded:outside_clade
+NCBI-0011	XP_032674862.1	uncharacterized protein LOC116845832 isoform X1	pla1	excluded:not_secreted
+NCBI-0011	XP_032674863.1	uncharacterized protein LOC116845832 isoform X2	pla1	excluded:outside_clade
+NCBI-0011	XP_032675759.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0011	XP_032675760.1	pancreatic triacylglycerol lipase-like	pla1	excluded:other_isoform
+NCBI-0011	XP_032679658.1	phospholipase A1-like	pla1	excluded:outside_clade
+NCBI-0011	XP_032681766.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+NCBI-0011	XP_032681767.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+NCBI-0011	XP_032683042.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:not_secreted
+NCBI-0011	XP_032683043.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+NCBI-0011	XP_032683044.1	pancreatic lipase-related protein 2-like isoform X3	pla1	excluded:not_secreted
+NCBI-0011	XP_032683045.1	pancreatic lipase-related protein 2-like isoform X3	pla1	excluded:not_secreted
+NCBI-0011	XP_032683049.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+NCBI-0011	XP_032683050.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+NCBI-0011	XP_032683051.1	pancreatic triacylglycerol lipase-like isoform X3	pla1	excluded:outside_clade
+NCBI-0011	XP_032683052.1	pancreatic triacylglycerol lipase-like isoform X4	pla1	excluded:other_isoform
+NCBI-0011	XP_032685704.1	phospholipase A1-like	pla1	excluded:outside_clade
+NCBI-0011	XP_032689477.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0001	XP_011331916.1	repressed by EFG1 protein 1	ag5	excluded:not_secreted
+NCBI-0001	XP_011335772.1	venom allergen 5	ag5	excluded:outside_clade
+NCBI-0001	XP_011336697.1	venom allergen 3	ag5	included
+NCBI-0001	XP_011336698.2	venom allergen 3	ag5	included
+NCBI-0001	XP_011344857.1	cysteine-rich venom protein	ag5	excluded:outside_clade
+NCBI-0001	XP_011344867.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+NCBI-0001	XP_011344874.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+NCBI-0001	XP_011344882.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+NCBI-0001	XP_011344888.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+NCBI-0001	XP_011352144.1	uncharacterized protein LOC105287948 isoform X1	ag5	excluded:not_secreted
+NCBI-0001	XP_011352145.1	uncharacterized protein LOC105287948 isoform X2	ag5	excluded:not_secreted
+NCBI-0001	XP_011352146.1	protein PRY1 isoform X3	ag5	excluded:not_secreted
+NCBI-0001	XP_011352147.1	uncharacterized protein LOC105287948 isoform X4	ag5	excluded:not_secreted
+NCBI-0001	XP_019886823.1	cysteine-rich secretory protein 2	ag5	excluded:outside_clade
+NCBI-0001	XP_011328984.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0001	XP_011329730.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0001	XP_011330832.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0001	XP_011330833.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+NCBI-0001	XP_011330834.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0001	XP_011330835.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0001	XP_011332427.1	uncharacterized protein LOC105276481 isoform X1	pla1	excluded:other_isoform
+NCBI-0001	XP_011332428.1	uncharacterized protein LOC105276481 isoform X2	pla1	excluded:outside_clade
+NCBI-0001	XP_011334830.1	phospholipase A1	pla1	excluded:outside_clade
+NCBI-0001	XP_011335118.1	uncharacterized protein LOC105278024 isoform X1	pla1	included
+NCBI-0001	XP_011335119.1	uncharacterized protein LOC105278024 isoform X2	pla1	excluded:other_isoform
+NCBI-0001	XP_011340396.2	exosome component 10	pla1	excluded:not_secreted
+NCBI-0001	XP_011346830.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0001	XP_011348632.1	uncharacterized protein LOC105285827 isoform X1	pla1	excluded:outside_clade
+NCBI-0001	XP_011348633.1	uncharacterized protein LOC105285827 isoform X2	pla1	excluded:other_isoform
+NCBI-0001	XP_011350762.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+NCBI-0001	XP_019889985.2	uncharacterized protein LOC105278416	pla1	excluded:not_secreted
+NCBI-0001	XP_026825312.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0001	XP_026826711.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0001	XP_026830566.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0001	XP_026830582.1	inactive pancreatic lipase-related protein 1-like	pla1	excluded:outside_clade
+NCBI-0001	XP_026830585.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0010	XP_012220589.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_012222951.1	venom allergen 3-like isoform X1	ag5	included
+NCBI-0010	XP_012222952.1	venom allergen 3-like isoform X1	ag5	excluded:other_isoform
+NCBI-0010	XP_012222954.2	venom allergen 3-like	ag5	included
+NCBI-0010	XP_012227020.1	cysteine-rich venom protein-like	ag5	excluded:outside_clade
+NCBI-0010	XP_012227022.1	cysteine-rich venom protein-like	ag5	excluded:other_isoform
+NCBI-0010	XP_012230068.2	serotriflin-like	ag5	excluded:not_secreted
+NCBI-0010	XP_012230072.1	venom allergen 5-like	ag5	excluded:outside_clade
+NCBI-0010	XP_012232607.2	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067205080.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067205084.1	Golgi-associated plant pathogenesis-related protein 1-like isoform X2	ag5	excluded:outside_clade
+NCBI-0010	XP_067206719.1	cysteine-rich venom protein-like	ag5	excluded:other_isoform
+NCBI-0010	XP_067206720.1	cysteine-rich venom protein-like	ag5	excluded:other_isoform
+NCBI-0010	XP_067209491.1	venom allergen 3-like isoform X2	ag5	excluded:other_isoform
+NCBI-0010	XP_067212164.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067212165.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067212166.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067212167.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067212168.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067212169.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067212170.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067212942.1	uncharacterized protein	ag5	excluded:not_secreted
+NCBI-0010	XP_067215021.1	venom allergen 3-like isoform X1	ag5	excluded:outside_clade
+NCBI-0010	XP_067215022.1	venom allergen 3-like isoform X2	ag5	excluded:other_isoform
+NCBI-0010	XP_067215023.1	venom allergen 3-like isoform X2	ag5	excluded:other_isoform
+NCBI-0010	XP_067215024.1	venom allergen 3-like isoform X3	ag5	excluded:other_isoform
+NCBI-0010	XP_012215553.2	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+NCBI-0010	XP_012216705.2	phospholipase A1 VesT1.02-like, partial	pla1	excluded:outside_clade
+NCBI-0010	XP_012218278.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0010	XP_012220636.2	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0010	XP_012221649.2	pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+NCBI-0010	XP_012221736.2	uncharacterized protein	pla1	excluded:outside_clade
+NCBI-0010	XP_012221926.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+NCBI-0010	XP_012230659.1	lipase member H-B-like isoform X1	pla1	excluded:outside_clade
+NCBI-0010	XP_012231494.2	phospholipase A1	pla1	excluded:not_secreted
+NCBI-0010	XP_012232853.2	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0010	XP_012232854.2	pancreatic triacylglycerol lipase-like	pla1	excluded:other_isoform
+NCBI-0010	XP_012232996.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0010	XP_012232997.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0010	XP_012233161.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+NCBI-0010	XP_012233162.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+NCBI-0010	XP_012233164.1	pancreatic triacylglycerol lipase-like isoform X3	pla1	excluded:outside_clade
+NCBI-0010	XP_012233165.1	pancreatic triacylglycerol lipase-like isoform X4	pla1	excluded:other_isoform
+NCBI-0010	XP_012233166.1	pancreatic triacylglycerol lipase-like isoform X4	pla1	excluded:other_isoform
+NCBI-0010	XP_012233167.1	pancreatic triacylglycerol lipase-like isoform X4	pla1	excluded:other_isoform
+NCBI-0010	XP_012233168.1	pancreatic triacylglycerol lipase-like isoform X4	pla1	excluded:other_isoform
+NCBI-0010	XP_012233169.2	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+NCBI-0010	XP_012233699.1	uncharacterized protein	pla1	excluded:outside_clade
+NCBI-0010	XP_012235221.1	phospholipase A1-like	pla1	included
+NCBI-0010	XP_067203448.1	uncharacterized protein	pla1	excluded:other_isoform
+NCBI-0010	XP_067213244.1	lipase member H-B-like isoform X2	pla1	excluded:other_isoform
+NCBI-0010	XP_067213841.1	pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+NCBI-0010	XP_067214053.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+NCBI-0010	XP_067214518.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+NCBI-0005	XP_011255025.1	venom allergen 5	ag5	excluded:not_secreted
+NCBI-0005	XP_011255027.3	venom allergen 5.02	ag5	excluded:not_secreted
+NCBI-0005	XP_011255616.1	serotriflin isoform X1	ag5	excluded:outside_clade
+NCBI-0005	XP_011255620.1	serotriflin isoform X1	ag5	excluded:other_isoform
+NCBI-0005	XP_011259982.1	repressed by EFG1 protein 1	ag5	excluded:not_secreted
+NCBI-0005	XP_011267026.1	uncharacterized protein LOC105257840 isoform X1	ag5	excluded:not_secreted
+NCBI-0005	XP_011267027.1	uncharacterized protein LOC105257840 isoform X2	ag5	excluded:not_secreted
+NCBI-0005	XP_011267028.1	repressed by EFG1 protein 1 isoform X3	ag5	excluded:not_secreted
+NCBI-0005	XP_019884904.1	venom allergen 3, partial	ag5	excluded:outside_clade
+NCBI-0005	XP_025263320.1	serotriflin isoform X2	ag5	excluded:other_isoform
+NCBI-0005	XP_011251705.2	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+NCBI-0005	XP_011256508.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:not_secreted
+NCBI-0005	XP_011259105.1	phospholipase A1	pla1	excluded:outside_clade
+NCBI-0005	XP_011259268.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0005	XP_011259269.1	pancreatic triacylglycerol lipase-like	pla1	excluded:other_isoform
+NCBI-0005	XP_011260908.2	uncharacterized protein LOC105254107	pla1	excluded:outside_clade
+NCBI-0005	XP_011262096.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0005	XP_011263431.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0005	XP_011265066.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+NCBI-0005	XP_011265077.1	pancreatic lipase-related protein 2	pla1	excluded:other_isoform
+NCBI-0005	XP_011265089.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:other_isoform
+NCBI-0005	XP_011265097.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+NCBI-0005	XP_011265103.1	pancreatic triacylglycerol lipase isoform X5	pla1	excluded:other_isoform
+NCBI-0005	XP_011267191.2	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0005	XP_011268192.1	lipase member H	pla1	excluded:outside_clade
+NCBI-0005	XP_019883211.2	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0005	XP_019883316.2	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0005	XP_025262903.1	phospholipase A1-like isoform X1	pla1	included
+NCBI-0005	XP_025262905.1	phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+NCBI-0005	XP_025262906.1	phospholipase A1-like	pla1	included
+NCBI-0005	XP_025267019.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+NCBI-0005	XP_025269422.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0005	XP_025269423.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+NCBI-0005	XP_025269538.1	uncharacterized protein LOC105255861 isoform X1	pla1	excluded:outside_clade
+NCBI-0005	XP_025269539.1	uncharacterized protein LOC105255861 isoform X2	pla1	excluded:other_isoform
+NCBI-0005	XP_025269540.1	uncharacterized protein LOC105255861 isoform X3	pla1	excluded:not_secreted
+NCBI-0005	XP_025269541.1	uncharacterized protein LOC105255861 isoform X4	pla1	excluded:not_secreted
+NCBI-0005	XP_025271157.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:not_secreted
+NCBI-0008	XP_029660552.1	venom allergen 5-like	ag5	excluded:outside_clade
+NCBI-0008	XP_029660556.1	scoloptoxin SSD976-like	ag5	excluded:outside_clade
+NCBI-0008	XP_029664237.1	uncharacterized protein LOC115236136	ag5	excluded:not_secreted
+NCBI-0008	XP_029669440.1	LOW QUALITY PROTEIN: venom allergen 5.02-like	ag5	excluded:outside_clade
+NCBI-0008	XP_029676268.1	cysteine-rich venom protein pseudechetoxin-like isoform X1	ag5	excluded:outside_clade
+NCBI-0008	XP_029676269.1	cysteine-rich venom protein pseudechetoxin-like isoform X2	ag5	excluded:other_isoform
+NCBI-0008	XP_029676270.1	cysteine-rich venom protein pseudechetoxin-like isoform X2	ag5	excluded:other_isoform
+NCBI-0008	XP_029676272.1	cysteine-rich venom protein pseudechetoxin-like isoform X2	ag5	excluded:other_isoform
+NCBI-0008	XP_029676273.1	cysteine-rich venom protein pseudechetoxin-like isoform X2	ag5	excluded:other_isoform
+NCBI-0008	XP_029676274.1	cysteine-rich venom protein pseudechetoxin-like isoform X2	ag5	excluded:other_isoform
+NCBI-0008	XP_029676275.1	cysteine-rich venom protein pseudechetoxin-like isoform X2	ag5	excluded:other_isoform
+NCBI-0008	XP_029676276.1	cysteine-rich venom protein pseudechetoxin-like isoform X2	ag5	excluded:other_isoform
+NCBI-0008	XP_029679943.1	uncharacterized protein LOC115245669 isoform X1	ag5	excluded:not_secreted
+NCBI-0008	XP_029679944.1	uncharacterized protein LOC115245669 isoform X2	ag5	excluded:not_secreted
+NCBI-0008	XP_029679945.1	protein PRY1-like isoform X3	ag5	excluded:not_secreted
+NCBI-0008	XP_029679946.1	repressed by EFG1 protein 1-like isoform X4	ag5	excluded:not_secreted
+NCBI-0008	XP_029679947.1	repressed by EFG1 protein 1-like isoform X4	ag5	excluded:not_secreted
+NCBI-0008	XP_029659614.1	uncharacterized protein LOC115233379 isoform X1	pla1	excluded:outside_clade
+NCBI-0008	XP_029659615.1	uncharacterized protein LOC115233379 isoform X2	pla1	excluded:other_isoform
+NCBI-0008	XP_029659616.1	uncharacterized protein LOC115233379 isoform X3	pla1	excluded:not_secreted
+NCBI-0008	XP_029659623.1	lipase member H-A-like	pla1	excluded:not_secreted
+NCBI-0008	XP_029660682.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:outside_clade
+NCBI-0008	XP_029660683.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+NCBI-0008	XP_029661489.1	pancreatic lipase-related protein 2-like, partial	pla1	excluded:outside_clade
+NCBI-0008	XP_029661508.1	pancreatic lipase-related protein 3-like, partial	pla1	excluded:outside_clade
+NCBI-0008	XP_029665356.1	lipase member H-like	pla1	excluded:not_secreted
+NCBI-0008	XP_029665357.1	lipase member H-like	pla1	excluded:outside_clade
+NCBI-0008	XP_029666480.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:other_isoform
+NCBI-0008	XP_029666481.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:outside_clade
+NCBI-0008	XP_029669669.1	LOW QUALITY PROTEIN: phospholipase A1-like, partial	pla1	included
+NCBI-0008	XP_029673408.1	exosome component 10	pla1	excluded:not_secreted
+NCBI-0008	XP_029675735.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0008	XP_029676284.1	lipase member H-B-like	pla1	excluded:not_secreted
+NCBI-0008	XP_029676294.1	lipase member H-B-like	pla1	excluded:not_secreted
+NCBI-0008	XP_029676372.1	phospholipase A1 member A	pla1	excluded:outside_clade
+NCBI-0008	XP_029678189.1	uncharacterized protein LOC115244579	pla1	excluded:outside_clade
+NCBI-0008	XP_029679814.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:other_isoform
+NCBI-0008	XP_029679815.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:outside_clade
+NCBI-0008	XP_029679816.1	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+NCBI-0008	XP_029680014.1	phospholipase A1-like isoform X1	pla1	included
+NCBI-0008	XP_029680015.1	phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+NCBI-0008	XP_029680016.1	phospholipase A1-like isoform X3	pla1	excluded:other_isoform
+NCBI-0008	XP_029680017.1	phospholipase A1-like isoform X4	pla1	excluded:other_isoform
+NCBI-0008	XP_029680646.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0008	XP_029680897.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GAGA-0341	XP_029161582.2	uncharacterized protein LOC114933259	ag5	excluded:not_secreted
+GAGA-0341	XP_029163156.2	LOW QUALITY PROTEIN: venom allergen 3	ag5	excluded:not_secreted
+GAGA-0341	XP_029164845.1	uncharacterized protein LOC114936041 isoform X1	ag5	excluded:not_secreted
+GAGA-0341	XP_029164846.1	uncharacterized protein LOC114936041 isoform X2	ag5	excluded:not_secreted
+GAGA-0341	XP_029164847.1	uncharacterized protein LOC114936041 isoform X3	ag5	excluded:not_secreted
+GAGA-0341	XP_029164848.1	uncharacterized protein LOC114936041 isoform X3	ag5	excluded:not_secreted
+GAGA-0341	XP_029164849.1	uncharacterized protein LOC114936041 isoform X3	ag5	excluded:not_secreted
+GAGA-0341	XP_029170961.2	venom allergen 5	ag5	excluded:outside_clade
+GAGA-0341	XP_029178195.2	serotriflin	ag5	excluded:outside_clade
+GAGA-0341	XP_029178197.2	serotriflin	ag5	excluded:other_isoform
+GAGA-0341	XP_029178199.2	serotriflin	ag5	excluded:other_isoform
+GAGA-0341	XP_029178200.2	serotriflin	ag5	excluded:other_isoform
+GAGA-0341	XP_029178201.2	serotriflin	ag5	excluded:other_isoform
+GAGA-0341	XP_085337813.1	uncharacterized protein LOC114936041 isoform X3	ag5	excluded:not_secreted
+GAGA-0341	XP_029155587.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+GAGA-0341	XP_029158480.1	phospholipase A1-like	pla1	excluded:outside_clade
+GAGA-0341	XP_029158481.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GAGA-0341	XP_029158872.2	uncharacterized protein LOC114931098	pla1	excluded:outside_clade
+GAGA-0341	XP_029159256.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GAGA-0341	XP_029160173.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GAGA-0341	XP_029164371.1	phospholipase A1	pla1	excluded:outside_clade
+GAGA-0341	XP_029166017.2	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GAGA-0341	XP_029166574.1	lipase member H	pla1	excluded:not_secreted
+GAGA-0341	XP_029168930.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0341	XP_029169601.1	phospholipase A1-like	pla1	included
+GAGA-0341	XP_029173938.2	phospholipase A1 member A-like	pla1	excluded:outside_clade
+GAGA-0341	XP_029174266.2	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+GAGA-0341	XP_085337263.1	LOW QUALITY PROTEIN: uncharacterized protein LOC114938349	pla1	excluded:not_secreted
+GAGA-0341	XP_085338176.1	phospholipase A1-like isoform X1	pla1	excluded:outside_clade
+GAGA-0341	XP_085338177.1	pancreatic lipase-related protein 2-like isoform X3	pla1	excluded:not_secreted
+GAGA-0341	XP_085338178.1	pancreatic lipase-related protein 2-like isoform X3	pla1	excluded:not_secreted
+GAGA-0341	XP_085343220.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GAGA-0341	XP_085346497.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GAGA-0341	XP_085346502.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GAGA-0341	XP_085346504.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GAGA-0341	XP_085346505.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GAGA-0341	XP_085346509.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:outside_clade
+NCBI-0002	NP_001291520.1	venom allergen 3 precursor	ag5	included
+NCBI-0002	XP_011157510.1	uncharacterized protein LOC105194335 isoform X3	ag5	excluded:not_secreted
+NCBI-0002	XP_011157512.1	protein PRY1 isoform X5	ag5	excluded:not_secreted
+NCBI-0002	XP_011162333.1	cysteine-rich secretory protein 1	ag5	excluded:outside_clade
+NCBI-0002	XP_011162334.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0002	XP_011162335.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0002	XP_011162336.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0002	XP_011162337.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0002	XP_011165202.1	venom allergen 3	ag5	included
+NCBI-0002	XP_011167718.1	uncharacterized protein LOC105201413	ag5	excluded:not_secreted
+NCBI-0002	XP_025990766.2	venom allergen 3	ag5	included
+NCBI-0002	XP_039301713.1	venom allergen 5	ag5	excluded:outside_clade
+NCBI-0002	XP_039301972.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0002	XP_039302508.1	uncharacterized protein LOC105194335 isoform X1	ag5	excluded:not_secreted
+NCBI-0002	XP_039302511.1	uncharacterized protein LOC105194335 isoform X2	ag5	excluded:not_secreted
+NCBI-0002	XP_039302520.1	uncharacterized protein LOC105194335 isoform X4	ag5	excluded:not_secreted
+NCBI-0002	XP_039302524.1	uncharacterized protein LOC105194335 isoform X6	ag5	excluded:not_secreted
+NCBI-0002	XP_039308795.1	venom allergen 5 isoform X1	ag5	excluded:other_isoform
+NCBI-0002	XP_039308796.1	venom allergen 5 isoform X2	ag5	excluded:outside_clade
+NCBI-0002	NP_001291510.1	phospholipase A1 precursor	pla1	included
+NCBI-0002	XP_011156022.2	phospholipase A1	pla1	excluded:outside_clade
+NCBI-0002	XP_011156601.1	uncharacterized protein LOC105193733 isoform X1	pla1	excluded:outside_clade
+NCBI-0002	XP_011157666.2	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0002	XP_011159466.2	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0002	XP_011163015.1	phospholipase A1-like	pla1	included
+NCBI-0002	XP_011163016.1	phospholipase A1-like	pla1	included
+NCBI-0002	XP_011165027.1	lipase member H-B	pla1	excluded:not_secreted
+NCBI-0002	XP_011165028.2	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0002	XP_011165029.2	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0002	XP_011165031.2	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0002	XP_011165957.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+NCBI-0002	XP_011173570.2	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0002	XP_011173579.1	phospholipase A1-like	pla1	included
+NCBI-0002	XP_011174938.1	uncharacterized protein LOC105207204 isoform X1	pla1	excluded:outside_clade
+NCBI-0002	XP_011174944.1	uncharacterized protein LOC105207204 isoform X1	pla1	excluded:other_isoform
+NCBI-0002	XP_011174950.1	uncharacterized protein LOC105207204 isoform X1	pla1	excluded:other_isoform
+NCBI-0002	XP_011174955.1	uncharacterized protein LOC105207204 isoform X2	pla1	excluded:not_secreted
+NCBI-0002	XP_011175596.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+NCBI-0002	XP_011175701.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+NCBI-0002	XP_011175763.2	lipase member H-B	pla1	excluded:not_secreted
+NCBI-0002	XP_025990208.2	phospholipase A1	pla1	included
+NCBI-0002	XP_025993103.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:other_isoform
+NCBI-0002	XP_025993104.1	pancreatic triacylglycerol lipase isoform X5	pla1	excluded:outside_clade
+NCBI-0002	XP_025993106.2	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0002	XP_025993591.2	uncharacterized protein LOC105193733 isoform X2	pla1	excluded:not_secreted
+NCBI-0002	XP_025993796.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+NCBI-0002	XP_025993973.1	lipase member H-A	pla1	excluded:outside_clade
+NCBI-0002	XP_025993975.2	lipase member H-A	pla1	excluded:outside_clade
+NCBI-0002	XP_039302242.1	LOW QUALITY PROTEIN: phospholipase A1 member A	pla1	excluded:not_secreted
+NCBI-0002	XP_039305331.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+NCBI-0002	XP_039309450.1	lipase member H-A	pla1	excluded:other_isoform
+NCBI-0002	XP_039309451.1	lipase member H-A	pla1	excluded:other_isoform
+NCBI-0002	XP_039313409.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0002	XP_039313410.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0002	XP_039313411.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+NCBI-0002	XP_039313412.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:not_secreted
+NCBI-0002	XP_039313433.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0002	XP_039313434.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+NCBI-0002	XP_039313467.1	lipase member H	pla1	excluded:outside_clade
+NCBI-0002	XP_039313634.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:not_secreted
+NCBI-0002	XP_039313635.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+NCBI-0002	XP_039313636.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+NCBI-0002	XP_039313637.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+NCBI-0002	XP_039313916.1	uncharacterized protein LOC105207204 isoform X1	pla1	excluded:other_isoform
+NCBI-0002	XP_039313985.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0012	XP_011632514.1	cysteine-rich secretory protein 1	ag5	excluded:outside_clade
+NCBI-0012	XP_011632515.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0012	XP_011632516.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0012	XP_011632517.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0012	XP_011636883.2	uncharacterized protein LOC105427045 isoform X1	ag5	excluded:not_secreted
+NCBI-0012	XP_011636884.2	uncharacterized protein LOC105427045 isoform X1	ag5	excluded:not_secreted
+NCBI-0012	XP_011636885.2	uncharacterized protein LOC105427045 isoform X2	ag5	excluded:not_secreted
+NCBI-0012	XP_011636886.2	uncharacterized protein LOC105427045 isoform X4	ag5	excluded:not_secreted
+NCBI-0012	XP_011637008.2	uncharacterized protein LOC105427113	ag5	excluded:not_secreted
+NCBI-0012	XP_011645540.2	venom allergen 3-like	ag5	included
+NCBI-0012	XP_011645541.2	venom allergen 3-like	ag5	excluded:not_secreted
+NCBI-0012	XP_025074053.2	uncharacterized protein LOC105427045 isoform X3	ag5	excluded:not_secreted
+NCBI-0012	XP_088933159.1	venom allergen 5	ag5	excluded:outside_clade
+NCBI-0012	XP_088933802.1	uncharacterized protein LOC105427045 isoform X1	ag5	excluded:not_secreted
+NCBI-0012	XP_088933803.1	uncharacterized protein LOC105427045 isoform X1	ag5	excluded:not_secreted
+NCBI-0012	XP_088933804.1	uncharacterized protein LOC105427045 isoform X1	ag5	excluded:not_secreted
+NCBI-0012	XP_088939966.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0012	XP_088939967.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+NCBI-0012	XP_011631172.2	uncharacterized protein LOC105423202 isoform X1	pla1	excluded:outside_clade
+NCBI-0012	XP_011631174.2	uncharacterized protein LOC105423202 isoform X2	pla1	excluded:other_isoform
+NCBI-0012	XP_011634019.2	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:not_secreted
+NCBI-0012	XP_011634417.2	lipase member H-A-like	pla1	excluded:not_secreted
+NCBI-0012	XP_011634428.2	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0012	XP_011634897.2	lipase member H-like	pla1	excluded:outside_clade
+NCBI-0012	XP_011636828.2	phospholipase A1-like isoform X1	pla1	included
+NCBI-0012	XP_011636829.2	phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+NCBI-0012	XP_011641423.2	uncharacterized protein LOC105429890 isoform X1	pla1	excluded:other_isoform
+NCBI-0012	XP_011644471.2	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0012	XP_011645182.2	lipase member H-like	pla1	excluded:outside_clade
+NCBI-0012	XP_011646564.2	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0012	XP_011646983.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+NCBI-0012	XP_011647091.2	phospholipase A1 isoform X1	pla1	excluded:not_secreted
+NCBI-0012	XP_011647607.2	phospholipase A1	pla1	excluded:not_secreted
+NCBI-0012	XP_011647879.2	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+NCBI-0012	XP_011648263.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:not_secreted
+NCBI-0012	XP_011648264.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+NCBI-0012	XP_088928597.1	uncharacterized protein LOC105429890 isoform X2	pla1	excluded:outside_clade
+NCBI-0012	XP_088930654.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:not_secreted
+NCBI-0012	XP_088930655.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+NCBI-0012	XP_088930874.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+NCBI-0012	XP_088930875.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+NCBI-0012	XP_088930876.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:outside_clade
+NCBI-0012	XP_088930877.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0012	XP_088930878.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+NCBI-0012	XP_088932264.1	phospholipase A1-like	pla1	included
+NCBI-0012	XP_088934929.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:not_secreted
+NCBI-0012	XP_088939345.1	lipase member H-like	pla1	excluded:outside_clade
+NCBI-0012	XP_088939985.1	phospholipase A1 isoform X2	pla1	excluded:outside_clade
+NCBI-0012	XP_088940569.1	phospholipase A1-like	pla1	included
+NCBI-0012	XP_088941123.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GAGA-0245	XP_012524131.1	venom allergen 3	ag5	included
+GAGA-0245	XP_012524138.2	uncharacterized protein LOC105829658	ag5	included
+GAGA-0245	XP_012529275.1	cysteine-rich secretory protein 1	ag5	excluded:outside_clade
+GAGA-0245	XP_012529276.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0245	XP_012529277.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0245	XP_012529279.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0245	XP_012532956.1	uncharacterized protein LOC105834787	ag5	excluded:not_secreted
+GAGA-0245	XP_028050451.1	uncharacterized protein LOC105837721 isoform X1	ag5	excluded:not_secreted
+GAGA-0245	XP_036138362.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0245	XP_036138383.1	uncharacterized protein LOC105837721 isoform X2	ag5	excluded:not_secreted
+GAGA-0245	XP_036138384.1	uncharacterized protein LOC105837721 isoform X3	ag5	excluded:not_secreted
+GAGA-0245	XP_036138385.1	uncharacterized protein LOC105837721 isoform X4	ag5	excluded:not_secreted
+GAGA-0245	XP_036138386.1	protein PRY1 isoform X5	ag5	excluded:not_secreted
+GAGA-0245	XP_036138388.1	repressed by EFG1 protein 1 isoform X6	ag5	excluded:not_secreted
+GAGA-0245	XP_036138389.1	repressed by EFG1 protein 1 isoform X6	ag5	excluded:not_secreted
+GAGA-0245	XP_036147744.1	venom allergen 3-like	ag5	excluded:outside_clade
+GAGA-0245	XP_012521907.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0245	XP_012523444.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GAGA-0245	XP_012523445.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+GAGA-0245	XP_012528565.1	phospholipase A1	pla1	included
+GAGA-0245	XP_012528566.1	phospholipase A1	pla1	excluded:other_isoform
+GAGA-0245	XP_012530184.1	phospholipase A1 member A	pla1	excluded:not_secreted
+GAGA-0245	XP_012531824.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GAGA-0245	XP_012534382.2	phospholipase A1	pla1	included
+GAGA-0245	XP_012534550.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GAGA-0245	XP_012534551.2	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:outside_clade
+GAGA-0245	XP_012534654.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GAGA-0245	XP_012535454.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GAGA-0245	XP_012536398.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GAGA-0245	XP_012537529.1	uncharacterized protein LOC105837359 isoform X2	pla1	excluded:other_isoform
+GAGA-0245	XP_012538313.1	lipase member H	pla1	excluded:not_secreted
+GAGA-0245	XP_012538316.1	lipase member H	pla1	excluded:outside_clade
+GAGA-0245	XP_012538820.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0245	XP_012539036.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+GAGA-0245	XP_012539037.2	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:not_secreted
+GAGA-0245	XP_012539038.2	lipase member H isoform X2	pla1	excluded:not_secreted
+GAGA-0245	XP_012539892.1	uncharacterized protein LOC105838699 isoform X1	pla1	excluded:outside_clade
+GAGA-0245	XP_012539893.1	uncharacterized protein LOC105838699 isoform X2	pla1	excluded:other_isoform
+GAGA-0245	XP_012543587.2	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:not_secreted
+GAGA-0245	XP_012543597.2	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:not_secreted
+GAGA-0245	XP_012543601.2	pancreatic lipase-related protein 2 isoform X3	pla1	excluded:not_secreted
+GAGA-0245	XP_036143464.1	lipase member H isoform X3	pla1	excluded:not_secreted
+GAGA-0245	XP_036143465.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:not_secreted
+GAGA-0245	XP_036143466.1	lipase member H isoform X5	pla1	excluded:not_secreted
+GAGA-0245	XP_036145010.1	uncharacterized protein LOC105837359 isoform X1	pla1	excluded:outside_clade
+GAGA-0245	XP_036148103.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GAGA-0245	XP_036149308.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+NCBI-0014	XP_011688650.1	PREDICTED: uncharacterized protein LOC105450498 isoform X1	ag5	excluded:not_secreted
+NCBI-0014	XP_011688652.1	PREDICTED: uncharacterized protein LOC105450498 isoform X2	ag5	excluded:not_secreted
+NCBI-0014	XP_011688653.1	PREDICTED: uncharacterized protein LOC105450498 isoform X3	ag5	excluded:not_secreted
+NCBI-0014	XP_011688654.1	PREDICTED: uncharacterized protein LOC105450498 isoform X4	ag5	excluded:not_secreted
+NCBI-0014	XP_011692193.1	PREDICTED: venom allergen 3-like	ag5	included
+NCBI-0014	XP_011694234.1	PREDICTED: venom allergen 3-like	ag5	excluded:outside_clade
+NCBI-0014	XP_011697676.1	PREDICTED: probable pathogenesis-related protein CaO19.6200	ag5	excluded:not_secreted
+NCBI-0014	XP_011702702.1	PREDICTED: venom allergen 3-like	ag5	included
+NCBI-0014	XP_011704086.1	PREDICTED: venom allergen 5-like	ag5	excluded:outside_clade
+NCBI-0014	XP_011704837.1	PREDICTED: venom allergen 3-like	ag5	included
+NCBI-0014	XP_011704838.1	PREDICTED: venom allergen 3-like	ag5	included
+NCBI-0014	XP_011704844.1	PREDICTED: venom allergen 3-like, partial	ag5	included
+NCBI-0014	XP_011705280.1	PREDICTED: venom allergen 3-like, partial	ag5	included
+NCBI-0014	XP_011705979.1	PREDICTED: venom allergen 3-like, partial	ag5	included
+NCBI-0014	XP_011706261.1	PREDICTED: venom allergen 3-like, partial	ag5	included
+NCBI-0014	XP_011706333.1	PREDICTED: venom allergen 3-like	ag5	included
+NCBI-0014	XP_011706334.1	PREDICTED: venom allergen 3-like, partial	ag5	included
+NCBI-0014	XP_011708142.1	PREDICTED: cysteine-rich secretory protein 1-like	ag5	excluded:outside_clade
+NCBI-0014	XP_011708144.1	PREDICTED: cysteine-rich secretory protein 1-like	ag5	excluded:other_isoform
+NCBI-0014	XP_011708145.1	PREDICTED: cysteine-rich secretory protein 1-like	ag5	excluded:other_isoform
+NCBI-0014	XP_011684982.1	PREDICTED: pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011685267.1	PREDICTED: hepatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+NCBI-0014	XP_011688302.1	PREDICTED: pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+NCBI-0014	XP_011688303.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011688567.1	PREDICTED: pancreatic triacylglycerol lipase-like, partial	pla1	excluded:outside_clade
+NCBI-0014	XP_011688582.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011691720.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011694516.1	PREDICTED: phospholipase A1-like	pla1	included
+NCBI-0014	XP_011694913.1	PREDICTED: endothelial lipase-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011696116.1	PREDICTED: pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+NCBI-0014	XP_011697490.1	PREDICTED: phospholipase A1-like	pla1	included
+NCBI-0014	XP_011698580.1	PREDICTED: phospholipase A1-like, partial	pla1	included
+NCBI-0014	XP_011698772.1	PREDICTED: phospholipase A1-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011699621.1	PREDICTED: phospholipase A1-like, partial	pla1	included
+NCBI-0014	XP_011700242.1	PREDICTED: uncharacterized protein LOC105457333	pla1	excluded:outside_clade
+NCBI-0014	XP_011700271.1	PREDICTED: lipase member H-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011700272.1	PREDICTED: lipase member H-like	pla1	excluded:other_isoform
+NCBI-0014	XP_011702199.1	PREDICTED: phospholipase A1 member A	pla1	excluded:outside_clade
+NCBI-0014	XP_011702569.1	PREDICTED: phospholipase A1-like	pla1	excluded:outside_clade
+NCBI-0014	XP_011704792.1	PREDICTED: phospholipase A1-like isoform X1	pla1	included
+NCBI-0014	XP_011704793.1	PREDICTED: phospholipase A1-like isoform X1	pla1	excluded:other_isoform
+NCBI-0014	XP_011704794.1	PREDICTED: phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+NCBI-0014	XP_011704829.1	PREDICTED: phospholipase A1-like	pla1	included
+GAGA-0014	XP_011051013.1	uncharacterized protein LOC105144052 isoform X3	ag5	excluded:not_secreted
+GAGA-0014	XP_011051014.1	uncharacterized protein LOC105144052 isoform X4	ag5	excluded:not_secreted
+GAGA-0014	XP_011051015.1	uncharacterized protein LOC105144052 isoform X6	ag5	excluded:not_secreted
+GAGA-0014	XP_011054174.1	venom allergen 3	ag5	included
+GAGA-0014	XP_011060883.1	cysteine-rich secretory protein 1	ag5	excluded:outside_clade
+GAGA-0014	XP_011060891.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0014	XP_011060899.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0014	XP_011060908.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0014	XP_011060914.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0014	XP_011062992.2	uncharacterized protein LOC105151146 isoform X1	ag5	excluded:not_secreted
+GAGA-0014	XP_011062993.2	uncharacterized protein LOC105151146 isoform X2	ag5	excluded:not_secreted
+GAGA-0014	XP_087260200.1	uncharacterized protein LOC105144052 isoform X1	ag5	excluded:not_secreted
+GAGA-0014	XP_087260201.1	uncharacterized protein LOC105144052 isoform X1	ag5	excluded:not_secreted
+GAGA-0014	XP_087260202.1	uncharacterized protein LOC105144052 isoform X2	ag5	excluded:not_secreted
+GAGA-0014	XP_087260203.1	uncharacterized protein LOC105144052 isoform X5	ag5	excluded:not_secreted
+GAGA-0014	XP_087261001.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GAGA-0014	XP_087272033.1	venom allergen 5	ag5	excluded:outside_clade
+GAGA-0014	XP_011049919.1	phospholipase A1	pla1	excluded:outside_clade
+GAGA-0014	XP_011050693.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0014	XP_011050694.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0014	XP_011051730.2	phospholipase A1	pla1	excluded:outside_clade
+GAGA-0014	XP_011053242.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0014	XP_011054364.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GAGA-0014	XP_011055802.1	phospholipase A1	pla1	excluded:outside_clade
+GAGA-0014	XP_011056689.1	uncharacterized protein LOC105147404 isoform X1	pla1	excluded:outside_clade
+GAGA-0014	XP_011058458.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GAGA-0014	XP_011058888.2	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0014	XP_011059352.1	phospholipase A1-like	pla1	included
+GAGA-0014	XP_011061929.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GAGA-0014	XP_011062042.1	phospholipase A1-like isoform X1	pla1	excluded:not_secreted
+GAGA-0014	XP_011062066.1	phospholipase A1-like	pla1	included
+GAGA-0014	XP_011065224.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:outside_clade
+GAGA-0014	XP_011066454.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+GAGA-0014	XP_087260546.1	phospholipase A1-like isoform X2	pla1	included
+GAGA-0014	XP_087260547.1	phospholipase A1-like isoform X3	pla1	excluded:other_isoform
+GAGA-0014	XP_087260548.1	phospholipase A1-like isoform X4	pla1	excluded:not_secreted
+GAGA-0014	XP_087260549.1	phospholipase A1-like	pla1	included
+GAGA-0014	XP_087260595.1	phospholipase A1-like	pla1	excluded:other_isoform
+GAGA-0014	XP_087260626.1	phospholipase A1-like isoform X1	pla1	included
+GAGA-0014	XP_087260627.1	phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+GAGA-0014	XP_087260628.1	phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+GAGA-0014	XP_087260629.1	phospholipase A1-like isoform X3	pla1	excluded:other_isoform
+GAGA-0014	XP_087260630.1	phospholipase A1-like isoform X4	pla1	excluded:other_isoform
+GAGA-0014	XP_087265195.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:other_isoform
+GAGA-0014	XP_087267381.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:not_secreted
+GAGA-0014	XP_087267382.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+GAGA-0014	XP_087267383.1	lipase member H-A isoform X3	pla1	excluded:not_secreted
+GAGA-0014	XP_087267714.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GAGA-0014	XP_087267718.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GAGA-0014	XP_087267722.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:outside_clade
+GAGA-0014	XP_087267723.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+GAGA-0014	XP_087267725.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+GAGA-0014	XP_087268140.1	uncharacterized protein LOC105149537 isoform X1	pla1	excluded:outside_clade
+GAGA-0014	XP_087268141.1	uncharacterized protein LOC105149537 isoform X2	pla1	excluded:other_isoform
+GAGA-0014	XP_087269930.1	uncharacterized protein LOC105147404 isoform X2	pla1	excluded:other_isoform
+GAGA-0014	XP_087271512.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024867086.1	venom allergen 5-like isoform X1	ag5	excluded:outside_clade
+GCF_003070985.1	XP_024867087.1	venom allergen 5-like isoform X2	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024867089.1	venom allergen 3-like isoform X3	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024876005.1	venom allergen 5-like	ag5	excluded:outside_clade
+GCF_003070985.1	XP_024876528.1	venom allergen 3-like	ag5	included
+GCF_003070985.1	XP_024876809.1	uncharacterized protein LOC112457806 isoform X1	ag5	excluded:not_secreted
+GCF_003070985.1	XP_024876811.1	uncharacterized protein LOC112457806 isoform X2	ag5	excluded:not_secreted
+GCF_003070985.1	XP_024876812.1	uncharacterized protein LOC112457806 isoform X3	ag5	excluded:not_secreted
+GCF_003070985.1	XP_024876813.1	protein PRY1-like isoform X4	ag5	excluded:not_secreted
+GCF_003070985.1	XP_024876814.1	uncharacterized protein LOC112457806 isoform X5	ag5	excluded:not_secreted
+GCF_003070985.1	XP_024876815.1	uncharacterized protein LOC112457806 isoform X5	ag5	excluded:not_secreted
+GCF_003070985.1	XP_024887933.1	uncharacterized protein LOC112464889	ag5	excluded:not_secreted
+GCF_003070985.1	XP_024889087.1	venom allergen 3-like	ag5	included
+GCF_003070985.1	XP_024889111.1	venom allergen 3-like, partial	ag5	included
+GCF_003070985.1	XP_024891455.1	cysteine-rich secretory protein 1-like isoform X1	ag5	excluded:outside_clade
+GCF_003070985.1	XP_024891456.1	cysteine-rich secretory protein 1-like isoform X1	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024891457.1	cysteine-rich secretory protein 1-like isoform X1	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024891458.1	cysteine-rich secretory protein 1-like isoform X1	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024891459.1	cysteine-rich secretory protein 1-like isoform X1	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024891461.1	cysteine-rich secretory protein 1-like isoform X2	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024891462.1	cysteine-rich secretory protein 1-like isoform X1	ag5	excluded:other_isoform
+GCF_003070985.1	XP_024867352.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024867461.1	phospholipase A1-like	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024869241.1	exosome component 10	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024871067.1	phospholipase A1 member A-like, partial	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024872488.1	pancreatic triacylglycerol lipase-like, partial	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024873214.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024873215.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024873360.1	phospholipase A1-like, partial	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024873432.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024876725.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024877206.1	phospholipase A1-like	pla1	included
+GCF_003070985.1	XP_024877565.1	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024881748.1	lipase member H-A-like	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024881893.1	phospholipase A1-like	pla1	included
+GCF_003070985.1	XP_024882544.1	phospholipase A1 member A-like	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024883692.1	uncharacterized protein LOC112462252 isoform X1	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024883693.1	uncharacterized protein LOC112462252 isoform X2	pla1	excluded:other_isoform
+GCF_003070985.1	XP_024887568.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024888232.1	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024892480.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_003070985.1	XP_024893015.1	phospholipase A1 member A-like, partial	pla1	excluded:not_secreted
+GCF_003070985.1	XP_024893850.1	phospholipase A1 member A-like	pla1	excluded:not_secreted
+GCF_025532165.1	XP_082935909.1	venom allergen 5.02-like	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082936413.1	venom allergen 5-like	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082944434.1	uncharacterized protein LOC145965043	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082954527.1	venom allergen 3 isoform X1	ag5	excluded:outside_clade
+GCF_025532165.1	XP_082954528.1	venom allergen 3 isoform X2	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082955813.1	cysteine-rich venom protein kaouthin-2	ag5	excluded:outside_clade
+GCF_025532165.1	XP_082955814.1	cysteine-rich venom protein kaouthin-2	ag5	excluded:other_isoform
+GCF_025532165.1	XP_082955815.1	cysteine-rich venom protein kaouthin-2	ag5	excluded:other_isoform
+GCF_025532165.1	XP_082955816.1	cysteine-rich venom protein kaouthin-2	ag5	excluded:other_isoform
+GCF_025532165.1	XP_082955817.1	cysteine-rich venom protein kaouthin-2	ag5	excluded:other_isoform
+GCF_025532165.1	XP_082955818.1	cysteine-rich venom protein kaouthin-2	ag5	excluded:other_isoform
+GCF_025532165.1	XP_082956155.1	venom allergen 5-like	ag5	excluded:outside_clade
+GCF_025532165.1	XP_082957106.1	uncharacterized protein LOC145972409 isoform X1	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082957108.1	uncharacterized protein LOC145972409 isoform X2	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082957109.1	uncharacterized protein LOC145972409 isoform X3	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082957110.1	uncharacterized protein LOC145972409 isoform X3	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082957111.1	uncharacterized protein LOC145972409 isoform X3	ag5	excluded:not_secreted
+GCF_025532165.1	XP_082935080.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GCF_025532165.1	XP_082939892.1	phospholipase A1-like isoform X1	pla1	included
+GCF_025532165.1	XP_082939893.1	phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082942771.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GCF_025532165.1	XP_082943814.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082943815.1	pancreatic lipase-related protein 2-like	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082945520.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082949162.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082955081.1	phospholipase A1	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082957536.1	uncharacterized protein LOC145972654	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082958151.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082959342.1	uncharacterized protein LOC145973679 isoform X1	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082959343.1	uncharacterized protein LOC145973679 isoform X2	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082959344.1	uncharacterized protein LOC145973679 isoform X3	pla1	excluded:not_secreted
+GCF_025532165.1	XP_082959373.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082959374.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082959375.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082959376.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082959377.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082959378.1	pancreatic triacylglycerol lipase isoform X5	pla1	excluded:other_isoform
+GCF_025532165.1	XP_082959379.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082961038.1	putative endothelial lipase isoform X1	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082963285.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082964766.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_025532165.1	XP_082964885.1	pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050454650.1	uncharacterized protein LOC126853163	ag5	excluded:not_secreted
+GCF_021464435.1	XP_050455411.1	venom allergen 3-like	ag5	excluded:outside_clade
+GCF_021464435.1	XP_050463196.1	cysteine-rich secretory protein 1-like	ag5	excluded:outside_clade
+GCF_021464435.1	XP_050463237.1	venom allergen 5-like	ag5	excluded:outside_clade
+GCF_021464435.1	XP_050463442.1	LOW QUALITY PROTEIN: venom allergen 5-like	ag5	excluded:not_secreted
+GCF_021464435.1	XP_050465589.1	uncharacterized protein LOC126858911 isoform X1	ag5	excluded:not_secreted
+GCF_021464435.1	XP_050465590.1	uncharacterized protein LOC126858911 isoform X2	ag5	excluded:not_secreted
+GCF_021464435.1	XP_050465591.1	uncharacterized protein LOC126858911 isoform X3	ag5	excluded:not_secreted
+GCF_021464435.1	XP_050465592.1	uncharacterized protein LOC126858911 isoform X4	ag5	excluded:not_secreted
+GCF_021464435.1	XP_050465593.1	uncharacterized protein LOC126858911 isoform X4	ag5	excluded:not_secreted
+GCF_021464435.1	XP_050446300.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050446301.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050447006.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050450194.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050451645.1	lipase member H-B-like	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050452692.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:other_isoform
+GCF_021464435.1	XP_050452693.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:other_isoform
+GCF_021464435.1	XP_050452694.1	pancreatic triacylglycerol lipase-like isoform X3	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050452696.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050452697.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050453047.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050453343.1	uncharacterized protein LOC126852518	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050455096.1	phospholipase A1-like	pla1	included
+GCF_021464435.1	XP_050455239.1	phospholipase A1-like	pla1	included
+GCF_021464435.1	XP_050456697.1	uncharacterized protein LOC126854223 isoform X1	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050456698.1	uncharacterized protein LOC126854223 isoform X2	pla1	excluded:other_isoform
+GCF_021464435.1	XP_050456699.1	hepatic triacylglycerol lipase-like isoform X3	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050458964.1	phospholipase A1 member A-like	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050460922.1	inactive pancreatic lipase-related protein 1-like isoform X1	pla1	excluded:outside_clade
+GCF_021464435.1	XP_050460923.1	inactive pancreatic lipase-related protein 1-like isoform X2	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050460924.1	inactive pancreatic lipase-related protein 1-like isoform X2	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050460925.1	inactive pancreatic lipase-related protein 1-like isoform X2	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050460926.1	inactive pancreatic lipase-related protein 1-like isoform X2	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050461055.1	lipase member H-B-like	pla1	excluded:not_secreted
+GCF_021464435.1	XP_050464626.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070156266.1	venom allergen 5	ag5	excluded:outside_clade
+GCF_030449975.1	XP_070156708.1	venom allergen 3-like	ag5	excluded:outside_clade
+GCF_030449975.1	XP_070157479.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070158184.1	cysteine-rich secretory protein 1	ag5	excluded:outside_clade
+GCF_030449975.1	XP_070158194.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GCF_030449975.1	XP_070158202.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GCF_030449975.1	XP_070158211.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GCF_030449975.1	XP_070158218.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GCF_030449975.1	XP_070158226.1	cysteine-rich secretory protein 1	ag5	excluded:other_isoform
+GCF_030449975.1	XP_070161408.1	venom allergen 3	ag5	excluded:outside_clade
+GCF_030449975.1	XP_070167253.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167254.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167255.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167256.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167257.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167258.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167259.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167260.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070167261.1	uncharacterized protein	ag5	excluded:not_secreted
+GCF_030449975.1	XP_070148751.1	lipase member H-B	pla1	excluded:not_secreted
+GCF_030449975.1	XP_070149425.1	LOW QUALITY PROTEIN: phospholipase A1-like	pla1	included
+GCF_030449975.1	XP_070152236.1	uncharacterized protein	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070152245.1	uncharacterized protein	pla1	excluded:other_isoform
+GCF_030449975.1	XP_070153407.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:other_isoform
+GCF_030449975.1	XP_070153408.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070153435.1	LOW QUALITY PROTEIN: phospholipase A1	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070153501.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GCF_030449975.1	XP_070153502.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GCF_030449975.1	XP_070153504.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070153505.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:other_isoform
+GCF_030449975.1	XP_070153506.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:not_secreted
+GCF_030449975.1	XP_070153507.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:not_secreted
+GCF_030449975.1	XP_070153901.1	uncharacterized protein	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070153902.1	uncharacterized protein	pla1	excluded:other_isoform
+GCF_030449975.1	XP_070159703.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070159704.1	pancreatic lipase-related protein 2-like	pla1	excluded:other_isoform
+GCF_030449975.1	XP_070161889.1	phospholipase A1	pla1	excluded:not_secreted
+GCF_030449975.1	XP_070161983.1	lipase member I isoform X1	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070161984.1	lipase member I isoform X2	pla1	excluded:not_secreted
+GCF_030449975.1	XP_070162078.1	lipase member H-A-like	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070163086.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070164926.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_030449975.1	XP_070168614.1	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+GCF_030449975.1	XP_070169649.1	inactive pancreatic lipase-related protein 1-like	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082892418.1	venom allergen 3	ag5	excluded:outside_clade
+GCF_030444845.1	XP_082893471.1	uncharacterized protein LOC145935771 isoform X1	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082893472.1	uncharacterized protein LOC145935771 isoform X2	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082893473.1	uncharacterized protein LOC145935771 isoform X3	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082893474.1	uncharacterized protein LOC145935771 isoform X4	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082893476.1	uncharacterized protein LOC145935771 isoform X4	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082893477.1	uncharacterized protein LOC145935771 isoform X4	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082893478.1	uncharacterized protein LOC145935771 isoform X4	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082893479.1	uncharacterized protein LOC145935771 isoform X4	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082894611.1	serotriflin	ag5	excluded:outside_clade
+GCF_030444845.1	XP_082894612.1	serotriflin	ag5	excluded:other_isoform
+GCF_030444845.1	XP_082894613.1	serotriflin	ag5	excluded:other_isoform
+GCF_030444845.1	XP_082894614.1	serotriflin	ag5	excluded:other_isoform
+GCF_030444845.1	XP_082894615.1	serotriflin	ag5	excluded:other_isoform
+GCF_030444845.1	XP_082894616.1	serotriflin	ag5	excluded:other_isoform
+GCF_030444845.1	XP_082894617.1	serotriflin	ag5	excluded:other_isoform
+GCF_030444845.1	XP_082894618.1	serotriflin	ag5	excluded:other_isoform
+GCF_030444845.1	XP_082894979.1	uncharacterized protein LOC145936572 isoform X1	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082894980.1	uncharacterized protein LOC145936572 isoform X2	ag5	excluded:not_secreted
+GCF_030444845.1	XP_082904402.1	venom allergen 5	ag5	excluded:outside_clade
+GCF_030444845.1	XP_082887659.1	lipase member H-like	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082888486.1	phospholipase A1-like	pla1	included
+GCF_030444845.1	XP_082892051.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082892052.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082893789.1	phospholipase A1	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082894108.1	pancreatic lipase-related protein 2-like, partial	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082897129.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082897130.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082898664.1	uncharacterized protein LOC145938783 isoform X1	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082898665.1	uncharacterized protein LOC145938783 isoform X2	pla1	excluded:other_isoform
+GCF_030444845.1	XP_082898956.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082898957.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082898958.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082898959.1	pancreatic triacylglycerol lipase isoform X4	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082898960.1	pancreatic triacylglycerol lipase isoform X5	pla1	excluded:other_isoform
+GCF_030444845.1	XP_082898961.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082899066.1	uncharacterized protein LOC145938971	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082899083.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082901834.1	lipase member H-A	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082903244.1	uncharacterized protein LOC145941184 isoform X1	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082903899.1	lipase member H-like	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082907410.1	pancreatic triacylglycerol lipase	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082908732.1	inactive peptidyl-prolyl cis-trans isomerase shutdown	pla1	excluded:not_secreted
+GCF_030444845.1	XP_082909179.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_030444845.1	XP_082910151.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020278788.1	protein PRY1-like isoform X1	ag5	excluded:not_secreted
+GCF_002006095.1	XP_020278789.1	protein PRY1-like isoform X2	ag5	excluded:not_secreted
+GCF_002006095.1	XP_020278790.1	uncharacterized protein LOC109852233 isoform X3	ag5	excluded:not_secreted
+GCF_002006095.1	XP_020278791.1	repressed by EFG1 protein 1-like isoform X4	ag5	excluded:not_secreted
+GCF_002006095.1	XP_020279983.1	venom allergen 5-like	ag5	excluded:outside_clade
+GCF_002006095.1	XP_020279990.1	venom allergen 3-like	ag5	excluded:outside_clade
+GCF_002006095.1	XP_020284652.1	venom allergen 3-like	ag5	included
+GCF_002006095.1	XP_020284653.1	venom allergen 3-like	ag5	included
+GCF_002006095.1	XP_020284654.1	venom allergen 3-like	ag5	included
+GCF_002006095.1	XP_020290478.1	uncharacterized protein LOC109858013	ag5	excluded:not_secreted
+GCF_002006095.1	XP_020294656.1	cysteine-rich secretory protein 2-like	ag5	excluded:outside_clade
+GCF_002006095.1	XP_020294657.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+GCF_002006095.1	XP_020294658.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+GCF_002006095.1	XP_020294659.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+GCF_002006095.1	XP_020294660.1	cysteine-rich secretory protein 2-like	ag5	excluded:other_isoform
+GCF_002006095.1	XP_020279053.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020283939.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020283949.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:other_isoform
+GCF_002006095.1	XP_020284166.1	hepatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020284167.1	phospholipase A1 1-like isoform X2	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020284566.1	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020285161.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020285307.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020285308.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020285309.1	pancreatic triacylglycerol lipase-like isoform X3	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020285636.1	phospholipase A1 2-like	pla1	included
+GCF_002006095.1	XP_020288317.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020291172.1	pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020291689.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020291907.1	uncharacterized protein LOC109858753	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020291908.1	uncharacterized protein LOC109858753	pla1	excluded:not_secreted
+GCF_002006095.1	XP_020292132.1	phospholipase A1-like	pla1	included
+GCF_002006095.1	XP_020293193.1	phospholipase A1 2-like	pla1	included
+GCF_002006095.1	XP_020296858.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020300361.1	inactive pancreatic lipase-related protein 1-like	pla1	excluded:outside_clade
+GCF_002006095.1	XP_020300860.1	lipase member H-like	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050851915.1	venom allergen 5	ag5	included
+GCF_905475345.1	XP_050853144.1	venom allergen 5-like isoform X1	ag5	excluded:outside_clade
+GCF_905475345.1	XP_050853146.1	venom allergen 5-like isoform X1	ag5	excluded:other_isoform
+GCF_905475345.1	XP_050853147.1	venom allergen 3-like isoform X2	ag5	excluded:other_isoform
+GCF_905475345.1	XP_050853173.1	golgin subfamily A member 6-like protein 22 isoform X1	ag5	excluded:outside_clade
+GCF_905475345.1	XP_050856121.1	uncharacterized protein LOC127066421 isoform X1	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050856122.1	uncharacterized protein LOC127066421 isoform X1	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050856123.1	uncharacterized protein LOC127066421 isoform X2	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050856124.1	uncharacterized protein LOC127066421 isoform X3	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050856125.1	uncharacterized protein LOC127066421 isoform X4	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050856126.1	uncharacterized protein LOC127066421 isoform X4	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050856127.1	uncharacterized protein LOC127066421 isoform X4	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050856128.1	uncharacterized protein LOC127066421 isoform X5	ag5	excluded:not_secreted
+GCF_905475345.1	XP_050847461.1	phospholipase A1-like	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050851101.1	endothelial lipase	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050852014.1	phospholipase A1	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050852083.1	phospholipase A1 VesT1.02-like	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050855640.1	pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050856744.1	phospholipase A1 isoform X1	pla1	included
+GCF_905475345.1	XP_050856745.1	probable phospholipase A1 magnifin isoform X2	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050856746.1	probable phospholipase A1 magnifin isoform X3	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050856748.1	phospholipase A1-like isoform X1	pla1	included
+GCF_905475345.1	XP_050856749.1	phospholipase A1-like isoform X2	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050856942.1	inactive pancreatic lipase-related protein 1-like	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050857640.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050859476.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050859477.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050859478.1	pancreatic triacylglycerol lipase-like isoform X3	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050860127.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050860128.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050860129.1	pancreatic triacylglycerol lipase-like isoform X3	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050860130.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:other_isoform
+GCF_905475345.1	XP_050860140.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050860141.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050861990.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050865148.1	uncharacterized protein LOC127070776 isoform X1	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050865149.1	uncharacterized protein LOC127070776 isoform X2	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050865150.1	uncharacterized protein LOC127070776 isoform X3	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050865151.1	uncharacterized protein LOC127070776 isoform X3	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050865558.1	uncharacterized protein LOC127070962 isoform X1	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050865559.1	uncharacterized protein LOC127070962 isoform X2	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050865560.1	uncharacterized protein LOC127070962 isoform X2	pla1	excluded:not_secreted
+GCF_905475345.1	XP_050865661.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_905475345.1	XP_050866038.1	uncharacterized protein LOC127071147	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014601952.1	PREDICTED: venom allergen 5-like	ag5	excluded:outside_clade
+GCF_001313835.1	XP_014609324.1	PREDICTED: uncharacterized protein LOC106789540 isoform X1	ag5	excluded:not_secreted
+GCF_001313835.1	XP_014609325.1	PREDICTED: uncharacterized protein LOC106789540 isoform X2	ag5	excluded:not_secreted
+GCF_001313835.1	XP_014609327.1	PREDICTED: uncharacterized protein LOC106789540 isoform X3	ag5	excluded:not_secreted
+GCF_001313835.1	XP_014609328.1	PREDICTED: repressed by EFG1 protein 1-like isoform X4	ag5	excluded:not_secreted
+GCF_001313835.1	XP_014600991.1	PREDICTED: pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:other_isoform
+GCF_001313835.1	XP_014600992.1	PREDICTED: pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:other_isoform
+GCF_001313835.1	XP_014600993.1	PREDICTED: pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014600994.1	PREDICTED: pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014600995.1	PREDICTED: pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014602215.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014603786.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014603819.1	PREDICTED: uncharacterized protein LOC106786680	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014605323.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014605455.1	PREDICTED: uncharacterized protein LOC106787545 isoform X1	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014605456.1	PREDICTED: uncharacterized protein LOC106787545 isoform X2	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014608405.1	PREDICTED: phospholipase A1-like	pla1	included
+GCF_001313835.1	XP_014608406.1	PREDICTED: phospholipase A1-like	pla1	included
+GCF_001313835.1	XP_014608407.1	PREDICTED: phospholipase A1-like	pla1	included
+GCF_001313835.1	XP_014608408.1	PREDICTED: phospholipase A1	pla1	included
+GCF_001313835.1	XP_014608409.1	PREDICTED: phospholipase A1-like	pla1	included
+GCF_001313835.1	XP_014609136.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014609158.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014612175.1	PREDICTED: exosome component 10	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014613452.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014613453.1	PREDICTED: pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+GCF_001313835.1	XP_014614491.1	PREDICTED: endothelial lipase-like	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014616896.1	PREDICTED: lipase member H-B-like, partial	pla1	excluded:outside_clade
+GCF_001313835.1	XP_014616897.1	PREDICTED: lipase member H-B-like	pla1	excluded:not_secreted
+GCF_003254395.2	XP_006571006.1	uncharacterized protein LOC552244 isoform X1	ag5	excluded:not_secreted
+GCF_003254395.2	XP_006571007.1	uncharacterized protein LOC552244 isoform X2	ag5	excluded:not_secreted
+GCF_003254395.2	XP_006571012.1	probable pathogenesis-related protein CaO19.6200 isoform X5	ag5	excluded:not_secreted
+GCF_003254395.2	XP_006571013.1	probable pathogenesis-related protein CaO19.6200 isoform X5	ag5	excluded:not_secreted
+GCF_003254395.2	XP_006571014.1	uncharacterized protein LOC552244 isoform X6	ag5	excluded:not_secreted
+GCF_003254395.2	XP_006571015.1	uncharacterized protein LOC552244 isoform X6	ag5	excluded:not_secreted
+GCF_003254395.2	XP_016766808.1	cysteine-rich venom protein	ag5	excluded:outside_clade
+GCF_003254395.2	XP_016766809.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+GCF_003254395.2	XP_016766810.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+GCF_003254395.2	XP_016766811.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+GCF_003254395.2	XP_016768095.1	probable pathogenesis-related protein CaO19.6200 isoform X5	ag5	excluded:not_secreted
+GCF_003254395.2	XP_016769305.2	CRISP/Allergen/PR-1	ag5	excluded:outside_clade
+GCF_003254395.2	XP_026297118.1	uncharacterized protein LOC552244 isoform X3	ag5	excluded:not_secreted
+GCF_003254395.2	XP_026297119.1	uncharacterized protein LOC552244 isoform X4	ag5	excluded:not_secreted
+GCF_003254395.2	XP_623991.1	cysteine-rich venom protein	ag5	excluded:other_isoform
+GCF_003254395.2	NP_001229505.1	pancreatic lipase-related protein 2-like	pla1	excluded:not_secreted
+GCF_003254395.2	XP_006557827.2	uncharacterized protein LOC413386	pla1	excluded:outside_clade
+GCF_003254395.2	XP_006558186.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:not_secreted
+GCF_003254395.2	XP_006558187.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:other_isoform
+GCF_003254395.2	XP_006567189.2	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+GCF_003254395.2	XP_006571827.3	probable phospholipase A1 magnifin, partial	pla1	excluded:outside_clade
+GCF_003254395.2	XP_016767370.2	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+GCF_003254395.2	XP_016770795.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GCF_003254395.2	XP_016770796.1	pancreatic lipase-related protein 2	pla1	excluded:not_secreted
+GCF_003254395.2	XP_016772171.1	uncharacterized protein LOC102655243	pla1	excluded:outside_clade
+GCF_003254395.2	XP_026298415.1	pancreatic lipase-related protein 2-like isoform X1	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298416.1	pancreatic lipase-related protein 2-like isoform X2	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298417.1	pancreatic lipase-related protein 2-like isoform X3	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298418.1	pancreatic lipase-related protein 2-like isoform X4	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298469.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298470.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298471.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298472.1	pancreatic lipase-related protein 2 isoform X4	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298473.1	pancreatic triacylglycerol lipase isoform X5	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026298886.1	pancreatic triacylglycerol lipase-like	pla1	excluded:not_secreted
+GCF_003254395.2	XP_026301650.1	phospholipase A1 isoform X1	pla1	excluded:outside_clade
+GCF_003254395.2	XP_026301651.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:other_isoform
+GCF_003254395.2	XP_393060.4	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_003254395.2	XP_394360.2	phospholipase A1	pla1	excluded:outside_clade
+GCF_003254395.2	XP_395079.3	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:outside_clade
+GCF_009193385.2	NP_001155154.1	antigen 5-like protein 1 precursor	ag5	included
+GCF_009193385.2	XP_001602209.1	cysteine-rich secretory protein 2	ag5	excluded:outside_clade
+GCF_009193385.2	XP_001603551.4	venom allergen 5-like	ag5	included
+GCF_009193385.2	XP_001605587.3	venom allergen 5.01-like	ag5	excluded:outside_clade
+GCF_009193385.2	XP_001605605.1	venom allergen 5-like	ag5	excluded:outside_clade
+GCF_009193385.2	XP_003425175.2	uncharacterized protein LOC100678265 isoform X3	ag5	excluded:not_secreted
+GCF_009193385.2	XP_008203511.1	uncharacterized protein LOC103315588 isoform X1	ag5	excluded:outside_clade
+GCF_009193385.2	XP_008203512.1	uncharacterized protein LOC103315588 isoform X2	ag5	excluded:other_isoform
+GCF_009193385.2	XP_008207720.1	cysteine-rich secretory protein 2	ag5	excluded:other_isoform
+GCF_009193385.2	XP_008214059.1	protein PRY1 isoform X2	ag5	excluded:not_secreted
+GCF_009193385.2	XP_008217621.1	venom allergen 5-like isoform X2	ag5	excluded:not_secreted
+GCF_009193385.2	XP_008217622.1	venom allergen 3-like isoform X5	ag5	excluded:not_secreted
+GCF_009193385.2	XP_016837442.1	uncharacterized protein LOC100678265 isoform X1	ag5	excluded:not_secreted
+GCF_009193385.2	XP_016837444.1	uncharacterized protein LOC100678265 isoform X4	ag5	excluded:not_secreted
+GCF_009193385.2	XP_016837445.1	venom allergen 3-like isoform X7	ag5	excluded:not_secreted
+GCF_009193385.2	XP_016839422.2	uncharacterized protein LOC103317402 isoform X1	ag5	excluded:outside_clade
+GCF_009193385.2	XP_016844669.1	uncharacterized protein LOC100119359 isoform X1	ag5	excluded:not_secreted
+GCF_009193385.2	XP_016844670.1	probable pathogenesis-related protein CaO19.6200 isoform X3	ag5	excluded:not_secreted
+GCF_009193385.2	XP_031779489.1	uncharacterized protein LOC100119359 isoform X1	ag5	excluded:not_secreted
+GCF_009193385.2	XP_031779490.1	repressed by EFG1 protein 1 isoform X5	ag5	excluded:not_secreted
+GCF_009193385.2	XP_031780917.1	venom allergen 3-like isoform X6	ag5	excluded:outside_clade
+GCF_009193385.2	XP_031782104.1	uncharacterized protein LOC103317402 isoform X2	ag5	excluded:not_secreted
+GCF_009193385.2	XP_031786258.1	LOW QUALITY PROTEIN: venom allergen 3 homolog	ag5	included
+GCF_009193385.2	XP_031786283.1	venom allergen 5-like	ag5	included
+GCF_009193385.2	XP_031786448.1	uncharacterized protein LOC100680164	ag5	included
+GCF_009193385.2	XP_032452558.1	repressed by EFG1 protein 1 isoform X4	ag5	excluded:not_secreted
+GCF_009193385.2	XP_032452574.1	venom allergen 3 homolog	ag5	included
+GCF_009193385.2	NP_001164368.1	lipase-like protein precursor	pla1	excluded:outside_clade
+GCF_009193385.2	NP_001164369.1	lipase-like protein precursor	pla1	excluded:outside_clade
+GCF_009193385.2	XP_001599078.1	lipase member H-A	pla1	excluded:outside_clade
+GCF_009193385.2	XP_001599427.2	uncharacterized protein LOC100114392	pla1	excluded:outside_clade
+GCF_009193385.2	XP_001600583.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_001603737.2	phospholipase A1 member A	pla1	excluded:not_secreted
+GCF_009193385.2	XP_001605911.2	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_001607221.2	phospholipase A1	pla1	excluded:outside_clade
+GCF_009193385.2	XP_001608012.1	phospholipase A1-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_003424474.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:not_secreted
+GCF_009193385.2	XP_003424938.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_003425032.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_003425034.3	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_003426142.1	phospholipase A1-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_003427888.3	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_009193385.2	XP_008204675.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_008212236.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:other_isoform
+GCF_009193385.2	XP_008212238.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GCF_009193385.2	XP_008212240.1	pancreatic triacylglycerol lipase isoform X3	pla1	excluded:outside_clade
+GCF_009193385.2	XP_008212974.2	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_008215592.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016836798.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016838373.1	pancreatic lipase-related protein 2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016838416.1	pancreatic lipase-related protein 2-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016839760.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:other_isoform
+GCF_009193385.2	XP_016840393.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016840718.1	lipase member H-A-like isoform X2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016844347.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GCF_009193385.2	XP_016844398.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:not_secreted
+GCF_009193385.2	XP_016844424.1	phospholipase A1 isoform X1	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016844942.1	hepatic triacylglycerol lipase isoform X2	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016845666.1	pancreatic lipase-related protein 2 isoform X1	pla1	excluded:outside_clade
+GCF_009193385.2	XP_016845667.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031777203.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031778242.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_009193385.2	XP_031778248.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_009193385.2	XP_031780296.1	pancreatic lipase-related protein 2-like	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031780461.1	pancreatic lipase-related protein 2 isoform X3	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031780465.1	pancreatic lipase-related protein 2 isoform X4	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031780488.1	lipoprotein lipase-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_031780490.1	lipoprotein lipase-like	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031780494.1	pancreatic triacylglycerol lipase-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_031782438.1	pancreatic triacylglycerol lipase-like isoform X2	pla1	excluded:not_secreted
+GCF_009193385.2	XP_031782818.1	phospholipase A1 isoform X1	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031782823.1	pancreatic triacylglycerol lipase isoform X2	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031783113.1	pancreatic triacylglycerol lipase-like isoform X1	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031783896.1	pancreatic triacylglycerol lipase	pla1	excluded:outside_clade
+GCF_009193385.2	XP_031784889.1	lipase member H-A-like isoform X1	pla1	excluded:other_isoform
+GCF_009193385.2	XP_031786653.1	lipase member H-like	pla1	excluded:outside_clade
+GCF_009193385.2	XP_031789463.1	pancreatic triacylglycerol lipase isoform X1	pla1	excluded:not_secreted
+GCF_009193385.2	XP_031789464.1	pancreatic lipase-related protein 2 isoform X2	pla1	excluded:not_secreted
+GCF_009193385.2	XP_031789554.1	pancreatic lipase-related protein 2	pla1	excluded:other_isoform
+GCF_009193385.2	XP_032453419.1	LOW QUALITY PROTEIN: uncharacterized protein LOC100119025	pla1	excluded:not_secreted
+GCF_009193385.2	XP_032457338.1	pancreatic triacylglycerol lipase	pla1	excluded:other_isoform
+GCF_009193385.2	XP_032457339.1	pancreatic triacylglycerol lipase	pla1	excluded:other_isoform

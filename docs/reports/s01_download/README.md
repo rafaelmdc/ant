@@ -1,6 +1,13 @@
-# Download, integrity and consistency of the 73 datasets
+# Step 1: download, integrity and consistency of the 73 datasets
 
-Produced by three runs: `s01_download/20261117T203331Z` downloaded 71 datasets and stopped two on an annotation-header style (below); `20261117T210924Z` downloaded those two and ran the checks; `20261117T212152Z`, after the code review's fixes, re-verified all 73 against `raw.sha256` and reran the checks with the same results. [consistency.tsv](consistency.tsv) and [genome_comparison.tsv](genome_comparison.tsv) are from `20261117T212152Z`; [download_report.tsv](download_report.tsv) (status and annotation line per dataset) is from `20261119T134533Z`, which added Pfam (see Additions); checksums: [raw.sha256](../../../data/checksums/raw.sha256). Method and decisions: [s01 README](../../../scripts/s01_download/README.md).
+Produced by three runs: `s01_download/20261117T203331Z` downloaded 71 datasets and stopped two on an annotation-header style (below); `20261117T210924Z` downloaded those two and ran the checks; `20261117T212152Z`, after the code review's fixes, re-verified all 73 against `raw.sha256` and reran the checks with the same results. [consistency.tsv](tables/consistency.tsv) and [genome_comparison.tsv](tables/genome_comparison.tsv) are from `20261117T212152Z`; [download_report.tsv](tables/download_report.tsv) (status and annotation line per dataset) is from `20261119T134533Z`, which added Pfam (see Additions); checksums: [raw.sha256](../../../data/checksums/raw.sha256). Method and decisions: [s01 README](../../../scripts/s01_download/README.md).
+
+## Summary
+
+- **Downloads.** All 73 datasets (50 GAGA, 23 RefSeq; 588 files, 16.3 GB) were downloaded on 17 November 2026 and verified against the published sizes, CRCs or MD5 checksums. Every file is pinned by SHA-256.
+- **Consistency.** All 73 pass: every GFF sequence ID is in its genome and every protein has a CDS.
+- **Shared assemblies.** In 10 of the 13 ants with both annotations, 93.6–100% of the GAGA genome is in sequences identical to RefSeq ones. *Solenopsis invicta*, *Linepithema humile* and *Pogonomyrmex barbatus* have a different RefSeq assembly.
+- **Reference data.** The BUSCO gene set `hymenoptera_odb10` (2024-01-08) and Pfam 39.0 were downloaded and pinned the same way.
 
 ## Methods
 
@@ -10,11 +17,15 @@ For every dataset, each GFF sequence ID was required to be in the genome FASTA, 
 
 ## Results
 
-**Downloads.** All 73 datasets passed verification: 588 files, 16.3 GB on disk (GAGA 13.7 GB including the unpacked bundles, RefSeq 2.5 GB). The first run took 34 minutes. Two RefSeq datasets, *Cataglyphis hispanica* and *Vespula vulgaris*, were first stopped as `annotation_changed`. Their GFF names the release "NCBI RefSeq *species* Annotation Release 100", where NCBI's assembly report says "NCBI *species* Annotation Release 100": the same release, written differently. The check was extended to this style, keeping the release number exact, and the second run downloaded them. No dataset had a different annotation from the one recorded on 17 November.
+### Downloads
 
-**Consistency.** All 73 datasets passed: every GFF sequence ID is in its genome, and every protein has a CDS. GAGA datasets have 16,799–53,952 protein models (isoforms included) on 133–49,885 genome sequences; RefSeq datasets have 19,297–34,173 proteins on 15–77,788 sequences. No mismatch needed to be accepted.
+All 73 datasets passed verification: 588 files, 16.3 GB on disk (GAGA 13.7 GB including the unpacked bundles, RefSeq 2.5 GB). The first run took 34 minutes. Two RefSeq datasets, *Cataglyphis hispanica* and *Vespula vulgaris*, were first stopped as `annotation_changed`. Their GFF names the release "NCBI RefSeq *species* Annotation Release 100", where NCBI's assembly report says "NCBI *species* Annotation Release 100": the same release, written differently. The check was extended to this style, keeping the release number exact, and the second run downloaded them. No dataset had a different annotation from the one recorded on 17 November.
 
-**GAGA vs RefSeq genomes (13 ants).**
+### Consistency
+
+All 73 datasets passed: every GFF sequence ID is in its genome, and every protein has a CDS. GAGA datasets have 16,799–53,952 protein models (isoforms included) on 133–49,885 genome sequences; RefSeq datasets have 19,297–34,173 proteins on 15–77,788 sequences. No mismatch needed to be accepted.
+
+### GAGA vs RefSeq genomes (13 ants)
 
 | Species | GAGA sequences | RefSeq sequences | GAGA bp in identical sequences |
 | --- | ---: | ---: | ---: |
@@ -32,7 +43,7 @@ For every dataset, each GFF sequence ID was required to be in the genome FASTA, 
 | *Linepithema humile* | 2,973 | 15 | 0.0% |
 | *Pogonomyrmex barbatus* | 4,615 | 106 | 0.0% |
 
-## Additions: the BUSCO gene set and Pfam
+### Additions: the BUSCO gene set and Pfam
 
 Two reference datasets were added to the manifest after the genome downloads. Each was downloaded by `s01` and pinned in `raw.sha256`, so later steps run offline on a fixed copy.
 
@@ -43,7 +54,7 @@ Two reference datasets were added to the manifest after the genome downloads. Ea
   - The same run re-verified the other 74 datasets against `raw.sha256` and reran the consistency checks: all 73 genome datasets pass, and the consistency and genome-comparison tables are byte-identical to the ones above.
   - Its record names commit `6ab1a49`, which a later rebase of the branch replaced with `1ab00f9`: the scripts are identical, only PDR.md and CHANGELOG.md differ. `s01_download/20261119T140446Z` re-verified all 75 datasets at commit `5694f58`, on the branch, with the same results.
 
-[download_report.tsv](download_report.tsv) is now from `20261119T134533Z` and lists all 75 datasets.
+[download_report.tsv](tables/download_report.tsv) is now from `20261119T134533Z` and lists all 75 datasets.
 
 ## Interpretation
 
@@ -51,3 +62,10 @@ Two reference datasets were added to the manifest after the genome downloads. Ea
 - **Three ants have a different RefSeq assembly.** *S. invicta*, *L. humile* and *P. barbatus* share no identical sequence, confirming the s00 result. RefSeq's assemblies are far more contiguous (15–219 sequences against 1,690–4,615).
 - **For Step 3 onwards.** In the eight ants where at least 99.9% of the GAGA genome is identical to RefSeq, a GAGA vs RefSeq difference in Ag5 or PLA1 copy number reflects the annotation method. In *M. pharaonis* and *N. fulva* it does too, unless the gene lies in one of the differing sequences (6.4% and 1.3% of the genome); check gene positions against `genome_comparison` before attributing a difference. In the other three ants it combines assembly and annotation.
 - **Integrity.** Every raw file is now pinned by SHA-256 in `raw.sha256`; later steps verify it before reading (design system §7).
+
+## Files
+
+- [tables/consistency.tsv](tables/consistency.tsv): the consistency checks per dataset.
+- [tables/genome_comparison.tsv](tables/genome_comparison.tsv): GAGA against RefSeq genomes, sequence by sequence, for the 13 ants.
+- [tables/download_report.tsv](tables/download_report.tsv): download status and annotation line per dataset.
+- Checksums: [raw.sha256](../../../data/checksums/raw.sha256).

@@ -1,0 +1,52 @@
+dataset_id	source	family	reason	item	detail
+GAGA-0552	gaga	pla1	absent		BUSCO 97.4% complete
+NCBI-0009	gaga	pla1	absent		BUSCO 98.9% complete
+NCBI-0009	refseq	ag5	absent		BUSCO 99.2% complete
+NCBI-0009	refseq	pla1	absent		BUSCO 99.2% complete
+GAGA-0352	gaga	ag5	absent		BUSCO 98.9% complete
+GAGA-0534	gaga	pla1	repeated_domain	Dori_g01667_i1	two or more family-domain copies
+NCBI-0001	gaga	pla1	repeated_domain	Obir_g01305_i1	two or more family-domain copies
+NCBI-0001	refseq	pla1	repeated_domain	XP_011335118.1	two or more family-domain copies
+GAGA-0365	gaga	ag5	repeated_domain	Truf_g13089_i1	two or more family-domain copies
+GAGA-0517	gaga	pla1	repeated_domain	Mpil_g09718_i1	two or more family-domain copies
+NCBI-0005	gaga	ag5	absent		BUSCO 99.3% complete
+NCBI-0005	refseq	ag5	absent		BUSCO 99.3% complete
+GAGA-0024	gaga	ag5	absent		BUSCO 99.1% complete
+GAGA-0024	gaga	pla1	repeated_domain	Lfla_g12327_i1	two or more family-domain copies
+GAGA-0024	gaga	pla1	repeated_domain	Lfla_g16755_i1	two or more family-domain copies
+NCBI-0008	gaga	ag5	absent		BUSCO 97.2% complete
+NCBI-0008	refseq	ag5	absent		BUSCO 97.5% complete
+GAGA-0341	gaga	ag5	absent		BUSCO 98.5% complete
+GAGA-0341	refseq	ag5	absent		BUSCO 99.0% complete
+GAGA-0336	gaga	ag5	absent		BUSCO 98.6% complete
+GAGA-0354	gaga	ag5	absent		BUSCO 98.9% complete
+GAGA-0245	refseq	ag5	repeated_domain	XP_012524138.2	two or more family-domain copies
+GAGA-0014	gaga	pla1	repeated_domain	Aech_g10130_i2	two or more family-domain copies
+GAGA-0510	gaga	ag5	repeated_domain	Tnyl_g15494_i1	two or more family-domain copies
+GAGA-0199	gaga	ag5	absent		BUSCO 99.4% complete
+GCF_025532165.1	refseq	ag5	absent		BUSCO 99.3% complete
+GCF_021464435.1	refseq	ag5	absent		BUSCO 99.4% complete
+GCF_030449975.1	refseq	ag5	absent		BUSCO 97.5% complete
+GCF_030444845.1	refseq	ag5	absent		BUSCO 98.9% complete
+GCF_001313835.1	refseq	ag5	absent		BUSCO 97.9% complete
+GCF_003254395.2	refseq	ag5	absent		BUSCO 98.8% complete
+GCF_003254395.2	refseq	pla1	absent		BUSCO 98.8% complete
+GCF_009193385.2	refseq	ag5	repeated_domain	XP_031786448.1	two or more family-domain copies
+GCF_009193385.2	refseq	pla1	absent		BUSCO 95.4% complete
+NCBI-0008	gaga	pla1	refseq_only_locus	GeneID:115239339	found only in RefSeq, on the shared assembly
+NCBI-0002	gaga	pla1	refseq_surplus	NP_001291510.1	RefSeq 5 vs GAGA 3 members (different assembly)
+NCBI-0002	gaga	pla1	refseq_surplus	XP_011163015.1	RefSeq 5 vs GAGA 3 members (different assembly)
+NCBI-0002	gaga	pla1	refseq_surplus	XP_011163016.1	RefSeq 5 vs GAGA 3 members (different assembly)
+NCBI-0002	gaga	pla1	refseq_surplus	XP_011173579.1	RefSeq 5 vs GAGA 3 members (different assembly)
+NCBI-0002	gaga	pla1	refseq_surplus	XP_025990208.2	RefSeq 5 vs GAGA 3 members (different assembly)
+NCBI-0012	gaga	pla1	refseq_surplus	XP_011636828.2	RefSeq 3 vs GAGA 1 members (different assembly)
+NCBI-0012	gaga	pla1	refseq_surplus	XP_088932264.1	RefSeq 3 vs GAGA 1 members (different assembly)
+NCBI-0012	gaga	pla1	refseq_surplus	XP_088940569.1	RefSeq 3 vs GAGA 1 members (different assembly)
+GAGA-0245	gaga	ag5	refseq_only_locus	GeneID:105829655	found only in RefSeq, on the shared assembly
+NCBI-0014	gaga	ag5	refseq_only_locus	GeneID:105452615	found only in RefSeq, on the shared assembly
+NCBI-0014	gaga	ag5	refseq_only_locus	GeneID:105460530	found only in RefSeq, on the shared assembly
+NCBI-0014	gaga	ag5	refseq_only_locus	GeneID:105461531	found only in RefSeq, on the shared assembly
+NCBI-0014	gaga	pla1	refseq_only_locus	GeneID:105455689	found only in RefSeq, on the shared assembly
+NCBI-0014	gaga	pla1	refseq_only_locus	GeneID:105456326	found only in RefSeq, on the shared assembly
+NCBI-0014	gaga	pla1	refseq_only_locus	GeneID:105460082	found only in RefSeq, on the shared assembly
+GAGA-0014	gaga	pla1	refseq_only_locus	GeneID:105151546	found only in RefSeq, on the shared assembly

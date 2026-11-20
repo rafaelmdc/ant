@@ -1,0 +1,224 @@
+{
+  "step": "s03_homologs",
+  "run_id": "20261120T150035Z",
+  "started_utc": "2026-11-20T15:00:35.018582+00:00",
+  "command": [
+    "bash",
+    "scripts/s03_homologs/run.sh"
+  ],
+  "git_commit": "77de9601e992c74e30e1f0b2dc75dd8eb4b8176c",
+  "git_dirty": false,
+  "params_sha256": "ea6e6714759b3a17087c0a6369ff751b86f9445001a983c1a1a06ba4bb9a858c",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s03_homologs": {
+      "blastp_evalue": 1e-05,
+      "hmmscan_cutoff": "--cut_ga",
+      "pfam": {
+        "ag5": "PF00188",
+        "pla1": "PF00151"
+      },
+      "pfam_release": "39.0",
+      "families": [
+        "ag5",
+        "pla1"
+      ],
+      "min_domain_coverage": 0.8,
+      "domain_copy_overlap": 0.5,
+      "signalp_mode": "fast",
+      "n_terminus_window": 30,
+      "shared_assembly_min_pct": 90,
+      "exploratory_method": {
+        "ag5": "iqtree",
+        "pla1": "fasttree"
+      },
+      "exploratory_model": "MFP",
+      "exploratory_mset": "LG,WAG,JTT",
+      "exploratory_mrate": "G",
+      "exploratory_mem": "8G",
+      "exploratory_ufboot": 1000,
+      "exploratory_threads": 8,
+      "min_ufboot": 95,
+      "exploratory_trim_gap": 0.1,
+      "exploratory_fasttree_args": [
+        "-lg",
+        "-gamma"
+      ],
+      "min_sh_support": 0.95
+    }
+  },
+  "finished_utc": "2026-11-20T15:08:54.041478+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "config/params.toml",
+      "sha256": "ea6e6714759b3a17087c0a6369ff751b86f9445001a983c1a1a06ba4bb9a858c"
+    },
+    {
+      "path": "config/families.tsv",
+      "sha256": "43670a86a558dcb46a577eeaa5ea9f14249c7c82103225ec4377d4d0bf212e37"
+    },
+    {
+      "path": "data/checksums/raw.sha256",
+      "sha256": "24d9eca2f9961960eeaa3104f7f90e4b512caa2d5c42e5b0d1c04617ef2ef40b"
+    },
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "data/references/anchors/ag5.faa",
+      "sha256": "c3e648eca4196f5733fdb949d1f6cd3b5fb613dfcef16cd0e03d78689383532e"
+    },
+    {
+      "path": "data/references/anchors/pla1.faa",
+      "sha256": "20728cfc92b26901d18360b1ca84e7866b058cb0c3c41558ca177f6203c94932"
+    },
+    {
+      "path": "data/references/queries/ag5.faa",
+      "sha256": "699cc35850d0f6921c7ceeb1da1146a9e79d2eaf92e6f7f69a6f0c9433de5e34"
+    },
+    {
+      "path": "data/references/queries/all_queries.faa",
+      "sha256": "c577498d4c3af300a6693cae6679b372cb1b070518e7d169caafefcbb1af9eb8"
+    },
+    {
+      "path": "data/references/queries/dpp_iv.faa",
+      "sha256": "2cad3fce63de6cb8b08cd143b0d4541f8ce484b9432bf8f4d4265f38153cc395"
+    },
+    {
+      "path": "data/references/queries/hyaluronidase.faa",
+      "sha256": "87c1320db390debebefb34c8eff693f703d2c7ae7040c8902c5486ee8064c1b1"
+    },
+    {
+      "path": "data/references/queries/pla1.faa",
+      "sha256": "2c2a2489f07815567af612fd9951186d819476dfb720b526bcaa6dacae581b13"
+    },
+    {
+      "path": "results/s02_busco_qc/busco_summary.tsv",
+      "sha256": "6067903be17278203c6d6e1a30f2281598270d01727c0111dd60740edd8b8d33"
+    },
+    {
+      "path": "results/s01_download/genome_comparison.tsv",
+      "sha256": "2a82784252f3db5d121b4300f99e5fa323d7f9a9de9981c9a6c6230bbfb262a8"
+    },
+    {
+      "path": "envs/ant-phylo.linux-64.lock.txt",
+      "sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e"
+    },
+    {
+      "path": "envs/ant-signalp.linux-64.lock.txt",
+      "sha256": "4c00cb7e4d0e63e7129c03b5fa495c30181447d7011655b70d09b49bd65e9e04"
+    },
+    {
+      "path": "envs/ant-busco.linux-64.lock.txt",
+      "sha256": "7e7f0d04081396d1aa85e16d18eee62e79736c9674a973cc5c2e81e141ee61d5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/s03_homologs/copy_number.tsv",
+      "sha256": "7fe7f73679dd5cc290082bf65c475c09d68081f128317e9166f4eccb483abec9"
+    },
+    {
+      "path": "results/s03_homologs/names_vs_homology.tsv",
+      "sha256": "91185bb6bc502b9fcd796a3b88044e14702c02a3238bc20d0ad937258078eb65"
+    },
+    {
+      "path": "results/s03_homologs/annotation_comparison.tsv",
+      "sha256": "a8d88a603ae39a11fc5afd2d1daa981beb0793fa41fc2af9a51f6739ab0bf72a"
+    },
+    {
+      "path": "results/s03_homologs/locus_comparison.tsv",
+      "sha256": "8356e5d1d87bb2b0ccd426209a6a7c47380e336005597563e144a15398ce9032"
+    },
+    {
+      "path": "results/s03_homologs/step9_queue.tsv",
+      "sha256": "aa7b9e6b4239ca28eefe208e364b8965c722eb4fb41aa2153cf87739b2e68a96"
+    },
+    {
+      "path": "results/s03_homologs/ag5/ag5.faa",
+      "sha256": "04e025a7d9d4624a3f08e1dd72d01dd19481cdfbadf612c8ce36e2bc06ae217f"
+    },
+    {
+      "path": "results/s03_homologs/ag5/candidates.tsv",
+      "sha256": "3dc5f831a7eef78e8770f82d15ee3f62b8ecc5760e70d98d1bc18d64762144e9"
+    },
+    {
+      "path": "results/s03_homologs/ag5/exploratory.iqtree",
+      "sha256": "5abcac4dddb3169bbd7a5d922e09358f0b85932e96aef0b84fdd866afe41c9dd"
+    },
+    {
+      "path": "results/s03_homologs/ag5/exploratory.log",
+      "sha256": "1541cb5cf986641d897927375548140b0acd2c48647feb3d9bfb578410b293db"
+    },
+    {
+      "path": "results/s03_homologs/ag5/exploratory.treefile",
+      "sha256": "cea42f0225e3bff3913e09c095ac1ebed7ef710277c5bf14961b98928228917f"
+    },
+    {
+      "path": "results/s03_homologs/ag5/family.tsv",
+      "sha256": "99f039030bb507fb59c50bfb0bb1ac9a6f71ba44b9163fe9374d8a64fb822e1c"
+    },
+    {
+      "path": "results/s03_homologs/ag5/tree_input.aln",
+      "sha256": "45367b35ac5e42608bb3a4f89a2fca2906ee2e6a7219bb9b08e935aaa690bf1c"
+    },
+    {
+      "path": "results/s03_homologs/pla1/candidates.tsv",
+      "sha256": "c72813ee5ba120bc4032706420b5c3a55207d7cb2cb050569b328156961ff3a3"
+    },
+    {
+      "path": "results/s03_homologs/pla1/exploratory.log",
+      "sha256": "a491fe7665f74d99c5f987ce5b73c2e5a171676c5f68034fa5040edaeee1e607"
+    },
+    {
+      "path": "results/s03_homologs/pla1/exploratory.treefile",
+      "sha256": "cefbf9c5d771fdee7c001dc9b381579d53dea6025485fcde724fb7b7a1507709"
+    },
+    {
+      "path": "results/s03_homologs/pla1/family.tsv",
+      "sha256": "f295f936423d5439197a3984b8bf7544dce93c2243f68bc44a8ae5273eaea69c"
+    },
+    {
+      "path": "results/s03_homologs/pla1/pla1.faa",
+      "sha256": "cd1fb6624693b10d20583fac5da43423f09f659b3c2a25c6249c1e013b28bdd4"
+    },
+    {
+      "path": "results/s03_homologs/pla1/tree_input.aln",
+      "sha256": "1087bac9b0690b4419693fd142b1c906486844c861a900276e26d44d81c5ee46"
+    },
+    {
+      "path": "results/s03_homologs/pla1/tree_input.trimmed.aln",
+      "sha256": "4183fcf6bd81a4507517ae7814215d3451b9bbfd4385339b439a0aa5054290f5"
+    }
+  ],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-signalp",
+      "lock_sha256": "4c00cb7e4d0e63e7129c03b5fa495c30181447d7011655b70d09b49bd65e9e04",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-phylo",
+      "lock_sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-busco",
+      "lock_sha256": "7e7f0d04081396d1aa85e16d18eee62e79736c9674a973cc5c2e81e141ee61d5",
+      "matches_lock": true
+    }
+  ]
+}

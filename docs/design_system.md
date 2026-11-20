@@ -71,6 +71,17 @@ Every `scripts/sNN_<name>/README.md` has exactly these headings, in this order (
 
 Keep it short. No run logs, no results narrative and no repetition of this document. Results belong in `docs/reports/`.
 
+### Step reports
+
+Results go in `docs/reports/<step>/`, laid out the same way for every step so that the manuscript can be written from them ([reports index](reports/README.md)):
+
+- `README.md` is the report. Its headings are `## Summary` (key numbers), `## Methods` (materials-and-methods prose, with tool versions and citations), `## Results`, `## Interpretation` (points for the discussion, with caveats) and `## Files`, in this order, optionally followed by `## Sources`. It opens with the run it reports, by step and `run_id`.
+- `tables/` holds the result tables the report cites, copied from `results/<step>/`.
+- `figures/` holds one folder per figure, with the tables it was drawn from.
+- `checks/` holds one `<check>.md` per method check (section 1, "No unrecorded checks"), opening with its question, answer, script and data, with the check's data in `checks/<check>/`. The checks on the run itself go in `checks/run_checks.tsv`.
+- A step may add one folder for a curated deliverable that later steps or readers need, such as Step 3's `gene_sets/`.
+- No other files sit beside `README.md`. `tests/test_report_layout.py` enforces the layout and the headings.
+
 ## 5. Parameters and seeds
 
 - **One file.** Every threshold, option, model and seed lives in `config/params.toml`, in a table named after the step folder. Read values with `param <step.key>` in Bash or `antpipe.params.get("step.key")` in Python.
@@ -112,8 +123,8 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 | --- | --- |
 | `ant-py` | Running steps, Python logic, tests and linting |
 | `ant-phylo` | `s01`, `s03`–`s09` |
-| `ant-busco` | `s02`, `s07` |
-| `ant-r` | `s04` (Robinson–Foulds distances), `s06`, `s10` |
+| `ant-busco` | `s02`, `s03` (FastTree, PLA1), `s07` |
+| `ant-r` | `s03` (Fig. S1), `s04` (Robinson–Foulds distances), `s06`, `s10` |
 | `ant-signalp` | `s03` (secretion filter) |
 
 `in_env` runs a command as if the environment were activated: `bin/` first on PATH, `CONDA_PREFIX` set, and the environment's `etc/conda/activate.d` hooks sourced. Environments are looked up in `$(conda info --base)/envs/`, or in `ANT_CONDA_ENVS` if set. Specifications, lock files and the Notung fetcher are in `envs/`; installation and the update procedure are in [docs/environments.md](environments.md). Install with `make envs`. Change an environment only by that procedure: edit the `.yml`, recreate it, retest it, re-export its lock file, and record the change in the changelog.
@@ -122,7 +133,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Bash** for `run.sh`. `common.sh` sets `set -euo pipefail`. Scripts must pass ShellCheck.
 - **Python 3.13** in `ant-py` for logic: parsing, filtering and building tables. ruff lints and formats it (configuration in `pyproject.toml`).
-- **R** only in `s06` and `s10`, run as scripts from `run.sh` with `in_env ant-r Rscript …`.
+- **R** only in `s06` and `s10`, run as scripts from `run.sh` with `in_env ant-r Rscript …`, and for report figures drawn from a step's results (Step 3's Fig. S1, `scripts/s03_homologs/figure.sh`).
 - Paths in scripts are relative to the repository root (`$ANT_ROOT`); never absolute or user-specific.
 - Never `source scripts/lib/common.sh` in an interactive terminal: it sets strict mode (`set -euo pipefail`). Use `bash -c 'source scripts/lib/common.sh && …'`.
 
@@ -130,7 +141,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Before a PR:** run `make check` (pre-commit hooks plus the pytest suite). CI runs the same checks on every PR and on `main`.
 - **Tests:** Python logic gets tests in `tests/`. A bug fix starts with a test that reproduces the bug.
-- **Enforcement:** `tests/test_step_layout.py` checks step folder names and README headings. `tests/test_docs_links.py` checks every relative link in the Markdown files.
+- **Enforcement:** `tests/test_step_layout.py` checks step folder names and README headings. `tests/test_report_layout.py` checks the layout and headings of the step reports. `tests/test_docs_links.py` checks every relative link in the Markdown files.
 - **Workflow:** branches and PRs follow [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 11. Adding a step

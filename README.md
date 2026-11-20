@@ -6,7 +6,7 @@ Course project on the duplication and loss of venom allergen genes across ants, 
 - **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. No download, BUSCO, BLAST or tree analysis has been run yet.
+Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–3 have been run; their reports are in [docs/reports/](docs/reports/README.md).
 
 ## Start here
 
@@ -40,7 +40,8 @@ docs/
   environments.md         Software installation guide
   gaga_inventory.md       GAGA data findings
   proposals/              Project proposal v2
-  reports/                Reviewed results cited by step and run_id
+  reports/                One report per step (summary, methods, results, interpretation),
+                          with its tables, figures and method checks
 workflow/                 Plan for the later modular Nextflow implementation
 tools/                    Fetched third-party tools (ignored by Git)
 ```
@@ -57,7 +58,11 @@ Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a metho
 - **Agreed 16 November 2026:** the scope (see the [changelog](CHANGELOG.md)).
 - **Archive access:** the GAGA archive on ERDA is reachable again ([#19](https://github.com/rafaelmdc/ant/issues/19)), with per-species protein/CDS/GFF3/genome bundles.
 - **Software:** five conda environments in `envs/` (`ant-py`, `ant-phylo`, `ant-busco`, `ant-r`, `ant-signalp`), pinned and tested on Linux, with lock files; see [docs/environments.md](docs/environments.md).
-- **Not started:** proposal Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13), downloads and checksums) and Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31), BUSCO).
+- **Steps done** (reports in [docs/reports/](docs/reports/README.md)):
+  - Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)): downloads and checksums.
+  - Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)): BUSCO.
+  - Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)): the Ag5 and PLA1 gene sets.
+- **Next:** Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)), alignments and gene trees.
 - **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 
 Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link step READMEs, provenance records and reviewed outputs to the relevant issues.

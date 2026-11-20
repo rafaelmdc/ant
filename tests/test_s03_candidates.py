@@ -5,6 +5,8 @@ import hashlib
 import importlib.util
 import sys
 
+import pytest
+
 from tests import s03_fixture as fx
 from tests.conftest import ROOT
 
@@ -26,11 +28,11 @@ def rows(path):
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
-def pipeline(tmp_path, tree=fx.TREE):
-    root = fx.repo(tmp_path)
+def pipeline(tmp_path, tree=fx.TREE, method="fasttree", anchor_domains=None):
+    root = fx.repo(tmp_path, method)
     interim, out = root / "data/interim/s03_homologs", root / "results/s03_homologs"
     common = ["--root", str(root), "--interim-dir", str(interim), "--family", "ag5"]
-    fx.tool_outputs(root, interim, tree)
+    fx.tool_outputs(root, interim, tree, anchor_domains)
     assert candidates.main(["extract", *common]) == 0
     assert candidates.main(["filter", *common]) == 0
     code = candidates.main(["finish", *common, "--out-dir", str(out)])
@@ -177,10 +179,71 @@ def test_gaga_fragment_in_a_shared_locus_goes_to_step9(tmp_path, monkeypatch):
 
 
 def test_family_edge_without_support_label_does_not_crash(tmp_path):
-    unlabelled = fx.TREE[: -len(")100);")] + "));"
+    unlabelled = fx.TREE[: -len(")0.980);")] + "));"
     root, out, code = pipeline(tmp_path, unlabelled)
     assert code == 0
     [summary] = rows(out / "ag5/family.tsv")
-    assert summary["defining_ufboot"] == "" and summary["weakly_supported"] == "yes"
+    assert summary["defining_support"] == "" and summary["weakly_supported"] == "yes"
     rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
     assert "no support label" in rules["g1_i1"]
+
+
+def test_family_summary_names_the_support_measure(tmp_path):
+    _, out, code = pipeline(tmp_path)
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["support_measure"] == "SH-like (FastTree)"
+    assert (summary["defining_support"], summary["min_support"]) == ("0.98", "0.95")
+    assert summary["weakly_supported"] == "no"
+    rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
+    assert rules["g1_i1"] == "in the anchored clade (defining SH-like support 0.98)"
+
+
+def test_iqtree_family_is_judged_by_ufboot(tmp_path):
+    ufboot = fx.TREE.replace("1.000", "100").replace("0.990", "99").replace("0.980", "97")
+    _, out, code = pipeline(tmp_path, ufboot, method="iqtree")
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["support_measure"] == "UFBoot (IQ-TREE)"
+    assert (summary["defining_support"], summary["min_support"]) == ("97.0", "95.0")
+    assert summary["weakly_supported"] == "no"
+    rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
+    assert rules["g1_i1"] == "in the anchored clade (defining UFBoot support 97)"
+    for name in ("exploratory.treefile", "exploratory.log", "exploratory.iqtree", "tree_input.aln"):
+        assert (out / "ag5" / name).is_file(), name
+    assert not (out / "ag5/tree_input.trimmed.aln").exists()
+
+
+def test_unknown_tree_method_stops(tmp_path):
+    with pytest.raises(ValueError, match="exploratory_method"):
+        pipeline(tmp_path, method="raxml")
+
+
+HALF_DOMAIN = [("PF00188", 1, 60, 126, 20, 90)]  # 60 of 126 model positions: coverage 0.476
+
+
+def test_member_below_the_bar_is_a_fragment(tmp_path, monkeypatch):
+    monkeypatch.setitem(fx.DOMAINS, "GAGA-0001__refseq__XP_2.1", HALF_DOMAIN)
+    _, out, code = pipeline(tmp_path)
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["complete_domain_coverage"] == "0.8"  # 0.8 x the in-anchors' 1.0
+    flags = {r["protein"]: r["flags"] for r in rows(out / "ag5/candidates.tsv")}
+    assert flags["XP_2.1"] == "fragment"
+
+
+def test_complete_domain_bar_follows_the_weakest_in_anchor(tmp_path, monkeypatch):
+    # P1, a complete protein, covers 63 of 126 positions; an out-anchor's coverage is ignored.
+    monkeypatch.setitem(fx.DOMAINS, "GAGA-0001__refseq__XP_2.1", HALF_DOMAIN)
+    weak = {"P1": [("PF00188", 1, 63, 126, 20, 90)], "H1": [("PF00188", 1, 10, 126, 20, 30)]}
+    _, out, code = pipeline(tmp_path, anchor_domains=weak)
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["complete_domain_coverage"] == "0.4"
+    flags = {r["protein"]: r["flags"] for r in rows(out / "ag5/candidates.tsv")}
+    assert flags["XP_2.1"] == ""
+
+
+def test_in_anchor_without_the_family_domain_stops(tmp_path):
+    with pytest.raises(ValueError, match="in-anchor P2"):
+        pipeline(tmp_path, anchor_domains={"P2": [("PF08562", 1, 40, 50, 200, 240)]})

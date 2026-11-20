@@ -19,14 +19,16 @@ For each family in `s03_homologs.families`:
 2. **Domains.** Candidates were scanned with HMMER 3.4 `hmmscan --cut_ga` against the full Pfam 39.0 library.
    - A candidate without the family's domain (CAP PF00188, Lipase PF00151) was excluded.
    - Domain hits covering the same part of the model, overlapping by at least `domain_copy_overlap` (0.5) of the shorter range, were counted as two copies, a *repeated domain*.
-   - Hits covering different parts were joined as pieces of one domain. A domain was complete when its best copy covered at least `min_domain_coverage` (0.8) of the model.
+   - Hits covering different parts were joined as pieces of one domain. A domain was complete when its best copy covered at least `min_domain_coverage` (0.8) times the lowest coverage among the family's in-anchors. The in-anchors are complete proteins scanned with the same call, so the plain 0.8 holds where they cover the whole model (Ag5: 1.0, giving 0.8). For PLA1, Sol i 1 covers only 0.53 of the Lipase model, so the bar is 0.424 ([check](../../docs/reports/s03_homologs/checks/domain_coverage.md)).
    - Another Pfam family counted as an *extra domain* only if it overlapped no family-domain hit and lay outside the family's Pfam clan (CAP CL0659, AB_hydrolase CL0028).
 3. **Secretion.** SignalP 6.0 (`--organism eukarya`, `signalp_mode` fast, no plots) was run on all candidates. A candidate without a signal peptide was excluded, unless its gene model was truncated at the N-terminus: it did not start with M, or its BLAST match started after query position `n_terminus_window` (30) while the protein had no more than 30 residues before the match. Such a candidate lacks the region where a signal peptide would be; it was kept and flagged. A full-length homolog matching only over the domain keeps its N-terminal region and was judged by SignalP.
 4. **One protein per gene.** A GAGA gene is the `Parent` of its mRNAs, and a RefSeq gene is its NCBI GeneID. A protein with neither is its own gene, and this is recorded. Of each gene's proteins, the one kept had a complete domain, then no extra domain, then the highest bitscore, then the greatest length, then the earliest place in the file.
-5. **Exploratory tree.** The kept proteins of all 73 proteomes and the family's anchors were aligned with MAFFT 7.525 (`--auto`, one thread). A tree was built with IQ-TREE 2.4.0: ModelFinder (`exploratory_model`) limited to LG, WAG and JTT (`exploratory_mset`) with gamma rates (`exploratory_mrate`), `exploratory_ufboot` (1000) ultrafast bootstraps, seed `global.seed`, `exploratory_threads` (8) threads and at most `exploratory_mem` (8 GB) of memory. Both annotations of the 13 comparison ants are in the same tree.
+5. **Exploratory tree,** by the family's `exploratory_method`. The kept proteins of all 73 proteomes and the family's anchors were aligned with MAFFT 7.525 (`--auto`, one thread). Both annotations of the 13 comparison ants are in the same tree.
+   - **Ag5 (`iqtree`):** IQ-TREE 2.4.0 on the untrimmed alignment, with ModelFinder limited to `exploratory_mset` (LG, WAG, JTT) and `exploratory_mrate` (gamma). It ran with `exploratory_ufboot` (1000) ultrafast bootstraps, `exploratory_threads` (8) threads, seed `global.seed` and an 8 GB cap. Supports are UFBoot. The tree is the 2026-11-19 run's, reused from the cache.
+   - **PLA1 (`fasttree`):** columns with residues in fewer than `exploratory_trim_gap` (10%) of the sequences were removed with trimAl 1.5.1 (`-gt`). The tree was then built with FastTree 2.2.0 (single-threaded, from `ant-busco`) with `exploratory_fasttree_args` (LG, gamma) and seed `global.seed`. Supports are SH-like local supports (1000 resamples).
 6. **Family.** The family is the smallest group of the tree that contains every in-anchor and no out-anchor; equivalently, the in-anchors' clade when the tree is rooted on the out-anchors.
    - If an out-anchor fell among the in-anchors, the step stopped and named it.
-   - The support of the defining split was recorded, and flagged as weak below `s05_gene_trees.min_ufboot` (95). A member was *uncertain* when it lay in no clade with support ≥ 95 that sits within the family and holds an in-anchor.
+   - The support of the defining split was recorded, and flagged as weak below the method's threshold: `min_ufboot` (95) for IQ-TREE, `min_sh_support` (0.95) for FastTree. A member was *uncertain* when it lay in no clade at or above that threshold that sits within the family and holds an in-anchor.
 7. **After the tree.**
    - A member with an extra domain was left out of the analysed set (the proposal's single-domain rule), but counted separately and listed for Step 9.
    - A member with a repeated domain stayed in, counted once, and was listed for Step 9.
@@ -47,16 +49,20 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 - **SignalP on every candidate:** one run gives a complete column in the decision log; the rule still applies only after the domain check.
 - **The step stops without SignalP:** it never runs without the secretion rule. SignalP's licence means each user installs it ([environments](../../docs/environments.md)).
 - **Truncated gene models** (decided 19 November 2026, after review): judged by how much protein lies before the match, not by where the match starts in the query. Signal peptides share a structure but little sequence, so full-length homologs often match only over the domain; the first version would have exempted most of them from the secretion filter.
-- **Standard models for the exploratory tree** (decided 19 November 2026): LG, WAG and JTT with gamma rates, and an 8 GB cap. Full ModelFinder on an estimated 1,500–2,500 sequences would take hours and several GB; this tree only decides membership, and Steps 4–5 build the analysed trees.
-- **Pinned threads for MAFFT and IQ-TREE:** their results can depend on the thread count, so the counts are fixed in the parameters, not taken from the machine.
+- **Exploratory tree per family: IQ-TREE for Ag5, FastTree for PLA1** (decided by the user, 20 November 2026). [Evidence and literature](../../docs/reports/s03_homologs/checks/exploratory_tree_method.md).
+  - IQ-TREE 2 with LG/WAG/JTT + G and 1000 ultrafast bootstraps took 12 h 16 min for Ag5's 342 sequences (975 iterations; UFBoot never converged). Even after trimming, PLA1's 1,035 sequences projected to 12–21 h.
+  - Six faster trees of Ag5 were checked against the IQ-TREE family, and all failed. Each put the out-anchor GAPR-1 just inside the in-anchors' group, although they kept the family's members together. Ag5 therefore keeps its IQ-TREE tree.
+  - PLA1 uses FastTree, and has no full IQ-TREE reference, a stated limitation. Four other fast trees give the same 138 members: FastTree on the untrimmed alignment and with its slower search, and IQ-TREE's fast search. On Ag5, every fast tree disagreed. PLA1's boundary has no out-anchor or named PLA1 nearby ([check](../../docs/reports/s03_homologs/checks/family_boundary.md)), and an out-anchor inside the family would stop the step. This tree only decides membership: Steps 4–5 build the analysed trees with IQ-TREE and MrBayes.
+  - Only near-empty columns are removed for FastTree (Ag5: 2,262 to 359 columns, keeping 94% of residues), because aggressive filtering often worsens single-gene trees. SH-like supports run higher than bootstraps, so the 0.95 threshold is strict.
+- **Pinned threads:** MAFFT and FastTree run on one thread, and IQ-TREE on a fixed 8 (`exploratory_threads`), because their results can depend on the thread count.
 - **BLAST and RefSeq genes:** BLAST is single-threaded (ties broken in a fixed order). RefSeq genes are grouped by NCBI GeneID, as the proposal says, not by gene symbol.
 - **Missing SignalP rows are an error:** a candidate with no SignalP row stops the step rather than being read as "no signal peptide".
 
 ## Outputs
 - `results/s03_homologs/<family>/candidates.tsv`: the decision log. Every BLAST hit with its scores, domain calls, signal peptide, gene, family membership, flags, status and the rule that set it.
 - `results/s03_homologs/<family>/<family>.faa`: the analysed gene set. Included members of the 60 sample datasets, one protein per gene.
-- `results/s03_homologs/<family>/family.tsv`: members, defining UFBoot and anchors.
-- `results/s03_homologs/<family>/`: also the exploratory tree, its IQ-TREE report and alignment.
+- `results/s03_homologs/<family>/family.tsv`: members, support measure, defining support, the completeness bar (`complete_domain_coverage`) and anchors.
+- `results/s03_homologs/<family>/`: also the exploratory tree, its log and the alignment (`tree_input.aln`); for IQ-TREE, its report (`exploratory.iqtree`); for FastTree, the trimmed alignment (`tree_input.trimmed.aln`).
 - `results/s03_homologs/copy_number.tsv`: members per dataset and family, with fragments, uncertain, repeated-domain and extra-domain counts, and BUSCO completeness.
 - `results/s03_homologs/names_vs_homology.tsv`: RefSeq product names against family status.
 - `results/s03_homologs/annotation_comparison.tsv` and `locus_comparison.tsv`: the GAGA vs RefSeq comparison.
@@ -65,3 +71,16 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 
 ## Run
 `make s03`. It needs SignalP 6.0 installed into `ant-signalp` ([environments](../../docs/environments.md)). Tool jobs are cached, so `FORCE=1 make s03` reruns only what changed; reused jobs are listed in `logs/s03_homologs/<run_id>/cache_hits.tsv`.
+
+After a run, from the repository root:
+
+- `bash -c 'source scripts/lib/common.sh && ant_py scripts/s03_homologs/checks.py --root . --run logs/s03_homologs/<run_id> --out docs/reports/s03_homologs/checks/run_checks.tsv'` checks the outputs: anchors, support, the decision log, the FASTA, the copy-number table and the *S. invicta* reference models. It exits 1 on any failure.
+- `bash scripts/s03_homologs/figure.sh docs/reports/s03_homologs/figures/fig_s1` draws supplementary Fig. S1: one PNG per family and a PDF with one panel per page (`figure_tips.py`, then `figure_trees.R` in `ant-r`).
+
+Checks of method choices, each with its report:
+
+- [Exploratory trees](../../docs/reports/s03_homologs/checks/exploratory_tree_method.md): `tree_runtime.py` summarises the runtimes, `tree_variants.sh` builds the tree variants, and `compare_trees.py` compares them with the reference family.
+- [Domain coverage](../../docs/reports/s03_homologs/checks/domain_coverage.md): `domain_coverage.sh` and `domain_coverage.py`, and `compare_family_genes.py` for the family before and after the rule change.
+- [Family boundary](../../docs/reports/s03_homologs/checks/family_boundary.md): `boundary_margin.py`.
+
+Results of the run used: [Step 3 report](../../docs/reports/s03_homologs/README.md) (`s03_homologs/20261120T150035Z`).

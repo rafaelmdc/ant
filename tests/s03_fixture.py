@@ -40,12 +40,12 @@ FAMILY_LEAVES = [
     "GAGA-0001__refseq__XP_1.1", "GAGA-0001__refseq__XP_2.1",
 ]  # fmt: skip
 TREE = (
-    "((ANCHOR__H1,ANCHOR__H2)100,GAGA-0001__gaga__g5_i1,"
-    "(ANCHOR__P1,(ANCHOR__P2," + ",".join(FAMILY_LEAVES) + ")100)100);"
+    "((ANCHOR__H1,ANCHOR__H2)1.000,GAGA-0001__gaga__g5_i1,"
+    "(ANCHOR__P1,(ANCHOR__P2," + ",".join(FAMILY_LEAVES) + ")0.990)0.980);"
 )
 BAD_TREE = (
-    "((ANCHOR__H1,GAGA-0001__gaga__g5_i1)100,"
-    "(ANCHOR__P1,(ANCHOR__P2,ANCHOR__H2," + ",".join(FAMILY_LEAVES) + ")100)100);"
+    "((ANCHOR__H1,GAGA-0001__gaga__g5_i1)1.000,"
+    "(ANCHOR__P1,(ANCHOR__P2,ANCHOR__H2," + ",".join(FAMILY_LEAVES) + ")1.000)1.000);"
 )
 
 
@@ -211,8 +211,25 @@ def signalp(leaves: list[str]) -> str:
     return "# SignalP-6.0\n# ID\tPrediction\tOTHER\tSP(Sec/SPI)\tCS Position\n" + rows
 
 
-def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
-    """The BLAST, hmmscan, SignalP and IQ-TREE outputs run.sh would leave in interim."""
+ANCHOR_DOMAINS = {a: [("PF00188", 1, 126, 126, 20, 160)] for a in ("P1", "P2", "H1", "H2")}
+
+
+def anchor_domtbl(domains: dict | None = None) -> str:
+    """hmmscan's table for the anchors: every anchor covers the whole CAP model by default."""
+    table = dict(ANCHOR_DOMAINS, **(domains or {}))
+    saved = dict(DOMAINS)
+    DOMAINS.update(table)
+    try:
+        return domtbl(sorted(table))
+    finally:
+        DOMAINS.clear()
+        DOMAINS.update(saved)
+
+
+def tool_outputs(
+    root: Path, interim: Path, tree: str = TREE, anchor_domains: dict | None = None
+) -> None:
+    """The BLAST, hmmscan, SignalP and FastTree outputs run.sh would leave in interim."""
     for name, hits in BLAST.items():
         path = interim / f"blast/ag5/{name}.tsv"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -225,16 +242,28 @@ def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
     family = interim / "ag5"
     family.mkdir(parents=True, exist_ok=True)
     (family / "domains.domtbl").write_text(domtbl(leaves))
+    (family / "anchors.domtbl").write_text(anchor_domtbl(anchor_domains))
     (family / "signalp").mkdir(exist_ok=True)
     (family / "signalp/prediction_results.txt").write_text(signalp(leaves))
     (family / "tree").mkdir(exist_ok=True)
     (family / "tree/exploratory.treefile").write_text(tree + "\n")
-    (family / "tree/exploratory.iqtree").write_text("IQ-TREE report\n")
+    (family / "tree/exploratory.log").write_text("FastTree log\n")
     (family / "tree/tree_input.aln").write_text(">x\nM\n")
+    (family / "tree/tree_input.trimmed.aln").write_text(">x\nM\n")
+    (family / "tree/exploratory.iqtree").write_text("IQ-TREE report\n")
 
 
-def repo(tmp_path: Path) -> Path:
+def set_method(root: Path, method: str) -> None:
+    """Give ag5 this exploratory-tree method in the throwaway repository's params."""
+    params = root / "config/params.toml"
+    text, start = params.read_text(), "exploratory_method = {"
+    head, rest = text.split(start, 1)
+    params.write_text(f'{head}{start} ag5 = "{method}" }}{rest.split("}", 1)[1]}')
+
+
+def repo(tmp_path: Path, method: str = "fasttree") -> Path:
     root = tmp_path / "repo"
     raw_data(root)
     inventory(root)
+    set_method(root, method)
     return root

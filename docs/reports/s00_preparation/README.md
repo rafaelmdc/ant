@@ -1,6 +1,13 @@
-# Sample datasets: sources, accessions and GAGA vs RefSeq assemblies
+# Step 0: sample datasets, sources and GAGA vs RefSeq assemblies
 
 Produced by `s00_preparation/20261117T194345Z` from snapshots retrieved on 17 November 2026. Tables: [download_manifest.tsv](../../../data/inventory/download_manifest.tsv), [gaga_refseq_comparison.tsv](../../../data/inventory/gaga_refseq_comparison.tsv), [url_checks.tsv](../../../data/inventory/url_checks.tsv). No sequence data was downloaded for this record.
+
+## Summary
+
+- **Sample.** 56 ants in 12 subfamilies and 4 outgroups, as 73 datasets: 50 GAGA bundles, 6 RefSeq ants, 4 RefSeq outgroups, and 13 RefSeq annotations of GAGA ants kept for comparison only.
+- **Sources.** All 177 download endpoints answered on 17 November 2026. The GAGA bundles total 6.86 GB and the RefSeq files 2.52 GB.
+- **RefSeq-annotated ants.** Each of the six is pinned to the assembly NCBI listed as its RefSeq reference on 17 November 2026.
+- **GAGA against RefSeq assemblies (13 ants).** By scaffold N50, eight share one assembly, two were unresolved and three have a different, more contiguous RefSeq assembly. Step 1 later showed that the two unresolved ones share the assembly too.
 
 ## Methods
 
@@ -52,7 +59,15 @@ Three of these accessions (*C. hispanica*, *P. imparis*, *P. gracilis*) match th
 ## Interpretation
 
 - **Same assembly, different gene models (8 ants).** The identical N50 shows GAGA re-annotated the same assembly that RefSeq annotates. Their gene sets still differ: GAGA predicted genes with its own pipeline (GeMoMa, StringTie and AUGUSTUS), RefSeq with NCBI's. For these ants, a GAGA vs RefSeq difference in Ag5 or PLA1 copy number measures the annotation method alone.
-- **Similar assembly, unresolved (2 ants).** For *F. exsecta* and *W. auropunctata* the RefSeq assembly predates GAGA, but the statistics differ, so GAGA may have filtered or re-scaffolded it. This can only be settled by comparing sequences after download (Step 1). *Settled on 17 November 2026: every GAGA sequence of both is identical to a RefSeq sequence ([s01 report](../s01_download/download_and_consistency.md)).*
+- **Similar assembly, unresolved (2 ants).** For *F. exsecta* and *W. auropunctata* the RefSeq assembly predates GAGA, but the statistics differ, so GAGA may have filtered or re-scaffolded it. This can only be settled by comparing sequences after download (Step 1). *Settled on 17 November 2026: every GAGA sequence of both is identical to a RefSeq sequence ([s01 report](../s01_download/README.md)).*
 - **Different, more contiguous RefSeq assembly (3 ants).** *S. invicta*, *L. humile* and *P. barbatus* have RefSeq assemblies with 2–22× longer scaffold N50. Copy-number differences in these ants combine the assembly and the annotation.
 - **Accessions pin the assembly, not the annotation.** NCBI re-annotates assemblies under the same accession (for example *C. vicinus* and *P. imparis* in May 2026), and its species reference can change (*P. barbatus* received a new assembly in March 2026). The manifest therefore records the annotation name and date, and the downloaded files' checksums are the lasting record (design system §7).
 - **Names.** ERDA lists NCBI-0017 as *Paratrachymyrmex cornetzi*; the GAGA quality table and this record use *Trachymyrmex cornetzi*. GAGA lists *Mycetomoellerius zeteki* as *Trachymyrmex zeteki*.
+
+## Files
+
+The tables of this step are generated into `data/inventory/` by `s00` and committed there:
+
+- [download_manifest.tsv](../../../data/inventory/download_manifest.tsv): every dataset with its source, URLs and annotation.
+- [gaga_refseq_comparison.tsv](../../../data/inventory/gaga_refseq_comparison.tsv): GAGA against RefSeq assembly statistics for the 13 ants.
+- [url_checks.tsv](../../../data/inventory/url_checks.tsv): the HTTP check of every endpoint.

@@ -2,6 +2,63 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-20
+
+### Reports reorganised for writing the manuscript
+- **One layout for every step report** (`docs/reports/<step>/`; design system §4, Step reports; enforced by `tests/test_report_layout.py`):
+  - `README.md` is the report, with the headings Summary, Methods, Results, Interpretation and Files, and optionally Sources;
+  - `tables/`, `figures/<figure>/` and `checks/<check>.md` (each with its data in `checks/<check>/`; the checks on the run in `checks/run_checks.tsv`);
+  - one folder for a curated deliverable where needed (Step 3: `gene_sets/`).
+- **Steps 0–2:** the reports were renamed to `README.md`, their tables moved into `tables/`, and Summary and Files sections added. The titles now read "Step N: …".
+- **Step 3:** `homologs.md` became `README.md`, with a Summary and Files section, and its results sections under Results. The explanation of the exploratory tree moved into Methods. The family folders moved to `gene_sets/`, the tables to `tables/`, Fig. S1 to `figures/fig_s1/`, and the three method checks with their data to `checks/`. Each check opens with its question, answer, script and data. The PLA1 tree variants moved to the family-boundary check, where they are discussed.
+- **Reports index** ([docs/reports/README.md](docs/reports/README.md)): a map from each report section to the part of the manuscript it serves. The root README no longer says that no analysis has been run.
+- **Fig. S1 ring colours:** eight separated hues (gold, magenta, green, violet, brown, sky blue, grey, black) in place of the muted scheme, which had three pinks and two tans.
+
+### Step 3 done: Ag5 and PLA1 gene sets (`s03_homologs/20261120T150035Z`)
+- **[Report](docs/reports/s03_homologs/README.md):**
+  - Gene sets: 128 Ag5 and 108 PLA1 members in the 60 sample datasets. Uncertain members: none; extra-domain members: none.
+  - 13-ant comparison: 15 of 41 loci differ between GAGA and RefSeq in the shared assemblies.
+  - Absences: Ag5 is absent from all 11 Formicinae annotations.
+  - Step 9 queue: 51 items.
+- **Checks** (`scripts/s03_homologs/checks.py`; [checks.tsv](docs/reports/s03_homologs/checks/run_checks.tsv)): all 34 rows pass. They cover anchors, support, the decision log, FASTA and copy-number consistency, and the *S. invicta* Sol i 3 and Sol i 1 models in both annotations at full length.
+- **Fig. S1** (`scripts/s03_homologs/figure.sh`: `figure_tips.py`, then `figure_trees.R` with ape in `ant-r`): the two exploratory trees, each family, its anchors and its defining support.
+  - Redrawn with one large panel per family (`fig_s1a_ag5.png`, `fig_s1b_pla1.png`; the PDF has one per page). Each panel shades the family's wedge, marks the defining split with its support, and labels each anchor as a venom reference or a non-venom relative. The legend counts the members and the candidates outside the family.
+  - The report now explains what the exploratory tree is for.
+  - A ring round each tree gives every protein's species by ant subfamily (outgroups in black, RefSeq comparison copies paler), so lineages and species can be read together; `figure_tips.py` adds each tip's subfamily (from `config/taxa_selection.tsv`) and dataset role (from the decision log).
+- **Docs:**
+  - copies of the step's tables, decision logs, FASTAs and trees in `docs/reports/s03_homologs/`;
+  - reports index;
+  - PDR (next steps; computing: 128 and 108 sequences keep MAFFT L-INS-i);
+  - s03 README (run, checks and figure commands);
+  - design system and environments (`ant-r` also draws Fig. S1).
+
+### Added: checks on PLA1's FastTree family
+- **Boundary** (`abfeeb5`, `scripts/s03_homologs/boundary_margin.py`):
+  - PLA1's out-anchors are at least two edges from the family, behind SH-like 1.0 and 0.887.
+  - No RefSeq-named PLA1 joins the family below 435 leaves.
+  - Ag5's GAPR-1, by contrast, sits one edge outside the family.
+- **Across tree methods** (`tree_variants.sh`, now taking a reference threshold and a variant list): FastTree on the untrimmed alignment, FastTree's slower search on both alignments, and IQ-TREE `--fast` with SH-aLRT all give the same 138 members.
+- **Docs:** [report](docs/reports/s03_homologs/checks/family_boundary.md); PDR, step README and runtime report limitation wording.
+
+### Changed: `s03_homologs` complete-domain bar follows the family's in-anchors
+- **Decided by the user** after a check (`5cd5c67`; [report](docs/reports/s03_homologs/checks/domain_coverage.md)) found that the flat 0.8 rule flagged complete ant PLA1s. Sol i 1, an in-anchor, covers only 53% of Pfam Lipase.
+- **The rule** (`77de960`): the bar is `min_domain_coverage` × the lowest in-anchor coverage, with the anchors scanned by the same cached `hmmscan` call. Ag5 stays at 0.8, and PLA1's bar is 0.424.
+- **Run `20261120T150035Z`:**
+  - Ag5 is unchanged.
+  - PLA1 has the same 138 genes (two isoform swaps), with 5 fragments instead of 118.
+  - The Step 9 queue has 51 items instead of 54.
+- **Docs:** PDR (Step 3 rules), step README, report.
+
+### Changed: `s03_homologs` exploratory tree is IQ-TREE for Ag5 and FastTree for PLA1
+- **Decided by the user** after the first full run (`s03_homologs/20261119T173357Z`, stopped at the PLA1 tree). IQ-TREE took 12 h 16 min for Ag5's 342 sequences (975 iterations; UFBoot never converged), and PLA1's 1,035 sequences would have taken days.
+- **A first attempt**, trimming plus an IQ-TREE 300-iteration cap (`ef6f229`, run `20261120T100125Z`), measured about 25 s per Ag5 iteration. That projected 12–21 h for PLA1, so it was superseded.
+- **A second attempt**, FastTree for both (`6bca33f`, run `20261120T103611Z`), failed the Ag5 validation: GAPR-1 (out-anchor) fell inside the in-anchors' group. Five more fast variants failed the same way (`02226e4`; `scripts/s03_homologs/tree_variants.sh`, `compare_trees.py`).
+- **Final** (`8af87e3`, run `20261120T144042Z`): `exploratory_method` per family.
+  - Ag5 keeps the first run's IQ-TREE tree, reused from the cache under its unchanged key: 151 members, UFBoot 97.
+  - PLA1 uses FastTree 2.2.0 (LG + gamma, seeded, single-threaded, from the `ant-busco` lock) on a trimAl `-gt 0.1` alignment: 138 members, SH-like 1.0.
+  - `family.tsv` now has `support_measure`, `defining_support` and `min_support` columns; the thresholds are UFBoot ≥ 95 (`min_ufboot`) and SH-like ≥ 0.95 (`min_sh_support`).
+- **Docs:** [report](docs/reports/s03_homologs/checks/exploratory_tree_method.md), PDR (Step 3 rules, computing, sources: Capella-Gutiérrez et al. 2009; Tan et al. 2015; Price et al. 2010; Zhou et al. 2018), step README, environments and design system tables (`ant-busco` now also serves `s03`).
+
 ## 2026-11-19
 
 ### Fixed: `s03_homologs` review findings (before its first run)
@@ -37,7 +94,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ### Added: Step 3 inputs in `s00` and `s01` (#14)
 - **Anchor proteins:** Ves v 5 Q05110 (Ag5 in-anchor) and the out-anchors human GLIPR1 P48060, GAPR-1 Q9H4G4, pancreatic lipase P16233 and lipoprotein lipase P06858. They are validated like the other references, listed in [config/families.tsv](config/families.tsv), and written to [data/references/anchors/](data/references/README.md#anchors-for-step-3). Sol i 3, Sol i 1 and Ves v 1 were already references.
-- **Pfam 39.0** (September 2026): the profile models and clan table, listed in the manifest with their published MD5s (`[s03_homologs] pfam_release`). Downloaded and pinned by `s01_download/20261119T134533Z` (659 MB, kept gzipped); the other 74 datasets were re-verified unchanged ([report](docs/reports/s01_download/download_and_consistency.md#additions-the-busco-gene-set-and-pfam)).
+- **Pfam 39.0** (September 2026): the profile models and clan table, listed in the manifest with their published MD5s (`[s03_homologs] pfam_release`). Downloaded and pinned by `s01_download/20261119T134533Z` (659 MB, kept gzipped); the other 74 datasets were re-verified unchanged ([report](docs/reports/s01_download/README.md#additions-the-busco-gene-set-and-pfam)).
 - **Fetch scripts by service:** network snapshots now come from [scripts/s00_preparation/fetch/](scripts/s00_preparation/README.md#run), one script per outside service: ERDA, NCBI Datasets, NCBI E-utilities, BUSCO, Pfam and UniProt. Each refreshes only its own `sources.json` entries.
   - Run through make: `make fetch-<service>` for one, `make sources` for all, `make refresh` for the chain fetch → `s00` → URL check.
   - They replace `fetch_sample_sources.py`. The E-utilities script gives the 5 November NCBI protein snapshots a fetch script for the first time.
@@ -70,7 +127,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Gene set via `s01`:** the BUSCO gene set is now a manifest dataset (role `busco_lineage`): `s00` takes its release and MD5 from BUSCO's file index, and `s01` downloads, verifies and pins it in `raw.sha256`. Nothing is fetched at analysis time.
 - **Design system §3, cached long jobs:** a step may keep finished long jobs in `data/cache/<step>/<key>/` (ignored by Git). The key covers every input that changes the result, so an interrupted run resumes and `FORCE=1` reruns only what is missing.
 - **Run:** `s02_busco_qc/20261118T011023Z` (4 jobs, interrupted when its session ended), `20261118T040827Z` (the other 69; 15.8 hours), then `20261118T200024Z` and `20261118T201132Z` (all 73 from the cache, plus the comparison tables). Only `011023Z` and `201132Z` have committed records: the other two list the checksum of every kept file and are 85 MB each. The step now declares those files through one checksum manifest, `busco.sha256`, which design system §6 makes the rule for steps with thousands of files.
-- **Findings ([report](docs/reports/s02_busco_qc/busco_completeness.md)):**
+- **Findings ([report](docs/reports/s02_busco_qc/README.md)):**
   - two datasets fall below 90% complete: GAGA-0537 *Proceratium* (83.0%) and GAGA-0580 *Probolomyrmex* (80.7%). The other 71 are at 91.7% or above;
   - in the ten ants sharing an assembly, RefSeq is −0.1 to +0.8 points from GAGA. *P. barbatus*, with a different assembly, is +4.5;
   - *T. curvispinosus* (RefSeq) has 6.0% duplicated BUSCOs, about twice any other dataset;
@@ -82,7 +139,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 ### Added: `s01_download` (Step 1, #13)
 - **[scripts/s01_download/](scripts/s01_download/README.md):** a resumable downloader for the 73 manifest datasets. It checks GAGA bundles by size, a full archive read and gzip CRCs (ERDA publishes no checksums), and RefSeq files against NCBI's MD5s and the annotation release in the manifest. Each dataset goes into `data/raw/` by a rename, read-only, and is never overwritten. ID consistency checks and a GAGA vs RefSeq genome comparison follow. Parameters are in `[s01_download]`. There are 53 tests, 20 of them end to end against a local HTTP server.
 - **Run:** all 73 datasets were downloaded and verified (16.3 GB, 588 files), and [data/checksums/raw.sha256](data/checksums/raw.sha256) is committed. Run records: `s01_download/20261117T203331Z` (71 downloaded; *C. hispanica* and *V. vulgaris* stopped on a GFF header style naming the same release) `20261117T210924Z` (the remaining 2, plus the checks) and `20261117T212152Z` (all 73 re-verified after the review fixes).
-- **Findings ([report](docs/reports/s01_download/download_and_consistency.md)):**
+- **Findings ([report](docs/reports/s01_download/README.md)):**
   - all 73 datasets pass the ID checks;
   - ten of the 13 comparison ants share the RefSeq assembly, which settles *F. exsecta* and *W. auropunctata*;
   - *S. invicta*, *L. humile* and *P. barbatus* have different assemblies.
@@ -101,7 +158,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Snapshots** in [data/sources/sample](data/sources/sample): the ERDA bundle listing and NCBI Datasets reports, saved by `fetch_sample_sources.py`.
 - **Tables:** [download_manifest.tsv](data/inventory/download_manifest.tsv) (73 datasets with URLs, sizes and annotation releases) and [gaga_refseq_comparison.tsv](data/inventory/gaga_refseq_comparison.tsv), built by `build_sample_manifest.py`. `proposed_taxa.tsv` now lists the 56 ants.
 - **Endpoint check:** all 177 endpoints available, including the 12 GAGA bundles not checked before.
-- **Report:** [sample datasets](docs/reports/s00_preparation/sample_datasets.md). Eight of the 13 comparison ants share the RefSeq assembly; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous one.
+- **Report:** [sample datasets](docs/reports/s00_preparation/README.md). Eight of the 13 comparison ants share the RefSeq assembly; *S. invicta*, *L. humile* and *P. barbatus* have a different, more contiguous one.
 - **Removed:** `pilot_taxa.tsv` and the *Drosophila* manifest row, retired with the 16 November scope.
 
 ### Added: design system

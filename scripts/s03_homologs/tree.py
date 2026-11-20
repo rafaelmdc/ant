@@ -22,6 +22,8 @@ class Node:
     name: str = ""
     support: float | None = None
     children: list["Node"] = field(default_factory=list)
+    length: float | None = None  # of the edge above this node
+    label: str = ""  # raw internal label, e.g. IQ-TREE's "SH-aLRT/UFBoot"
 
 
 class Family(NamedTuple):
@@ -37,7 +39,7 @@ def _support(label: str) -> float | None:
 
 
 def parse_newick(text: str) -> Node:
-    """Parse a Newick tree; internal labels are supports, branch lengths are ignored.
+    """Parse a Newick tree; internal labels are supports (and kept raw), with branch lengths.
 
     Iterative, so trees deeper than Python's recursion limit parse too.
     """
@@ -46,17 +48,19 @@ def parse_newick(text: str) -> Node:
     text = text.strip().rstrip(";")
     pos, stack, root = 0, [], None
 
-    def label() -> str:
+    def label() -> tuple[str, float | None]:
         nonlocal pos
         start = pos
         while pos < len(text) and text[pos] not in "(),:":
             pos += 1
-        name = text[start:pos].strip()
+        name, length = text[start:pos].strip(), None
         if pos < len(text) and text[pos] == ":":  # branch length
             pos += 1
+            start = pos
             while pos < len(text) and text[pos] not in "(),":
                 pos += 1
-        return name
+            length = float(text[start:pos])
+        return name, length
 
     while pos < len(text):
         char = text[pos]
@@ -76,9 +80,11 @@ def parse_newick(text: str) -> Node:
                 raise ValueError(f"malformed Newick at position {pos}")
             n = stack.pop()
             pos += 1
-            n.support = _support(label())
+            n.label, n.length = label()
+            n.support = _support(n.label)
         else:
-            leaf = Node(label())
+            name, length = label()
+            leaf = Node(name, length=length)
             if stack:
                 stack[-1].children.append(leaf)
             elif root is None:
@@ -175,3 +181,120 @@ def uncertain(root: Node, family: Family, in_anchors: set[str], min_support: flo
         if support is not None and support >= min_support and mask & ~members == 0 and mask & ins:
             certain |= mask
     return set(_members(names, members & ~certain)) - in_anchors
+
+
+def write_newick(root: Node) -> str:
+    """Newick text with names, internal labels and branch lengths."""
+
+    def text(n: Node) -> str:
+        own = f"({','.join(text(c) for c in n.children)}){n.label}" if n.children else n.name
+        return own + (f":{n.length:.12g}" if n.length is not None else "")
+
+    return text(root) + ";"
+
+
+def splits(root: Node) -> dict[frozenset[str], str]:
+    """Every non-trivial split, as the side without the alphabetically first leaf, with its label.
+
+    The same for any rooting of the same unrooted tree.
+    """
+    names = leaf_names(root)
+    first, total = min(names), len(names)
+    result: dict[frozenset[str], str] = {}
+
+    def walk(n: Node) -> frozenset[str]:
+        below = frozenset({n.name}) if not n.children else frozenset().union(
+            *(walk(c) for c in n.children))  # fmt: skip
+        if n is not root and 2 <= len(below) <= total - 2:
+            side = below if first not in below else frozenset(names) - below
+            if not result.get(side):
+                result[side] = n.label
+        return below
+
+    walk(root)
+    return result
+
+
+def _edges(root: Node) -> tuple[dict[int, list[tuple[int, float, str]]], dict[int, Node]]:
+    """Undirected edges between node ids (length, label), with degree-2 nodes merged away, and
+    the nodes by id."""
+    nodes, adj = {}, {}
+
+    def walk(n: Node) -> None:
+        nodes[id(n)] = n
+        adj.setdefault(id(n), [])
+        for c in n.children:
+            walk(c)
+            edge = (c.length or 0.0, c.label)
+            adj[id(n)].append((id(c), *edge))
+            adj.setdefault(id(c), []).append((id(n), *edge))
+
+    walk(root)
+    for k in [k for k, v in adj.items() if len(v) == 2 and nodes[k].children]:
+        (a, la, ta), (b, lb, tb) = adj.pop(k)
+        adj[a] = [e for e in adj[a] if e[0] != k] + [(b, la + lb, ta or tb)]
+        adj[b] = [e for e in adj[b] if e[0] != k] + [(a, la + lb, ta or tb)]
+    return adj, nodes
+
+
+def _subtree(adj, nodes, here: int, parent: int, length: float, label: str) -> Node:
+    children = [_subtree(adj, nodes, k, here, ln, lb) for k, ln, lb in adj[here] if k != parent]
+    return Node(nodes[here].name if not children else "", None, children, length,
+                label if children else "")  # fmt: skip
+
+
+def _leaves_beyond(adj, nodes, start: int, parent: int) -> frozenset[str]:
+    found, stack = set(), [(start, parent)]
+    while stack:
+        here, came = stack.pop()
+        nxt = [(k, here) for k, _, _ in adj[here] if k != came]
+        if not nxt:
+            found.add(nodes[here].name)
+        stack.extend(nxt)
+    return frozenset(found)
+
+
+def reroot(root: Node, side: frozenset[str]) -> Node:
+    """The tree rooted on the edge that separates `side` from the other leaves."""
+    adj, nodes = _edges(root)
+    for u, edges in adj.items():
+        for v, length, label in edges:
+            if _leaves_beyond(adj, nodes, v, u) == side:
+                half = length / 2
+                return Node(children=[_subtree(adj, nodes, v, u, half, label),
+                                      _subtree(adj, nodes, u, v, half, label)])  # fmt: skip
+    raise ValueError(f"no edge separates {sorted(side)[:3]}... from the rest")
+
+
+def midpoint_side(root: Node) -> frozenset[str]:
+    """The edge holding the midpoint of the longest leaf-to-leaf path, named as in `splits`: the
+    side without the alphabetically first leaf."""
+    adj, nodes = _edges(root)
+
+    def farthest(start: int) -> tuple[int, dict[int, tuple[int, float]]]:
+        back, dist, stack = {start: (start, 0.0)}, {start: 0.0}, [start]
+        while stack:
+            here = stack.pop()
+            for k, length, _ in adj[here]:
+                if k not in dist:
+                    dist[k] = dist[here] + length
+                    back[k] = (here, length)
+                    stack.append(k)
+        leaves = [k for k in dist if not nodes[k].children]
+        return max(leaves, key=lambda k: dist[k]), back
+
+    a, _ = farthest(next(k for k in adj if not nodes[k].children))
+    b, back = farthest(a)
+    path, here = [], b  # walk from b back to a
+    while here != a:
+        prev, length = back[here]
+        path.append((here, prev, length))
+        here = prev
+    half, walked = sum(length for _, _, length in path) / 2, 0.0
+    for here, prev, length in path:
+        if walked + length >= half:
+            side = _leaves_beyond(adj, nodes, here, prev)
+            names = frozenset(n.name for n in nodes.values() if not n.children)
+            return side if min(names) not in side else names - side
+        walked += length
+    raise ValueError("empty tree")

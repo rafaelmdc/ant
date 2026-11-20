@@ -118,3 +118,34 @@ def test_duplicate_leaf_is_an_error():
     root = tree.parse_newick("((O1,O2)100,(I1,I2)100,c1,c1);")
     with pytest.raises(ValueError, match="c1"):
         tree.anchored_family(root, {"O1", "O2", "I1", "I2", "c1"}, {"I1", "I2"}, {"O1", "O2"})
+
+
+# Branch lengths, splits and rerooting (shared with s05_gene_trees).
+UNROOTED = "((a:1,b:2)90/99:0.5,(c:1,d:1)80/95:0.25,e:4);"
+
+
+def test_lengths_and_labels_survive_a_round_trip():
+    root = tree.parse_newick(UNROOTED)
+    assert tree.write_newick(root) == UNROOTED
+    assert root.children[0].length == 0.5 and root.children[0].label == "90/99"
+
+
+def test_splits_are_independent_of_where_the_tree_is_rooted():
+    a = tree.splits(tree.parse_newick(UNROOTED))
+    b = tree.splits(tree.parse_newick("(a:1,(b:2,((c:1,d:1)80/95:0.25,e:4)90/99:0.5));"))
+    assert set(a) == set(b) == {frozenset({"c", "d", "e"}), frozenset({"c", "d"})}
+    assert a[frozenset({"c", "d"})] == "80/95"
+
+
+def test_reroot_puts_the_side_on_one_side_of_the_root():
+    rooted = tree.reroot(tree.parse_newick(UNROOTED), frozenset({"c", "d"}))
+    sides = [frozenset(tree.leaf_names(child)) for child in rooted.children]
+    assert sorted(map(sorted, sides)) == [["a", "b", "e"], ["c", "d"]]
+    assert set(tree.splits(rooted)) == set(tree.splits(tree.parse_newick(UNROOTED)))
+    assert sum(child.length for child in rooted.children) == 0.25  # the edge is halved
+
+
+def test_midpoint_side_splits_the_longest_path():
+    # Longest path e (4) ... b (2): length 4 + 0.5 + 2 = 6.5; its midpoint lies on e's edge,
+    # so the midpoint root separates e from the rest.
+    assert tree.midpoint_side(tree.parse_newick(UNROOTED)) == frozenset({"e"})

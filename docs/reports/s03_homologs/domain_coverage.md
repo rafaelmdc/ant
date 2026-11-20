@@ -49,5 +49,6 @@ Alternatives considered:
 Run `logs/s03_homologs/20261120T150035Z/` (`77de960`, clean tree) succeeded.
 
 - **Ag5:** unchanged. Its bar is still 0.8 and its tree input is identical, so the IQ-TREE tree was reused from the cache: 151 members, 7 fragments.
+  - **The FastTree validation still holds.** The FastTree cache key from the new tree input is `be44edcb…`, the failed third run's. Rerunning FastTree with the same seed on that alignment gives a byte-identical tree, so the result is still GAPR-1 inside the in-anchors' group. The six variants in [the runtime report](exploratory_tree_runtime.md#validation-on-ag5) used the same alignments, so they are unaffected.
 - **PLA1:** 5 members flagged as fragments, down from 118. Six isoforms changed in the tree input, so FastTree rebuilt the tree. The family has the same 138 genes, and only two members are now a different isoform of the same gene ([before and after](domain_coverage/pla1_family_before_after.tsv), from `scripts/s03_homologs/compare_family_genes.py`).
 - **Step 9 queue:** 51 items, down from 54. The 3 PLA1 "fragment in GAGA beside a complete RefSeq copy" items are gone.

@@ -80,3 +80,10 @@ def test_summary_gives_the_worst_robust_node():
         "min_pp": 0.97,
         "over": 1,
     }
+
+
+def test_a_parts_table_written_twice_is_read_once():
+    # MrBayes 3.2.9 repeats the partition table, header included, in a long run's .parts.
+    twice = PARTS + "ID\tPartition\n" + PARTS.split("Partition\n", 1)[1]
+    taxa = agreement.matrix_taxa(NEXUS)
+    assert agreement.read_parts(twice, taxa) == agreement.read_parts(PARTS, taxa)

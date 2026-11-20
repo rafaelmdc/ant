@@ -22,8 +22,9 @@ def matrix_taxa(nexus: str) -> list[str]:
 
 
 def _rows(text: str) -> list[list[str]]:
-    lines = [line for line in text.splitlines() if line.strip() and not line.startswith("[")]
-    return [line.split() for line in lines[1:]]  # skip the header
+    """Table rows, without the [ID: ...] line or headers (a long run's .parts repeats its table)."""
+    rows = [line.split() for line in text.splitlines() if line.strip() and line[0] != "["]
+    return [row for row in rows if row[0] != "ID"]
 
 
 def read_parts(text: str, taxa: list[str]) -> dict[int, frozenset[str]]:

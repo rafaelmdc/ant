@@ -64,3 +64,21 @@ def test_cli_writes_summary_and_differences(tmp_path):
         [row] = list(csv.DictReader(handle, delimiter="\t"))
     assert row["family"] == "ag5" and row["agrees"] == "yes" and row["only_reference"] == "1"
     assert (tmp_path / "out/ag5_tree_differences.tsv").read_text().startswith("leaf\t")
+
+
+def test_anchor_error_in_test_tree_is_a_failed_comparison():
+    summary, differences = compare("((O1,d)1.0,((I1,(a,b)0.99)0.98,(I2,(c,O2)0.5)0.99)0.97);")
+    assert summary["agrees"] == "no" and differences == []
+    assert summary["test_anchor_error"] == "O2" and summary["test_members"] == ""
+
+
+def test_smallest_test_side_holding_the_reference_family():
+    # Reference family {a, b, c} + in-anchors; the test tree keeps them together only with d.
+    summary, _ = compare("((O1,O2)1.0,((I1,(a,b)0.99)0.2,(I2,(c,d)0.3)0.4)0.97);")
+    assert summary["test_side_with_reference"] == 6  # I1, I2, a, b, c, d
+    assert summary["test_side_out_anchors"] == ""
+
+
+def test_smallest_test_side_holding_every_anchor():
+    summary, _ = compare("((O1,O2)1.0,((I1,(a,b)0.99)0.98,(I2,c)0.99)0.97,d);")
+    assert summary["test_side_with_anchors"] == 6  # all leaves but a and b

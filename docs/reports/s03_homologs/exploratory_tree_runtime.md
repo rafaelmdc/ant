@@ -54,4 +54,21 @@ Alternatives considered: keeping IQ-TREE (days for PLA1, and the memory risk), I
 
 ## Validation on Ag5
 
-To be filled from the third run: FastTree's Ag5 family against the IQ-TREE family of the first run (cache entry `6f43c233…`), by `scripts/s03_homologs/compare_trees.py`.
+The third run (`logs/s03_homologs/20261120T103611Z/`, commit `6bca33f`, clean tree) built the Ag5 FastTree tree in seconds and then stopped at the family rule: GAPR-1 (Q9H4G4, an out-anchor) sits inside the in-anchors' group, so the step exits with an anchor error (exit 2). **FastTree failed the validation.**
+
+To see whether a modest change would pass, `scripts/s03_homologs/tree_variants.sh` built six more Ag5 trees from the same alignments and scored each against the first run's IQ-TREE tree (cache entry `6f43c233…`; 151 members, defining UFBoot 97) with `scripts/s03_homologs/compare_trees.py`. Results are in [`ag5_tree_variants/variants.tsv`](ag5_tree_variants/variants.tsv).
+
+| Variant | Alignment | Wall time | Result | Smallest test side holding the reference family |
+| --- | --- | --- | --- | --- |
+| FastTree `-lg -gamma` | trimmed (359 columns) | 10 s | anchor error, Q9H4G4 | 162 leaves, holds Q9H4G4 |
+| FastTree `-lg -gamma` | untrimmed (2,262 columns) | 38 s | anchor error, Q9H4G4 | 162, holds Q9H4G4 |
+| FastTree, slower search (`-spr 4 -mlacc 2 -slownni`) | trimmed | 20 s | 145 members, all within the 151 (Jaccard 0.96); defining SH-like 0.127, below 0.95 | 162, holds Q9H4G4 |
+| FastTree, slower search | untrimmed | 89 s | anchor error, Q9H4G4 | 162, holds Q9H4G4 |
+| IQ-TREE `--fast`, SH-aLRT 1000 | trimmed | 49 s | anchor error, Q9H4G4 | 199, holds Q9H4G4 |
+| IQ-TREE standard search, SH-aLRT 1000, no UFBoot | trimmed | 1 h 23 min (8 threads) | anchor error, Q9H4G4 | 162, holds Q9H4G4 |
+
+Reading:
+
+- **No faster tree reproduces the reference.** The difference is always the same: GAPR-1 branches just inside the in-anchors' group instead of just outside it.
+- **The family's contents are stable.** In five of the six trees, the 151 reference members and the two in-anchors share a 162-leaf group with GAPR-1. The reference tree has the same 162-leaf group too, and its strongly supported 153-leaf family sits inside it.
+- **The standard IQ-TREE search does not fix it on the trimmed alignment.** Its best tree (log-likelihood −52,928.666) keeps GAPR-1 inside. The only tree that puts GAPR-1 outside so far is the full IQ-TREE search with UFBoot on the untrimmed alignment, which took 12 h 16 min.

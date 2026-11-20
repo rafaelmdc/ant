@@ -19,11 +19,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tree import anchored_family, leaf_names, parse_newick, uncertain  # noqa: E402
+from tree import AnchorError, _sides, anchored_family, leaf_names, parse_newick, uncertain  # noqa: E402
 
 SUMMARY_FIELDS = [
     "family", "reference_members", "test_members", "shared", "only_reference", "only_test",
-    "jaccard", "reference_support", "test_support", "test_min", "agrees",
+    "jaccard", "reference_support", "test_support", "test_min", "test_anchor_error",
+    "test_side_with_reference", "test_side_out_anchors", "test_side_with_anchors", "agrees",
 ]  # fmt: skip
 DIFFERENCE_FIELDS = ["leaf", "in_reference", "in_test", "certain_where_member"]
 
@@ -36,11 +37,34 @@ def _family(newick: str, ins: set[str], outs: set[str], min_support: float):
     return names, members, members - uncertain(root, fam, ins, min_support), fam.support
 
 
+def _side_holding(newick: str, chosen: set[str], outs: set[str]) -> tuple[int, str]:
+    """Leaves in the smallest side of the tree holding all of `chosen`, and its out-anchors."""
+    names, sides = _sides(parse_newick(newick))
+    want = sum(1 << i for i, n in enumerate(names) if n in chosen)
+    mask = min((m for m, _ in sides if m & want == want), key=int.bit_count)
+    inside = sorted(
+        n.replace("ANCHOR__", "") for i, n in enumerate(names) if mask >> i & 1 and n in outs
+    )
+    return mask.bit_count(), ";".join(inside)
+
+
 def compare(
     reference: str, test: str, ins: set[str], outs: set[str], ref_min: float, test_min: float
 ) -> tuple[dict, list[dict]]:
     ref_names, ref, ref_certain, ref_support = _family(reference, ins, outs, ref_min)
-    test_names, tst, test_certain, test_support = _family(test, ins, outs, test_min)
+    side, side_outs = _side_holding(test, ref | ins, outs)
+    anchor_side = _side_holding(test, ins | outs, outs)[0]
+    try:
+        test_names, tst, test_certain, test_support = _family(test, ins, outs, test_min)
+    except AnchorError as error:
+        inside = str(error).split(": ", 1)[1]
+        summary = dict.fromkeys(SUMMARY_FIELDS[1:], "")
+        summary.update(
+            reference_members=len(ref), reference_support=ref_support, test_min=test_min,
+            test_anchor_error=inside.replace("ANCHOR__", ""), test_side_with_reference=side,
+            test_side_out_anchors=side_outs, test_side_with_anchors=anchor_side, agrees="no",
+        )  # fmt: skip
+        return summary, []
     if ref_names != test_names:
         raise ValueError(f"the trees have different leaves: {sorted(ref_names ^ test_names)[:5]}")
     differences = [
@@ -65,6 +89,10 @@ def compare(
         "reference_support": ref_support,
         "test_support": test_support,
         "test_min": test_min,
+        "test_anchor_error": "",
+        "test_side_with_reference": side,
+        "test_side_out_anchors": side_outs,
+        "test_side_with_anchors": anchor_side,
         "agrees": "yes" if agrees else "no",
     }
     return summary, differences

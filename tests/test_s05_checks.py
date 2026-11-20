@@ -53,3 +53,58 @@ def test_robust_without_resolution_fails(tmp_path):
 def test_a_listed_root_without_its_tree_fails(tmp_path):
     rows = checks.family_checks(*_setup(tmp_path, roots="outgroup,midpoint"), "ag5", cap=700000)
     assert [r["check"] for r in rows if r["pass"] == "no"] == ["a rooted tree for every root"]
+
+
+PARTS = "[ID: 1]\nID\tPartition\n1\t..**.\n2\t..***\n"
+NEXUS = (
+    "#NEXUS\nbegin data;\n  matrix\n"
+    + "".join(f"  t000{i} A\n" for i in range(1, 6))
+    + "  ;\nend;\n"
+)
+
+
+def _mrbayes(tmp_path, sd_cd=0.0, sd_cde=0.0):
+    entry = tmp_path / "cache/abc"
+    entry.mkdir(parents=True)
+    (entry / "mb.nex").write_text(NEXUS)
+    (entry / "mb.nex.parts").write_text(PARTS)
+    (entry / "mb.nex.tstat").write_text(
+        "[ID: 1]\nID\t#obs\tProbability(=s)\tStddev(s)\tMin(s)\tMax(s)\tNruns\n"
+        f"1\t\t10\t1.0\t{sd_cd}\t1.0\t1.0\t2\n2\t\t10\t0.99\t{sd_cde}\t0.98\t1.0\t2\n")  # fmt: skip
+    return entry
+
+
+def test_the_mrbayes_entry_is_found_by_its_nexus(tmp_path):
+    entry = _mrbayes(tmp_path)
+    (tmp_path / "cache/other").mkdir()
+    (tmp_path / "cache/other/mb.nex").write_text("#NEXUS\n")
+    (tmp_path / "w.nex").write_text(NEXUS)
+    assert checks.mrbayes_entry(tmp_path / "cache", tmp_path / "w.nex") == entry
+
+
+def test_robust_nodes_that_agree_between_runs_pass(tmp_path):
+    entry = _mrbayes(tmp_path, sd_cde=0.005)
+    rows = checks.family_checks(*_setup(tmp_path), "ag5", cap=700000, mrbayes=entry, max_sd=0.01)
+    assert [r["check"] for r in rows if r["pass"] == "no"] == []
+    [row] = [r for r in rows if "agree between" in r["check"]]
+    assert row["observed"] == "max SD 0.005, 0 over, min PP 0.99"
+
+
+def test_a_robust_node_the_runs_disagree_on_fails(tmp_path):
+    entry = _mrbayes(tmp_path, sd_cd=0.05)
+    rows = checks.family_checks(*_setup(tmp_path), "ag5", cap=700000, mrbayes=entry, max_sd=0.01)
+    assert [r["check"] for r in rows if r["pass"] == "no"] == [
+        "robust nodes agree between the MrBayes runs"
+    ]
+
+
+def test_the_per_node_table_is_written(tmp_path):
+    entry = _mrbayes(tmp_path)
+    out = tmp_path / "agreement/ag5.tsv"
+    checks.family_checks(*_setup(tmp_path), "ag5", cap=700000, mrbayes=entry, max_sd=0.01,
+                         agreement_out=out)  # fmt: skip
+    assert out.read_text().splitlines() == [
+        "split\tpp\tsd\tmin\tmax",
+        "c,d\t1.0\t0.0\t1.0\t1.0",
+        "c,d,e\t0.99\t0.0\t0.98\t1.0",
+    ]

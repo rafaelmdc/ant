@@ -12,6 +12,9 @@ any check fails.
   the robust-node table has one row per split of the gappyout ML tree, and a robust node is
   resolved and in all three trees; the MrBayes run stopped by its rule or at its cap, not beyond;
   every root listed has its rooted tree; the AU table holds the ML tree;
+- per family, when the MrBayes cache entry is given: MrBayes sampled every robust node, and the
+  two runs agree on each of them (standard deviation of its split frequency between runs at most
+  `max_split_sd`; agreement.py), with a per-node table;
 - info: ASDSF, ESS and convergence of MrBayes; robust and alignment-sensitive node counts.
 
 Standard library only.
@@ -28,6 +31,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "s03_homologs"))
 sys.path.insert(0, str(HERE.parent / "s04_alignment"))
+from agreement import robust_agreement, summary  # noqa: E402
 from names import read_names  # noqa: E402
 from tree import leaf_names, parse_newick, splits  # noqa: E402
 
@@ -55,9 +59,37 @@ def run_checks(run_dir: Path) -> list[dict]:
                  observed, clean)]  # fmt: skip
 
 
-def family_checks(s04: Path, s05: Path, family: str, cap: int) -> list[dict]:
+def mrbayes_entry(cache: Path, nexus: Path) -> Path:
+    """The cache entry that ran this MrBayes input (its mb.nex is the same file)."""
+    text = nexus.read_text()
+    [entry] = [e.parent for e in sorted(cache.glob("*/mb.nex")) if e.read_text() == text]
+    return entry
+
+
+def agreement_checks(family: str, robust: list[dict], names: dict[str, str], mrbayes: Path,
+                     max_sd: float, out: Path | None) -> list[dict]:  # fmt: skip
+    rows = robust_agreement(robust, (mrbayes / "mb.nex.parts").read_text(),
+                            (mrbayes / "mb.nex.tstat").read_text(),
+                            (mrbayes / "mb.nex").read_text(), names)  # fmt: skip
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        keys = ("split", "pp", "sd", "min", "max")
+        lines = ["\t".join("" if r[k] is None else str(r[k]) for k in keys) for r in rows]
+        out.write_text("\n".join(["\t".join(keys), *lines]) + "\n")
+    s = summary(rows, max_sd)
+    observed = f"max SD {s['max_sd']}, {s['over']} over, min PP {s['min_pp']}"
+    return [_row(family, "MrBayes sampled every robust node", 0, s["missing"], not s["missing"]),
+            _row(family, "robust nodes agree between the MrBayes runs", f"SD <= {max_sd}",
+                 observed, s["over"] == 0)]  # fmt: skip
+
+
+def family_checks(
+    s04: Path, s05: Path, family: str, cap: int, mrbayes: Path | None = None,
+    max_sd: float = 0.01, agreement_out: Path | None = None,
+) -> list[dict]:  # fmt: skip
     d = s05 / family
-    gene_set = set(read_names(s04 / family / "names.tsv").values())
+    names = read_names(s04 / family / "names.tsv")
+    gene_set = set(names.values())
     rows = []
     roots = _tsv(d / "rooting.tsv")[0]["roots"].split(",")
     rooted = [f"rooted_{r}.treefile" for r in roots if (d / f"rooted_{r}.treefile").exists()]
@@ -77,6 +109,8 @@ def family_checks(s04: Path, s05: Path, family: str, cap: int) -> list[dict]:
            and not (r["resolved"] == r["in_bayes"] == r["in_nj"] == "yes")]  # fmt: skip
     rows.append(_row(family, "robust nodes are resolved and in all three trees", 0, len(bad),
                      not bad))  # fmt: skip
+    if mrbayes is not None:
+        rows += agreement_checks(family, robust, names, mrbayes, max_sd, agreement_out)
 
     [diag] = _tsv(d / "mrbayes_diagnostics.tsv")
     generations = int(diag["generations"])
@@ -104,11 +138,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     params = tomllib.loads((args.root / "config/params.toml").read_text())
-    caps = params["s05_gene_trees"]["mrbayes_ngen"]
+    step = params["s05_gene_trees"]
     rows = run_checks(args.run)
     for family in params["s03_homologs"]["families"]:
         s04, s05 = args.root / "results/s04_alignment", args.root / "results/s05_gene_trees"
-        rows += family_checks(s04, s05, family, caps[family])
+        nexus = args.root / "data/interim/s05_gene_trees" / family / "mb.nex"
+        entry = mrbayes_entry(args.root / "data/cache/s05_gene_trees", nexus)
+        rows += family_checks(s04, s05, family, step["mrbayes_ngen"][family], entry,
+                              step["max_split_sd"],
+                              args.out.parent / "robust_agreement" / f"{family}.tsv")  # fmt: skip
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\t".join(FIELDS) + "\n" + "".join(
         "\t".join(str(r[f]) for f in FIELDS) + "\n" for r in rows))  # fmt: skip

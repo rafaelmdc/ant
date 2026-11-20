@@ -52,4 +52,4 @@ In `results/s05_gene_trees/<family>/`:
 
 `make s05` (after `make s04`). The generation caps `mrbayes_ngen` must first be set from the pilot:
 
-- `bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot [GENERATIONS [MINUTES]]` times MAFFT, IQ-TREE and a short MrBayes run per family (report: `docs/reports/s05_gene_trees/checks/mrbayes_pilot.md`).
+- `bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot [GENERATIONS [MINUTES]]` times MAFFT, IQ-TREE and a short MrBayes run per family ([pilot report](../../docs/reports/s05_gene_trees/checks/mrbayes_pilot.md)).

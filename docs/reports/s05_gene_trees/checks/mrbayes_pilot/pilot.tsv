@@ -1,0 +1,11 @@
+family	stage	seconds	detail
+ag5	mafft_linsi	11	--localpair --maxiterate 1000
+ag5	trimal_gappyout	1	-gappyout
+ag5	iqtree	944	MFP --mset LG,WAG,JTT,Dayhoff,VT,Blosum62,cpREV,rtREV --mrate E,I,G,I+G -mfreq FU -B 1000 -alrt 1000
+ag5	mrbayes	769	model WAG+I+G4; up to 50000 generations or 75 min
+ag5	mrbayes_generations	50000	last generation in the .mcmc diagnostics
+pla1	mafft_linsi	17	--localpair --maxiterate 1000
+pla1	trimal_gappyout	1	-gappyout
+pla1	iqtree	232	MFP --mset LG,WAG,JTT,Dayhoff,VT,Blosum62,cpREV,rtREV --mrate E,I,G,I+G -mfreq FU -B 1000 -alrt 1000
+pla1	mrbayes	1013	model cpREV+I+G4; up to 50000 generations or 75 min
+pla1	mrbayes_generations	50000	last generation in the .mcmc diagnostics

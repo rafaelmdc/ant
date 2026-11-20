@@ -71,7 +71,7 @@ mrbayes_samplefreq = 500
 mrbayes_diagnfreq = 5000
 mrbayes_burninfrac = 0.25
 mrbayes_budget_hours = 3 # per family; sets mrbayes_ngen from the pilot
-mrbayes_ngen = { ag5 = 0, pla1 = 0 }  # generation cap per family; 0 = pilot not yet run
+mrbayes_ngen = { ag5 = 700000, pla1 = 530000 }  # 3 h at the pilot's speed; 0 = pilot not run
 au_alpha = 0.05          # AU test: a hypothesis is rejected below this p-value
 au_replicates = 10000    # RELL replicates (-zb)
 max_asdsf = 0.01         # MrBayes stop rule (stopval) and convergence: ASDSF below this

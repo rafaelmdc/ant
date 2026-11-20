@@ -2,6 +2,7 @@
 
 import csv
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -75,11 +76,12 @@ def repo(tmp_path):
         (root / part).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / part, root / part)
     params = root / "config/params.toml"
-    params.write_text(
-        params.read_text().replace(
-            "mrbayes_ngen = { ag5 = 0, pla1 = 0 }", "mrbayes_ngen = { ag5 = 20000, pla1 = 20000 }"
-        )
-    )
+    text = re.sub(
+        r"mrbayes_ngen = \{[^}]*\}",
+        "mrbayes_ngen = { ag5 = 20000, pla1 = 20000 }",
+        params.read_text(),
+    )  # the real caps, whatever they are, replaced by small ones
+    params.write_text(text)
     (root / "data/inventory").mkdir(parents=True)
     (root / "data/inventory/download_manifest.tsv").write_text(MANIFEST)
     for family in ("ag5", "pla1"):

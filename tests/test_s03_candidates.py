@@ -5,6 +5,8 @@ import hashlib
 import importlib.util
 import sys
 
+import pytest
+
 from tests import s03_fixture as fx
 from tests.conftest import ROOT
 
@@ -26,8 +28,8 @@ def rows(path):
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
-def pipeline(tmp_path, tree=fx.TREE):
-    root = fx.repo(tmp_path)
+def pipeline(tmp_path, tree=fx.TREE, method="fasttree"):
+    root = fx.repo(tmp_path, method)
     interim, out = root / "data/interim/s03_homologs", root / "results/s03_homologs"
     common = ["--root", str(root), "--interim-dir", str(interim), "--family", "ag5"]
     fx.tool_outputs(root, interim, tree)
@@ -195,3 +197,23 @@ def test_family_summary_names_the_support_measure(tmp_path):
     assert summary["weakly_supported"] == "no"
     rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
     assert rules["g1_i1"] == "in the anchored clade (defining SH-like support 0.98)"
+
+
+def test_iqtree_family_is_judged_by_ufboot(tmp_path):
+    ufboot = fx.TREE.replace("1.000", "100").replace("0.990", "99").replace("0.980", "97")
+    _, out, code = pipeline(tmp_path, ufboot, method="iqtree")
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["support_measure"] == "UFBoot (IQ-TREE)"
+    assert (summary["defining_support"], summary["min_support"]) == ("97.0", "95.0")
+    assert summary["weakly_supported"] == "no"
+    rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
+    assert rules["g1_i1"] == "in the anchored clade (defining UFBoot support 97)"
+    for name in ("exploratory.treefile", "exploratory.log", "exploratory.iqtree", "tree_input.aln"):
+        assert (out / "ag5" / name).is_file(), name
+    assert not (out / "ag5/tree_input.trimmed.aln").exists()
+
+
+def test_unknown_tree_method_stops(tmp_path):
+    with pytest.raises(ValueError, match="exploratory_method"):
+        pipeline(tmp_path, method="raxml")

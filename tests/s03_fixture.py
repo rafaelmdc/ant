@@ -232,10 +232,20 @@ def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
     (family / "tree/exploratory.log").write_text("FastTree log\n")
     (family / "tree/tree_input.aln").write_text(">x\nM\n")
     (family / "tree/tree_input.trimmed.aln").write_text(">x\nM\n")
+    (family / "tree/exploratory.iqtree").write_text("IQ-TREE report\n")
 
 
-def repo(tmp_path: Path) -> Path:
+def set_method(root: Path, method: str) -> None:
+    """Give ag5 this exploratory-tree method in the throwaway repository's params."""
+    params = root / "config/params.toml"
+    text, start = params.read_text(), "exploratory_method = {"
+    head, rest = text.split(start, 1)
+    params.write_text(f'{head}{start} ag5 = "{method}" }}{rest.split("}", 1)[1]}')
+
+
+def repo(tmp_path: Path, method: str = "fasttree") -> Path:
     root = tmp_path / "repo"
     raw_data(root)
     inventory(root)
+    set_method(root, method)
     return root

@@ -29,6 +29,18 @@ domain_copy_overlap = 0.5    # family hits overlapping this share of the shorter
 signalp_mode = "fast"        # SignalP 6.0 model
 n_terminus_window = 30       # BLAST alignment starting after this query position: N-terminus incomplete
 shared_assembly_min_pct = 90 # GAGA bp in identical RefSeq sequences for the locus comparison
+# Exploratory tree per family (docs/reports/s03_homologs/exploratory_tree_runtime.md): IQ-TREE where
+# it ran to the end (Ag5, 2026-11-19), FastTree where IQ-TREE could not finish in time (PLA1).
+exploratory_method = { ag5 = "iqtree", pla1 = "fasttree" }
+# iqtree: the 2026-11-19 search on the untrimmed alignment, unchanged so its cached tree is reused
+exploratory_model = "MFP"    # IQ-TREE ModelFinder, limited to:
+exploratory_mset = "LG,WAG,JTT"  # standard protein replacement matrices
+exploratory_mrate = "G"      # with gamma-distributed rates
+exploratory_mem = "8G"       # IQ-TREE memory cap (about 10 GB machine)
+exploratory_ufboot = 1000    # ultrafast bootstrap replicates
+exploratory_threads = 8      # IQ-TREE -T, pinned: its result depends on the thread count
+min_ufboot = 95              # UFBoot needed by the split defining a family
+# fasttree: on the gap-trimmed alignment
 exploratory_trim_gap = 0.1   # trimAl -gt: keep alignment columns with residues in >= 10% of sequences
 exploratory_fasttree_args = ["-lg", "-gamma"]  # FastTree: LG matrix, gamma-rescaled likelihoods
 min_sh_support = 0.95        # FastTree SH-like support needed by the split defining a family

@@ -54,6 +54,13 @@ while [[ $# -gt 0 ]]; do
 done
 cp "$in" "$out"
 """,
+    "ant-phylo/bin/iqtree2": r"""#!/usr/bin/env bash
+echo "iqtree2 $*" >> "$FAKE_CALLS"
+while [[ $# -gt 0 ]]; do [[ "$1" == --prefix ]] && prefix="$2"; shift; done
+cat "$FAKE_TREE" > "$prefix.treefile"
+echo "IQ-TREE report" > "$prefix.iqtree"
+echo "IQ-TREE log" > "$prefix.log"
+""",
     "ant-busco/bin/fasttree": r"""#!/usr/bin/env bash
 echo "fasttree $*" >> "$FAKE_CALLS"
 while [[ $# -gt 0 ]]; do [[ "$1" == -log ]] && log="$2"; shift; done
@@ -227,3 +234,38 @@ def test_signalp_writes_no_per_sequence_plots(repo, tmp_path):
     assert run(repo, tmp_path).returncode == 0
     [signalp] = calls(tmp_path, "signalp6")
     assert "--format none" in signalp and "--organism eukarya" in signalp
+
+
+def test_iqtree_family_runs_the_first_run_search_on_the_untrimmed_alignment(repo, tmp_path):
+    fx.set_method(repo, "iqtree")
+    result = run(repo, tmp_path)
+    assert result.returncode == 0, result.stderr
+    assert calls(tmp_path, "trimal") == [] and calls(tmp_path, "fasttree") == []
+    [tree] = calls(tmp_path, "iqtree2")
+    assert tree.split("-s ")[1].split()[0].endswith("tree_input.aln")
+    for flag in ("-m MFP", "--mset LG,WAG,JTT", "--mrate G", "-B 1000", "-seed 20261117",
+                 "-T 8", "--mem 8G"):  # fmt: skip
+        assert flag in tree, flag
+    assert "-nm" not in tree.split()
+    out = repo / "results/s03_homologs/ag5"
+    for name in ("exploratory.treefile", "exploratory.log", "exploratory.iqtree", "tree_input.aln"):
+        assert (out / name).is_file(), name
+
+
+def test_iqtree_tree_keeps_the_first_runs_cache_key(repo, tmp_path):
+    # The 12-hour Ag5 tree of 2026-11-19 is reused only if this key is unchanged.
+    from antpipe.cache import key
+
+    fx.set_method(repo, "iqtree")
+    assert run(repo, tmp_path).returncode == 0
+    second = run(repo, tmp_path)
+    assert second.returncode == 0, second.stderr
+    hits = {r["name"]: r["cache_key"] for r in rows(second.run_dir / "cache_hits.tsv")}
+    expected = key(
+        repo / "data/interim/s03_homologs/ag5/tree_input.faa",
+        repo / "envs/ant-phylo.linux-64.lock.txt",
+        "str:mafft --auto --thread 1; iqtree2 -m MFP --mset LG,WAG,JTT --mrate G -B 1000 "
+        "-seed 20261117 -T 8",
+    )
+    assert hits["tree:ag5"] == expected
+    assert len(calls(tmp_path, "iqtree2")) == 1

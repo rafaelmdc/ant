@@ -24,7 +24,6 @@ ANCHOR = "ANCHOR__"
 class Context:
     root: Path
     params: dict  # [s03_homologs]
-    min_support: float  # [s03_homologs] min_sh_support, for the exploratory tree's SH-like supports
     families: dict[str, dict]  # config/families.tsv rows by family
     datasets: list[Dataset]  # genome datasets with a proteome, in manifest order
     species: dict[tuple[str, str], str]  # (dataset_id, role) -> species
@@ -45,11 +44,30 @@ def load(root: Path) -> Context:
     return Context(
         root,
         params["s03_homologs"],
-        float(params["s03_homologs"]["min_sh_support"]),
         families,
         datasets,
         species,
     )
+
+
+# Exploratory-tree methods: support measure, threshold parameter, files the tree job leaves.
+TREE_METHODS = {
+    "iqtree": ("UFBoot (IQ-TREE)", "min_ufboot",
+               ("exploratory.treefile", "exploratory.log", "exploratory.iqtree", "tree_input.aln")),
+    "fasttree": ("SH-like (FastTree)", "min_sh_support",
+                 ("exploratory.treefile", "exploratory.log", "tree_input.aln",
+                  "tree_input.trimmed.aln")),
+}  # fmt: skip
+
+
+def tree_method(ctx: Context, family: str) -> tuple[str, float, tuple[str, ...]]:
+    """(support measure, minimum support, tree files) of the family's exploratory tree."""
+    method = ctx.params["exploratory_method"].get(family)
+    if method not in TREE_METHODS:
+        raise ValueError(f"[s03_homologs] exploratory_method for {family}: {method!r} is not one "
+                         f"of {', '.join(TREE_METHODS)}")  # fmt: skip
+    measure, threshold, names = TREE_METHODS[method]
+    return measure, float(ctx.params[threshold]), names
 
 
 def files(ctx: Context, d: Dataset) -> dict[str, Path]:

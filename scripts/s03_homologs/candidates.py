@@ -43,7 +43,6 @@ FAMILY_FIELDS = [
     "family", "members", "support_measure", "defining_support", "weakly_supported", "min_support",
     "in_anchors", "out_anchors",
 ]  # fmt: skip
-SUPPORT_MEASURE = "SH-like (FastTree)"
 
 
 def yes(value: bool) -> str:
@@ -169,6 +168,8 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
     ins = {f"{context.ANCHOR}{a}" for role, a, _ in anchor_list if role == "in"}
     outs = {f"{context.ANCHOR}{a}" for role, a, _ in anchor_list if role == "out"}
     known = {r["leaf"] for r in rows if r["status"] == "selected"} | ins | outs
+    measure, min_support, tree_files = context.tree_method(ctx, family)
+    label = measure.split(" (")[0]
     root = parse_newick((folder / "tree/exploratory.treefile").read_text())
     try:
         fam = anchored_family(root, known, ins, outs)
@@ -176,7 +177,7 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
         _write_log(target, rows)
         print(f"finish {family}: {error}", file=sys.stderr)
         return 2
-    weak = uncertain(root, fam, ins, ctx.min_support)
+    weak = uncertain(root, fam, ins, min_support)
     min_cov = ctx.params["min_domain_coverage"]
     for r in rows:
         r["in_family"], r["flags"] = "", ""
@@ -205,7 +206,7 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
         else:
             r["status"] = "included"
             r["rule"] = "in the anchored clade (" + (
-                f"defining SH-like support {fam.support:g})"
+                f"defining {label} support {fam.support:g})"
                 if fam.support is not None
                 else "defining split has no support label)"
             )
@@ -223,25 +224,20 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
             {
                 "family": family,
                 "members": len(candidates),
-                "support_measure": SUPPORT_MEASURE,
+                "support_measure": measure,
                 "defining_support": support,
-                "weakly_supported": yes(fam.support is None or fam.support < ctx.min_support),
-                "min_support": ctx.min_support,
+                "weakly_supported": yes(fam.support is None or fam.support < min_support),
+                "min_support": min_support,
                 "in_anchors": ";".join(sorted(ins)),
                 "out_anchors": ";".join(sorted(outs)),
             }  # fmt: skip
         ],
         FAMILY_FIELDS,
     )
-    for name in (
-        "exploratory.treefile",
-        "exploratory.log",
-        "tree_input.aln",
-        "tree_input.trimmed.aln",
-    ):
+    for name in tree_files:
         shutil.copy2(folder / "tree" / name, target / name)
     included = sum(r["status"] == "included" for r in rows)
-    print(f"finish {family}: {included} included; defining SH-like support {support}")
+    print(f"finish {family}: {included} included; defining {label} support {support}")
     return 0
 
 

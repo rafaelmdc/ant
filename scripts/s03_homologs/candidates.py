@@ -41,7 +41,7 @@ LOG_FIELDS = [
 ]  # fmt: skip
 FAMILY_FIELDS = [
     "family", "members", "support_measure", "defining_support", "weakly_supported", "min_support",
-    "in_anchors", "out_anchors",
+    "complete_domain_coverage", "in_anchors", "out_anchors",
 ]  # fmt: skip
 
 
@@ -105,6 +105,27 @@ def _gene_maps(ctx: context.Context, keys: set[tuple[str, str]]) -> dict:
     return maps
 
 
+def complete_bar(ctx: context.Context, folder: Path, family: str, clans: dict[str, str]) -> float:
+    """Domain coverage a member needs to count as complete (PDR, Step 3 rules).
+
+    `min_domain_coverage` times the lowest coverage among the family's in-anchors, which are
+    complete proteins scored by the same hmmscan call (anchors.domtbl). A family whose model fits
+    its anchors keeps the plain threshold; a family whose members diverge from the Pfam model is
+    measured against what a known complete member covers.
+    """
+    hits = parse_domtbl(folder / "anchors.domtbl")
+    pfam, overlap = ctx.params["pfam"][family], ctx.params["domain_copy_overlap"]
+    coverages = {}
+    for role, accession, _ in context.anchors(ctx, family):
+        if role != "in":
+            continue
+        call = domain_call(hits.get(accession, []), pfam, clans, overlap)
+        if not call.has_domain:
+            raise ValueError(f"{family}: in-anchor {accession} has no {pfam} hit (anchors.domtbl)")
+        coverages[accession] = call.coverage
+    return round(ctx.params["min_domain_coverage"] * min(coverages.values()), 3)
+
+
 def filter_(ctx: context.Context, interim: Path, family: str) -> int:
     folder = interim / family
     hits = context.read_tsv(folder / "hits.tsv")
@@ -139,7 +160,7 @@ def filter_(ctx: context.Context, interim: Path, family: str) -> int:
         else:
             passing.append(c)
         cands[r["leaf"]] = c
-    choose(passing, p["min_domain_coverage"])
+    choose(passing, complete_bar(ctx, folder, family, clans))
     rows = [_stage_row(r, cands[r["leaf"]]) for r in hits]
     context.write_tsv(folder / "stage.tsv", rows, STAGE_FIELDS)
     selected = [(r["leaf"], sequences[r["leaf"]]) for r in rows if r["status"] == "selected"]
@@ -178,7 +199,7 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
         print(f"finish {family}: {error}", file=sys.stderr)
         return 2
     weak = uncertain(root, fam, ins, min_support)
-    min_cov = ctx.params["min_domain_coverage"]
+    min_cov = complete_bar(ctx, folder, family, load_clans(context.clans_path(ctx)))
     for r in rows:
         r["in_family"], r["flags"] = "", ""
         if r["status"] != "selected":
@@ -228,6 +249,7 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
                 "defining_support": support,
                 "weakly_supported": yes(fam.support is None or fam.support < min_support),
                 "min_support": min_support,
+                "complete_domain_coverage": min_cov,
                 "in_anchors": ";".join(sorted(ins)),
                 "out_anchors": ";".join(sorted(outs)),
             }  # fmt: skip

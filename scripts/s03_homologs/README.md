@@ -19,7 +19,7 @@ For each family in `s03_homologs.families`:
 2. **Domains.** Candidates were scanned with HMMER 3.4 `hmmscan --cut_ga` against the full Pfam 39.0 library.
    - A candidate without the family's domain (CAP PF00188, Lipase PF00151) was excluded.
    - Domain hits covering the same part of the model, overlapping by at least `domain_copy_overlap` (0.5) of the shorter range, were counted as two copies, a *repeated domain*.
-   - Hits covering different parts were joined as pieces of one domain. A domain was complete when its best copy covered at least `min_domain_coverage` (0.8) of the model.
+   - Hits covering different parts were joined as pieces of one domain. A domain was complete when its best copy covered at least `min_domain_coverage` (0.8) times the lowest coverage among the family's in-anchors. The in-anchors are complete proteins scanned with the same call, so the plain 0.8 holds where they cover the whole model (Ag5: 1.0, giving 0.8). For PLA1, Sol i 1 covers only 0.53 of the Lipase model, so the bar is 0.424 ([check](../../docs/reports/s03_homologs/domain_coverage.md)).
    - Another Pfam family counted as an *extra domain* only if it overlapped no family-domain hit and lay outside the family's Pfam clan (CAP CL0659, AB_hydrolase CL0028).
 3. **Secretion.** SignalP 6.0 (`--organism eukarya`, `signalp_mode` fast, no plots) was run on all candidates. A candidate without a signal peptide was excluded, unless its gene model was truncated at the N-terminus: it did not start with M, or its BLAST match started after query position `n_terminus_window` (30) while the protein had no more than 30 residues before the match. Such a candidate lacks the region where a signal peptide would be; it was kept and flagged. A full-length homolog matching only over the domain keeps its N-terminal region and was judged by SignalP.
 4. **One protein per gene.** A GAGA gene is the `Parent` of its mRNAs, and a RefSeq gene is its NCBI GeneID. A protein with neither is its own gene, and this is recorded. Of each gene's proteins, the one kept had a complete domain, then no extra domain, then the highest bitscore, then the greatest length, then the earliest place in the file.
@@ -61,7 +61,7 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 ## Outputs
 - `results/s03_homologs/<family>/candidates.tsv`: the decision log. Every BLAST hit with its scores, domain calls, signal peptide, gene, family membership, flags, status and the rule that set it.
 - `results/s03_homologs/<family>/<family>.faa`: the analysed gene set. Included members of the 60 sample datasets, one protein per gene.
-- `results/s03_homologs/<family>/family.tsv`: members, support measure, defining support and anchors.
+- `results/s03_homologs/<family>/family.tsv`: members, support measure, defining support, the completeness bar (`complete_domain_coverage`) and anchors.
 - `results/s03_homologs/<family>/`: also the exploratory tree, its log and the alignment (`tree_input.aln`); for IQ-TREE, its report (`exploratory.iqtree`); for FastTree, the trimmed alignment (`tree_input.trimmed.aln`).
 - `results/s03_homologs/copy_number.tsv`: members per dataset and family, with fragments, uncertain, repeated-domain and extra-domain counts, and BUSCO completeness.
 - `results/s03_homologs/names_vs_homology.tsv`: RefSeq product names against family status.

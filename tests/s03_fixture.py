@@ -211,7 +211,24 @@ def signalp(leaves: list[str]) -> str:
     return "# SignalP-6.0\n# ID\tPrediction\tOTHER\tSP(Sec/SPI)\tCS Position\n" + rows
 
 
-def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
+ANCHOR_DOMAINS = {a: [("PF00188", 1, 126, 126, 20, 160)] for a in ("P1", "P2", "H1", "H2")}
+
+
+def anchor_domtbl(domains: dict | None = None) -> str:
+    """hmmscan's table for the anchors: every anchor covers the whole CAP model by default."""
+    table = dict(ANCHOR_DOMAINS, **(domains or {}))
+    saved = dict(DOMAINS)
+    DOMAINS.update(table)
+    try:
+        return domtbl(sorted(table))
+    finally:
+        DOMAINS.clear()
+        DOMAINS.update(saved)
+
+
+def tool_outputs(
+    root: Path, interim: Path, tree: str = TREE, anchor_domains: dict | None = None
+) -> None:
     """The BLAST, hmmscan, SignalP and FastTree outputs run.sh would leave in interim."""
     for name, hits in BLAST.items():
         path = interim / f"blast/ag5/{name}.tsv"
@@ -225,6 +242,7 @@ def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
     family = interim / "ag5"
     family.mkdir(parents=True, exist_ok=True)
     (family / "domains.domtbl").write_text(domtbl(leaves))
+    (family / "anchors.domtbl").write_text(anchor_domtbl(anchor_domains))
     (family / "signalp").mkdir(exist_ok=True)
     (family / "signalp/prediction_results.txt").write_text(signalp(leaves))
     (family / "tree").mkdir(exist_ok=True)

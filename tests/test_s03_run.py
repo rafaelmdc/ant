@@ -32,8 +32,11 @@ for ext in h3m h3i h3f h3p; do touch "${@: -1}.$ext"; done
 """,
     "ant-phylo/bin/hmmscan": r"""#!/usr/bin/env bash
 echo "hmmscan $*" >> "$FAKE_CALLS"
+query="${@: -1}"
 while [[ $# -gt 0 ]]; do [[ "$1" == --domtblout ]] && out="$2"; shift; done
-cp "$FAKE_DOMTBL" "$out"
+table="$FAKE_DOMTBL"
+grep -q 'role=in' "$query" && table="$FAKE_ANCHOR_DOMTBL"
+cp "$table" "$out"
 """,
     "ant-signalp/bin/signalp6": r"""#!/usr/bin/env bash
 [[ "$1" == --help ]] && exit 0
@@ -104,6 +107,7 @@ def repo(tmp_path):
     (data / "blast.tsv").write_text("".join(fx.blast_table(hits) for hits in fx.BLAST.values()))
     leaves = sorted(fx.DOMAINS) + ["GAGA-0001__gaga__g3_i1"]
     (data / "domtbl").write_text(fx.domtbl(leaves))
+    (data / "anchors.domtbl").write_text(fx.anchor_domtbl())
     (data / "signalp.txt").write_text(fx.signalp(leaves))
     (data / "tree.nwk").write_text(fx.TREE + "\n")
     return root
@@ -123,7 +127,8 @@ def run(repo: Path, tmp_path: Path, tree: str | None = None) -> subprocess.Compl
         os.environ, ANT_ROOT=str(repo), ANT_CONDA_ENVS=str(tmp_path / "envs"),
         STEP="s03_homologs", OUT_DIR=str(out), INTERIM_DIR=str(interim), RUN_DIR=str(run_dir),
         FAKE_CALLS=str(tmp_path / "calls.txt"), FAKE_BLAST=str(data / "blast.tsv"),
-        FAKE_DOMTBL=str(data / "domtbl"), FAKE_SIGNALP=str(data / "signalp.txt"),
+        FAKE_DOMTBL=str(data / "domtbl"), FAKE_ANCHOR_DOMTBL=str(data / "anchors.domtbl"),
+        FAKE_SIGNALP=str(data / "signalp.txt"),
         FAKE_TREE=str(data / "tree.nwk"),
     )  # fmt: skip
     result = subprocess.run(
@@ -177,9 +182,10 @@ def test_second_run_uses_cache(repo, tmp_path):
     second = run(repo, tmp_path)
     assert second.returncode == 0, second.stderr
     for tool in ("blastp", "hmmpress", "hmmscan", "signalp6", "trimal", "fasttree"):
-        assert len(calls(tmp_path, tool)) == (3 if tool == "blastp" else 1), tool
+        expected = {"blastp": 3, "hmmscan": 2}.get(tool, 1)  # hmmscan: candidates and anchors
+        assert len(calls(tmp_path, tool)) == expected, tool
     hits = (second.run_dir / "cache_hits.tsv").read_text().splitlines()
-    assert len(hits) == 1 + 3 + 4  # header, three BLAST jobs, press + scan + SignalP + tree
+    assert len(hits) == 1 + 3 + 5  # header, three BLAST jobs, press + two scans + SignalP + tree
 
 
 def test_anchor_error_stops_with_log(repo, tmp_path):
@@ -269,3 +275,12 @@ def test_iqtree_tree_keeps_the_first_runs_cache_key(repo, tmp_path):
     )
     assert hits["tree:ag5"] == expected
     assert len(calls(tmp_path, "iqtree2")) == 1
+
+
+def test_anchors_are_scanned_with_the_candidates_settings(repo, tmp_path):
+    result = run(repo, tmp_path)
+    assert result.returncode == 0, result.stderr
+    scans = calls(tmp_path, "hmmscan")
+    [anchors] = [c for c in scans if c.endswith("data/references/anchors/ag5.faa")]
+    assert "--cut_ga" in anchors.split()
+    assert (repo / "data/interim/s03_homologs/ag5/anchors.domtbl").is_file()

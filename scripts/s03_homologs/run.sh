@@ -140,6 +140,7 @@ for family in $(param s03_homologs.families); do
   work="$INTERIM_DIR/$family"
   mkdir -p "$INTERIM_DIR/blast/$family" "$work/signalp" "$work/tree"
   query="$(ant_py "$here/candidates.py" query --root "$ANT_ROOT" --family "$family")"
+  anchors_faa="$ANT_ROOT/data/references/anchors/$family.faa"
   # One BLAST job per proteome; fd 3 keeps the loop's input away from the commands inside it.
   while IFS=$'\t' read -r name proteome <&3; do
     cached "blast:$family:$name" "$(key "$proteome" "$query" "$phylo_lock" "str:$blast_args")" \
@@ -149,6 +150,10 @@ for family in $(param s03_homologs.families); do
 
   ant_py "$here/candidates.py" extract --root "$ANT_ROOT" --interim-dir "$INTERIM_DIR" \
     --family "$family"
+  # The in-anchors set how much of the model a complete member covers (candidates.py).
+  cached "hmmscan:anchors:$family" "$(key "$anchors_faa" "$pfam" "$phylo_lock" \
+    "str:hmmscan --cut_ga")" scan_job "$anchors_faa"
+  cp "$entry/domains.domtbl" "$work/anchors.domtbl"
   faa="$work/candidates.faa"
   if [[ -s "$faa" ]]; then
     cached "hmmscan:$family" "$(key "$faa" "$pfam" "$phylo_lock" "str:hmmscan --cut_ga")" \

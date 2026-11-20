@@ -30,9 +30,30 @@
   - Both out-anchors sit inside a 295-leaf group of other lipases. They are at least two edges from the family: the defining edge, at SH-like 1.0, the highest possible, and then 0.887.
   - No named PLA1 lies near the boundary. The closest join the family only at 435 leaves, the level that also brings in the out-anchors.
   - Excluding RefSeq proteins named "phospholipase A1" is expected. RefSeq names insect lipases broadly; the family here is the clade of the venom PLA1s Sol i 1 and Ves v 1.
-- **What this does not show.** It shows that PLA1's boundary is far from its out-anchors and its named relatives, in a tree whose defining edge has maximal local support. It is not a second tree method. The PLA1 tree is still a FastTree tree without an IQ-TREE reference.
+- **What this does not show.** It shows that PLA1's boundary is far from its out-anchors and its named relatives, in a tree whose defining edge has maximal local support. The cross-method check below adds that four other fast trees agree. There is still no full IQ-TREE search with UFBoot for PLA1.
+
+## PLA1 across fast tree methods
+
+To see whether PLA1's membership depends on the tree method, `scripts/s03_homologs/tree_variants.sh` built four more PLA1 trees from the run's alignments and scored each with `compare_trees.py` against the run's FastTree tree (138 members). The full IQ-TREE search was left out: 83 minutes on Ag5, so hours on PLA1. Results are in [`pla1_tree_variants/variants.tsv`](pla1_tree_variants/variants.tsv).
+
+| Variant | Alignment | Wall time | Members (shared) | Defining support | Agrees |
+| --- | --- | --- | --- | --- | --- |
+| FastTree `-lg -gamma` | untrimmed (3,880 columns) | 3 min 38 s | 138 (138) | SH-like 1.0 | yes |
+| FastTree, slower search (`-spr 4 -mlacc 2 -slownni`) | trimmed (704 columns) | 2 min 17 s | 138 (138) | SH-like 1.0 | yes |
+| FastTree, slower search | untrimmed | 6 min 56 s | 138 (138) | SH-like 1.0 | yes |
+| IQ-TREE `--fast`, SH-aLRT 1000 (JTT+G4 by BIC) | trimmed | 8 min 7 s | 138 (138) | SH-aLRT 100 | yes |
+
+All four give exactly the run's family: the same 138 proteins, none gained or lost, and a defining split at the top of each support scale. In each tree, the smallest group holding every anchor has 435 leaves, as in the run's tree. On Ag5, the same variants all disagreed with IQ-TREE ([validation](exploratory_tree_runtime.md#validation-on-ag5)). PLA1's membership is therefore stable across tree methods and alignment trimming, which Ag5's was not.
 
 ## Commands
+
+```
+A=data/interim/s03_homologs_variants/pla1_alignments  # the run's tree_input*.aln and exploratory.treefile
+scripts/s03_homologs/tree_variants.sh pla1 $A $A/exploratory.treefile data/interim/s03_homologs_variants/pla1 \
+  0.95 fasttree_untrimmed fasttree_accurate_trimmed fasttree_accurate_untrimmed iqtree_fast_trimmed
+```
+
+Boundary measurements:
 
 ```
 R=results/s03_homologs; O=docs/reports/s03_homologs/family_boundary

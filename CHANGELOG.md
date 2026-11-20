@@ -4,6 +4,14 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-20
 
+### Added: checks on PLA1's FastTree family
+- **Boundary** (`abfeeb5`, `scripts/s03_homologs/boundary_margin.py`):
+  - PLA1's out-anchors are at least two edges from the family, behind SH-like 1.0 and 0.887.
+  - No RefSeq-named PLA1 joins the family below 435 leaves.
+  - Ag5's GAPR-1, by contrast, sits one edge outside the family.
+- **Across tree methods** (`tree_variants.sh`, now taking a reference threshold and a variant list): FastTree on the untrimmed alignment, FastTree's slower search on both alignments, and IQ-TREE `--fast` with SH-aLRT all give the same 138 members.
+- **Docs:** [report](docs/reports/s03_homologs/family_boundary.md); PDR, step README and runtime report limitation wording.
+
 ### Changed: `s03_homologs` complete-domain bar follows the family's in-anchors
 - **Decided by the user** after a check (`5cd5c67`; [report](docs/reports/s03_homologs/domain_coverage.md)) found that the flat 0.8 rule flagged complete ant PLA1s. Sol i 1, an in-anchor, covers only 53% of Pfam Lipase.
 - **The rule** (`77de960`): the bar is `min_domain_coverage` × the lowest in-anchor coverage, with the anchors scanned by the same cached `hmmscan` call. Ag5 stays at 0.8, and PLA1's bar is 0.424.

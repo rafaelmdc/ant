@@ -52,7 +52,7 @@ The final decision (by the user, 20 November) is a tree method per family (`expl
 
 - **Ag5: IQ-TREE**, the first run's tree. The command and cache key are unchanged, so the 12-hour tree is reused, not rebuilt (cache entry `6f43c233…`; a test pins the key).
 - **PLA1: FastTree 2.2.0** (Price et al. 2010), LG + gamma, single-threaded and seeded (`exploratory_fasttree_args`). It runs on an alignment from which near-empty columns are removed: trimAl 1.5.1 `-gt 0.1`, `exploratory_trim_gap`; Capella-Gutiérrez et al. 2009. Only near-empty columns go, because aggressive automated filtering often worsens single-gene trees (Tan et al. 2015). The defining split needs SH-like support ≥ 0.95 (`min_sh_support`).
-- **Limitation:** PLA1 has no second check. FastTree finds less likely trees than IQ-TREE (Zhou et al. 2018), and on Ag5 its error was at the family boundary, next to an out-anchor.
+- **Limitation:** PLA1 has no full IQ-TREE reference. FastTree finds less likely trees than IQ-TREE (Zhou et al. 2018), and on Ag5 its error was at the family boundary, next to an out-anchor. The PLA1 cross-check and boundary measurements are in [family_boundary.md](family_boundary.md).
 
 Alternatives considered:
 

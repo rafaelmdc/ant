@@ -1,4 +1,4 @@
-"""Tests for scripts/s03_homologs/domain_coverage.py (known complete proteins vs the fragment rule)."""
+"""Tests for scripts/s03_homologs/domain_coverage.py (complete proteins vs the fragment rule)."""
 
 import importlib.util
 import sys

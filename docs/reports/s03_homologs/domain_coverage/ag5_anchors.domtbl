@@ -11,7 +11,7 @@ CAP                  PF00188.34   120 Q9H4G4               -            154   1.
 # Pipeline mode:   SCAN
 # Query file:      /home/joao/Documents/GitHub/ant/data/references/anchors/ag5.faa
 # Target file:     /home/joao/Documents/GitHub/ant/data/cache/s03_homologs/d8ebfe7713faa14e6ee865521c9081a6bdec282c126b01ee8fd4466391d3a76b/Pfam-A.hmm
-# Option settings: hmmscan -o /dev/null --domtblout docs/reports/s03_homologs/domain_coverage/ag5_anchors.domtbl --cut_ga /home/joao/Documents/GitHub/ant/data/cache/s03_homologs/d8ebfe7713faa14e6ee865521c9081a6bdec282c126b01ee8fd4466391d3a76b/Pfam-A.hmm /home/joao/Documents/GitHub/ant/data/references/anchors/ag5.faa 
+# Option settings: hmmscan -o /dev/null --domtblout docs/reports/s03_homologs/domain_coverage/ag5_anchors.domtbl --cut_ga /home/joao/Documents/GitHub/ant/data/cache/s03_homologs/d8ebfe7713faa14e6ee865521c9081a6bdec282c126b01ee8fd4466391d3a76b/Pfam-A.hmm /home/joao/Documents/GitHub/ant/data/references/anchors/ag5.faa
 # Current dir:     /home/joao/Documents/GitHub/ant
 # Date:            Fri Nov 20 14:50:39 2026
 # [ok]

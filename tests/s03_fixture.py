@@ -40,12 +40,12 @@ FAMILY_LEAVES = [
     "GAGA-0001__refseq__XP_1.1", "GAGA-0001__refseq__XP_2.1",
 ]  # fmt: skip
 TREE = (
-    "((ANCHOR__H1,ANCHOR__H2)100,GAGA-0001__gaga__g5_i1,"
-    "(ANCHOR__P1,(ANCHOR__P2," + ",".join(FAMILY_LEAVES) + ")100)100);"
+    "((ANCHOR__H1,ANCHOR__H2)1.000,GAGA-0001__gaga__g5_i1,"
+    "(ANCHOR__P1,(ANCHOR__P2," + ",".join(FAMILY_LEAVES) + ")0.990)0.980);"
 )
 BAD_TREE = (
-    "((ANCHOR__H1,GAGA-0001__gaga__g5_i1)100,"
-    "(ANCHOR__P1,(ANCHOR__P2,ANCHOR__H2," + ",".join(FAMILY_LEAVES) + ")100)100);"
+    "((ANCHOR__H1,GAGA-0001__gaga__g5_i1)1.000,"
+    "(ANCHOR__P1,(ANCHOR__P2,ANCHOR__H2," + ",".join(FAMILY_LEAVES) + ")1.000)1.000);"
 )
 
 
@@ -212,7 +212,7 @@ def signalp(leaves: list[str]) -> str:
 
 
 def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
-    """The BLAST, hmmscan, SignalP and IQ-TREE outputs run.sh would leave in interim."""
+    """The BLAST, hmmscan, SignalP and FastTree outputs run.sh would leave in interim."""
     for name, hits in BLAST.items():
         path = interim / f"blast/ag5/{name}.tsv"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -229,7 +229,7 @@ def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
     (family / "signalp/prediction_results.txt").write_text(signalp(leaves))
     (family / "tree").mkdir(exist_ok=True)
     (family / "tree/exploratory.treefile").write_text(tree + "\n")
-    (family / "tree/exploratory.iqtree").write_text("IQ-TREE report\n")
+    (family / "tree/exploratory.log").write_text("FastTree log\n")
     (family / "tree/tree_input.aln").write_text(">x\nM\n")
     (family / "tree/tree_input.trimmed.aln").write_text(">x\nM\n")
 

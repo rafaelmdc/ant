@@ -7,11 +7,12 @@ source "$ANT_ROOT/scripts/lib/common.sh"
 here="$ANT_ROOT/scripts/s03_homologs"
 phylo_lock="envs/ant-phylo.linux-64.lock.txt"
 signalp_lock="envs/ant-signalp.linux-64.lock.txt"
+busco_lock="envs/ant-busco.linux-64.lock.txt" # FastTree comes with BUSCO
 
 step_input config/params.toml config/families.tsv data/checksums/raw.sha256 \
   data/inventory/download_manifest.tsv data/references/anchors data/references/queries \
   results/s02_busco_qc/busco_summary.tsv results/s01_download/genome_comparison.tsv \
-  "$phylo_lock" "$signalp_lock"
+  "$phylo_lock" "$signalp_lock" "$busco_lock"
 
 # SignalP 6.0 is licensed and installed by hand; the step never runs without the secretion rule.
 if ! in_env ant-signalp signalp6 --help >/dev/null 2>&1; then
@@ -27,14 +28,8 @@ threads="$(param global.threads)"
 seed="$(param global.seed)"
 evalue="$(param s03_homologs.blastp_evalue)"
 signalp_mode="$(param s03_homologs.signalp_mode)"
-model="$(param s03_homologs.exploratory_model)"
-mset="$(param s03_homologs.exploratory_mset)"
-mrate="$(param s03_homologs.exploratory_mrate)"
-mem="$(param s03_homologs.exploratory_mem)"
-ufboot="$(param s03_homologs.exploratory_ufboot)"
-tree_threads="$(param s03_homologs.exploratory_threads)"
 trim_gap="$(param s03_homologs.exploratory_trim_gap)"
-max_iter="$(param s03_homologs.exploratory_max_iterations)"
+read -r -a fasttree_args <<<"$(param s03_homologs.exploratory_fasttree_args)"
 pfam="data/raw/pfam/Pfam-A.$(param s03_homologs.pfam_release)/Pfam-A.hmm.gz"
 # BLAST runs single-threaded so its output order, and so tie-breaking, never depends on threads.
 blast_format="6 sseqid evalue bitscore qstart qend qlen sstart"
@@ -90,14 +85,13 @@ signalp_job() { # CANDIDATES
     --format none --mode "$signalp_mode" >/dev/null
 }
 
-tree_job() { # TREE_INPUT (MAFFT single-threaded and IQ-TREE's -T pinned, for reproducibility)
+tree_job() { # TREE_INPUT (MAFFT and FastTree single-threaded, for reproducibility)
   in_env ant-phylo mafft --auto --thread 1 "$1" >"$tmp/tree_input.aln" 2>/dev/null
   # Drop the near-empty columns that fragments and divergent copies open up (PDR, Step 3 rules).
   in_env ant-phylo trimal -in "$tmp/tree_input.aln" -out "$tmp/tree_input.trimmed.aln" -fasta \
     -gt "$trim_gap" >/dev/null
-  in_env ant-phylo iqtree2 -s "$tmp/tree_input.trimmed.aln" -m "$model" --mset "$mset" \
-    --mrate "$mrate" -B "$ufboot" -nm "$max_iter" -seed "$seed" -T "$tree_threads" --mem "$mem" \
-    --prefix "$tmp/exploratory" -quiet >/dev/null
+  in_env ant-busco fasttree "${fasttree_args[@]}" -seed "$seed" -log "$tmp/exploratory.log" \
+    "$tmp/tree_input.trimmed.aln" >"$tmp/exploratory.treefile" 2>/dev/null
 }
 
 cached pfam "$(key "$pfam" "$phylo_lock" str:hmmpress)" press_job
@@ -132,10 +126,10 @@ for family in $(param s03_homologs.families); do
 
   ant_py "$here/candidates.py" filter --root "$ANT_ROOT" --interim-dir "$INTERIM_DIR" \
     --family "$family"
-  cached "tree:$family" "$(key "$work/tree_input.faa" "$phylo_lock" \
-    "str:mafft --auto --thread 1; trimal -gt $trim_gap; iqtree2 -m $model --mset $mset --mrate $mrate -B $ufboot -nm $max_iter -seed $seed -T $tree_threads")" \
+  cached "tree:$family" "$(key "$work/tree_input.faa" "$phylo_lock" "$busco_lock" \
+    "str:mafft --auto --thread 1; trimal -gt $trim_gap; fasttree ${fasttree_args[*]} -seed $seed")" \
     tree_job "$work/tree_input.faa"
-  cp "$entry/exploratory.treefile" "$entry/exploratory.iqtree" "$entry/tree_input.aln" \
+  cp "$entry/exploratory.treefile" "$entry/exploratory.log" "$entry/tree_input.aln" \
     "$entry/tree_input.trimmed.aln" "$work/tree/"
 
   ant_py "$here/candidates.py" finish --root "$ANT_ROOT" --interim-dir "$INTERIM_DIR" \

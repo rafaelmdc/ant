@@ -24,7 +24,7 @@ ANCHOR = "ANCHOR__"
 class Context:
     root: Path
     params: dict  # [s03_homologs]
-    min_ufboot: float  # [s05_gene_trees] min_ufboot, one threshold for the project
+    min_support: float  # [s03_homologs] min_sh_support, for the exploratory tree's SH-like supports
     families: dict[str, dict]  # config/families.tsv rows by family
     datasets: list[Dataset]  # genome datasets with a proteome, in manifest order
     species: dict[tuple[str, str], str]  # (dataset_id, role) -> species
@@ -45,7 +45,7 @@ def load(root: Path) -> Context:
     return Context(
         root,
         params["s03_homologs"],
-        float(params["s05_gene_trees"]["min_ufboot"]),
+        float(params["s03_homologs"]["min_sh_support"]),
         families,
         datasets,
         species,

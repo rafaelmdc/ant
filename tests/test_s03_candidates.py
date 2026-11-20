@@ -177,10 +177,21 @@ def test_gaga_fragment_in_a_shared_locus_goes_to_step9(tmp_path, monkeypatch):
 
 
 def test_family_edge_without_support_label_does_not_crash(tmp_path):
-    unlabelled = fx.TREE[: -len(")100);")] + "));"
+    unlabelled = fx.TREE[: -len(")0.980);")] + "));"
     root, out, code = pipeline(tmp_path, unlabelled)
     assert code == 0
     [summary] = rows(out / "ag5/family.tsv")
-    assert summary["defining_ufboot"] == "" and summary["weakly_supported"] == "yes"
+    assert summary["defining_support"] == "" and summary["weakly_supported"] == "yes"
     rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
     assert "no support label" in rules["g1_i1"]
+
+
+def test_family_summary_names_the_support_measure(tmp_path):
+    _, out, code = pipeline(tmp_path)
+    assert code == 0
+    [summary] = rows(out / "ag5/family.tsv")
+    assert summary["support_measure"] == "SH-like (FastTree)"
+    assert (summary["defining_support"], summary["min_support"]) == ("0.98", "0.95")
+    assert summary["weakly_supported"] == "no"
+    rules = {r["protein"]: r["rule"] for r in rows(out / "ag5/candidates.tsv")}
+    assert rules["g1_i1"] == "in the anchored clade (defining SH-like support 0.98)"

@@ -54,11 +54,11 @@ while [[ $# -gt 0 ]]; do
 done
 cp "$in" "$out"
 """,
-    "ant-phylo/bin/iqtree2": r"""#!/usr/bin/env bash
-echo "iqtree2 $*" >> "$FAKE_CALLS"
-while [[ $# -gt 0 ]]; do [[ "$1" == --prefix ]] && prefix="$2"; shift; done
-cp "$FAKE_TREE" "$prefix.treefile"
-echo "IQ-TREE report" > "$prefix.iqtree"
+    "ant-busco/bin/fasttree": r"""#!/usr/bin/env bash
+echo "fasttree $*" >> "$FAKE_CALLS"
+while [[ $# -gt 0 ]]; do [[ "$1" == -log ]] && log="$2"; shift; done
+echo "FastTree log" > "$log"
+cat "$FAKE_TREE"
 """,
 }
 
@@ -75,7 +75,8 @@ def repo(tmp_path):
     ):
         shutil.copytree(ROOT / part, root / part, ignore=ignore)
     (root / "envs").mkdir()
-    for lock in ("ant-phylo.linux-64.lock.txt", "ant-signalp.linux-64.lock.txt"):
+    for lock in ("ant-phylo.linux-64.lock.txt", "ant-signalp.linux-64.lock.txt",
+                 "ant-busco.linux-64.lock.txt"):  # fmt: skip
         shutil.copy(ROOT / "envs" / lock, root / "envs" / lock)
     fx.gz(root / "data/raw/pfam/Pfam-A.39.0/Pfam-A.hmm.gz", "HMMER3/f fake models\n")
     sys.path.insert(0, str(ROOT / "scripts/lib"))
@@ -168,7 +169,7 @@ def test_second_run_uses_cache(repo, tmp_path):
     assert run(repo, tmp_path).returncode == 0
     second = run(repo, tmp_path)
     assert second.returncode == 0, second.stderr
-    for tool in ("blastp", "hmmpress", "hmmscan", "signalp6", "trimal", "iqtree2"):
+    for tool in ("blastp", "hmmpress", "hmmscan", "signalp6", "trimal", "fasttree"):
         assert len(calls(tmp_path, tool)) == (3 if tool == "blastp" else 1), tool
     hits = (second.run_dir / "cache_hits.tsv").read_text().splitlines()
     assert len(hits) == 1 + 3 + 4  # header, three BLAST jobs, press + scan + SignalP + tree
@@ -190,43 +191,36 @@ def test_every_input_is_declared(repo, tmp_path):
         "data/inventory/download_manifest.tsv", "data/references/anchors",
         "data/references/queries", "results/s02_busco_qc/busco_summary.tsv",
         "results/s01_download/genome_comparison.tsv", "envs/ant-phylo.linux-64.lock.txt",
-        "envs/ant-signalp.linux-64.lock.txt",
+        "envs/ant-signalp.linux-64.lock.txt", "envs/ant-busco.linux-64.lock.txt",
     ):  # fmt: skip
         assert path in declared, path
 
 
-def test_tree_uses_standard_models_and_a_memory_cap(repo, tmp_path):
-    assert run(repo, tmp_path).returncode == 0
-    [tree] = calls(tmp_path, "iqtree2")
-    for flag in ("-m MFP", "--mset LG,WAG,JTT", "--mrate G", "--mem 8G", "-B 1000", "-T 8",
-                 "-nm 300"):  # fmt: skip
-        assert flag in tree, flag
-
-
-def test_tree_runs_on_the_gap_trimmed_alignment(repo, tmp_path):
+def test_tree_is_seeded_fasttree_lg_gamma_on_the_trimmed_alignment(repo, tmp_path):
     assert run(repo, tmp_path).returncode == 0
     [trim] = calls(tmp_path, "trimal")
-    [tree] = calls(tmp_path, "iqtree2")
+    [tree] = calls(tmp_path, "fasttree")
+    assert calls(tmp_path, "iqtree2") == []
     assert "-gt 0.1" in trim and "-fasta" in trim
     trimmed = trim.split("-out ")[1].split()[0]
-    assert trimmed.endswith("tree_input.trimmed.aln")
-    assert tree.split("-s ")[1].split()[0] == trimmed
+    assert trimmed.endswith("tree_input.trimmed.aln") and tree.split()[-1] == trimmed
+    for flag in ("-lg", "-gamma", "-seed 20261117"):
+        assert flag in tree.split() or flag in tree, flag
     out = repo / "results/s03_homologs/ag5"
-    assert (out / "tree_input.aln").is_file() and (out / "tree_input.trimmed.aln").is_file()
+    for name in ("tree_input.aln", "tree_input.trimmed.aln", "exploratory.treefile",
+                 "exploratory.log"):  # fmt: skip
+        assert (out / name).is_file(), name
 
 
 def test_changed_tree_settings_rebuild_the_tree(repo, tmp_path):
     assert run(repo, tmp_path).returncode == 0
     params = repo / "config/params.toml"
-    params.write_text(
-        params.read_text().replace(
-            "exploratory_max_iterations = 300", "exploratory_max_iterations = 200"
-        )
-    )
-    assert "exploratory_max_iterations = 200" in params.read_text()
+    text = params.read_text()
+    assert "exploratory_trim_gap = 0.1" in text
+    params.write_text(text.replace("exploratory_trim_gap = 0.1", "exploratory_trim_gap = 0.2"))
     second = run(repo, tmp_path)
     assert second.returncode == 0, second.stderr
-    assert len(calls(tmp_path, "iqtree2")) == 2 and "-nm 200" in calls(tmp_path, "iqtree2")[1]
+    assert len(calls(tmp_path, "fasttree")) == 2 and "-gt 0.2" in calls(tmp_path, "trimal")[1]
 
 
 def test_signalp_writes_no_per_sequence_plots(repo, tmp_path):

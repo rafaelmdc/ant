@@ -1,0 +1,15 @@
+Fri Nov 20 10:15:57 AM UTC 2026
+extract ag5: 1353 candidates
+filter ag5: 338 selected of 1353
+data/cache/s03_homologs/tmp.da79fd57d65a0b501f030f4a7fba86d081c95ddb074ec3b948c262e868f3e484/
+2026-11-20 10:04:07.393730221 +0000 2026-11-20 10:15:47.534451064 +0000
+Alignment has 342 sequences with 359 columns, 359 distinct patterns
+Best-fit model: WAG+G4 chosen according to BIC
+Computing ML distances took 7.944069 sec (of wall-clock time) 60.927994 sec (of CPU time)
+Computing RapidNJ tree took 0.928608 sec (of wall-clock time) 0.457791 sec (of CPU time)
+BETTER TREE FOUND at iteration 1: -53048.395
+BETTER TREE FOUND at iteration 2: -52987.109
+Iteration 10 / LogL: -52995.551 / Time: 0h:6m:33s
+Iteration 20 / LogL: -53032.709 / Time: 0h:10m:46s
+
+[exited with code 0]

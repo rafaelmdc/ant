@@ -4,11 +4,13 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-20
 
-### Changed: `s03_homologs` exploratory tree trims near-empty columns and caps iterations
-- **Decided by the user** after the first full run (`s03_homologs/20261119T173357Z`, stopped at the PLA1 tree): the Ag5 tree took 12 h 16 min (975 iterations, UFBoot never converged), and PLA1's 1,035 sequences would have taken days.
-- **trimAl `-gt 0.1`** (`exploratory_trim_gap`) removes columns with residues in fewer than 10% of the sequences before IQ-TREE (Ag5: 2,262 to 359 columns, keeping 94% of the residues). **IQ-TREE `-nm 300`** (`exploratory_max_iterations`) caps the search.
-- Models, UFBoot and the 95% support rule are unchanged. The trimmed alignment is also written to `results/s03_homologs/<family>/`.
-- **Evidence:** [exploratory_tree_runtime.md](docs/reports/s03_homologs/exploratory_tree_runtime.md), from the new `scripts/s03_homologs/tree_runtime.py`. Literature (Capella-Gutiérrez et al. 2009; Tan et al. 2015) in the [PDR](PDR.md#sources).
+### Changed: `s03_homologs` exploratory tree is FastTree on a gap-trimmed alignment
+- **Decided by the user** after the first full run (`s03_homologs/20261119T173357Z`, stopped at the PLA1 tree): IQ-TREE took 12 h 16 min for Ag5's 342 sequences (975 iterations; UFBoot never converged), and PLA1's 1,035 sequences would have taken days.
+- **trimAl `-gt 0.1`** (`exploratory_trim_gap`) removes columns with residues in fewer than 10% of the sequences (Ag5: 2,262 to 359 columns, keeping 94% of the residues).
+- **FastTree 2.2.0** (LG + gamma, seeded, single-threaded; from the `ant-busco` lock) replaces IQ-TREE. The family split needs SH-like support ≥ 0.95 (`min_sh_support`); `family.tsv` now has `support_measure`, `defining_support` and `min_support` columns.
+- A first attempt, trimming plus an IQ-TREE 300-iteration cap (`ef6f229`, run `20261120T100125Z`), measured about 25 s per Ag5 iteration, projecting 12–21 h for PLA1; it was superseded the same day.
+- **Validation:** `scripts/s03_homologs/compare_trees.py` compares FastTree's Ag5 family with the first run's IQ-TREE family. `scripts/s03_homologs/tree_runtime.py` summarises the IQ-TREE logs.
+- **Docs:** [report](docs/reports/s03_homologs/exploratory_tree_runtime.md), PDR (Step 3 rules, computing, sources: Capella-Gutiérrez et al. 2009; Tan et al. 2015; Price et al. 2010; Zhou et al. 2018), step README, environments and design system tables (`ant-busco` now also serves `s03`).
 
 ## 2026-11-19
 

@@ -3,7 +3,10 @@
 # tree by compare_trees.py. Used to choose the Step 3 tree method; see
 # docs/reports/s03_homologs/exploratory_tree_runtime.md.
 #
-#   tree_variants.sh FAMILY ALIGNMENT_DIR REFERENCE_TREEFILE OUT_DIR
+#   tree_variants.sh FAMILY ALIGNMENT_DIR REFERENCE_TREEFILE OUT_DIR [REFERENCE_MIN [VARIANT...]]
+#
+# REFERENCE_MIN is the reference tree's support threshold (default 95, UFBoot; 0.95 for a FastTree
+# reference). VARIANT names pick which variants to run (default: all six, in the order below).
 #
 # ALIGNMENT_DIR holds tree_input.aln (MAFFT) and tree_input.trimmed.aln (trimAl), as s03 leaves
 # them in data/interim/s03_homologs/<family>/tree/. Writes OUT_DIR/<variant>/ (tree, log,
@@ -11,7 +14,8 @@
 # alignment and wall seconds).
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
-family="$1" alignments="$2" reference="$3" out="$4"
+family="$1" alignments="$2" reference="$3" out="$4" reference_min="${5:-95}"
+chosen=("${@:6}")
 seed="$(param global.seed)"
 mkdir -p "$out"
 
@@ -26,6 +30,7 @@ ins="$(anchors in_anchors)" outs="$(anchors out_anchors)"
 variant() { # NAME ALIGNMENT SUPPORT_MIN COMMAND... (the command writes $dir/exploratory.treefile)
   local name="$1" aln="$2" min="$3" start end
   shift 3
+  if ((${#chosen[@]})) && [[ " ${chosen[*]} " != *" $name "* ]]; then return 0; fi
   dir="$out/$name"
   mkdir -p "$dir"
   start="$(date +%s)"
@@ -33,7 +38,7 @@ variant() { # NAME ALIGNMENT SUPPORT_MIN COMMAND... (the command writes $dir/exp
   end="$(date +%s)"
   ant_py "$ANT_ROOT/scripts/s03_homologs/compare_trees.py" --reference "$reference" \
     --test "$dir/exploratory.treefile" --family "$family" --in-anchors "$ins" \
-    --out-anchors "$outs" --reference-min 95 --test-min "$min" --out-dir "$dir" \
+    --out-anchors "$outs" --reference-min "$reference_min" --test-min "$min" --out-dir "$dir" \
     >"$dir/compare.txt" 2>&1
   [[ -s "$out/variants.tsv" ]] ||
     printf 'variant\talignment\twall_seconds\t%s\n' "$(head -1 "$dir/$family"_tree_agreement.tsv)" \

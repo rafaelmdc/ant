@@ -1,0 +1,17 @@
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+CAP                  PF00188.34   120 P35778               -            234   4.3e-23   84.0   0.6   1   1     8e-28   4.3e-23   84.0   0.6     1   120    69   218    69   218 0.85 Cysteine-rich secretory protein family
+CAP                  PF00188.34   120 Q05110               -            227   1.9e-23   85.1   2.1   1   1   4.7e-28   2.5e-23   84.8   2.1     1   120    68   212    68   212 0.90 Cysteine-rich secretory protein family
+CAP                  PF00188.34   120 P48060               -            266   5.1e-23   83.8   0.5   1   1   1.5e-27   8.2e-23   83.1   0.5     2   120    39   175    38   175 0.85 Cysteine-rich secretory protein family
+CAP                  PF00188.34   120 Q9H4G4               -            154   1.1e-22   82.7   0.6   1   1   2.6e-27   1.4e-22   82.4   0.6     1   119    14   132    14   133 0.89 Cysteine-rich secretory protein family
+#
+# Program:         hmmscan
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SCAN
+# Query file:      /home/joao/Documents/GitHub/ant/data/references/anchors/ag5.faa
+# Target file:     /home/joao/Documents/GitHub/ant/data/cache/s03_homologs/d8ebfe7713faa14e6ee865521c9081a6bdec282c126b01ee8fd4466391d3a76b/Pfam-A.hmm
+# Option settings: hmmscan -o /dev/null --domtblout docs/reports/s03_homologs/domain_coverage/ag5_anchors.domtbl --cut_ga /home/joao/Documents/GitHub/ant/data/cache/s03_homologs/d8ebfe7713faa14e6ee865521c9081a6bdec282c126b01ee8fd4466391d3a76b/Pfam-A.hmm /home/joao/Documents/GitHub/ant/data/references/anchors/ag5.faa 
+# Current dir:     /home/joao/Documents/GitHub/ant
+# Date:            Fri Nov 20 14:50:39 2026
+# [ok]

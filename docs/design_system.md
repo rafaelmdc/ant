@@ -112,7 +112,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 | --- | --- |
 | `ant-py` | Running steps, Python logic, tests and linting |
 | `ant-phylo` | `s01`, `s03`–`s09` |
-| `ant-busco` | `s02`, `s03` (FastTree), `s07` |
+| `ant-busco` | `s02`, `s03` (FastTree, PLA1), `s07` |
 | `ant-r` | `s04` (Robinson–Foulds distances), `s06`, `s10` |
 | `ant-signalp` | `s03` (secretion filter) |
 

@@ -4,12 +4,14 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-20
 
-### Changed: `s03_homologs` exploratory tree is FastTree on a gap-trimmed alignment
-- **Decided by the user** after the first full run (`s03_homologs/20261119T173357Z`, stopped at the PLA1 tree): IQ-TREE took 12 h 16 min for Ag5's 342 sequences (975 iterations; UFBoot never converged), and PLA1's 1,035 sequences would have taken days.
-- **trimAl `-gt 0.1`** (`exploratory_trim_gap`) removes columns with residues in fewer than 10% of the sequences (Ag5: 2,262 to 359 columns, keeping 94% of the residues).
-- **FastTree 2.2.0** (LG + gamma, seeded, single-threaded; from the `ant-busco` lock) replaces IQ-TREE. The family split needs SH-like support ≥ 0.95 (`min_sh_support`); `family.tsv` now has `support_measure`, `defining_support` and `min_support` columns.
-- A first attempt, trimming plus an IQ-TREE 300-iteration cap (`ef6f229`, run `20261120T100125Z`), measured about 25 s per Ag5 iteration, projecting 12–21 h for PLA1; it was superseded the same day.
-- **Validation:** `scripts/s03_homologs/compare_trees.py` compares FastTree's Ag5 family with the first run's IQ-TREE family. `scripts/s03_homologs/tree_runtime.py` summarises the IQ-TREE logs.
+### Changed: `s03_homologs` exploratory tree is IQ-TREE for Ag5 and FastTree for PLA1
+- **Decided by the user** after the first full run (`s03_homologs/20261119T173357Z`, stopped at the PLA1 tree). IQ-TREE took 12 h 16 min for Ag5's 342 sequences (975 iterations; UFBoot never converged), and PLA1's 1,035 sequences would have taken days.
+- **A first attempt**, trimming plus an IQ-TREE 300-iteration cap (`ef6f229`, run `20261120T100125Z`), measured about 25 s per Ag5 iteration. That projected 12–21 h for PLA1, so it was superseded.
+- **A second attempt**, FastTree for both (`6bca33f`, run `20261120T103611Z`), failed the Ag5 validation: GAPR-1 (out-anchor) fell inside the in-anchors' group. Five more fast variants failed the same way (`02226e4`; `scripts/s03_homologs/tree_variants.sh`, `compare_trees.py`).
+- **Final** (`8af87e3`, run `20261120T144042Z`): `exploratory_method` per family.
+  - Ag5 keeps the first run's IQ-TREE tree, reused from the cache under its unchanged key: 151 members, UFBoot 97.
+  - PLA1 uses FastTree 2.2.0 (LG + gamma, seeded, single-threaded, from the `ant-busco` lock) on a trimAl `-gt 0.1` alignment: 138 members, SH-like 1.0.
+  - `family.tsv` now has `support_measure`, `defining_support` and `min_support` columns; the thresholds are UFBoot ≥ 95 (`min_ufboot`) and SH-like ≥ 0.95 (`min_sh_support`).
 - **Docs:** [report](docs/reports/s03_homologs/exploratory_tree_runtime.md), PDR (Step 3 rules, computing, sources: Capella-Gutiérrez et al. 2009; Tan et al. 2015; Price et al. 2010; Zhou et al. 2018), step README, environments and design system tables (`ant-busco` now also serves `s03`).
 
 ## 2026-11-19

@@ -46,11 +46,18 @@ Run `s03_homologs/20261120T100125Z` (commit `ef6f229`, `git_dirty: false`) added
 
 ## Decision
 
-- Remove columns with residues in fewer than 10% of the sequences (trimAl 1.5.1 `-gt 0.1`, `exploratory_trim_gap`; Capella-Gutiérrez et al. 2009). Only near-empty columns go, because aggressive automated filtering often worsens single-gene trees (Tan et al. 2015).
-- Build the tree with FastTree 2.2.0 (Price et al. 2010), LG + gamma, single-threaded and seeded (`exploratory_fasttree_args`), from the `ant-busco` lock. The defining split needs SH-like support ≥ 0.95 (`min_sh_support`). SH-like supports tend to be higher than bootstraps, so the threshold is strict.
-- Validate on Ag5 against the IQ-TREE family of the first run; if FastTree passes, PLA1 uses it with no second check, a stated limitation. FastTree finds less likely trees than IQ-TREE (Zhou et al. 2018).
+The first decision (20 November, morning) was FastTree for both families on a gap-trimmed alignment, validated on Ag5 against the first run's IQ-TREE family. It was revised the same day, after it failed that validation (next section).
 
-Alternatives considered: keeping IQ-TREE (days for PLA1, and the memory risk), IQ-TREE with trimming and a 300-iteration cap (measured above: about a day in all), and IQ-TREE for Ag5 with FastTree for PLA1 (two methods, and Ag5's tree could not be rebuilt in under 12 h).
+The final decision (by the user, 20 November) is a tree method per family (`exploratory_method`):
+
+- **Ag5: IQ-TREE**, the first run's tree. The command and cache key are unchanged, so the 12-hour tree is reused, not rebuilt (cache entry `6f43c233…`; a test pins the key).
+- **PLA1: FastTree 2.2.0** (Price et al. 2010), LG + gamma, single-threaded and seeded (`exploratory_fasttree_args`). It runs on an alignment from which near-empty columns are removed: trimAl 1.5.1 `-gt 0.1`, `exploratory_trim_gap`; Capella-Gutiérrez et al. 2009. Only near-empty columns go, because aggressive automated filtering often worsens single-gene trees (Tan et al. 2015). The defining split needs SH-like support ≥ 0.95 (`min_sh_support`).
+- **Limitation:** PLA1 has no second check. FastTree finds less likely trees than IQ-TREE (Zhou et al. 2018), and on Ag5 its error was at the family boundary, next to an out-anchor.
+
+Alternatives considered:
+
+- IQ-TREE for PLA1 too: 12–21 h projected with trimming, and longer untrimmed, with the machine fully loaded.
+- Dropping GAPR-1 as an Ag5 out-anchor so that FastTree passes: rejected, because it changes the rule after seeing the result.
 
 ## Validation on Ag5
 
@@ -72,3 +79,14 @@ Reading:
 - **No faster tree reproduces the reference.** The difference is always the same: GAPR-1 branches just inside the in-anchors' group instead of just outside it.
 - **The family's contents are stable.** In five of the six trees, the 151 reference members and the two in-anchors share a 162-leaf group with GAPR-1. The reference tree has the same 162-leaf group too, and its strongly supported 153-leaf family sits inside it.
 - **The standard IQ-TREE search does not fix it on the trimmed alignment.** Its best tree (log-likelihood −52,928.666) keeps GAPR-1 inside. The only tree that puts GAPR-1 outside so far is the full IQ-TREE search with UFBoot on the untrimmed alignment, which took 12 h 16 min.
+
+## Fourth run: the final method
+
+Run `logs/s03_homologs/20261120T144042Z/` (commit `8af87e3`, clean tree) took about 7 minutes and succeeded. Ag5's tree was a cache hit on `6f43c233…`, the first run's IQ-TREE tree, and only PLA1's FastTree tree was built.
+
+| Family | Method | Selected for the tree | Family members | Defining support | Weakly supported |
+| --- | --- | --- | --- | --- | --- |
+| Ag5 | IQ-TREE, UFBoot | 338 | 151 | 97 (≥ 95) | no |
+| PLA1 | FastTree, SH-like | 1,031 | 138 | 1.0 (≥ 0.95) | no |
+
+No out-anchor fell inside either family.

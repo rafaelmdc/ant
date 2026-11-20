@@ -1,0 +1,5 @@
+length_aa	members	fragment_by_rule	median_coverage
+0-199	5	5	0.375
+200-299	9	9	0.655
+300-399	117	98	0.676
+>=400	7	6	0.783

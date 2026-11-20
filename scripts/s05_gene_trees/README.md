@@ -53,3 +53,5 @@ In `results/s05_gene_trees/<family>/`:
 `make s05` (after `make s04`). The generation caps `mrbayes_ngen` must first be set from the pilot:
 
 - `bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot [GENERATIONS [MINUTES]]` times MAFFT, IQ-TREE and a short MrBayes run per family ([pilot report](../../docs/reports/s05_gene_trees/checks/mrbayes_pilot.md)).
+
+- `bash -c 'source scripts/lib/common.sh && ant_py scripts/s05_gene_trees/checks.py --root . --run logs/s05_gene_trees/<run_id> --out docs/reports/s05_gene_trees/checks/run_checks.tsv'` checks a finished run: every tree holds exactly the gene set, every listed root has its tree, the robust-node table matches its trees, and MrBayes stopped by its rule or cap. It exits 1 on any failure.

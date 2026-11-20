@@ -150,6 +150,15 @@ How to read each panel:
 - Labelled symbols mark the reference proteins: blue circles for the venom references (in-anchors) and orange triangles for the non-venom relatives (out-anchors).
 - The black diamond is the family's root, and its label gives the support of the defining split.
 - Branch lengths are in substitutions per site (scale bar).
+- The ring round the tips gives the species of each protein, coloured by ant subfamily, with outgroups in black. The six subfamilies with one or two datasets share one colour. Paler segments are the RefSeq comparison annotations of 13 ants that are already in the sample, so the same gene can appear twice.
+
+Reading the two together: each tip is one protein from one species, so a species appears once per gene it has, and a gene lineage appears once per species that has it.
+
+- A clade whose ring holds many subfamilies is one gene lineage shared across the ants: these are paralog groups, separated by old duplications.
+- Within a lineage, a run of the same colour is several copies from related species or from one species.
+- A colour missing from a lineage's ring is a group without that gene in its annotation.
+- In panel A, the Ag5 wedge holds no Formicinae (no red), the absence reported above.
+- In panel B, the PLA1 wedge holds every ring colour. Of the 12 ant subfamilies, only Paraponerinae is missing, which is the *Paraponera* absence reported above. Myrmicinae, with 20 of the 56 ants, give 74 of its 138 proteins (comparison copies included).
 
 The trees, and the member counts in the legends (151 and 138), include the RefSeq annotations of the 13 comparison ants. The gene sets above count only the 60 sample datasets (128 and 108).
 

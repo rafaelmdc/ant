@@ -14,6 +14,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Fig. S1** (`scripts/s03_homologs/figure.sh`: `figure_tips.py`, then `figure_trees.R` with ape in `ant-r`): the two exploratory trees, each family, its anchors and its defining support.
   - Redrawn with one large panel per family (`fig_s1a_ag5.png`, `fig_s1b_pla1.png`; the PDF has one per page). Each panel shades the family's wedge, marks the defining split with its support, and labels each anchor as a venom reference or a non-venom relative. The legend counts the members and the candidates outside the family.
   - The report now explains what the exploratory tree is for.
+  - A ring round each tree gives every protein's species by ant subfamily (outgroups in black, RefSeq comparison copies paler), so lineages and species can be read together; `figure_tips.py` adds each tip's subfamily (from `config/taxa_selection.tsv`) and dataset role (from the decision log).
 - **Docs:**
   - copies of the step's tables, decision logs, FASTAs and trees in `docs/reports/s03_homologs/`;
   - reports index;

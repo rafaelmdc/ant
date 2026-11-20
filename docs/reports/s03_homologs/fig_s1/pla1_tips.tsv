@@ -1,1036 +1,1036 @@
-tip	class	label
-GAGA-0245__gaga__Mpha_g15658_i2	other	
-GAGA-0245__refseq__XP_012534551.2	other	
-NCBI-0014__gaga__Waur_g05001_i1	other	
-NCBI-0014__refseq__XP_011688303.1	other	
-GAGA-0333__gaga__Tbic_g06989_i5	other	
-NCBI-0012__gaga__Pbar_g12608_i2	other	
-NCBI-0012__refseq__XP_088930876.1	other	
-NCBI-0006__gaga__Ccos_g01240_i1	other	
-GAGA-0014__gaga__Aech_g00285_i5	other	
-GAGA-0014__refseq__XP_087267722.1	other	
-NCBI-0003__gaga__Acep_g07792_i1	other	
-NCBI-0004__gaga__Acol_g12689_i3	other	
-NCBI-0017__gaga__Tcor_g07798_i2	other	
-NCBI-0016__gaga__Tsep_g00760_i3	other	
-GAGA-0080__gaga__Ppal_g06375_i1	other	
-NCBI-0002__gaga__Sinv_g11407_i2	other	
-NCBI-0002__refseq__XP_025993104.1	other	
-GAGA-0028__gaga__Mrub_g09266_i2	other	
-GAGA-0392__gaga__Lesp_g09652_i2	other	
-GCF_009193385.2__refseq__XP_008212240.1	other	
-ANCHOR__P16233	out_anchor	pancreatic lipase, human, not venom (P16233)
-GAGA-0343__gaga__Pspi_g01151_i3	other	
-GAGA-0391__gaga__Stsp_g03407_i2	other	
-GAGA-0404__gaga__Mcam_g08508_i1	other	
-GAGA-0522__gaga__Mcr2_g01236_i3	other	
-GAGA-0580__gaga__Prsp_g12892_i2	other	
-GAGA-0552__gaga__Pcla_g12864_i4	other	
-GAGA-0337__gaga__Tmel_g04960_i2	other	
-GAGA-0528__gaga__Lmic_g08859_i2	other	
-GAGA-0363__gaga__Ianc_g14499_i2	other	
-NCBI-0010__gaga__Lhum_g14300_i2	other	
-GAGA-0306__gaga__Gbic_g02452_i1	other	
-GAGA-0354__gaga__Caen_g01646_i2	other	
-GCF_025532165.1__refseq__XP_082959379.1	other	
-NCBI-0005__gaga__Cflo_g16394_i1	other	
-NCBI-0005__refseq__XP_011265066.1	other	
-GAGA-0336__gaga__Osma_g03250_i2	other	
-GCF_030444845.1__refseq__XP_082898961.1	other	
-GAGA-0199__gaga__Agra_g04885_i3	other	
-GAGA-0341__gaga__Nful_g00171_i3	other	
-GAGA-0024__gaga__Lfla_g16196_i2	other	
-GAGA-0379__gaga__Csul_g16737_i1	other	
-GAGA-0534__gaga__Dori_g04081_i3	other	
-NCBI-0001__gaga__Obir_g09571_i2	other	
-GAGA-0333__gaga__Tbic_g06988_i2	other	
-GAGA-0510__gaga__Tnyl_g11665_i2	other	
-GAGA-0223__gaga__Tlon_g18011_i2	other	
-GAGA-0224__gaga__Tame_g10440_i2	other	
-NCBI-0002__gaga__Sinv_g11408_i2	other	
-NCBI-0014__gaga__Waur_g05002_i2	other	
-GAGA-0080__gaga__Ppal_g06374_i2	other	
-NCBI-0015__gaga__Tzet_g01745_i2	other	
-NCBI-0004__gaga__Acol_g12688_i2	other	
-GAGA-0014__gaga__Aech_g00284_i2	other	
-NCBI-0016__gaga__Tsep_g00759_i2	other	
-GAGA-0028__gaga__Mrub_g09267_i3	other	
-NCBI-0012__gaga__Pbar_g12609_i3	other	
-GAGA-0352__gaga__Ldim_g01309_i2	other	
-GAGA-0025__gaga__Mana_g05588_i2	other	
-NCBI-0009__gaga__Hsal_g06179_i2	other	
-NCBI-0007__gaga__Dqua_g08120_i2	other	
-ANCHOR__P06858	out_anchor	lipoprotein lipase, human, not venom (P06858)
-GCF_009193385.2__refseq__XP_003424938.1	other	
-GCF_009193385.2__refseq__XP_031778248.1	other	
-GCF_009193385.2__refseq__XP_031783896.1	other	
-GCF_009193385.2__refseq__XP_031778242.1	other	
-GAGA-0199__gaga__Agra_g04823_i6	other	
-GCF_025532165.1__refseq__XP_082958151.1	other	
-NCBI-0005__gaga__Cflo_g16501_i3	other	
-NCBI-0005__refseq__XP_011259268.1	other	
-GAGA-0024__gaga__Lfla_g16282_i4	other	
-GAGA-0336__gaga__Osma_g03186_i2	other	
-GCF_030449975.1__refseq__XP_070153435.1	other	
-NCBI-0008__gaga__Fexs_g11588_i2	other	
-GAGA-0354__gaga__Caen_g01582_i2	other	
-GCF_021464435.1__refseq__XP_050453047.1	other	
-GAGA-0341__gaga__Nful_g00101_i2	other	
-GAGA-0341__refseq__XP_085343220.1	other	
-GCF_030444845.1__refseq__XP_082899083.1	other	
-GAGA-0517__gaga__Mpil_g10832_i1	other	
-GAGA-0522__gaga__Mcr2_g00167_i1	other	
-NCBI-0001__gaga__Obir_g06005_i5	other	
-GAGA-0379__gaga__Csul_g03702_i1	other	
-GAGA-0534__gaga__Dori_g06714_i2	other	
-GAGA-0363__gaga__Ianc_g06354_i3	other	
-GAGA-0337__gaga__Tmel_g02938_i1	other	
-GAGA-0528__gaga__Lmic_g07155_i3	other	
-GAGA-0365__gaga__Truf_g01080_i1	other	
-GAGA-0343__gaga__Pspi_g14383_i1	other	
-GCF_002006095.1__refseq__XP_020285161.1	other	
-GAGA-0234__gaga__Trog_g07454_i1	other	
-GAGA-0306__gaga__Gbic_g07187_i1	other	
-GAGA-0028__gaga__Mrub_g08958_i2	other	
-GAGA-0245__gaga__Mpha_g15983_i1	other	
-GAGA-0245__refseq__XP_012535454.1	other	
-GAGA-0080__gaga__Ppal_g06425_i1	other	
-NCBI-0013__gaga__Vene_g07994_i1	other	
-GCF_003070985.1__refseq__XP_024873360.1	other	
-GAGA-0223__gaga__Tlon_g15655_i1	other	
-GAGA-0224__gaga__Tame_g11932_i1	other	
-GAGA-0510__gaga__Tnyl_g13868_i1	other	
-NCBI-0014__gaga__Waur_g10739_i1	other	
-NCBI-0014__refseq__XP_011698772.1	other	
-GAGA-0014__gaga__Aech_g00630_i1	other	
-GAGA-0014__refseq__XP_011055802.1	other	
-NCBI-0016__gaga__Tsep_g10006_i2	other	
-NCBI-0006__gaga__Ccos_g08993_i4	other	
-NCBI-0003__gaga__Acep_g00530_i1	other	
-NCBI-0004__gaga__Acol_g06937_i1	other	
-NCBI-0017__gaga__Tcor_g16016_i1	other	
-NCBI-0015__gaga__Tzet_g14039_i1	other	
-NCBI-0002__gaga__Sinv_g15782_i1	other	
-GAGA-0333__gaga__Tbic_g06540_i3	other	
-GAGA-0515__gaga__Cobs_g13062_i1	other	
-GAGA-0392__gaga__Lesp_g04755_i1	other	
-GAGA-0552__gaga__Pcla_g01316_i1	other	
-GAGA-0391__gaga__Stsp_g06535_i1	other	
-GAGA-0404__gaga__Mcam_g09028_i4	other	
-GAGA-0537__gaga__Pbru_g05743_i1	other	
-NCBI-0007__gaga__Dqua_g10231_i3	other	
-NCBI-0007__refseq__XP_014483236.1	other	
-NCBI-0009__gaga__Hsal_g01445_i1	other	
-NCBI-0009__refseq__XP_011146750.1	other	
-GAGA-0352__gaga__Ldim_g08380_i2	other	
-GAGA-0025__gaga__Mana_g13272_i3	other	
-NCBI-0011__gaga__Obru_g09111_i1	other	
-NCBI-0011__refseq__XP_032679658.1	other	
-GCF_905475345.1__refseq__XP_050859477.1	other	
-GCF_003254395.2__refseq__XP_026301650.1	other	
-GCF_009193385.2__refseq__XP_008212974.2	other	
-GCF_009193385.2__refseq__XP_016844424.1	other	
-GCF_009193385.2__refseq__XP_008204675.1	other	
-GCF_009193385.2__refseq__XP_016845666.1	other	
-GCF_009193385.2__refseq__XP_031780488.1	other	
-GCF_009193385.2__refseq__XP_016844942.1	other	
-GCF_009193385.2__refseq__XP_003425034.3	other	
-GCF_009193385.2__refseq__XP_016836798.1	other	
-GCF_009193385.2__refseq__XP_003425032.1	other	
-GCF_009193385.2__refseq__XP_003427888.3	other	
-GCF_009193385.2__refseq__XP_031786653.1	other	
-GCF_009193385.2__refseq__XP_016838373.1	other	
-GCF_009193385.2__refseq__XP_031780494.1	other	
-GCF_905475345.1__refseq__XP_050856744.1	member	
-ANCHOR__P49369	in_anchor	Ves v 1, wasp venom (P49369)
-GCF_905475345.1__refseq__XP_050856748.1	member	
-GCF_001313835.1__refseq__XP_014608406.1	member	
-GCF_001313835.1__refseq__XP_014608407.1	member	
-GCF_001313835.1__refseq__XP_014608408.1	member	
-GCF_001313835.1__refseq__XP_014608409.1	member	
-GCF_001313835.1__refseq__XP_014608405.1	member	
-GAGA-0522__gaga__Mcr2_g04523_i2	member	
-GAGA-0517__gaga__Mpil_g09718_i1	member	
-GAGA-0522__gaga__Mcr2_g04524_i2	member	
-GAGA-0517__gaga__Mpil_g09719_i1	member	
-GAGA-0337__gaga__Tmel_g16324_i1	member	
-GAGA-0528__gaga__Lmic_g10051_i1	member	
-GAGA-0363__gaga__Ianc_g05411_i1	member	
-NCBI-0010__gaga__Lhum_g02443_i1	member	
-NCBI-0010__refseq__XP_012235221.1	member	
-GAGA-0379__gaga__Csul_g09016_i2	member	
-GAGA-0534__gaga__Dori_g01667_i1	member	
-NCBI-0001__gaga__Obir_g01305_i1	member	
-NCBI-0001__refseq__XP_011335118.1	member	
-NCBI-0007__gaga__Dqua_g07312_i2	member	
-NCBI-0007__refseq__XP_014477282.1	member	
-NCBI-0011__gaga__Obru_g02038_i2	member	
-NCBI-0011__refseq__XP_032663027.1	member	
-GAGA-0025__gaga__Mana_g04798_i2	member	
-GAGA-0025__gaga__Mana_g04801_i1	member	
-GAGA-0025__gaga__Mana_g04799_i3	member	
-GAGA-0352__gaga__Ldim_g04300_i5	member	
-GAGA-0391__gaga__Stsp_g03943_i3	member	
-GAGA-0404__gaga__Mcam_g16084_i2	member	
-GAGA-0392__gaga__Lesp_g08522_i1	member	
-GAGA-0537__gaga__Pbru_g12415_i1	member	
-GAGA-0580__gaga__Prsp_g11088_i1	member	
-GAGA-0199__gaga__Agra_g13897_i1	member	
-GAGA-0024__gaga__Lfla_g12326_i1	member	
-GAGA-0024__gaga__Lfla_g12327_i1	member	
-GAGA-0024__gaga__Lfla_g16755_i1	member	
-GAGA-0336__gaga__Osma_g07254_i1	member	
-GAGA-0341__gaga__Nful_g09704_i2	member	
-GAGA-0341__refseq__XP_029169601.1	member	
-GCF_030444845.1__refseq__XP_082888486.1	member	
-GCF_025532165.1__refseq__XP_082939892.1	member	
-NCBI-0005__gaga__Cflo_g04639_i1	member	
-NCBI-0005__refseq__XP_025262906.1	member	
-NCBI-0005__gaga__Cflo_g04641_i1	member	
-NCBI-0005__refseq__XP_025262903.1	member	
-GCF_030449975.1__refseq__XP_070149425.1	member	
-NCBI-0008__refseq__XP_029669669.1	member	
-NCBI-0008__gaga__Fexs_g01768_i1	member	
-NCBI-0008__refseq__XP_029680014.1	member	
-GAGA-0354__gaga__Caen_g12368_i1	member	
-GCF_021464435.1__refseq__XP_050455096.1	member	
-GAGA-0354__gaga__Caen_g06984_i2	member	
-GCF_021464435.1__refseq__XP_050455239.1	member	
-GAGA-0365__gaga__Truf_g05509_i2	member	
-GAGA-0343__gaga__Pspi_g07590_i1	member	
-GCF_002006095.1__refseq__XP_020292132.1	member	
-GAGA-0028__gaga__Mrub_g01805_i2	member	
-NCBI-0012__gaga__Pbar_g07743_i2	member	
-NCBI-0012__refseq__XP_011636828.2	member	
-NCBI-0013__gaga__Vene_g08372_i2	member	
-NCBI-0013__gaga__Vene_g15937_i1	member	
-NCBI-0013__gaga__Vene_g06575_i1	member	
-GAGA-0245__gaga__Mpha_g05833_i1	member	
-GAGA-0245__refseq__XP_012528565.1	member	
-NCBI-0002__gaga__Sinv_g00065_i2	member	
-NCBI-0002__refseq__XP_025990208.2	member	
-NCBI-0006__gaga__Ccos_g00385_i1	member	
-GAGA-0014__gaga__Aech_g10129_i1	member	
-GAGA-0014__refseq__XP_011062066.1	member	
-GAGA-0014__gaga__Aech_g10130_i2	member	
-GAGA-0014__refseq__XP_087260626.1	member	
-NCBI-0016__gaga__Tsep_g05041_i1	member	
-NCBI-0017__gaga__Tcor_g13631_i2	member	
-NCBI-0015__gaga__Tzet_g00838_i1	member	
-NCBI-0006__gaga__Ccos_g00384_i1	member	
-NCBI-0017__gaga__Tcor_g13630_i2	member	
-NCBI-0016__gaga__Tsep_g05042_i1	member	
-GAGA-0014__gaga__Aech_g10131_i1	member	
-GAGA-0014__refseq__XP_087260546.1	member	
-GAGA-0510__gaga__Tnyl_g17703_i2	member	
-GAGA-0223__gaga__Tlon_g03776_i1	member	
-GCF_003070985.1__refseq__XP_024881893.1	member	
-NCBI-0014__gaga__Waur_g02220_i1	member	
-NCBI-0014__refseq__XP_011704829.1	member	
-GAGA-0333__gaga__Tbic_g01131_i4	member	
-GAGA-0333__gaga__Tbic_g02447_i1	member	
-GAGA-0333__gaga__Tbic_g13709_i2	member	
-GAGA-0080__gaga__Ppal_g09864_i1	member	
-GAGA-0080__gaga__Ppal_g09865_i1	member	
-GAGA-0080__gaga__Ppal_g09866_i1	member	
-NCBI-0014__refseq__XP_011698580.1	member	
-NCBI-0014__gaga__Waur_g11164_i1	member	
-NCBI-0014__refseq__XP_011699621.1	member	
-NCBI-0014__refseq__XP_011697490.1	member	
-NCBI-0014__gaga__Waur_g13848_i2	member	
-NCBI-0014__refseq__XP_011704792.1	member	
-GAGA-0014__refseq__XP_087260549.1	member	
-NCBI-0015__gaga__Tzet_g01932_i2	member	
-NCBI-0016__gaga__Tsep_g12018_i1	member	
-NCBI-0017__gaga__Tcor_g04781_i1	member	
-NCBI-0017__gaga__Tcor_g13235_i1	member	
-GAGA-0014__gaga__Aech_g05847_i1	member	
-GAGA-0014__refseq__XP_011059352.1	member	
-NCBI-0003__gaga__Acep_g10321_i1	member	
-NCBI-0004__gaga__Acol_g07201_i1	member	
-NCBI-0015__gaga__Tzet_g13262_i1	member	
-NCBI-0006__gaga__Ccos_g13299_i1	member	
-GAGA-0080__gaga__Ppal_g17906_i1	member	
-NCBI-0014__gaga__Waur_g08475_i1	member	
-NCBI-0014__refseq__XP_011694516.1	member	
-NCBI-0002__refseq__XP_011173579.1	member	
-GAGA-0245__gaga__Mpha_g12514_i1	member	
-GAGA-0245__refseq__XP_012534382.2	member	
-NCBI-0002__gaga__Sinv_g04017_i3	member	
-NCBI-0002__refseq__NP_001291510.1	member	
-ANCHOR__Q68KK0	in_anchor	Sol i 1, fire ant venom (Q68KK0)
-NCBI-0002__refseq__XP_011163016.1	member	
-NCBI-0002__gaga__Sinv_g04038_i2	member	
-NCBI-0002__refseq__XP_011163015.1	member	
-NCBI-0012__refseq__XP_088940569.1	member	
-GAGA-0515__gaga__Cobs_g11635_i4	member	
-GAGA-0510__gaga__Tnyl_g03789_i2	member	
-GAGA-0224__gaga__Tame_g13762_i2	member	
-GAGA-0223__gaga__Tlon_g13947_i2	member	
-GCF_003070985.1__refseq__XP_024877206.1	member	
-NCBI-0013__gaga__Vene_g15416_i2	member	
-NCBI-0013__gaga__Vene_g15422_i1	member	
-NCBI-0013__gaga__Vene_g15423_i2	member	
-GAGA-0333__gaga__Tbic_g14636_i2	member	
-NCBI-0012__refseq__XP_088932264.1	member	
-GAGA-0028__gaga__Mrub_g19020_i5	member	
-GAGA-0379__gaga__Csul_g09043_i4	member	
-GAGA-0234__gaga__Trog_g04741_i1	member	
-GAGA-0306__gaga__Gbic_g08297_i3	member	
-GAGA-0365__gaga__Truf_g12275_i13	member	
-GAGA-0343__gaga__Pspi_g00137_i3	member	
-GCF_002006095.1__refseq__XP_020285636.1	member	
-GCF_002006095.1__refseq__XP_020293193.1	member	
-GCF_001313835.1__refseq__XP_014609136.1	other	
-GCF_001313835.1__refseq__XP_014609158.1	other	
-GCF_905475345.1__refseq__XP_050847461.1	other	
-GAGA-0363__gaga__Ianc_g03496_i2	other	
-NCBI-0010__gaga__Lhum_g03671_i2	other	
-GAGA-0379__gaga__Csul_g10180_i2	other	
-GAGA-0392__gaga__Lesp_g02414_i1	other	
-GCF_025532165.1__refseq__XP_082949162.1	other	
-GCF_030444845.1__refseq__XP_082910151.1	other	
-NCBI-0006__gaga__Ccos_g04462_i2	other	
-GAGA-0337__gaga__Tmel_g09399_i1	other	
-GAGA-0517__gaga__Mpil_g10409_i1	other	
-GAGA-0522__gaga__Mcr2_g07424_i1	other	
-GAGA-0028__gaga__Mrub_g22955_i1	other	
-NCBI-0012__gaga__Pbar_g00721_i1	other	
-NCBI-0012__refseq__XP_011634428.2	other	
-NCBI-0002__gaga__Sinv_g10296_i2	other	
-NCBI-0002__refseq__XP_011165028.2	other	
-NCBI-0006__gaga__Ccos_g04461_i1	other	
-GAGA-0333__gaga__Tbic_g16531_i1	other	
-GAGA-0333__gaga__Tbic_g16532_i1	other	
-GAGA-0223__gaga__Tlon_g09083_i1	other	
-GAGA-0224__gaga__Tame_g13656_i3	other	
-GAGA-0234__gaga__Trog_g13031_i1	other	
-GAGA-0306__gaga__Gbic_g07340_i1	other	
-GAGA-0391__gaga__Stsp_g07546_i3	other	
-GAGA-0537__gaga__Pbru_g15727_i1	other	
-GAGA-0580__gaga__Prsp_g13131_i1	other	
-GAGA-0352__gaga__Ldim_g04203_i1	other	
-NCBI-0009__refseq__XP_025155364.1	other	
-GCF_009193385.2__refseq__NP_001164369.1	other	
-GCF_009193385.2__refseq__XP_003426142.1	other	
-GCF_009193385.2__refseq__XP_016840393.1	other	
-GCF_009193385.2__refseq__XP_001608012.1	other	
-GCF_001313835.1__refseq__XP_014614491.1	other	
-GCF_905475345.1__refseq__XP_050852083.1	other	
-GAGA-0392__gaga__Lesp_g15019_i1	other	
-GAGA-0391__gaga__Stsp_g00506_i1	other	
-GAGA-0404__gaga__Mcam_g07526_i1	other	
-GAGA-0537__gaga__Pbru_g06683_i1	other	
-GAGA-0580__gaga__Prsp_g04822_i1	other	
-GAGA-0379__gaga__Csul_g08903_i1	other	
-NCBI-0001__gaga__Obir_g01162_i1	other	
-NCBI-0001__refseq__XP_011329730.1	other	
-GAGA-0245__gaga__Mpha_g13056_i1	other	
-GAGA-0245__refseq__XP_012531824.1	other	
-GAGA-0223__gaga__Tlon_g18279_i1	other	
-GAGA-0510__gaga__Tnyl_g09264_i5	other	
-GAGA-0224__gaga__Tame_g09967_i1	other	
-GCF_003070985.1__refseq__XP_024887568.1	other	
-GAGA-0223__gaga__Tlon_g18278_i1	other	
-GAGA-0224__gaga__Tame_g09966_i2	other	
-NCBI-0002__gaga__Sinv_g04402_i4	other	
-NCBI-0002__refseq__XP_011159466.2	other	
-GAGA-0515__gaga__Cobs_g05168_i1	other	
-NCBI-0014__gaga__Waur_g00734_i1	other	
-NCBI-0014__refseq__XP_011691720.1	other	
-GAGA-0333__gaga__Tbic_g01806_i1	other	
-NCBI-0013__gaga__Vene_g13321_i7	other	
-NCBI-0012__gaga__Pbar_g12220_i4	other	
-NCBI-0012__refseq__XP_011644471.2	other	
-GAGA-0028__gaga__Mrub_g03159_i5	other	
-GAGA-0080__gaga__Ppal_g06163_i4	other	
-NCBI-0006__gaga__Ccos_g09487_i4	other	
-NCBI-0015__gaga__Tzet_g01877_i4	other	
-GAGA-0014__gaga__Aech_g14342_i1	other	
-GAGA-0014__refseq__XP_011051730.2	other	
-NCBI-0003__gaga__Acep_g10877_i1	other	
-NCBI-0004__gaga__Acol_g11510_i1	other	
-NCBI-0016__gaga__Tsep_g08135_i1	other	
-NCBI-0017__gaga__Tcor_g10898_i1	other	
-GAGA-0337__gaga__Tmel_g06867_i1	other	
-GAGA-0528__gaga__Lmic_g11735_i3	other	
-GAGA-0363__gaga__Ianc_g12087_i1	other	
-NCBI-0010__gaga__Lhum_g04499_i1	other	
-NCBI-0010__refseq__XP_012216705.2	other	
-GAGA-0517__gaga__Mpil_g04780_i1	other	
-GAGA-0522__gaga__Mcr2_g05536_i1	other	
-GAGA-0365__gaga__Truf_g09146_i1	other	
-GAGA-0343__gaga__Pspi_g00361_i1	other	
-GCF_002006095.1__refseq__XP_020300361.1	other	
-NCBI-0008__gaga__Fexs_g04150_i1	other	
-NCBI-0008__refseq__XP_029661489.1	other	
-GAGA-0354__gaga__Caen_g02278_i1	other	
-GCF_021464435.1__refseq__XP_050460922.1	other	
-GAGA-0341__gaga__Nful_g06469_i4	other	
-GAGA-0341__refseq__XP_085338176.1	other	
-GAGA-0199__gaga__Agra_g00748_i1	other	
-GAGA-0336__gaga__Osma_g00341_i2	other	
-GAGA-0024__gaga__Lfla_g04064_i1	other	
-GAGA-0024__gaga__Lfla_g17801_i1	other	
-NCBI-0005__gaga__Cflo_g15498_i3	other	
-GAGA-0234__gaga__Trog_g00728_i1	other	
-GAGA-0306__gaga__Gbic_g14459_i1	other	
-NCBI-0009__gaga__Hsal_g06220_i2	other	
-NCBI-0009__refseq__XP_011154958.3	other	
-NCBI-0007__gaga__Dqua_g06163_i3	other	
-NCBI-0011__gaga__Obru_g05190_i4	other	
-NCBI-0011__refseq__XP_032670870.1	other	
-GAGA-0025__gaga__Mana_g05394_i2	other	
-GAGA-0025__gaga__Mana_g01825_i3	other	
-GAGA-0552__gaga__Pcla_g06610_i1	other	
-GCF_009193385.2__refseq__NP_001164368.1	other	
-GCF_003254395.2__refseq__XP_006567189.2	other	
-GCF_009193385.2__refseq__XP_016838416.1	other	
-GCF_001313835.1__refseq__XP_014605323.1	other	
-GCF_905475345.1__refseq__XP_050861990.1	other	
-GAGA-0510__gaga__Tnyl_g12764_i4	other	
-GAGA-0223__gaga__Tlon_g03893_i2	other	
-GAGA-0224__gaga__Tame_g12326_i4	other	
-NCBI-0015__gaga__Tzet_g02806_i1	other	
-NCBI-0017__gaga__Tcor_g06268_i1	other	
-NCBI-0016__gaga__Tsep_g10689_i1	other	
-NCBI-0003__gaga__Acep_g07164_i1	other	
-NCBI-0004__gaga__Acol_g10239_i1	other	
-GAGA-0014__gaga__Aech_g15513_i1	other	
-NCBI-0002__gaga__Sinv_g09764_i1	other	
-NCBI-0002__refseq__XP_011165957.1	other	
-GAGA-0245__gaga__Mpha_g09254_i1	other	
-GAGA-0245__refseq__XP_012523445.1	other	
-GAGA-0028__gaga__Mrub_g21001_i1	other	
-GAGA-0333__gaga__Tbic_g15281_i1	other	
-NCBI-0013__gaga__Vene_g10180_i4	other	
-NCBI-0014__gaga__Waur_g00437_i1	other	
-NCBI-0014__refseq__XP_011688567.1	other	
-GAGA-0517__gaga__Mpil_g04104_i1	other	
-GAGA-0522__gaga__Mcr2_g11942_i5	other	
-NCBI-0012__gaga__Pbar_g02587_i4	other	
-GAGA-0537__gaga__Pbru_g13280_i1	other	
-GAGA-0580__gaga__Prsp_g06924_i1	other	
-GAGA-0392__gaga__Lesp_g12423_i1	other	
-GAGA-0234__gaga__Trog_g01813_i1	other	
-GAGA-0306__gaga__Gbic_g03329_i1	other	
-GAGA-0025__gaga__Mana_g11157_i1	other	
-GAGA-0352__gaga__Ldim_g06784_i1	other	
-NCBI-0011__gaga__Obru_g10100_i4	other	
-NCBI-0011__refseq__XP_032681766.1	other	
-NCBI-0007__gaga__Dqua_g04579_i2	other	
-NCBI-0009__gaga__Hsal_g15044_i1	other	
-NCBI-0009__refseq__XP_011141682.1	other	
-GAGA-0363__gaga__Ianc_g02211_i1	other	
-NCBI-0010__gaga__Lhum_g07760_i2	other	
-GAGA-0404__gaga__Mcam_g09431_i1	other	
-GAGA-0354__gaga__Caen_g07701_i1	other	
-GCF_021464435.1__refseq__XP_050464626.1	other	
-GCF_030449975.1__refseq__XP_070164926.1	other	
-NCBI-0008__gaga__Fexs_g13306_i1	other	
-NCBI-0008__refseq__XP_029675735.1	other	
-GAGA-0199__gaga__Agra_g05308_i1	other	
-GCF_025532165.1__refseq__XP_082963285.1	other	
-NCBI-0005__gaga__Cflo_g14359_i1	other	
-NCBI-0005__refseq__XP_011267191.2	other	
-GAGA-0024__gaga__Lfla_g02558_i1	other	
-GAGA-0341__gaga__Nful_g07955_i1	other	
-GAGA-0341__refseq__XP_029160173.1	other	
-GAGA-0336__gaga__Osma_g09067_i1	other	
-GAGA-0343__gaga__Pspi_g12120_i1	other	
-GAGA-0365__gaga__Truf_g13073_i1	other	
-GAGA-0379__gaga__Csul_g16969_i1	other	
-GAGA-0534__gaga__Dori_g05192_i1	other	
-GCF_009193385.2__refseq__XP_001600583.1	other	
-GAGA-0392__gaga__Lesp_g08975_i1	other	
-NCBI-0001__gaga__Obir_g12553_i1	other	
-NCBI-0001__refseq__XP_011328984.1	other	
-GAGA-0379__gaga__Csul_g13049_i1	other	
-GAGA-0534__gaga__Dori_g03432_i1	other	
-GAGA-0365__gaga__Truf_g11277_i1	other	
-GAGA-0343__gaga__Pspi_g06142_i2	other	
-GCF_002006095.1__refseq__XP_020291689.1	other	
-GAGA-0517__gaga__Mpil_g02957_i1	other	
-GAGA-0522__gaga__Mcr2_g09211_i1	other	
-GAGA-0306__gaga__Gbic_g07816_i3	other	
-GAGA-0363__gaga__Ianc_g04185_i4	other	
-GAGA-0337__gaga__Tmel_g02675_i1	other	
-GAGA-0528__gaga__Lmic_g09810_i1	other	
-NCBI-0010__gaga__Lhum_g14090_i1	other	
-NCBI-0010__refseq__XP_067214053.1	other	
-GAGA-0354__gaga__Caen_g05500_i1	other	
-GCF_021464435.1__refseq__XP_050447006.1	other	
-GCF_030449975.1__refseq__XP_070163086.1	other	
-NCBI-0008__gaga__Fexs_g07339_i1	other	
-NCBI-0008__refseq__XP_029666481.1	other	
-GAGA-0199__gaga__Agra_g00398_i1	other	
-GAGA-0336__gaga__Osma_g04556_i6	other	
-GAGA-0024__gaga__Lfla_g07235_i1	other	
-GAGA-0341__gaga__Nful_g01405_i1	other	
-GAGA-0341__refseq__XP_029166017.2	other	
-GCF_030444845.1__refseq__XP_082894108.1	other	
-GCF_030444845.1__refseq__XP_082909179.1	other	
-NCBI-0014__gaga__Waur_g05232_i1	other	
-NCBI-0014__refseq__XP_011688582.1	other	
-GAGA-0333__gaga__Tbic_g02872_i1	other	
-GAGA-0245__gaga__Mpha_g03766_i2	other	
-GAGA-0245__refseq__XP_012534654.1	other	
-NCBI-0002__gaga__Sinv_g11164_i3	other	
-NCBI-0002__refseq__XP_011175596.1	other	
-NCBI-0015__gaga__Tzet_g00635_i2	other	
-NCBI-0017__gaga__Tcor_g08797_i4	other	
-GAGA-0014__gaga__Aech_g02711_i4	other	
-GAGA-0014__refseq__XP_011058458.1	other	
-NCBI-0016__gaga__Tsep_g04241_i5	other	
-NCBI-0003__gaga__Acep_g06715_i1	other	
-NCBI-0004__gaga__Acol_g00709_i3	other	
-NCBI-0006__gaga__Ccos_g06110_i2	other	
-GAGA-0028__gaga__Mrub_g21388_i1	other	
-NCBI-0012__gaga__Pbar_g01742_i4	other	
-NCBI-0012__refseq__XP_011646983.1	other	
-GAGA-0080__gaga__Ppal_g01115_i2	other	
-GAGA-0510__gaga__Tnyl_g06934_i1	other	
-GCF_003070985.1__refseq__XP_024892480.1	other	
-GAGA-0224__gaga__Tame_g10174_i3	other	
-GAGA-0223__gaga__Tlon_g15973_i3	other	
-GAGA-0515__gaga__Cobs_g06609_i3	other	
-NCBI-0013__gaga__Vene_g15713_i1	other	
-GAGA-0552__gaga__Pcla_g07623_i1	other	
-NCBI-0011__gaga__Obru_g05651_i1	other	
-NCBI-0011__refseq__XP_032671696.1	other	
-GAGA-0025__gaga__Mana_g06568_i1	other	
-GAGA-0352__gaga__Ldim_g00187_i1	other	
-NCBI-0009__gaga__Hsal_g08656_i1	other	
-NCBI-0009__refseq__XP_011141264.1	other	
-NCBI-0007__gaga__Dqua_g06589_i4	other	
-NCBI-0007__refseq__XP_014475982.1	other	
-GAGA-0391__gaga__Stsp_g08801_i3	other	
-GAGA-0404__gaga__Mcam_g07211_i1	other	
-GAGA-0580__gaga__Prsp_g05671_i1	other	
-GAGA-0537__gaga__Pbru_g11331_i1	other	
-GCF_001313835.1__refseq__XP_014602215.1	other	
-GCF_905475345.1__refseq__XP_050857640.1	other	
-GCF_003254395.2__refseq__XP_395079.3	other	
-GCF_009193385.2__refseq__XP_001605911.2	other	
-GCF_001313835.1__refseq__XP_014603786.1	other	
-GAGA-0404__gaga__Mcam_g10289_i1	other	
-GAGA-0391__gaga__Stsp_g07055_i1	other	
-GAGA-0352__gaga__Ldim_g06469_i3	other	
-GAGA-0025__gaga__Mana_g05800_i1	other	
-NCBI-0011__gaga__Obru_g14655_i4	other	
-NCBI-0011__refseq__XP_032689477.1	other	
-NCBI-0007__refseq__XP_014475450.1	other	
-NCBI-0009__gaga__Hsal_g10014_i1	other	
-GAGA-0379__gaga__Csul_g09284_i1	other	
-NCBI-0001__gaga__Obir_g03050_i1	other	
-GAGA-0234__gaga__Trog_g10032_i2	other	
-GAGA-0028__gaga__Mrub_g13827_i4	other	
-NCBI-0012__refseq__XP_011647879.2	other	
-GAGA-0510__gaga__Tnyl_g04665_i1	other	
-GAGA-0223__gaga__Tlon_g15459_i1	other	
-GAGA-0224__gaga__Tame_g09628_i2	other	
-GCF_003070985.1__refseq__XP_024867352.1	other	
-GAGA-0080__gaga__Ppal_g17445_i1	other	
-NCBI-0014__gaga__Waur_g09236_i1	other	
-NCBI-0006__gaga__Ccos_g09955_i1	other	
-NCBI-0017__gaga__Tcor_g15627_i2	other	
-NCBI-0003__gaga__Acep_g01967_i1	other	
-NCBI-0004__gaga__Acol_g11385_i1	other	
-GAGA-0014__gaga__Aech_g04666_i4	other	
-NCBI-0016__gaga__Tsep_g01946_i6	other	
-NCBI-0015__gaga__Tzet_g09187_i2	other	
-NCBI-0013__gaga__Vene_g13737_i3	other	
-GAGA-0515__gaga__Cobs_g11612_i1	other	
-NCBI-0002__gaga__Sinv_g05193_i1	other	
-NCBI-0002__refseq__XP_039305331.1	other	
-GAGA-0333__gaga__Tbic_g10351_i1	other	
-GAGA-0245__gaga__Mpha_g13823_i5	other	
-NCBI-0002__gaga__Sinv_g05197_i3	other	
-NCBI-0002__refseq__XP_011173570.2	other	
-GAGA-0337__gaga__Tmel_g08597_i1	other	
-GAGA-0528__gaga__Lmic_g08990_i2	other	
-GAGA-0363__gaga__Ianc_g03105_i2	other	
-NCBI-0010__gaga__Lhum_g07847_i1	other	
-NCBI-0010__refseq__XP_012221926.1	other	
-GAGA-0365__gaga__Truf_g07857_i3	other	
-GAGA-0343__gaga__Pspi_g05308_i1	other	
-GCF_002006095.1__refseq__XP_020288317.1	other	
-GAGA-0517__gaga__Mpil_g07593_i1	other	
-GAGA-0522__gaga__Mcr2_g01355_i1	other	
-GAGA-0392__gaga__Lesp_g00771_i1	other	
-GAGA-0341__gaga__Nful_g09000_i3	other	
-GAGA-0341__refseq__XP_029159256.1	other	
-GAGA-0199__gaga__Agra_g01482_i1	other	
-GCF_025532165.1__refseq__XP_082943814.1	other	
-NCBI-0005__gaga__Cflo_g07193_i1	other	
-NCBI-0005__gaga__Cflo_g12476_i1	other	
-NCBI-0005__refseq__XP_011251705.2	other	
-NCBI-0005__refseq__XP_025267019.1	other	
-NCBI-0005__gaga__Cflo_g15730_i1	other	
-GAGA-0336__gaga__Osma_g02811_i2	other	
-GAGA-0024__gaga__Lfla_g03418_i1	other	
-GAGA-0024__gaga__Lfla_g06942_i3	other	
-GAGA-0354__gaga__Caen_g05725_i2	other	
-GCF_021464435.1__refseq__XP_050446301.1	other	
-GCF_030449975.1__refseq__XP_070159703.1	other	
-NCBI-0008__refseq__XP_029680897.1	other	
-NCBI-0008__gaga__Fexs_g02438_i5	other	
-NCBI-0008__refseq__XP_029661508.1	other	
-GAGA-0537__gaga__Pbru_g02128_i1	other	
-GAGA-0580__gaga__Prsp_g12635_i2	other	
-GAGA-0552__gaga__Pcla_g08316_i1	other	
-GAGA-0391__gaga__Stsp_g16894_i1	other	
-GAGA-0404__gaga__Mcam_g12957_i1	other	
-GAGA-0552__gaga__Pcla_g09911_i1	other	
-GAGA-0392__gaga__Lesp_g10719_i1	other	
-GAGA-0352__gaga__Ldim_g14513_i2	other	
-NCBI-0011__refseq__XP_032685704.1	other	
-GAGA-0028__gaga__Mrub_g14539_i1	other	
-NCBI-0012__gaga__Pbar_g01806_i2	other	
-NCBI-0012__refseq__XP_088939985.1	other	
-GAGA-0333__gaga__Tbic_g01465_i1	other	
-GAGA-0515__gaga__Cobs_g04335_i1	other	
-NCBI-0002__gaga__Sinv_g00517_i1	other	
-NCBI-0002__refseq__XP_011156022.2	other	
-GAGA-0245__gaga__Mpha_g05418_i1	other	
-NCBI-0014__gaga__Waur_g12746_i1	other	
-NCBI-0014__refseq__XP_011702569.1	other	
-GAGA-0080__gaga__Ppal_g16419_i2	other	
-NCBI-0006__gaga__Ccos_g01574_i1	other	
-NCBI-0017__gaga__Tcor_g14285_i1	other	
-GAGA-0014__gaga__Aech_g10532_i1	other	
-GAGA-0014__refseq__XP_011049919.1	other	
-NCBI-0003__gaga__Acep_g11581_i1	other	
-NCBI-0004__gaga__Acol_g06534_i1	other	
-GAGA-0363__gaga__Ianc_g13840_i2	other	
-GAGA-0234__gaga__Trog_g16996_i1	other	
-GAGA-0306__gaga__Gbic_g04983_i1	other	
-NCBI-0001__gaga__Obir_g00416_i2	other	
-NCBI-0001__refseq__XP_011334830.1	other	
-GAGA-0379__gaga__Csul_g12160_i1	other	
-GAGA-0534__gaga__Dori_g09006_i1	other	
-GAGA-0365__gaga__Truf_g06939_i2	other	
-GAGA-0024__gaga__Lfla_g10712_i1	other	
-GAGA-0341__gaga__Nful_g05547_i1	other	
-GAGA-0341__refseq__XP_029164371.1	other	
-GCF_030444845.1__refseq__XP_082893789.1	other	
-GAGA-0336__gaga__Osma_g11129_i1	other	
-GCF_025532165.1__refseq__XP_082955081.1	other	
-NCBI-0005__gaga__Cflo_g07497_i1	other	
-NCBI-0005__refseq__XP_011259105.1	other	
-NCBI-0008__gaga__Fexs_g13655_i1	other	
-NCBI-0008__refseq__XP_029676372.1	other	
-GAGA-0354__gaga__Caen_g08650_i1	other	
-GCF_021464435.1__refseq__XP_050458964.1	other	
-GAGA-0199__gaga__Agra_g10766_i1	other	
-GCF_003254395.2__refseq__XP_394360.2	other	
-GCF_001313835.1__refseq__XP_014616896.1	other	
-GCF_905475345.1__refseq__XP_050852014.1	other	
-GCF_009193385.2__refseq__XP_001607221.2	other	
-GCF_905475345.1__refseq__XP_050865661.1	other	
-GAGA-0337__gaga__Tmel_g09955_i3	other	
-GAGA-0528__gaga__Lmic_g13906_i4	other	
-GAGA-0336__gaga__Osma_g08779_i1	other	
-NCBI-0005__gaga__Cflo_g00480_i1	other	
-NCBI-0007__refseq__XP_014484958.1	other	
-NCBI-0009__refseq__XP_011139807.1	other	
-GAGA-0343__gaga__Pspi_g03798_i1	other	
-GCF_002006095.1__refseq__XP_020296858.1	other	
-GAGA-0306__gaga__Gbic_g14246_i1	other	
-GAGA-0379__gaga__Csul_g12339_i3	other	
-GAGA-0534__gaga__Dori_g08968_i1	other	
-GAGA-0515__gaga__Cobs_g11442_i1	other	
-NCBI-0017__gaga__Tcor_g16733_i1	other	
-NCBI-0004__gaga__Acol_g10513_i1	other	
-GAGA-0014__gaga__Aech_g14785_i1	other	
-GAGA-0014__refseq__XP_011065224.1	other	
-NCBI-0016__gaga__Tsep_g05831_i1	other	
-NCBI-0014__gaga__Waur_g12548_i1	other	
-NCBI-0014__refseq__XP_011702199.1	other	
-GAGA-0080__gaga__Ppal_g09001_i1	other	
-NCBI-0002__gaga__Sinv_g01995_i2	other	
-GAGA-0510__gaga__Tnyl_g17961_i1	other	
-GAGA-0223__gaga__Tlon_g10523_i1	other	
-GAGA-0224__gaga__Tame_g02927_i3	other	
-NCBI-0013__gaga__Vene_g08096_i2	other	
-GAGA-0392__gaga__Lesp_g00286_i1	other	
-GAGA-0537__gaga__Pbru_g13080_i1	other	
-GAGA-0580__gaga__Prsp_g07605_i1	other	
-NCBI-0011__gaga__Obru_g07039_i1	other	
-NCBI-0011__refseq__XP_032674863.1	other	
-GAGA-0025__gaga__Mana_g09645_i1	other	
-GAGA-0352__gaga__Ldim_g01058_i1	other	
-NCBI-0007__gaga__Dqua_g00632_i1	other	
-NCBI-0007__refseq__XP_014473566.1	other	
-NCBI-0009__gaga__Hsal_g01034_i1	other	
-NCBI-0009__refseq__XP_011152193.1	other	
-GAGA-0391__gaga__Stsp_g13095_i1	other	
-GAGA-0404__gaga__Mcam_g14857_i2	other	
-GAGA-0234__gaga__Trog_g04598_i2	other	
-GAGA-0306__gaga__Gbic_g13148_i2	other	
-NCBI-0001__gaga__Obir_g06471_i1	other	
-NCBI-0001__refseq__XP_011332428.1	other	
-GAGA-0534__gaga__Dori_g02550_i1	other	
-NCBI-0006__gaga__Ccos_g11697_i1	other	
-NCBI-0017__gaga__Tcor_g14526_i1	other	
-NCBI-0003__gaga__Acep_g10772_i1	other	
-NCBI-0004__gaga__Acol_g01875_i1	other	
-NCBI-0016__gaga__Tsep_g12312_i1	other	
-GAGA-0014__gaga__Aech_g03269_i1	other	
-GAGA-0014__refseq__XP_087268140.1	other	
-NCBI-0015__gaga__Tzet_g12437_i1	other	
-GAGA-0245__gaga__Mpha_g10929_i3	other	
-GAGA-0245__refseq__XP_036145010.1	other	
-NCBI-0014__gaga__Waur_g00231_i1	other	
-GAGA-0224__gaga__Tame_g00851_i1	other	
-GAGA-0223__gaga__Tlon_g10140_i1	other	
-GAGA-0510__gaga__Tnyl_g11796_i1	other	
-NCBI-0013__gaga__Vene_g08992_i1	other	
-GAGA-0515__gaga__Cobs_g04653_i1	other	
-GAGA-0333__gaga__Tbic_g03975_i1	other	
-NCBI-0002__gaga__Sinv_g06103_i1	other	
-NCBI-0002__refseq__XP_011156601.1	other	
-GAGA-0080__gaga__Ppal_g02613_i1	other	
-GAGA-0028__gaga__Mrub_g17182_i1	other	
-NCBI-0012__gaga__Pbar_g10462_i1	other	
-NCBI-0012__refseq__XP_088928597.1	other	
-GAGA-0365__gaga__Truf_g04011_i1	other	
-GCF_025532165.1__refseq__XP_082959342.1	other	
-NCBI-0005__gaga__Cflo_g16368_i2	other	
-NCBI-0005__refseq__XP_025269538.1	other	
-GAGA-0354__gaga__Caen_g05269_i1	other	
-GCF_021464435.1__refseq__XP_050456697.1	other	
-GCF_030449975.1__refseq__XP_070152236.1	other	
-NCBI-0008__gaga__Fexs_g03270_i1	other	
-NCBI-0008__gaga__Fexs_g03271_i1	other	
-NCBI-0008__refseq__XP_029659614.1	other	
-GAGA-0336__gaga__Osma_g09451_i1	other	
-GAGA-0024__gaga__Lfla_g15632_i1	other	
-GCF_030444845.1__refseq__XP_082898664.1	other	
-GAGA-0199__gaga__Agra_g01553_i1	other	
-GAGA-0528__gaga__Lmic_g12538_i1	other	
-GAGA-0363__gaga__Ianc_g09044_i2	other	
-NCBI-0010__gaga__Lhum_g01718_i1	other	
-NCBI-0010__refseq__XP_012233699.1	other	
-GAGA-0337__gaga__Tmel_g05344_i1	other	
-GAGA-0517__gaga__Mpil_g05954_i1	other	
-GAGA-0522__gaga__Mcr2_g06144_i1	other	
-GCF_003254395.2__refseq__XP_016772171.1	other	
-GCF_905475345.1__refseq__XP_050865148.1	other	
-GAGA-0528__gaga__Lmic_g08340_i3	other	
-GAGA-0363__gaga__Ianc_g11761_i3	other	
-GAGA-0343__gaga__Pspi_g07303_i1	other	
-GAGA-0552__gaga__Pcla_g04878_i1	other	
-GAGA-0404__gaga__Mcam_g03223_i2	other	
-NCBI-0001__gaga__Obir_g04981_i2	other	
-NCBI-0009__gaga__Hsal_g07764_i1	other	
-NCBI-0007__gaga__Dqua_g07376_i1	other	
-GAGA-0025__gaga__Mana_g09287_i1	other	
-GAGA-0352__gaga__Ldim_g14084_i1	other	
-NCBI-0011__gaga__Obru_g05088_i1	other	
-GAGA-0080__gaga__Ppal_g05019_i1	other	
-GAGA-0224__gaga__Tame_g05073_i2	other	
-GAGA-0510__gaga__Tnyl_g10559_i2	other	
-GAGA-0199__gaga__Agra_g04115_i2	other	
-GCF_025532165.1__refseq__XP_082961038.1	other	
-GAGA-0552__gaga__Pcla_g00109_i1	other	
-GAGA-0552__gaga__Pcla_g00110_i1	other	
-GAGA-0552__gaga__Pcla_g00108_i1	other	
-GAGA-0552__gaga__Pcla_g00111_i1	other	
-NCBI-0014__gaga__Waur_g08680_i4	other	
-NCBI-0014__refseq__XP_011694913.1	other	
-GAGA-0379__gaga__Csul_g09612_i1	other	
-NCBI-0001__gaga__Obir_g00348_i3	other	
-NCBI-0001__gaga__Obir_g00350_i1	other	
-NCBI-0001__refseq__XP_026830585.1	other	
-NCBI-0001__gaga__Obir_g00351_i1	other	
-NCBI-0001__refseq__XP_026830582.1	other	
-GAGA-0379__gaga__Csul_g09613_i2	other	
-GAGA-0379__gaga__Csul_g19092_i1	other	
-GAGA-0379__gaga__Csul_g19093_i1	other	
-GAGA-0580__gaga__Prsp_g05614_i2	other	
-GAGA-0580__gaga__Prsp_g05613_i1	other	
-GAGA-0580__gaga__Prsp_g12425_i1	other	
-GAGA-0537__gaga__Pbru_g15441_i1	other	
-GAGA-0537__gaga__Pbru_g06473_i1	other	
-GAGA-0537__gaga__Pbru_g15440_i1	other	
-GAGA-0391__gaga__Stsp_g15914_i1	other	
-GAGA-0404__gaga__Mcam_g07255_i1	other	
-GAGA-0404__gaga__Mcam_g07256_i1	other	
-GAGA-0404__gaga__Mcam_g07257_i1	other	
-GAGA-0404__gaga__Mcam_g08767_i1	other	
-GAGA-0365__gaga__Truf_g03038_i1	other	
-GAGA-0343__gaga__Pspi_g02807_i1	other	
-GCF_002006095.1__refseq__XP_020300860.1	other	
-GAGA-0534__gaga__Dori_g08701_i1	other	
-GAGA-0379__gaga__Csul_g09614_i1	other	
-NCBI-0001__gaga__Obir_g00353_i2	other	
-GAGA-0337__gaga__Tmel_g02790_i1	other	
-GAGA-0337__gaga__Tmel_g02789_i1	other	
-GAGA-0528__gaga__Lmic_g09076_i1	other	
-GAGA-0363__gaga__Ianc_g04077_i3	other	
-NCBI-0010__gaga__Lhum_g12833_i1	other	
-NCBI-0010__refseq__XP_012230659.1	other	
-GAGA-0199__gaga__Agra_g09079_i1	other	
-GAGA-0024__gaga__Lfla_g18758_i1	other	
-GAGA-0024__gaga__Lfla_g18762_i3	other	
-GAGA-0024__gaga__Lfla_g18764_i2	other	
-GCF_030444845.1__refseq__XP_082903899.1	other	
-GCF_025532165.1__refseq__XP_082964766.1	other	
-GCF_025532165.1__refseq__XP_082945520.1	other	
-NCBI-0005__gaga__Cflo_g16188_i1	other	
-NCBI-0005__refseq__XP_011268192.1	other	
-GAGA-0354__gaga__Caen_g08077_i1	other	
-GCF_021464435.1__refseq__XP_050451645.1	other	
-NCBI-0008__gaga__Fexs_g06473_i1	other	
-GCF_030449975.1__refseq__XP_070161983.1	other	
-NCBI-0008__gaga__Fexs_g06474_i1	other	
-NCBI-0008__refseq__XP_029665357.1	other	
-GCF_030444845.1__refseq__XP_082901834.1	other	
-GAGA-0341__gaga__Nful_g07115_i2	other	
-GAGA-0341__refseq__XP_029158481.1	other	
-GAGA-0341__gaga__Nful_g18383_i1	other	
-GCF_030444845.1__refseq__XP_082887659.1	other	
-GAGA-0024__gaga__Lfla_g14666_i2	other	
-GAGA-0336__gaga__Osma_g05296_i1	other	
-GAGA-0199__gaga__Agra_g16986_i1	other	
-GAGA-0199__gaga__Agra_g00222_i1	other	
-GAGA-0341__gaga__Nful_g07114_i3	other	
-GAGA-0341__refseq__XP_029158480.1	other	
-GAGA-0234__gaga__Trog_g09913_i1	other	
-NCBI-0006__gaga__Ccos_g06549_i1	other	
-NCBI-0015__gaga__Tzet_g00734_i1	other	
-NCBI-0017__gaga__Tcor_g00755_i1	other	
-NCBI-0016__gaga__Tsep_g04142_i1	other	
-NCBI-0003__gaga__Acep_g14298_i1	other	
-NCBI-0004__gaga__Acol_g00804_i1	other	
-GAGA-0333__gaga__Tbic_g02582_i1	other	
-GAGA-0333__gaga__Tbic_g02583_i2	other	
-GAGA-0028__gaga__Mrub_g21273_i2	other	
-GAGA-0245__gaga__Mpha_g03879_i4	other	
-NCBI-0002__gaga__Sinv_g11032_i1	other	
-NCBI-0002__refseq__XP_039313467.1	other	
-NCBI-0013__gaga__Vene_g11173_i1	other	
-GAGA-0080__gaga__Ppal_g01024_i1	other	
-NCBI-0014__gaga__Waur_g11519_i1	other	
-NCBI-0014__refseq__XP_011700271.1	other	
-GAGA-0515__gaga__Cobs_g08406_i1	other	
-GAGA-0224__gaga__Tame_g15765_i1	other	
-GAGA-0223__gaga__Tlon_g11852_i1	other	
-GAGA-0510__gaga__Tnyl_g06699_i1	other	
-GCF_003070985.1__refseq__XP_024881748.1	other	
-NCBI-0012__refseq__XP_088939345.1	other	
-GAGA-0306__gaga__Gbic_g08828_i1	other	
-GAGA-0515__gaga__Cobs_g07322_i1	other	
-NCBI-0013__gaga__Vene_g11171_i1	other	
-GAGA-0028__gaga__Mrub_g21271_i1	other	
-GAGA-0028__gaga__Mrub_g21272_i1	other	
-NCBI-0012__gaga__Pbar_g06476_i1	other	
-NCBI-0012__refseq__XP_011634897.2	other	
-GAGA-0245__gaga__Mpha_g03878_i2	other	
-GAGA-0245__refseq__XP_012538316.1	other	
-NCBI-0014__gaga__Waur_g11518_i3	other	
-NCBI-0002__gaga__Sinv_g07992_i1	other	
-NCBI-0002__refseq__XP_025993973.1	other	
-NCBI-0002__gaga__Sinv_g07993_i2	other	
-NCBI-0002__refseq__XP_025993975.2	other	
-GAGA-0080__gaga__Ppal_g01023_i1	other	
-GAGA-0199__gaga__Agra_g00223_i1	other	
-GAGA-0199__gaga__Agra_g00224_i1	other	
-NCBI-0012__gaga__Pbar_g12656_i1	other	
-NCBI-0012__refseq__XP_011645182.2	other	
-GCF_003254395.2__refseq__XP_006571827.3	other	
-GAGA-0404__gaga__Mcam_g00860_i1	other	
-GAGA-0391__gaga__Stsp_g05965_i1	other	
-GAGA-0391__gaga__Stsp_g05966_i1	other	
-NCBI-0012__refseq__XP_088941123.1	other	
-NCBI-0006__gaga__Ccos_g05667_i3	other	
-NCBI-0017__gaga__Tcor_g07485_i2	other	
-GCF_009193385.2__refseq__XP_001599078.1	other	
-GCF_009193385.2__refseq__XP_016840718.1	other	
-GAGA-0341__refseq__XP_029173938.2	other	
-GCF_030444845.1__refseq__XP_082903244.1	other	
-GCF_030449975.1__refseq__XP_070162078.1	other	
-GAGA-0336__gaga__Osma_g04502_i1	other	
-NCBI-0013__gaga__Vene_g15831_i4	other	
-GAGA-0223__gaga__Tlon_g14792_i1	other	
-GAGA-0510__gaga__Tnyl_g06591_i2	other	
-GAGA-0245__gaga__Mpha_g04020_i1	other	
-GAGA-0245__refseq__XP_036149308.1	other	
-NCBI-0002__gaga__Sinv_g11223_i1	other	
-NCBI-0002__refseq__XP_011175701.1	other	
-NCBI-0012__gaga__Pbar_g13503_i2	other	
-NCBI-0012__refseq__XP_011646564.2	other	
-GAGA-0014__refseq__XP_087267382.1	other	
-NCBI-0017__gaga__Tcor_g10514_i3	other	
-GAGA-0363__gaga__Ianc_g04244_i1	other	
-NCBI-0010__gaga__Lhum_g14027_i1	other	
-NCBI-0010__refseq__XP_012232853.2	other	
-GAGA-0528__gaga__Lmic_g05881_i1	other	
-GAGA-0337__gaga__Tmel_g02622_i1	other	
-GAGA-0337__gaga__Tmel_g02620_i2	other	
-GAGA-0379__gaga__Csul_g10648_i2	other	
-GAGA-0392__gaga__Lesp_g14087_i1	other	
-GAGA-0552__gaga__Pcla_g07584_i1	other	
-NCBI-0009__gaga__Hsal_g12750_i1	other	
-NCBI-0009__gaga__Hsal_g14426_i1	other	
-NCBI-0009__refseq__XP_025161589.1	other	
-GAGA-0352__gaga__Ldim_g00319_i1	other	
-NCBI-0007__gaga__Dqua_g10285_i1	other	
-NCBI-0007__refseq__XP_014483301.1	other	
-GAGA-0522__gaga__Mcr2_g00571_i1	other	
-GAGA-0365__gaga__Truf_g02820_i2	other	
-GCF_002006095.1__refseq__XP_020279053.1	other	
-GCF_003254395.2__refseq__XP_006557827.2	other	
-NCBI-0001__gaga__Obir_g09327_i1	other	
-NCBI-0001__refseq__XP_011348632.1	other	
-GAGA-0534__gaga__Dori_g04177_i1	other	
-GAGA-0379__gaga__Csul_g18361_i1	other	
-GAGA-0337__gaga__Tmel_g12339_i1	other	
-GAGA-0363__gaga__Ianc_g02183_i1	other	
-NCBI-0010__gaga__Lhum_g07730_i1	other	
-NCBI-0010__refseq__XP_012221736.2	other	
-GAGA-0306__gaga__Gbic_g02360_i3	other	
-GAGA-0517__gaga__Mpil_g14856_i1	other	
-GAGA-0522__gaga__Mcr2_g06493_i1	other	
-GAGA-0199__gaga__Agra_g04982_i1	other	
-GAGA-0354__gaga__Caen_g01740_i1	other	
-GCF_021464435.1__refseq__XP_050453343.1	other	
-GCF_030449975.1__refseq__XP_070153901.1	other	
-NCBI-0008__gaga__Fexs_g01635_i1	other	
-NCBI-0008__refseq__XP_029678189.1	other	
-GCF_025532165.1__refseq__XP_082957536.1	other	
-NCBI-0005__gaga__Cflo_g13042_i1	other	
-NCBI-0005__refseq__XP_011260908.2	other	
-GAGA-0336__gaga__Osma_g03320_i2	other	
-GAGA-0024__gaga__Lfla_g15547_i1	other	
-GAGA-0341__gaga__Nful_g00429_i1	other	
-GAGA-0341__refseq__XP_029158872.2	other	
-GCF_030444845.1__refseq__XP_082899066.1	other	
-NCBI-0004__gaga__Acol_g05199_i2	other	
-GAGA-0014__gaga__Aech_g00217_i1	other	
-GAGA-0014__refseq__XP_011056689.1	other	
-NCBI-0017__gaga__Tcor_g03994_i3	other	
-NCBI-0002__gaga__Sinv_g11461_i2	other	
-NCBI-0002__refseq__XP_011174938.1	other	
-GAGA-0245__gaga__Mpha_g15720_i2	other	
-GAGA-0245__refseq__XP_012539892.1	other	
-GAGA-0333__gaga__Tbic_g07067_i3	other	
-NCBI-0012__gaga__Pbar_g03978_i1	other	
-NCBI-0012__refseq__XP_011631172.2	other	
-GAGA-0515__gaga__Cobs_g08496_i2	other	
-NCBI-0013__gaga__Vene_g13031_i3	other	
-GAGA-0510__gaga__Tnyl_g17745_i1	other	
-GAGA-0224__gaga__Tame_g08418_i3	other	
-GAGA-0223__gaga__Tlon_g02144_i1	other	
-GCF_003070985.1__refseq__XP_024883692.1	other	
-GAGA-0080__gaga__Ppal_g06320_i1	other	
-NCBI-0014__refseq__XP_011700242.1	other	
-NCBI-0011__gaga__Obru_g06011_i4	other	
-NCBI-0011__refseq__XP_032672754.1	other	
-GAGA-0025__gaga__Mana_g03859_i3	other	
-GAGA-0352__gaga__Ldim_g10416_i2	other	
-NCBI-0009__gaga__Hsal_g11028_i3	other	
-NCBI-0009__refseq__XP_025159128.1	other	
-GAGA-0404__gaga__Mcam_g04879_i1	other	
-GAGA-0552__gaga__Pcla_g07992_i1	other	
-GCF_001313835.1__refseq__XP_014603819.1	other	
-GCF_905475345.1__refseq__XP_050865558.1	other	
-GCF_009193385.2__refseq__XP_001599427.2	other	
-GAGA-0343__gaga__Pspi_g07966_i1	other	
-GAGA-0234__gaga__Trog_g01384_i1	other	
-GAGA-0306__gaga__Gbic_g08367_i1	other	
-GAGA-0028__gaga__Mrub_g09359_i1	other	
-GAGA-0245__refseq__XP_012536398.1	other	
-NCBI-0002__gaga__Sinv_g11586_i1	other	
-NCBI-0014__gaga__Waur_g02839_i1	other	
-NCBI-0014__refseq__XP_011684982.1	other	
-GAGA-0080__gaga__Ppal_g07684_i1	other	
-NCBI-0016__gaga__Tsep_g01409_i1	other	
-NCBI-0017__gaga__Tcor_g16127_i1	other	
-GAGA-0014__gaga__Aech_g00512_i1	other	
-GAGA-0014__refseq__XP_011054364.1	other	
-NCBI-0003__gaga__Acep_g00640_i1	other	
-NCBI-0004__gaga__Acol_g07124_i1	other	
-GAGA-0333__gaga__Tbic_g06619_i1	other	
-GAGA-0510__gaga__Tnyl_g13996_i1	other	
-GAGA-0223__gaga__Tlon_g15556_i1	other	
-GCF_003070985.1__refseq__XP_024876725.1	other	
-NCBI-0012__gaga__Pbar_g11523_i1	other	
-NCBI-0007__gaga__Dqua_g07728_i1	other	
-NCBI-0007__refseq__XP_014478475.1	other	
-GAGA-0025__gaga__Mana_g04037_i1	other	
-NCBI-0011__gaga__Obru_g07343_i1	other	
-NCBI-0011__refseq__XP_032675759.1	other	
-NCBI-0009__gaga__Hsal_g10689_i1	other	
-NCBI-0009__refseq__XP_025158819.1	other	
-GAGA-0552__gaga__Pcla_g03184_i1	other	
-GAGA-0534__gaga__Dori_g10360_i1	other	
-GAGA-0379__gaga__Csul_g01966_i1	other	
-NCBI-0001__refseq__XP_011350762.1	other	
-GAGA-0391__gaga__Stsp_g03416_i1	other	
-GAGA-0404__gaga__Mcam_g08525_i1	other	
-GAGA-0337__gaga__Tmel_g02956_i1	other	
-GAGA-0363__gaga__Ianc_g06376_i1	other	
-NCBI-0010__gaga__Lhum_g07246_i1	other	
-GAGA-0354__gaga__Caen_g01510_i1	other	
-NCBI-0005__gaga__Cflo_g16553_i1	other	
-NCBI-0005__refseq__XP_019883211.2	other	
-GAGA-0024__gaga__Lfla_g15804_i1	other	
-GCF_030449975.1__refseq__XP_070153408.1	other	
-NCBI-0008__gaga__Fexs_g03928_i1	other	
-NCBI-0008__refseq__XP_029660682.1	other	
-GAGA-0517__gaga__Mpil_g14759_i1	other	
-GAGA-0522__gaga__Mcr2_g12686_i1	other	
-GCF_003254395.2__refseq__XP_393060.4	other	
-GCF_009193385.2__refseq__XP_008215592.1	other	
-GCF_905475345.1__refseq__XP_050856942.1	other	
-GCF_001313835.1__refseq__XP_014600993.1	other	
-GCF_905475345.1__refseq__XP_050860129.1	other	
-GAGA-0391__gaga__Stsp_g03408_i1	other	
-GAGA-0352__gaga__Ldim_g01308_i3	other	
-GAGA-0025__gaga__Mana_g05589_i2	other	
-NCBI-0007__gaga__Dqua_g08121_i3	other	
-NCBI-0007__refseq__XP_014479297.1	other	
-NCBI-0011__gaga__Obru_g10881_i3	other	
-NCBI-0011__refseq__XP_032683051.1	other	
-NCBI-0009__gaga__Hsal_g06180_i6	other	
-NCBI-0009__refseq__XP_011149498.1	other	
-GAGA-0537__gaga__Pbru_g04000_i1	other	
-GAGA-0552__gaga__Pcla_g12863_i2	other	
-GAGA-0363__gaga__Ianc_g14498_i4	other	
-NCBI-0010__gaga__Lhum_g14299_i2	other	
-NCBI-0010__refseq__XP_012233164.1	other	
-GAGA-0337__gaga__Tmel_g04961_i1	other	
-GAGA-0528__gaga__Lmic_g08860_i5	other	
-NCBI-0001__gaga__Obir_g09572_i3	other	
-NCBI-0001__refseq__XP_011330833.1	other	
-GAGA-0379__gaga__Csul_g16736_i4	other	
-GAGA-0534__gaga__Dori_g04082_i4	other	
-GAGA-0365__gaga__Truf_g06627_i1	other	
-GAGA-0343__gaga__Pspi_g01152_i5	other	
-GCF_002006095.1__refseq__XP_020283939.1	other	
-GAGA-0517__gaga__Mpil_g00372_i1	other	
-GAGA-0522__gaga__Mcr2_g01237_i2	other	
-GAGA-0199__gaga__Agra_g04884_i7	other	
-GAGA-0024__gaga__Lfla_g16197_i2	other	
-GCF_030444845.1__refseq__XP_082898959.1	other	
-GAGA-0341__gaga__Nful_g00170_i1	other	
-GAGA-0341__refseq__XP_085346509.1	other	
-GCF_025532165.1__refseq__XP_082959375.1	other	
-NCBI-0005__gaga__Cflo_g16395_i2	other	
-NCBI-0005__refseq__XP_025269423.1	other	
-GAGA-0336__gaga__Osma_g03249_i4	other	
-GCF_030449975.1__refseq__XP_070153504.1	other	
-GCF_021464435.1__refseq__XP_050452694.1	other	
-GAGA-0354__gaga__Caen_g01645_i4	other	
-NCBI-0008__gaga__Fexs_g01533_i3	other	
-NCBI-0008__refseq__XP_029679815.1	other	
-GAGA-0234__gaga__Trog_g04496_i1	other	
-GAGA-0306__gaga__Gbic_g02453_i1	other	
-GAGA-0515__gaga__Cobs_g12951_i3	other	
-GCF_003070985.1__refseq__XP_024872488.1	other	
-GAGA-0223__gaga__Tlon_g18010_i4	other	
-GAGA-0224__gaga__Tame_g10441_i4	other	
-GAGA-0510__gaga__Tnyl_g11664_i4	other	
-NCBI-0013__gaga__Vene_g12971_i5	other	
+tip	class	label	subfamily	role
+GAGA-0245__gaga__Mpha_g15658_i2	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012534551.2	other		Myrmicinae	refseq_comparison
+NCBI-0014__gaga__Waur_g05001_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011688303.1	other		Myrmicinae	refseq_comparison
+GAGA-0333__gaga__Tbic_g06989_i5	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g12608_i2	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_088930876.1	other		Myrmicinae	refseq_comparison
+NCBI-0006__gaga__Ccos_g01240_i1	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g00285_i5	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_087267722.1	other		Myrmicinae	refseq_comparison
+NCBI-0003__gaga__Acep_g07792_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g12689_i3	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g07798_i2	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g00760_i3	other		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g06375_i1	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g11407_i2	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_025993104.1	other		Myrmicinae	refseq_comparison
+GAGA-0028__gaga__Mrub_g09266_i2	other		Myrmicinae	ant
+GAGA-0392__gaga__Lesp_g09652_i2	other		Leptanillinae	ant
+GCF_009193385.2__refseq__XP_008212240.1	other		Pteromalinae	outgroup
+ANCHOR__P16233	out_anchor	pancreatic lipase, human, not venom (P16233)		anchor
+GAGA-0343__gaga__Pspi_g01151_i3	other		Pseudomyrmecinae	ant
+GAGA-0391__gaga__Stsp_g03407_i2	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g08508_i1	other		Amblyoponinae	ant
+GAGA-0522__gaga__Mcr2_g01236_i3	other		Myrmeciinae	ant
+GAGA-0580__gaga__Prsp_g12892_i2	other		Proceratiinae	ant
+GAGA-0552__gaga__Pcla_g12864_i4	other		Paraponerinae	ant
+GAGA-0337__gaga__Tmel_g04960_i2	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g08859_i2	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g14499_i2	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g14300_i2	other		Dolichoderinae	ant
+GAGA-0306__gaga__Gbic_g02452_i1	other		Ectatomminae	ant
+GAGA-0354__gaga__Caen_g01646_i2	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082959379.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g16394_i1	other		Formicinae	ant
+NCBI-0005__refseq__XP_011265066.1	other		Formicinae	refseq_comparison
+GAGA-0336__gaga__Osma_g03250_i2	other		Formicinae	ant
+GCF_030444845.1__refseq__XP_082898961.1	other		Formicinae	ant
+GAGA-0199__gaga__Agra_g04885_i3	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g00171_i3	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g16196_i2	other		Formicinae	ant
+GAGA-0379__gaga__Csul_g16737_i1	other		Dorylinae	ant
+GAGA-0534__gaga__Dori_g04081_i3	other		Dorylinae	ant
+NCBI-0001__gaga__Obir_g09571_i2	other		Dorylinae	ant
+GAGA-0333__gaga__Tbic_g06988_i2	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g11665_i2	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g18011_i2	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g10440_i2	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g11408_i2	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g05002_i2	other		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g06374_i2	other		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g01745_i2	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g12688_i2	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g00284_i2	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g00759_i2	other		Myrmicinae	ant
+GAGA-0028__gaga__Mrub_g09267_i3	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g12609_i3	other		Myrmicinae	ant
+GAGA-0352__gaga__Ldim_g01309_i2	other		Ponerinae	ant
+GAGA-0025__gaga__Mana_g05588_i2	other		Ponerinae	ant
+NCBI-0009__gaga__Hsal_g06179_i2	other		Ponerinae	ant
+NCBI-0007__gaga__Dqua_g08120_i2	other		Ponerinae	ant
+ANCHOR__P06858	out_anchor	lipoprotein lipase, human, not venom (P06858)		anchor
+GCF_009193385.2__refseq__XP_003424938.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_031778248.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_031783896.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_031778242.1	other		Pteromalinae	outgroup
+GAGA-0199__gaga__Agra_g04823_i6	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082958151.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g16501_i3	other		Formicinae	ant
+NCBI-0005__refseq__XP_011259268.1	other		Formicinae	refseq_comparison
+GAGA-0024__gaga__Lfla_g16282_i4	other		Formicinae	ant
+GAGA-0336__gaga__Osma_g03186_i2	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070153435.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g11588_i2	other		Formicinae	ant
+GAGA-0354__gaga__Caen_g01582_i2	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050453047.1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g00101_i2	other		Formicinae	ant
+GAGA-0341__refseq__XP_085343220.1	other		Formicinae	refseq_comparison
+GCF_030444845.1__refseq__XP_082899083.1	other		Formicinae	ant
+GAGA-0517__gaga__Mpil_g10832_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g00167_i1	other		Myrmeciinae	ant
+NCBI-0001__gaga__Obir_g06005_i5	other		Dorylinae	ant
+GAGA-0379__gaga__Csul_g03702_i1	other		Dorylinae	ant
+GAGA-0534__gaga__Dori_g06714_i2	other		Dorylinae	ant
+GAGA-0363__gaga__Ianc_g06354_i3	other		Dolichoderinae	ant
+GAGA-0337__gaga__Tmel_g02938_i1	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g07155_i3	other		Dolichoderinae	ant
+GAGA-0365__gaga__Truf_g01080_i1	other		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g14383_i1	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020285161.1	other		Pseudomyrmecinae	ant
+GAGA-0234__gaga__Trog_g07454_i1	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g07187_i1	other		Ectatomminae	ant
+GAGA-0028__gaga__Mrub_g08958_i2	other		Myrmicinae	ant
+GAGA-0245__gaga__Mpha_g15983_i1	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012535454.1	other		Myrmicinae	refseq_comparison
+GAGA-0080__gaga__Ppal_g06425_i1	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g07994_i1	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024873360.1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g15655_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g11932_i1	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g13868_i1	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g10739_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011698772.1	other		Myrmicinae	refseq_comparison
+GAGA-0014__gaga__Aech_g00630_i1	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_011055802.1	other		Myrmicinae	refseq_comparison
+NCBI-0016__gaga__Tsep_g10006_i2	other		Myrmicinae	ant
+NCBI-0006__gaga__Ccos_g08993_i4	other		Myrmicinae	ant
+NCBI-0003__gaga__Acep_g00530_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g06937_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g16016_i1	other		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g14039_i1	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g15782_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g06540_i3	other		Myrmicinae	ant
+GAGA-0515__gaga__Cobs_g13062_i1	other		Myrmicinae	ant
+GAGA-0392__gaga__Lesp_g04755_i1	other		Leptanillinae	ant
+GAGA-0552__gaga__Pcla_g01316_i1	other		Paraponerinae	ant
+GAGA-0391__gaga__Stsp_g06535_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g09028_i4	other		Amblyoponinae	ant
+GAGA-0537__gaga__Pbru_g05743_i1	other		Proceratiinae	ant
+NCBI-0007__gaga__Dqua_g10231_i3	other		Ponerinae	ant
+NCBI-0007__refseq__XP_014483236.1	other		Ponerinae	refseq_comparison
+NCBI-0009__gaga__Hsal_g01445_i1	other		Ponerinae	ant
+NCBI-0009__refseq__XP_011146750.1	other		Ponerinae	refseq_comparison
+GAGA-0352__gaga__Ldim_g08380_i2	other		Ponerinae	ant
+GAGA-0025__gaga__Mana_g13272_i3	other		Ponerinae	ant
+NCBI-0011__gaga__Obru_g09111_i1	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032679658.1	other		Ponerinae	refseq_comparison
+GCF_905475345.1__refseq__XP_050859477.1	other		Vespinae	outgroup
+GCF_003254395.2__refseq__XP_026301650.1	other		Apinae	outgroup
+GCF_009193385.2__refseq__XP_008212974.2	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_016844424.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_008204675.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_016845666.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_031780488.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_016844942.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_003425034.3	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_016836798.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_003425032.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_003427888.3	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_031786653.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_016838373.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_031780494.1	other		Pteromalinae	outgroup
+GCF_905475345.1__refseq__XP_050856744.1	member		Vespinae	outgroup
+ANCHOR__P49369	in_anchor	Ves v 1, wasp venom (P49369)		anchor
+GCF_905475345.1__refseq__XP_050856748.1	member		Vespinae	outgroup
+GCF_001313835.1__refseq__XP_014608406.1	member		Polistinae	outgroup
+GCF_001313835.1__refseq__XP_014608407.1	member		Polistinae	outgroup
+GCF_001313835.1__refseq__XP_014608408.1	member		Polistinae	outgroup
+GCF_001313835.1__refseq__XP_014608409.1	member		Polistinae	outgroup
+GCF_001313835.1__refseq__XP_014608405.1	member		Polistinae	outgroup
+GAGA-0522__gaga__Mcr2_g04523_i2	member		Myrmeciinae	ant
+GAGA-0517__gaga__Mpil_g09718_i1	member		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g04524_i2	member		Myrmeciinae	ant
+GAGA-0517__gaga__Mpil_g09719_i1	member		Myrmeciinae	ant
+GAGA-0337__gaga__Tmel_g16324_i1	member		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g10051_i1	member		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g05411_i1	member		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g02443_i1	member		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012235221.1	member		Dolichoderinae	refseq_comparison
+GAGA-0379__gaga__Csul_g09016_i2	member		Dorylinae	ant
+GAGA-0534__gaga__Dori_g01667_i1	member		Dorylinae	ant
+NCBI-0001__gaga__Obir_g01305_i1	member		Dorylinae	ant
+NCBI-0001__refseq__XP_011335118.1	member		Dorylinae	refseq_comparison
+NCBI-0007__gaga__Dqua_g07312_i2	member		Ponerinae	ant
+NCBI-0007__refseq__XP_014477282.1	member		Ponerinae	refseq_comparison
+NCBI-0011__gaga__Obru_g02038_i2	member		Ponerinae	ant
+NCBI-0011__refseq__XP_032663027.1	member		Ponerinae	refseq_comparison
+GAGA-0025__gaga__Mana_g04798_i2	member		Ponerinae	ant
+GAGA-0025__gaga__Mana_g04801_i1	member		Ponerinae	ant
+GAGA-0025__gaga__Mana_g04799_i3	member		Ponerinae	ant
+GAGA-0352__gaga__Ldim_g04300_i5	member		Ponerinae	ant
+GAGA-0391__gaga__Stsp_g03943_i3	member		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g16084_i2	member		Amblyoponinae	ant
+GAGA-0392__gaga__Lesp_g08522_i1	member		Leptanillinae	ant
+GAGA-0537__gaga__Pbru_g12415_i1	member		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g11088_i1	member		Proceratiinae	ant
+GAGA-0199__gaga__Agra_g13897_i1	member		Formicinae	ant
+GAGA-0024__gaga__Lfla_g12326_i1	member		Formicinae	ant
+GAGA-0024__gaga__Lfla_g12327_i1	member		Formicinae	ant
+GAGA-0024__gaga__Lfla_g16755_i1	member		Formicinae	ant
+GAGA-0336__gaga__Osma_g07254_i1	member		Formicinae	ant
+GAGA-0341__gaga__Nful_g09704_i2	member		Formicinae	ant
+GAGA-0341__refseq__XP_029169601.1	member		Formicinae	refseq_comparison
+GCF_030444845.1__refseq__XP_082888486.1	member		Formicinae	ant
+GCF_025532165.1__refseq__XP_082939892.1	member		Formicinae	ant
+NCBI-0005__gaga__Cflo_g04639_i1	member		Formicinae	ant
+NCBI-0005__refseq__XP_025262906.1	member		Formicinae	refseq_comparison
+NCBI-0005__gaga__Cflo_g04641_i1	member		Formicinae	ant
+NCBI-0005__refseq__XP_025262903.1	member		Formicinae	refseq_comparison
+GCF_030449975.1__refseq__XP_070149425.1	member		Formicinae	ant
+NCBI-0008__refseq__XP_029669669.1	member		Formicinae	refseq_comparison
+NCBI-0008__gaga__Fexs_g01768_i1	member		Formicinae	ant
+NCBI-0008__refseq__XP_029680014.1	member		Formicinae	refseq_comparison
+GAGA-0354__gaga__Caen_g12368_i1	member		Formicinae	ant
+GCF_021464435.1__refseq__XP_050455096.1	member		Formicinae	ant
+GAGA-0354__gaga__Caen_g06984_i2	member		Formicinae	ant
+GCF_021464435.1__refseq__XP_050455239.1	member		Formicinae	ant
+GAGA-0365__gaga__Truf_g05509_i2	member		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g07590_i1	member		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020292132.1	member		Pseudomyrmecinae	ant
+GAGA-0028__gaga__Mrub_g01805_i2	member		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g07743_i2	member		Myrmicinae	ant
+NCBI-0012__refseq__XP_011636828.2	member		Myrmicinae	refseq_comparison
+NCBI-0013__gaga__Vene_g08372_i2	member		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g15937_i1	member		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g06575_i1	member		Myrmicinae	ant
+GAGA-0245__gaga__Mpha_g05833_i1	member		Myrmicinae	ant
+GAGA-0245__refseq__XP_012528565.1	member		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g00065_i2	member		Myrmicinae	ant
+NCBI-0002__refseq__XP_025990208.2	member		Myrmicinae	refseq_comparison
+NCBI-0006__gaga__Ccos_g00385_i1	member		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g10129_i1	member		Myrmicinae	ant
+GAGA-0014__refseq__XP_011062066.1	member		Myrmicinae	refseq_comparison
+GAGA-0014__gaga__Aech_g10130_i2	member		Myrmicinae	ant
+GAGA-0014__refseq__XP_087260626.1	member		Myrmicinae	refseq_comparison
+NCBI-0016__gaga__Tsep_g05041_i1	member		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g13631_i2	member		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g00838_i1	member		Myrmicinae	ant
+NCBI-0006__gaga__Ccos_g00384_i1	member		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g13630_i2	member		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g05042_i1	member		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g10131_i1	member		Myrmicinae	ant
+GAGA-0014__refseq__XP_087260546.1	member		Myrmicinae	refseq_comparison
+GAGA-0510__gaga__Tnyl_g17703_i2	member		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g03776_i1	member		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024881893.1	member		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g02220_i1	member		Myrmicinae	ant
+NCBI-0014__refseq__XP_011704829.1	member		Myrmicinae	refseq_comparison
+GAGA-0333__gaga__Tbic_g01131_i4	member		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g02447_i1	member		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g13709_i2	member		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g09864_i1	member		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g09865_i1	member		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g09866_i1	member		Myrmicinae	ant
+NCBI-0014__refseq__XP_011698580.1	member		Myrmicinae	refseq_comparison
+NCBI-0014__gaga__Waur_g11164_i1	member		Myrmicinae	ant
+NCBI-0014__refseq__XP_011699621.1	member		Myrmicinae	refseq_comparison
+NCBI-0014__refseq__XP_011697490.1	member		Myrmicinae	refseq_comparison
+NCBI-0014__gaga__Waur_g13848_i2	member		Myrmicinae	ant
+NCBI-0014__refseq__XP_011704792.1	member		Myrmicinae	refseq_comparison
+GAGA-0014__refseq__XP_087260549.1	member		Myrmicinae	refseq_comparison
+NCBI-0015__gaga__Tzet_g01932_i2	member		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g12018_i1	member		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g04781_i1	member		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g13235_i1	member		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g05847_i1	member		Myrmicinae	ant
+GAGA-0014__refseq__XP_011059352.1	member		Myrmicinae	refseq_comparison
+NCBI-0003__gaga__Acep_g10321_i1	member		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g07201_i1	member		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g13262_i1	member		Myrmicinae	ant
+NCBI-0006__gaga__Ccos_g13299_i1	member		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g17906_i1	member		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g08475_i1	member		Myrmicinae	ant
+NCBI-0014__refseq__XP_011694516.1	member		Myrmicinae	refseq_comparison
+NCBI-0002__refseq__XP_011173579.1	member		Myrmicinae	refseq_comparison
+GAGA-0245__gaga__Mpha_g12514_i1	member		Myrmicinae	ant
+GAGA-0245__refseq__XP_012534382.2	member		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g04017_i3	member		Myrmicinae	ant
+NCBI-0002__refseq__NP_001291510.1	member		Myrmicinae	refseq_comparison
+ANCHOR__Q68KK0	in_anchor	Sol i 1, fire ant venom (Q68KK0)		anchor
+NCBI-0002__refseq__XP_011163016.1	member		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g04038_i2	member		Myrmicinae	ant
+NCBI-0002__refseq__XP_011163015.1	member		Myrmicinae	refseq_comparison
+NCBI-0012__refseq__XP_088940569.1	member		Myrmicinae	refseq_comparison
+GAGA-0515__gaga__Cobs_g11635_i4	member		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g03789_i2	member		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g13762_i2	member		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g13947_i2	member		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024877206.1	member		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g15416_i2	member		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g15422_i1	member		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g15423_i2	member		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g14636_i2	member		Myrmicinae	ant
+NCBI-0012__refseq__XP_088932264.1	member		Myrmicinae	refseq_comparison
+GAGA-0028__gaga__Mrub_g19020_i5	member		Myrmicinae	ant
+GAGA-0379__gaga__Csul_g09043_i4	member		Dorylinae	ant
+GAGA-0234__gaga__Trog_g04741_i1	member		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g08297_i3	member		Ectatomminae	ant
+GAGA-0365__gaga__Truf_g12275_i13	member		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g00137_i3	member		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020285636.1	member		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020293193.1	member		Pseudomyrmecinae	ant
+GCF_001313835.1__refseq__XP_014609136.1	other		Polistinae	outgroup
+GCF_001313835.1__refseq__XP_014609158.1	other		Polistinae	outgroup
+GCF_905475345.1__refseq__XP_050847461.1	other		Vespinae	outgroup
+GAGA-0363__gaga__Ianc_g03496_i2	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g03671_i2	other		Dolichoderinae	ant
+GAGA-0379__gaga__Csul_g10180_i2	other		Dorylinae	ant
+GAGA-0392__gaga__Lesp_g02414_i1	other		Leptanillinae	ant
+GCF_025532165.1__refseq__XP_082949162.1	other		Formicinae	ant
+GCF_030444845.1__refseq__XP_082910151.1	other		Formicinae	ant
+NCBI-0006__gaga__Ccos_g04462_i2	other		Myrmicinae	ant
+GAGA-0337__gaga__Tmel_g09399_i1	other		Dolichoderinae	ant
+GAGA-0517__gaga__Mpil_g10409_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g07424_i1	other		Myrmeciinae	ant
+GAGA-0028__gaga__Mrub_g22955_i1	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g00721_i1	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011634428.2	other		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g10296_i2	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011165028.2	other		Myrmicinae	refseq_comparison
+NCBI-0006__gaga__Ccos_g04461_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g16531_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g16532_i1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g09083_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g13656_i3	other		Myrmicinae	ant
+GAGA-0234__gaga__Trog_g13031_i1	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g07340_i1	other		Ectatomminae	ant
+GAGA-0391__gaga__Stsp_g07546_i3	other		Amblyoponinae	ant
+GAGA-0537__gaga__Pbru_g15727_i1	other		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g13131_i1	other		Proceratiinae	ant
+GAGA-0352__gaga__Ldim_g04203_i1	other		Ponerinae	ant
+NCBI-0009__refseq__XP_025155364.1	other		Ponerinae	refseq_comparison
+GCF_009193385.2__refseq__NP_001164369.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_003426142.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_016840393.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_001608012.1	other		Pteromalinae	outgroup
+GCF_001313835.1__refseq__XP_014614491.1	other		Polistinae	outgroup
+GCF_905475345.1__refseq__XP_050852083.1	other		Vespinae	outgroup
+GAGA-0392__gaga__Lesp_g15019_i1	other		Leptanillinae	ant
+GAGA-0391__gaga__Stsp_g00506_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g07526_i1	other		Amblyoponinae	ant
+GAGA-0537__gaga__Pbru_g06683_i1	other		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g04822_i1	other		Proceratiinae	ant
+GAGA-0379__gaga__Csul_g08903_i1	other		Dorylinae	ant
+NCBI-0001__gaga__Obir_g01162_i1	other		Dorylinae	ant
+NCBI-0001__refseq__XP_011329730.1	other		Dorylinae	refseq_comparison
+GAGA-0245__gaga__Mpha_g13056_i1	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012531824.1	other		Myrmicinae	refseq_comparison
+GAGA-0223__gaga__Tlon_g18279_i1	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g09264_i5	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g09967_i1	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024887568.1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g18278_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g09966_i2	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g04402_i4	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011159466.2	other		Myrmicinae	refseq_comparison
+GAGA-0515__gaga__Cobs_g05168_i1	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g00734_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011691720.1	other		Myrmicinae	refseq_comparison
+GAGA-0333__gaga__Tbic_g01806_i1	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g13321_i7	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g12220_i4	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011644471.2	other		Myrmicinae	refseq_comparison
+GAGA-0028__gaga__Mrub_g03159_i5	other		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g06163_i4	other		Myrmicinae	ant
+NCBI-0006__gaga__Ccos_g09487_i4	other		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g01877_i4	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g14342_i1	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_011051730.2	other		Myrmicinae	refseq_comparison
+NCBI-0003__gaga__Acep_g10877_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g11510_i1	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g08135_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g10898_i1	other		Myrmicinae	ant
+GAGA-0337__gaga__Tmel_g06867_i1	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g11735_i3	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g12087_i1	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g04499_i1	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012216705.2	other		Dolichoderinae	refseq_comparison
+GAGA-0517__gaga__Mpil_g04780_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g05536_i1	other		Myrmeciinae	ant
+GAGA-0365__gaga__Truf_g09146_i1	other		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g00361_i1	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020300361.1	other		Pseudomyrmecinae	ant
+NCBI-0008__gaga__Fexs_g04150_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029661489.1	other		Formicinae	refseq_comparison
+GAGA-0354__gaga__Caen_g02278_i1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050460922.1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g06469_i4	other		Formicinae	ant
+GAGA-0341__refseq__XP_085338176.1	other		Formicinae	refseq_comparison
+GAGA-0199__gaga__Agra_g00748_i1	other		Formicinae	ant
+GAGA-0336__gaga__Osma_g00341_i2	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g04064_i1	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g17801_i1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g15498_i3	other		Formicinae	ant
+GAGA-0234__gaga__Trog_g00728_i1	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g14459_i1	other		Ectatomminae	ant
+NCBI-0009__gaga__Hsal_g06220_i2	other		Ponerinae	ant
+NCBI-0009__refseq__XP_011154958.3	other		Ponerinae	refseq_comparison
+NCBI-0007__gaga__Dqua_g06163_i3	other		Ponerinae	ant
+NCBI-0011__gaga__Obru_g05190_i4	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032670870.1	other		Ponerinae	refseq_comparison
+GAGA-0025__gaga__Mana_g05394_i2	other		Ponerinae	ant
+GAGA-0025__gaga__Mana_g01825_i3	other		Ponerinae	ant
+GAGA-0552__gaga__Pcla_g06610_i1	other		Paraponerinae	ant
+GCF_009193385.2__refseq__NP_001164368.1	other		Pteromalinae	outgroup
+GCF_003254395.2__refseq__XP_006567189.2	other		Apinae	outgroup
+GCF_009193385.2__refseq__XP_016838416.1	other		Pteromalinae	outgroup
+GCF_001313835.1__refseq__XP_014605323.1	other		Polistinae	outgroup
+GCF_905475345.1__refseq__XP_050861990.1	other		Vespinae	outgroup
+GAGA-0510__gaga__Tnyl_g12764_i4	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g03893_i2	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g12326_i4	other		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g02806_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g06268_i1	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g10689_i1	other		Myrmicinae	ant
+NCBI-0003__gaga__Acep_g07164_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g10239_i1	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g15513_i1	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g09764_i1	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011165957.1	other		Myrmicinae	refseq_comparison
+GAGA-0245__gaga__Mpha_g09254_i1	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012523445.1	other		Myrmicinae	refseq_comparison
+GAGA-0028__gaga__Mrub_g21001_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g15281_i1	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g10180_i4	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g00437_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011688567.1	other		Myrmicinae	refseq_comparison
+GAGA-0517__gaga__Mpil_g04104_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g11942_i5	other		Myrmeciinae	ant
+NCBI-0012__gaga__Pbar_g02587_i4	other		Myrmicinae	ant
+GAGA-0537__gaga__Pbru_g13280_i1	other		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g06924_i1	other		Proceratiinae	ant
+GAGA-0392__gaga__Lesp_g12423_i1	other		Leptanillinae	ant
+GAGA-0234__gaga__Trog_g01813_i1	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g03329_i1	other		Ectatomminae	ant
+GAGA-0025__gaga__Mana_g11157_i1	other		Ponerinae	ant
+GAGA-0352__gaga__Ldim_g06784_i1	other		Ponerinae	ant
+NCBI-0011__gaga__Obru_g10100_i4	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032681766.1	other		Ponerinae	refseq_comparison
+NCBI-0007__gaga__Dqua_g04579_i2	other		Ponerinae	ant
+NCBI-0009__gaga__Hsal_g15044_i1	other		Ponerinae	ant
+NCBI-0009__refseq__XP_011141682.1	other		Ponerinae	refseq_comparison
+GAGA-0363__gaga__Ianc_g02211_i1	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g07760_i2	other		Dolichoderinae	ant
+GAGA-0404__gaga__Mcam_g09431_i1	other		Amblyoponinae	ant
+GAGA-0354__gaga__Caen_g07701_i1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050464626.1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070164926.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g13306_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029675735.1	other		Formicinae	refseq_comparison
+GAGA-0199__gaga__Agra_g05308_i1	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082963285.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g14359_i1	other		Formicinae	ant
+NCBI-0005__refseq__XP_011267191.2	other		Formicinae	refseq_comparison
+GAGA-0024__gaga__Lfla_g02558_i1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g07955_i1	other		Formicinae	ant
+GAGA-0341__refseq__XP_029160173.1	other		Formicinae	refseq_comparison
+GAGA-0336__gaga__Osma_g09067_i1	other		Formicinae	ant
+GAGA-0343__gaga__Pspi_g12120_i1	other		Pseudomyrmecinae	ant
+GAGA-0365__gaga__Truf_g13073_i1	other		Pseudomyrmecinae	ant
+GAGA-0379__gaga__Csul_g16969_i1	other		Dorylinae	ant
+GAGA-0534__gaga__Dori_g05192_i1	other		Dorylinae	ant
+GCF_009193385.2__refseq__XP_001600583.1	other		Pteromalinae	outgroup
+GAGA-0392__gaga__Lesp_g08975_i1	other		Leptanillinae	ant
+NCBI-0001__gaga__Obir_g12553_i1	other		Dorylinae	ant
+NCBI-0001__refseq__XP_011328984.1	other		Dorylinae	refseq_comparison
+GAGA-0379__gaga__Csul_g13049_i1	other		Dorylinae	ant
+GAGA-0534__gaga__Dori_g03432_i1	other		Dorylinae	ant
+GAGA-0365__gaga__Truf_g11277_i1	other		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g06142_i2	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020291689.1	other		Pseudomyrmecinae	ant
+GAGA-0517__gaga__Mpil_g02957_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g09211_i1	other		Myrmeciinae	ant
+GAGA-0306__gaga__Gbic_g07816_i3	other		Ectatomminae	ant
+GAGA-0363__gaga__Ianc_g04185_i4	other		Dolichoderinae	ant
+GAGA-0337__gaga__Tmel_g02675_i1	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g09810_i1	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g14090_i1	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_067214053.1	other		Dolichoderinae	refseq_comparison
+GAGA-0354__gaga__Caen_g05500_i1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050447006.1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070163086.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g07339_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029666481.1	other		Formicinae	refseq_comparison
+GAGA-0199__gaga__Agra_g00398_i1	other		Formicinae	ant
+GAGA-0336__gaga__Osma_g04556_i6	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g07235_i1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g01405_i1	other		Formicinae	ant
+GAGA-0341__refseq__XP_029166017.2	other		Formicinae	refseq_comparison
+GCF_030444845.1__refseq__XP_082894108.1	other		Formicinae	ant
+GCF_030444845.1__refseq__XP_082909179.1	other		Formicinae	ant
+NCBI-0014__gaga__Waur_g05232_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011688582.1	other		Myrmicinae	refseq_comparison
+GAGA-0333__gaga__Tbic_g02872_i1	other		Myrmicinae	ant
+GAGA-0245__gaga__Mpha_g03766_i2	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012534654.1	other		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g11164_i3	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011175596.1	other		Myrmicinae	refseq_comparison
+NCBI-0015__gaga__Tzet_g00635_i2	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g08797_i4	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g02711_i4	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_011058458.1	other		Myrmicinae	refseq_comparison
+NCBI-0016__gaga__Tsep_g04241_i5	other		Myrmicinae	ant
+NCBI-0003__gaga__Acep_g06715_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g00709_i3	other		Myrmicinae	ant
+NCBI-0006__gaga__Ccos_g06110_i2	other		Myrmicinae	ant
+GAGA-0028__gaga__Mrub_g21388_i1	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g01742_i4	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011646983.1	other		Myrmicinae	refseq_comparison
+GAGA-0080__gaga__Ppal_g01115_i2	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g06934_i1	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024892480.1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g10174_i3	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g15973_i3	other		Myrmicinae	ant
+GAGA-0515__gaga__Cobs_g06609_i3	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g15713_i1	other		Myrmicinae	ant
+GAGA-0552__gaga__Pcla_g07623_i1	other		Paraponerinae	ant
+NCBI-0011__gaga__Obru_g05651_i1	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032671696.1	other		Ponerinae	refseq_comparison
+GAGA-0025__gaga__Mana_g06568_i1	other		Ponerinae	ant
+GAGA-0352__gaga__Ldim_g00187_i1	other		Ponerinae	ant
+NCBI-0009__gaga__Hsal_g08656_i1	other		Ponerinae	ant
+NCBI-0009__refseq__XP_011141264.1	other		Ponerinae	refseq_comparison
+NCBI-0007__gaga__Dqua_g06589_i4	other		Ponerinae	ant
+NCBI-0007__refseq__XP_014475982.1	other		Ponerinae	refseq_comparison
+GAGA-0391__gaga__Stsp_g08801_i3	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g07211_i1	other		Amblyoponinae	ant
+GAGA-0580__gaga__Prsp_g05671_i1	other		Proceratiinae	ant
+GAGA-0537__gaga__Pbru_g11331_i1	other		Proceratiinae	ant
+GCF_001313835.1__refseq__XP_014602215.1	other		Polistinae	outgroup
+GCF_905475345.1__refseq__XP_050857640.1	other		Vespinae	outgroup
+GCF_003254395.2__refseq__XP_395079.3	other		Apinae	outgroup
+GCF_009193385.2__refseq__XP_001605911.2	other		Pteromalinae	outgroup
+GCF_001313835.1__refseq__XP_014603786.1	other		Polistinae	outgroup
+GAGA-0404__gaga__Mcam_g10289_i1	other		Amblyoponinae	ant
+GAGA-0391__gaga__Stsp_g07055_i1	other		Amblyoponinae	ant
+GAGA-0352__gaga__Ldim_g06469_i3	other		Ponerinae	ant
+GAGA-0025__gaga__Mana_g05800_i1	other		Ponerinae	ant
+NCBI-0011__gaga__Obru_g14655_i4	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032689477.1	other		Ponerinae	refseq_comparison
+NCBI-0007__refseq__XP_014475450.1	other		Ponerinae	refseq_comparison
+NCBI-0009__gaga__Hsal_g10014_i1	other		Ponerinae	ant
+GAGA-0379__gaga__Csul_g09284_i1	other		Dorylinae	ant
+NCBI-0001__gaga__Obir_g03050_i1	other		Dorylinae	ant
+GAGA-0234__gaga__Trog_g10032_i2	other		Ectatomminae	ant
+GAGA-0028__gaga__Mrub_g13827_i4	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011647879.2	other		Myrmicinae	refseq_comparison
+GAGA-0510__gaga__Tnyl_g04665_i1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g15459_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g09628_i2	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024867352.1	other		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g17445_i1	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g09236_i1	other		Myrmicinae	ant
+NCBI-0006__gaga__Ccos_g09955_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g15627_i2	other		Myrmicinae	ant
+NCBI-0003__gaga__Acep_g01967_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g11385_i1	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g04666_i4	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g01946_i6	other		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g09187_i2	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g13737_i3	other		Myrmicinae	ant
+GAGA-0515__gaga__Cobs_g11612_i1	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g05193_i1	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_039305331.1	other		Myrmicinae	refseq_comparison
+GAGA-0333__gaga__Tbic_g10351_i1	other		Myrmicinae	ant
+GAGA-0245__gaga__Mpha_g13823_i5	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g05197_i3	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011173570.2	other		Myrmicinae	refseq_comparison
+GAGA-0337__gaga__Tmel_g08597_i1	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g08990_i2	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g03105_i2	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g07847_i1	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012221926.1	other		Dolichoderinae	refseq_comparison
+GAGA-0365__gaga__Truf_g07857_i3	other		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g05308_i1	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020288317.1	other		Pseudomyrmecinae	ant
+GAGA-0517__gaga__Mpil_g07593_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g01355_i1	other		Myrmeciinae	ant
+GAGA-0392__gaga__Lesp_g00771_i1	other		Leptanillinae	ant
+GAGA-0341__gaga__Nful_g09000_i3	other		Formicinae	ant
+GAGA-0341__refseq__XP_029159256.1	other		Formicinae	refseq_comparison
+GAGA-0199__gaga__Agra_g01482_i1	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082943814.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g07193_i1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g12476_i1	other		Formicinae	ant
+NCBI-0005__refseq__XP_011251705.2	other		Formicinae	refseq_comparison
+NCBI-0005__refseq__XP_025267019.1	other		Formicinae	refseq_comparison
+NCBI-0005__gaga__Cflo_g15730_i1	other		Formicinae	ant
+GAGA-0336__gaga__Osma_g02811_i2	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g03418_i1	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g06942_i3	other		Formicinae	ant
+GAGA-0354__gaga__Caen_g05725_i2	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050446301.1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070159703.1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029680897.1	other		Formicinae	refseq_comparison
+NCBI-0008__gaga__Fexs_g02438_i5	other		Formicinae	ant
+NCBI-0008__refseq__XP_029661508.1	other		Formicinae	refseq_comparison
+GAGA-0537__gaga__Pbru_g02128_i1	other		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g12635_i2	other		Proceratiinae	ant
+GAGA-0552__gaga__Pcla_g08316_i1	other		Paraponerinae	ant
+GAGA-0391__gaga__Stsp_g16894_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g12957_i1	other		Amblyoponinae	ant
+GAGA-0552__gaga__Pcla_g09911_i1	other		Paraponerinae	ant
+GAGA-0392__gaga__Lesp_g10719_i1	other		Leptanillinae	ant
+GAGA-0352__gaga__Ldim_g14513_i2	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032685704.1	other		Ponerinae	refseq_comparison
+GAGA-0028__gaga__Mrub_g14539_i1	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g01806_i2	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_088939985.1	other		Myrmicinae	refseq_comparison
+GAGA-0333__gaga__Tbic_g01465_i1	other		Myrmicinae	ant
+GAGA-0515__gaga__Cobs_g04335_i1	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g00517_i1	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011156022.2	other		Myrmicinae	refseq_comparison
+GAGA-0245__gaga__Mpha_g05418_i1	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g12746_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011702569.1	other		Myrmicinae	refseq_comparison
+GAGA-0080__gaga__Ppal_g16419_i2	other		Myrmicinae	ant
+NCBI-0006__gaga__Ccos_g01574_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g14285_i1	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g10532_i1	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_011049919.1	other		Myrmicinae	refseq_comparison
+NCBI-0003__gaga__Acep_g11581_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g06534_i1	other		Myrmicinae	ant
+GAGA-0363__gaga__Ianc_g13840_i2	other		Dolichoderinae	ant
+GAGA-0234__gaga__Trog_g16996_i1	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g04983_i1	other		Ectatomminae	ant
+NCBI-0001__gaga__Obir_g00416_i2	other		Dorylinae	ant
+NCBI-0001__refseq__XP_011334830.1	other		Dorylinae	refseq_comparison
+GAGA-0379__gaga__Csul_g12160_i1	other		Dorylinae	ant
+GAGA-0534__gaga__Dori_g09006_i1	other		Dorylinae	ant
+GAGA-0365__gaga__Truf_g06939_i2	other		Pseudomyrmecinae	ant
+GAGA-0024__gaga__Lfla_g10712_i1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g05547_i1	other		Formicinae	ant
+GAGA-0341__refseq__XP_029164371.1	other		Formicinae	refseq_comparison
+GCF_030444845.1__refseq__XP_082893789.1	other		Formicinae	ant
+GAGA-0336__gaga__Osma_g11129_i1	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082955081.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g07497_i1	other		Formicinae	ant
+NCBI-0005__refseq__XP_011259105.1	other		Formicinae	refseq_comparison
+NCBI-0008__gaga__Fexs_g13655_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029676372.1	other		Formicinae	refseq_comparison
+GAGA-0354__gaga__Caen_g08650_i1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050458964.1	other		Formicinae	ant
+GAGA-0199__gaga__Agra_g10766_i1	other		Formicinae	ant
+GCF_003254395.2__refseq__XP_394360.2	other		Apinae	outgroup
+GCF_001313835.1__refseq__XP_014616896.1	other		Polistinae	outgroup
+GCF_905475345.1__refseq__XP_050852014.1	other		Vespinae	outgroup
+GCF_009193385.2__refseq__XP_001607221.2	other		Pteromalinae	outgroup
+GCF_905475345.1__refseq__XP_050865661.1	other		Vespinae	outgroup
+GAGA-0337__gaga__Tmel_g09955_i3	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g13906_i4	other		Dolichoderinae	ant
+GAGA-0336__gaga__Osma_g08779_i1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g00480_i1	other		Formicinae	ant
+NCBI-0007__refseq__XP_014484958.1	other		Ponerinae	refseq_comparison
+NCBI-0009__refseq__XP_011139807.1	other		Ponerinae	refseq_comparison
+GAGA-0343__gaga__Pspi_g03798_i1	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020296858.1	other		Pseudomyrmecinae	ant
+GAGA-0306__gaga__Gbic_g14246_i1	other		Ectatomminae	ant
+GAGA-0379__gaga__Csul_g12339_i3	other		Dorylinae	ant
+GAGA-0534__gaga__Dori_g08968_i1	other		Dorylinae	ant
+GAGA-0515__gaga__Cobs_g11442_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g16733_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g10513_i1	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g14785_i1	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_011065224.1	other		Myrmicinae	refseq_comparison
+NCBI-0016__gaga__Tsep_g05831_i1	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g12548_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011702199.1	other		Myrmicinae	refseq_comparison
+GAGA-0080__gaga__Ppal_g09001_i1	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g01995_i2	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g17961_i1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g10523_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g02927_i3	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g08096_i2	other		Myrmicinae	ant
+GAGA-0392__gaga__Lesp_g00286_i1	other		Leptanillinae	ant
+GAGA-0537__gaga__Pbru_g13080_i1	other		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g07605_i1	other		Proceratiinae	ant
+NCBI-0011__gaga__Obru_g07039_i1	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032674863.1	other		Ponerinae	refseq_comparison
+GAGA-0025__gaga__Mana_g09645_i1	other		Ponerinae	ant
+GAGA-0352__gaga__Ldim_g01058_i1	other		Ponerinae	ant
+NCBI-0007__gaga__Dqua_g00632_i1	other		Ponerinae	ant
+NCBI-0007__refseq__XP_014473566.1	other		Ponerinae	refseq_comparison
+NCBI-0009__gaga__Hsal_g01034_i1	other		Ponerinae	ant
+NCBI-0009__refseq__XP_011152193.1	other		Ponerinae	refseq_comparison
+GAGA-0391__gaga__Stsp_g13095_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g14857_i2	other		Amblyoponinae	ant
+GAGA-0234__gaga__Trog_g04598_i2	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g13148_i2	other		Ectatomminae	ant
+NCBI-0001__gaga__Obir_g06471_i1	other		Dorylinae	ant
+NCBI-0001__refseq__XP_011332428.1	other		Dorylinae	refseq_comparison
+GAGA-0534__gaga__Dori_g02550_i1	other		Dorylinae	ant
+NCBI-0006__gaga__Ccos_g11697_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g14526_i1	other		Myrmicinae	ant
+NCBI-0003__gaga__Acep_g10772_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g01875_i1	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g12312_i1	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g03269_i1	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_087268140.1	other		Myrmicinae	refseq_comparison
+NCBI-0015__gaga__Tzet_g12437_i1	other		Myrmicinae	ant
+GAGA-0245__gaga__Mpha_g10929_i3	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_036145010.1	other		Myrmicinae	refseq_comparison
+NCBI-0014__gaga__Waur_g00231_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g00851_i1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g10140_i1	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g11796_i1	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g08992_i1	other		Myrmicinae	ant
+GAGA-0515__gaga__Cobs_g04653_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g03975_i1	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g06103_i1	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011156601.1	other		Myrmicinae	refseq_comparison
+GAGA-0080__gaga__Ppal_g02613_i1	other		Myrmicinae	ant
+GAGA-0028__gaga__Mrub_g17182_i1	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g10462_i1	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_088928597.1	other		Myrmicinae	refseq_comparison
+GAGA-0365__gaga__Truf_g04011_i1	other		Pseudomyrmecinae	ant
+GCF_025532165.1__refseq__XP_082959342.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g16368_i2	other		Formicinae	ant
+NCBI-0005__refseq__XP_025269538.1	other		Formicinae	refseq_comparison
+GAGA-0354__gaga__Caen_g05269_i1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050456697.1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070152236.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g03270_i1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g03271_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029659614.1	other		Formicinae	refseq_comparison
+GAGA-0336__gaga__Osma_g09451_i1	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g15632_i1	other		Formicinae	ant
+GCF_030444845.1__refseq__XP_082898664.1	other		Formicinae	ant
+GAGA-0199__gaga__Agra_g01553_i1	other		Formicinae	ant
+GAGA-0528__gaga__Lmic_g12538_i1	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g09044_i2	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g01718_i1	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012233699.1	other		Dolichoderinae	refseq_comparison
+GAGA-0337__gaga__Tmel_g05344_i1	other		Dolichoderinae	ant
+GAGA-0517__gaga__Mpil_g05954_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g06144_i1	other		Myrmeciinae	ant
+GCF_003254395.2__refseq__XP_016772171.1	other		Apinae	outgroup
+GCF_905475345.1__refseq__XP_050865148.1	other		Vespinae	outgroup
+GAGA-0528__gaga__Lmic_g08340_i3	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g11761_i3	other		Dolichoderinae	ant
+GAGA-0343__gaga__Pspi_g07303_i1	other		Pseudomyrmecinae	ant
+GAGA-0552__gaga__Pcla_g04878_i1	other		Paraponerinae	ant
+GAGA-0404__gaga__Mcam_g03223_i2	other		Amblyoponinae	ant
+NCBI-0001__gaga__Obir_g04981_i2	other		Dorylinae	ant
+NCBI-0009__gaga__Hsal_g07764_i1	other		Ponerinae	ant
+NCBI-0007__gaga__Dqua_g07376_i1	other		Ponerinae	ant
+GAGA-0025__gaga__Mana_g09287_i1	other		Ponerinae	ant
+GAGA-0352__gaga__Ldim_g14084_i1	other		Ponerinae	ant
+NCBI-0011__gaga__Obru_g05088_i1	other		Ponerinae	ant
+GAGA-0080__gaga__Ppal_g05019_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g05073_i2	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g10559_i2	other		Myrmicinae	ant
+GAGA-0199__gaga__Agra_g04115_i2	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082961038.1	other		Formicinae	ant
+GAGA-0552__gaga__Pcla_g00109_i1	other		Paraponerinae	ant
+GAGA-0552__gaga__Pcla_g00110_i1	other		Paraponerinae	ant
+GAGA-0552__gaga__Pcla_g00108_i1	other		Paraponerinae	ant
+GAGA-0552__gaga__Pcla_g00111_i1	other		Paraponerinae	ant
+NCBI-0014__gaga__Waur_g08680_i4	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011694913.1	other		Myrmicinae	refseq_comparison
+GAGA-0379__gaga__Csul_g09612_i1	other		Dorylinae	ant
+NCBI-0001__gaga__Obir_g00348_i3	other		Dorylinae	ant
+NCBI-0001__gaga__Obir_g00350_i1	other		Dorylinae	ant
+NCBI-0001__refseq__XP_026830585.1	other		Dorylinae	refseq_comparison
+NCBI-0001__gaga__Obir_g00351_i1	other		Dorylinae	ant
+NCBI-0001__refseq__XP_026830582.1	other		Dorylinae	refseq_comparison
+GAGA-0379__gaga__Csul_g09613_i2	other		Dorylinae	ant
+GAGA-0379__gaga__Csul_g19092_i1	other		Dorylinae	ant
+GAGA-0379__gaga__Csul_g19093_i1	other		Dorylinae	ant
+GAGA-0580__gaga__Prsp_g05614_i2	other		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g05613_i1	other		Proceratiinae	ant
+GAGA-0580__gaga__Prsp_g12425_i1	other		Proceratiinae	ant
+GAGA-0537__gaga__Pbru_g15441_i1	other		Proceratiinae	ant
+GAGA-0537__gaga__Pbru_g06473_i1	other		Proceratiinae	ant
+GAGA-0537__gaga__Pbru_g15440_i1	other		Proceratiinae	ant
+GAGA-0391__gaga__Stsp_g15914_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g07255_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g07256_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g07257_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g08767_i1	other		Amblyoponinae	ant
+GAGA-0365__gaga__Truf_g03038_i1	other		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g02807_i1	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020300860.1	other		Pseudomyrmecinae	ant
+GAGA-0534__gaga__Dori_g08701_i1	other		Dorylinae	ant
+GAGA-0379__gaga__Csul_g09614_i1	other		Dorylinae	ant
+NCBI-0001__gaga__Obir_g00353_i2	other		Dorylinae	ant
+GAGA-0337__gaga__Tmel_g02790_i1	other		Dolichoderinae	ant
+GAGA-0337__gaga__Tmel_g02789_i1	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g09076_i1	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g04077_i3	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g12833_i1	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012230659.1	other		Dolichoderinae	refseq_comparison
+GAGA-0199__gaga__Agra_g09079_i1	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g18758_i1	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g18762_i3	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g18764_i2	other		Formicinae	ant
+GCF_030444845.1__refseq__XP_082903899.1	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082964766.1	other		Formicinae	ant
+GCF_025532165.1__refseq__XP_082945520.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g16188_i1	other		Formicinae	ant
+NCBI-0005__refseq__XP_011268192.1	other		Formicinae	refseq_comparison
+GAGA-0354__gaga__Caen_g08077_i1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050451645.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g06473_i1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070161983.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g06474_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029665357.1	other		Formicinae	refseq_comparison
+GCF_030444845.1__refseq__XP_082901834.1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g07115_i2	other		Formicinae	ant
+GAGA-0341__refseq__XP_029158481.1	other		Formicinae	refseq_comparison
+GAGA-0341__gaga__Nful_g18383_i1	other		Formicinae	ant
+GCF_030444845.1__refseq__XP_082887659.1	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g14666_i2	other		Formicinae	ant
+GAGA-0336__gaga__Osma_g05296_i1	other		Formicinae	ant
+GAGA-0199__gaga__Agra_g16986_i1	other		Formicinae	ant
+GAGA-0199__gaga__Agra_g00222_i1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g07114_i3	other		Formicinae	ant
+GAGA-0341__refseq__XP_029158480.1	other		Formicinae	refseq_comparison
+GAGA-0234__gaga__Trog_g09913_i1	other		Ectatomminae	ant
+NCBI-0006__gaga__Ccos_g06549_i1	other		Myrmicinae	ant
+NCBI-0015__gaga__Tzet_g00734_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g00755_i1	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g04142_i1	other		Myrmicinae	ant
+NCBI-0003__gaga__Acep_g14298_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g00804_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g02582_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g02583_i2	other		Myrmicinae	ant
+GAGA-0028__gaga__Mrub_g21273_i2	other		Myrmicinae	ant
+GAGA-0245__gaga__Mpha_g03879_i4	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g11032_i1	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_039313467.1	other		Myrmicinae	refseq_comparison
+NCBI-0013__gaga__Vene_g11173_i1	other		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g01024_i1	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g11519_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011700271.1	other		Myrmicinae	refseq_comparison
+GAGA-0515__gaga__Cobs_g08406_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g15765_i1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g11852_i1	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g06699_i1	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024881748.1	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_088939345.1	other		Myrmicinae	refseq_comparison
+GAGA-0306__gaga__Gbic_g08828_i1	other		Ectatomminae	ant
+GAGA-0515__gaga__Cobs_g07322_i1	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g11171_i1	other		Myrmicinae	ant
+GAGA-0028__gaga__Mrub_g21271_i1	other		Myrmicinae	ant
+GAGA-0028__gaga__Mrub_g21272_i1	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g06476_i1	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011634897.2	other		Myrmicinae	refseq_comparison
+GAGA-0245__gaga__Mpha_g03878_i2	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012538316.1	other		Myrmicinae	refseq_comparison
+NCBI-0014__gaga__Waur_g11518_i3	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g07992_i1	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_025993973.1	other		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g07993_i2	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_025993975.2	other		Myrmicinae	refseq_comparison
+GAGA-0080__gaga__Ppal_g01023_i1	other		Myrmicinae	ant
+GAGA-0199__gaga__Agra_g00223_i1	other		Formicinae	ant
+GAGA-0199__gaga__Agra_g00224_i1	other		Formicinae	ant
+NCBI-0012__gaga__Pbar_g12656_i1	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011645182.2	other		Myrmicinae	refseq_comparison
+GCF_003254395.2__refseq__XP_006571827.3	other		Apinae	outgroup
+GAGA-0404__gaga__Mcam_g00860_i1	other		Amblyoponinae	ant
+GAGA-0391__gaga__Stsp_g05965_i1	other		Amblyoponinae	ant
+GAGA-0391__gaga__Stsp_g05966_i1	other		Amblyoponinae	ant
+NCBI-0012__refseq__XP_088941123.1	other		Myrmicinae	refseq_comparison
+NCBI-0006__gaga__Ccos_g05667_i3	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g07485_i2	other		Myrmicinae	ant
+GCF_009193385.2__refseq__XP_001599078.1	other		Pteromalinae	outgroup
+GCF_009193385.2__refseq__XP_016840718.1	other		Pteromalinae	outgroup
+GAGA-0341__refseq__XP_029173938.2	other		Formicinae	refseq_comparison
+GCF_030444845.1__refseq__XP_082903244.1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070162078.1	other		Formicinae	ant
+GAGA-0336__gaga__Osma_g04502_i1	other		Formicinae	ant
+NCBI-0013__gaga__Vene_g15831_i4	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g14792_i1	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g06591_i2	other		Myrmicinae	ant
+GAGA-0245__gaga__Mpha_g04020_i1	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_036149308.1	other		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g11223_i1	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011175701.1	other		Myrmicinae	refseq_comparison
+NCBI-0012__gaga__Pbar_g13503_i2	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011646564.2	other		Myrmicinae	refseq_comparison
+GAGA-0014__refseq__XP_087267382.1	other		Myrmicinae	refseq_comparison
+NCBI-0017__gaga__Tcor_g10514_i3	other		Myrmicinae	ant
+GAGA-0363__gaga__Ianc_g04244_i1	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g14027_i1	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012232853.2	other		Dolichoderinae	refseq_comparison
+GAGA-0528__gaga__Lmic_g05881_i1	other		Dolichoderinae	ant
+GAGA-0337__gaga__Tmel_g02622_i1	other		Dolichoderinae	ant
+GAGA-0337__gaga__Tmel_g02620_i2	other		Dolichoderinae	ant
+GAGA-0379__gaga__Csul_g10648_i2	other		Dorylinae	ant
+GAGA-0392__gaga__Lesp_g14087_i1	other		Leptanillinae	ant
+GAGA-0552__gaga__Pcla_g07584_i1	other		Paraponerinae	ant
+NCBI-0009__gaga__Hsal_g12750_i1	other		Ponerinae	ant
+NCBI-0009__gaga__Hsal_g14426_i1	other		Ponerinae	ant
+NCBI-0009__refseq__XP_025161589.1	other		Ponerinae	refseq_comparison
+GAGA-0352__gaga__Ldim_g00319_i1	other		Ponerinae	ant
+NCBI-0007__gaga__Dqua_g10285_i1	other		Ponerinae	ant
+NCBI-0007__refseq__XP_014483301.1	other		Ponerinae	refseq_comparison
+GAGA-0522__gaga__Mcr2_g00571_i1	other		Myrmeciinae	ant
+GAGA-0365__gaga__Truf_g02820_i2	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020279053.1	other		Pseudomyrmecinae	ant
+GCF_003254395.2__refseq__XP_006557827.2	other		Apinae	outgroup
+NCBI-0001__gaga__Obir_g09327_i1	other		Dorylinae	ant
+NCBI-0001__refseq__XP_011348632.1	other		Dorylinae	refseq_comparison
+GAGA-0534__gaga__Dori_g04177_i1	other		Dorylinae	ant
+GAGA-0379__gaga__Csul_g18361_i1	other		Dorylinae	ant
+GAGA-0337__gaga__Tmel_g12339_i1	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g02183_i1	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g07730_i1	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012221736.2	other		Dolichoderinae	refseq_comparison
+GAGA-0306__gaga__Gbic_g02360_i3	other		Ectatomminae	ant
+GAGA-0517__gaga__Mpil_g14856_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g06493_i1	other		Myrmeciinae	ant
+GAGA-0199__gaga__Agra_g04982_i1	other		Formicinae	ant
+GAGA-0354__gaga__Caen_g01740_i1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050453343.1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070153901.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g01635_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029678189.1	other		Formicinae	refseq_comparison
+GCF_025532165.1__refseq__XP_082957536.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g13042_i1	other		Formicinae	ant
+NCBI-0005__refseq__XP_011260908.2	other		Formicinae	refseq_comparison
+GAGA-0336__gaga__Osma_g03320_i2	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g15547_i1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g00429_i1	other		Formicinae	ant
+GAGA-0341__refseq__XP_029158872.2	other		Formicinae	refseq_comparison
+GCF_030444845.1__refseq__XP_082899066.1	other		Formicinae	ant
+NCBI-0004__gaga__Acol_g05199_i2	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g00217_i1	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_011056689.1	other		Myrmicinae	refseq_comparison
+NCBI-0017__gaga__Tcor_g03994_i3	other		Myrmicinae	ant
+NCBI-0002__gaga__Sinv_g11461_i2	other		Myrmicinae	ant
+NCBI-0002__refseq__XP_011174938.1	other		Myrmicinae	refseq_comparison
+GAGA-0245__gaga__Mpha_g15720_i2	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012539892.1	other		Myrmicinae	refseq_comparison
+GAGA-0333__gaga__Tbic_g07067_i3	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g03978_i1	other		Myrmicinae	ant
+NCBI-0012__refseq__XP_011631172.2	other		Myrmicinae	refseq_comparison
+GAGA-0515__gaga__Cobs_g08496_i2	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g13031_i3	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g17745_i1	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g08418_i3	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g02144_i1	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024883692.1	other		Myrmicinae	ant
+GAGA-0080__gaga__Ppal_g06320_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011700242.1	other		Myrmicinae	refseq_comparison
+NCBI-0011__gaga__Obru_g06011_i4	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032672754.1	other		Ponerinae	refseq_comparison
+GAGA-0025__gaga__Mana_g03859_i3	other		Ponerinae	ant
+GAGA-0352__gaga__Ldim_g10416_i2	other		Ponerinae	ant
+NCBI-0009__gaga__Hsal_g11028_i3	other		Ponerinae	ant
+NCBI-0009__refseq__XP_025159128.1	other		Ponerinae	refseq_comparison
+GAGA-0404__gaga__Mcam_g04879_i1	other		Amblyoponinae	ant
+GAGA-0552__gaga__Pcla_g07992_i1	other		Paraponerinae	ant
+GCF_001313835.1__refseq__XP_014603819.1	other		Polistinae	outgroup
+GCF_905475345.1__refseq__XP_050865558.1	other		Vespinae	outgroup
+GCF_009193385.2__refseq__XP_001599427.2	other		Pteromalinae	outgroup
+GAGA-0343__gaga__Pspi_g07966_i1	other		Pseudomyrmecinae	ant
+GAGA-0234__gaga__Trog_g01384_i1	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g08367_i1	other		Ectatomminae	ant
+GAGA-0028__gaga__Mrub_g09359_i1	other		Myrmicinae	ant
+GAGA-0245__refseq__XP_012536398.1	other		Myrmicinae	refseq_comparison
+NCBI-0002__gaga__Sinv_g11586_i1	other		Myrmicinae	ant
+NCBI-0014__gaga__Waur_g02839_i1	other		Myrmicinae	ant
+NCBI-0014__refseq__XP_011684982.1	other		Myrmicinae	refseq_comparison
+GAGA-0080__gaga__Ppal_g07684_i1	other		Myrmicinae	ant
+NCBI-0016__gaga__Tsep_g01409_i1	other		Myrmicinae	ant
+NCBI-0017__gaga__Tcor_g16127_i1	other		Myrmicinae	ant
+GAGA-0014__gaga__Aech_g00512_i1	other		Myrmicinae	ant
+GAGA-0014__refseq__XP_011054364.1	other		Myrmicinae	refseq_comparison
+NCBI-0003__gaga__Acep_g00640_i1	other		Myrmicinae	ant
+NCBI-0004__gaga__Acol_g07124_i1	other		Myrmicinae	ant
+GAGA-0333__gaga__Tbic_g06619_i1	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g13996_i1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g15556_i1	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024876725.1	other		Myrmicinae	ant
+NCBI-0012__gaga__Pbar_g11523_i1	other		Myrmicinae	ant
+NCBI-0007__gaga__Dqua_g07728_i1	other		Ponerinae	ant
+NCBI-0007__refseq__XP_014478475.1	other		Ponerinae	refseq_comparison
+GAGA-0025__gaga__Mana_g04037_i1	other		Ponerinae	ant
+NCBI-0011__gaga__Obru_g07343_i1	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032675759.1	other		Ponerinae	refseq_comparison
+NCBI-0009__gaga__Hsal_g10689_i1	other		Ponerinae	ant
+NCBI-0009__refseq__XP_025158819.1	other		Ponerinae	refseq_comparison
+GAGA-0552__gaga__Pcla_g03184_i1	other		Paraponerinae	ant
+GAGA-0534__gaga__Dori_g10360_i1	other		Dorylinae	ant
+GAGA-0379__gaga__Csul_g01966_i1	other		Dorylinae	ant
+NCBI-0001__refseq__XP_011350762.1	other		Dorylinae	refseq_comparison
+GAGA-0391__gaga__Stsp_g03416_i1	other		Amblyoponinae	ant
+GAGA-0404__gaga__Mcam_g08525_i1	other		Amblyoponinae	ant
+GAGA-0337__gaga__Tmel_g02956_i1	other		Dolichoderinae	ant
+GAGA-0363__gaga__Ianc_g06376_i1	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g07246_i1	other		Dolichoderinae	ant
+GAGA-0354__gaga__Caen_g01510_i1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g16553_i1	other		Formicinae	ant
+NCBI-0005__refseq__XP_019883211.2	other		Formicinae	refseq_comparison
+GAGA-0024__gaga__Lfla_g15804_i1	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070153408.1	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g03928_i1	other		Formicinae	ant
+NCBI-0008__refseq__XP_029660682.1	other		Formicinae	refseq_comparison
+GAGA-0517__gaga__Mpil_g14759_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g12686_i1	other		Myrmeciinae	ant
+GCF_003254395.2__refseq__XP_393060.4	other		Apinae	outgroup
+GCF_009193385.2__refseq__XP_008215592.1	other		Pteromalinae	outgroup
+GCF_905475345.1__refseq__XP_050856942.1	other		Vespinae	outgroup
+GCF_001313835.1__refseq__XP_014600993.1	other		Polistinae	outgroup
+GCF_905475345.1__refseq__XP_050860129.1	other		Vespinae	outgroup
+GAGA-0391__gaga__Stsp_g03408_i1	other		Amblyoponinae	ant
+GAGA-0352__gaga__Ldim_g01308_i3	other		Ponerinae	ant
+GAGA-0025__gaga__Mana_g05589_i2	other		Ponerinae	ant
+NCBI-0007__gaga__Dqua_g08121_i3	other		Ponerinae	ant
+NCBI-0007__refseq__XP_014479297.1	other		Ponerinae	refseq_comparison
+NCBI-0011__gaga__Obru_g10881_i3	other		Ponerinae	ant
+NCBI-0011__refseq__XP_032683051.1	other		Ponerinae	refseq_comparison
+NCBI-0009__gaga__Hsal_g06180_i6	other		Ponerinae	ant
+NCBI-0009__refseq__XP_011149498.1	other		Ponerinae	refseq_comparison
+GAGA-0537__gaga__Pbru_g04000_i1	other		Proceratiinae	ant
+GAGA-0552__gaga__Pcla_g12863_i2	other		Paraponerinae	ant
+GAGA-0363__gaga__Ianc_g14498_i4	other		Dolichoderinae	ant
+NCBI-0010__gaga__Lhum_g14299_i2	other		Dolichoderinae	ant
+NCBI-0010__refseq__XP_012233164.1	other		Dolichoderinae	refseq_comparison
+GAGA-0337__gaga__Tmel_g04961_i1	other		Dolichoderinae	ant
+GAGA-0528__gaga__Lmic_g08860_i5	other		Dolichoderinae	ant
+NCBI-0001__gaga__Obir_g09572_i3	other		Dorylinae	ant
+NCBI-0001__refseq__XP_011330833.1	other		Dorylinae	refseq_comparison
+GAGA-0379__gaga__Csul_g16736_i4	other		Dorylinae	ant
+GAGA-0534__gaga__Dori_g04082_i4	other		Dorylinae	ant
+GAGA-0365__gaga__Truf_g06627_i1	other		Pseudomyrmecinae	ant
+GAGA-0343__gaga__Pspi_g01152_i5	other		Pseudomyrmecinae	ant
+GCF_002006095.1__refseq__XP_020283939.1	other		Pseudomyrmecinae	ant
+GAGA-0517__gaga__Mpil_g00372_i1	other		Myrmeciinae	ant
+GAGA-0522__gaga__Mcr2_g01237_i2	other		Myrmeciinae	ant
+GAGA-0199__gaga__Agra_g04884_i7	other		Formicinae	ant
+GAGA-0024__gaga__Lfla_g16197_i2	other		Formicinae	ant
+GCF_030444845.1__refseq__XP_082898959.1	other		Formicinae	ant
+GAGA-0341__gaga__Nful_g00170_i1	other		Formicinae	ant
+GAGA-0341__refseq__XP_085346509.1	other		Formicinae	refseq_comparison
+GCF_025532165.1__refseq__XP_082959375.1	other		Formicinae	ant
+NCBI-0005__gaga__Cflo_g16395_i2	other		Formicinae	ant
+NCBI-0005__refseq__XP_025269423.1	other		Formicinae	refseq_comparison
+GAGA-0336__gaga__Osma_g03249_i4	other		Formicinae	ant
+GCF_030449975.1__refseq__XP_070153504.1	other		Formicinae	ant
+GCF_021464435.1__refseq__XP_050452694.1	other		Formicinae	ant
+GAGA-0354__gaga__Caen_g01645_i4	other		Formicinae	ant
+NCBI-0008__gaga__Fexs_g01533_i3	other		Formicinae	ant
+NCBI-0008__refseq__XP_029679815.1	other		Formicinae	refseq_comparison
+GAGA-0234__gaga__Trog_g04496_i1	other		Ectatomminae	ant
+GAGA-0306__gaga__Gbic_g02453_i1	other		Ectatomminae	ant
+GAGA-0515__gaga__Cobs_g12951_i3	other		Myrmicinae	ant
+GCF_003070985.1__refseq__XP_024872488.1	other		Myrmicinae	ant
+GAGA-0223__gaga__Tlon_g18010_i4	other		Myrmicinae	ant
+GAGA-0224__gaga__Tame_g10441_i4	other		Myrmicinae	ant
+GAGA-0510__gaga__Tnyl_g11664_i4	other		Myrmicinae	ant
+NCBI-0013__gaga__Vene_g12971_i5	other		Myrmicinae	ant

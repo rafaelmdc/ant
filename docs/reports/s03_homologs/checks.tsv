@@ -1,0 +1,35 @@
+family	check	expected	observed	pass
+	run succeeded from a clean tree	status success, git_dirty False	status success, git_dirty False	yes
+ag5	in-anchors inside the family	P35778;Q05110	P35778;Q05110	yes
+ag5	out-anchors outside the family	none inside	none inside	yes
+ag5	defining support (UFBoot (IQ-TREE))	>= 95	97.0	yes
+ag5	every logged hit has a status and a rule	0	0	yes
+ag5	family FASTA = included members of analysed datasets	128	128	yes
+ag5	copy-number table counts the FASTA's members	128	128	yes
+ag5	S. invicta RefSeq model of P35778 Sol i 3 (NP_001291520.1)	included	included	yes
+ag5	S. invicta GAGA model of P35778 Sol i 3 (best-scoring member)	234 aa	Sinv_g12585_i2 234 aa	yes
+ag5	hits with status excluded:no_domain		37	info
+ag5	hits with status excluded:not_secreted		721	info
+ag5	hits with status excluded:other_isoform		257	info
+ag5	hits with status excluded:outside_clade		187	info
+ag5	hits with status included		151	info
+pla1	in-anchors inside the family	P49369;Q68KK0	P49369;Q68KK0	yes
+pla1	out-anchors outside the family	none inside	none inside	yes
+pla1	defining support (SH-like (FastTree))	>= 0.95	1.0	yes
+pla1	every logged hit has a status and a rule	0	0	yes
+pla1	family FASTA = included members of analysed datasets	108	108	yes
+pla1	copy-number table counts the FASTA's members	108	108	yes
+pla1	S. invicta RefSeq model of Q68KK0 Sol i 1 (NP_001291510.1)	included	included	yes
+pla1	S. invicta GAGA model of Q68KK0 Sol i 1 (best-scoring member)	346 aa	Sinv_g04017_i3 346 aa	yes
+pla1	hits with status excluded:no_domain		7	info
+pla1	hits with status excluded:not_secreted		1029	info
+pla1	hits with status excluded:other_isoform		851	info
+pla1	hits with status excluded:outside_clade		893	info
+pla1	hits with status included		138	info
+ag5	Step 9 items: absent		18	info
+ag5	Step 9 items: refseq_only_locus		4	info
+ag5	Step 9 items: repeated_domain		4	info
+pla1	Step 9 items: absent		5	info
+pla1	Step 9 items: refseq_only_locus		5	info
+pla1	Step 9 items: refseq_surplus		8	info
+pla1	Step 9 items: repeated_domain		7	info

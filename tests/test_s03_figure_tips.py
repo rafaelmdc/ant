@@ -1,0 +1,24 @@
+"""Tests for scripts/s03_homologs/figure_tips.py (tip classes for Fig. S1)."""
+
+import importlib.util
+import sys
+
+from tests import s03_fixture as fx
+from tests.conftest import ROOT
+
+sys.path.insert(0, str(ROOT / "scripts/s03_homologs"))
+spec = importlib.util.spec_from_file_location(
+    "figure_tips", ROOT / "scripts/s03_homologs/figure_tips.py"
+)
+figure_tips = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(figure_tips)
+
+
+def test_tips_are_classed_by_the_anchored_family(tmp_path):
+    ctx = figure_tips.context.load(fx.repo(tmp_path))
+    rows = {r["tip"]: r for r in figure_tips.tips(ctx, fx.TREE, "ag5")}
+    assert rows["ANCHOR__P1"]["class"] == "in_anchor" and rows["ANCHOR__P1"]["label"] == "P1 (P1)"
+    assert rows["ANCHOR__H2"]["class"] == "out_anchor"
+    assert rows["GAGA-0001__gaga__g5_i1"]["class"] == "other"  # outside the clade
+    members = [t for t, r in rows.items() if r["class"] == "member"]
+    assert sorted(members) == sorted(fx.FAMILY_LEAVES)

@@ -157,7 +157,7 @@ The project remains informative if Ag5 is retained in stingless lineages.
 
 - The group has 16-core PCs. Step 2 gives the first runtime figure: BUSCO took 13–15 minutes per proteome with 8 threads on an 8-core machine with about 10 GB of memory, about 16 hours for all 73.
 - The 73 downloaded datasets take 16.3 GB on disk, 13.7 GB of it the 50 GAGA datasets with their unpacked bundles (Step 1).
-- With 56 ants and 4 outgroups, the Ag5 and PLA1 alignments may exceed the roughly 200 sequences for which the proposal chose MAFFT L-INS-i. MrBayes run time also grows. Check both once Step 3 gives the real sequence counts.
+- With 56 ants and 4 outgroups, the Ag5 and PLA1 alignments might have exceeded the roughly 200 sequences for which the proposal chose MAFFT L-INS-i. Step 3 gives 128 Ag5 and 108 PLA1 sequences, so L-INS-i stands. MrBayes run time is still to be measured in Step 5.
 - Step 3's exploratory trees had 342 (Ag5) and 1,035 (PLA1) sequences, both annotations of the 13 comparison ants included. IQ-TREE with 1000 ultrafast bootstraps took 12 h 16 min for Ag5 on 8 threads, which is why PLA1's exploratory tree is FastTree; it took seconds ([report](docs/reports/s03_homologs/exploratory_tree_runtime.md)).
 
 ## Implementation phases
@@ -187,8 +187,12 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 1. Confirm the revised scope with the professor.
 2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)) is done: all 73 datasets are in `data/raw/`, verified, read-only and pinned in `data/checksums/raw.sha256`, and pass the ID consistency checks (`s01_download/20261117T212152Z`; [report](docs/reports/s01_download/download_and_consistency.md)).
 3. Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)) is done: BUSCO 6.1.0 protein mode with `hymenoptera_odb10` (release 2024-01-08, downloaded by Step 1) on all 73 proteomes, longest protein per gene (`s02_busco_qc/20261118T201132Z`; [report](docs/reports/s02_busco_qc/busco_completeness.md)). Two datasets are flagged below 90%, and single-copy BUSCO sequences are kept for Step 7.
-4. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)), as `scripts/s03_homologs/`: first the 13-ant GAGA vs RefSeq comparison of Ag5 and PLA1, then the search of all proteomes (see [Use of the comparison set](#data-and-annotation)).
-5. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence; Step 3's secretion rule needs it.
+4. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)) is done (`s03_homologs/20261120T150035Z`; [report](docs/reports/s03_homologs/homologs.md)). The gene sets are 128 Ag5 and 108 PLA1 members in the 60 sample datasets; all checks pass. Fig. S1 shows the trees that define the families.
+   - In the 13 comparison ants, GAGA and RefSeq disagree on 15 of 41 loci in shared assemblies, which bounds how far copy-number differences can be read.
+   - No formicine annotation has an Ag5 member.
+   - 51 items go to Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)).
+   - Next are Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)): alignments and gene trees from `results/s03_homologs/<family>/<family>.faa`.
+5. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
 6. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources

@@ -113,7 +113,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 | `ant-py` | Running steps, Python logic, tests and linting |
 | `ant-phylo` | `s01`, `s03`–`s09` |
 | `ant-busco` | `s02`, `s03` (FastTree, PLA1), `s07` |
-| `ant-r` | `s04` (Robinson–Foulds distances), `s06`, `s10` |
+| `ant-r` | `s03` (Fig. S1), `s04` (Robinson–Foulds distances), `s06`, `s10` |
 | `ant-signalp` | `s03` (secretion filter) |
 
 `in_env` runs a command as if the environment were activated: `bin/` first on PATH, `CONDA_PREFIX` set, and the environment's `etc/conda/activate.d` hooks sourced. Environments are looked up in `$(conda info --base)/envs/`, or in `ANT_CONDA_ENVS` if set. Specifications, lock files and the Notung fetcher are in `envs/`; installation and the update procedure are in [docs/environments.md](environments.md). Install with `make envs`. Change an environment only by that procedure: edit the `.yml`, recreate it, retest it, re-export its lock file, and record the change in the changelog.
@@ -122,7 +122,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Bash** for `run.sh`. `common.sh` sets `set -euo pipefail`. Scripts must pass ShellCheck.
 - **Python 3.13** in `ant-py` for logic: parsing, filtering and building tables. ruff lints and formats it (configuration in `pyproject.toml`).
-- **R** only in `s06` and `s10`, run as scripts from `run.sh` with `in_env ant-r Rscript …`.
+- **R** only in `s06` and `s10`, run as scripts from `run.sh` with `in_env ant-r Rscript …`, and for report figures drawn from a step's results (Step 3's Fig. S1, `scripts/s03_homologs/figure.sh`).
 - Paths in scripts are relative to the repository root (`$ANT_ROOT`); never absolute or user-specific.
 - Never `source scripts/lib/common.sh` in an interactive terminal: it sets strict mode (`set -euo pipefail`). Use `bash -c 'source scripts/lib/common.sh && …'`.
 

@@ -4,6 +4,21 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-20
 
+### Step 3 done: Ag5 and PLA1 gene sets (`s03_homologs/20261120T150035Z`)
+- **[Report](docs/reports/s03_homologs/homologs.md):**
+  - Gene sets: 128 Ag5 and 108 PLA1 members in the 60 sample datasets. Uncertain members: none; extra-domain members: none.
+  - 13-ant comparison: 15 of 41 loci differ between GAGA and RefSeq in the shared assemblies.
+  - Absences: Ag5 is absent from all 11 Formicinae annotations.
+  - Step 9 queue: 51 items.
+- **Checks** (`scripts/s03_homologs/checks.py`; [checks.tsv](docs/reports/s03_homologs/checks.tsv)): all 34 rows pass. They cover anchors, support, the decision log, FASTA and copy-number consistency, and the *S. invicta* Sol i 3 and Sol i 1 models in both annotations at full length.
+- **Fig. S1** (`scripts/s03_homologs/figure.sh`: `figure_tips.py`, then `figure_trees.R` with ape in `ant-r`): the two exploratory trees, each family, its anchors and its defining support.
+- **Docs:**
+  - copies of the step's tables, decision logs, FASTAs and trees in `docs/reports/s03_homologs/`;
+  - reports index;
+  - PDR (next steps; computing: 128 and 108 sequences keep MAFFT L-INS-i);
+  - s03 README (run, checks and figure commands);
+  - design system and environments (`ant-r` also draws Fig. S1).
+
 ### Added: checks on PLA1's FastTree family
 - **Boundary** (`abfeeb5`, `scripts/s03_homologs/boundary_margin.py`):
   - PLA1's out-anchors are at least two edges from the family, behind SH-like 1.0 and 0.887.

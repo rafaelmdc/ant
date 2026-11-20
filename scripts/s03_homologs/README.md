@@ -70,4 +70,17 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 - `data/cache/s03_homologs/<key>/`: the tool jobs (ignored by Git).
 
 ## Run
-`make s03`. It needs SignalP 6.0 installed into `ant-signalp` ([environments](../../docs/environments.md)). Tool jobs are cached, so `FORCE=1 make s03` reruns only what changed; reused jobs are listed in `logs/s03_homologs/<run_id>/cache_hits.tsv`. The tree checks are run as shown in the [report](../../docs/reports/s03_homologs/exploratory_tree_runtime.md): the runtime summary (`tree_runtime.py`), the Ag5 tree variants (`tree_variants.sh`) and their comparison with the IQ-TREE family (`compare_trees.py`).
+`make s03`. It needs SignalP 6.0 installed into `ant-signalp` ([environments](../../docs/environments.md)). Tool jobs are cached, so `FORCE=1 make s03` reruns only what changed; reused jobs are listed in `logs/s03_homologs/<run_id>/cache_hits.tsv`.
+
+After a run, from the repository root:
+
+- `bash -c 'source scripts/lib/common.sh && ant_py scripts/s03_homologs/checks.py --root . --run logs/s03_homologs/<run_id> --out docs/reports/s03_homologs/checks.tsv'` checks the outputs: anchors, support, the decision log, the FASTA, the copy-number table and the *S. invicta* reference models. It exits 1 on any failure.
+- `bash scripts/s03_homologs/figure.sh docs/reports/s03_homologs/fig_s1` draws supplementary Fig. S1 (`figure_tips.py`, then `figure_trees.R` in `ant-r`).
+
+Checks of method choices, each with its report:
+
+- [Exploratory trees](../../docs/reports/s03_homologs/exploratory_tree_runtime.md): `tree_runtime.py` summarises the runtimes, `tree_variants.sh` builds the tree variants, and `compare_trees.py` compares them with the reference family.
+- [Domain coverage](../../docs/reports/s03_homologs/domain_coverage.md): `domain_coverage.sh` and `domain_coverage.py`, and `compare_family_genes.py` for the family before and after the rule change.
+- [Family boundary](../../docs/reports/s03_homologs/family_boundary.md): `boundary_margin.py`.
+
+Results of the run used: [Step 3 report](../../docs/reports/s03_homologs/homologs.md) (`s03_homologs/20261120T150035Z`).

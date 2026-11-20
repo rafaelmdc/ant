@@ -1,0 +1,41 @@
+family	family_side	defining_support	out_anchor	joint_side	added_leaves	path_edges	path_supports
+ag5	153	97.0	ANCHOR__P48060	271	117	4	97;97;97;97
+ag5	153	97.0	ANCHOR__Q9H4G4	162	8	4	97;100;100;99
+
+protein	product	status	joint_side
+GAGA-0014__refseq__XP_087272033.1	venom allergen 5	excluded:outside_clade	joint_side=199
+GAGA-0245__refseq__XP_036147744.1	venom allergen 3-like	excluded:outside_clade	joint_side=199
+GCF_003070985.1__refseq__XP_024876005.1	venom allergen 5-like	excluded:outside_clade	joint_side=199
+GCF_009193385.2__refseq__XP_031780917.1	venom allergen 3-like isoform X6	excluded:outside_clade	joint_side=199
+GCF_021464435.1__refseq__XP_050455411.1	venom allergen 3-like	excluded:outside_clade	joint_side=199
+GCF_025532165.1__refseq__XP_082954527.1	venom allergen 3 isoform X1	excluded:outside_clade	joint_side=199
+GCF_030444845.1__refseq__XP_082892418.1	venom allergen 3	excluded:outside_clade	joint_side=199
+GCF_030449975.1__refseq__XP_070161408.1	venom allergen 3	excluded:outside_clade	joint_side=199
+NCBI-0002__refseq__XP_039301713.1	venom allergen 5	excluded:outside_clade	joint_side=199
+NCBI-0005__refseq__XP_019884904.1	venom allergen 3, partial	excluded:outside_clade	joint_side=199
+NCBI-0007__refseq__XP_014479478.1	PREDICTED: venom allergen 3-like	excluded:outside_clade	joint_side=199
+NCBI-0008__refseq__XP_029669440.1	LOW QUALITY PROTEIN: venom allergen 5.02-like	excluded:outside_clade	joint_side=199
+NCBI-0010__refseq__XP_067215021.1	venom allergen 3-like isoform X1	excluded:outside_clade	joint_side=199
+NCBI-0014__refseq__XP_011694234.1	PREDICTED: venom allergen 3-like	excluded:outside_clade	joint_side=199
+GAGA-0341__refseq__XP_029170961.2	venom allergen 5	excluded:outside_clade	joint_side=270
+GCF_001313835.1__refseq__XP_014601952.1	PREDICTED: venom allergen 5-like	excluded:outside_clade	joint_side=270
+GCF_002006095.1__refseq__XP_020279983.1	venom allergen 5-like	excluded:outside_clade	joint_side=270
+GCF_002006095.1__refseq__XP_020279990.1	venom allergen 3-like	excluded:outside_clade	joint_side=270
+GCF_003070985.1__refseq__XP_024867086.1	venom allergen 5-like isoform X1	excluded:outside_clade	joint_side=270
+GCF_009193385.2__refseq__XP_001605587.3	venom allergen 5.01-like	excluded:outside_clade	joint_side=270
+GCF_009193385.2__refseq__XP_001605605.1	venom allergen 5-like	excluded:outside_clade	joint_side=270
+GCF_021464435.1__refseq__XP_050463237.1	venom allergen 5-like	excluded:outside_clade	joint_side=270
+GCF_025532165.1__refseq__XP_082956155.1	venom allergen 5-like	excluded:outside_clade	joint_side=270
+GCF_030444845.1__refseq__XP_082904402.1	venom allergen 5	excluded:outside_clade	joint_side=270
+GCF_030449975.1__refseq__XP_070156266.1	venom allergen 5	excluded:outside_clade	joint_side=270
+GCF_030449975.1__refseq__XP_070156708.1	venom allergen 3-like	excluded:outside_clade	joint_side=270
+GCF_905475345.1__refseq__XP_050853144.1	venom allergen 5-like isoform X1	excluded:outside_clade	joint_side=270
+NCBI-0001__refseq__XP_011335772.1	venom allergen 5	excluded:outside_clade	joint_side=270
+NCBI-0002__refseq__XP_039308796.1	venom allergen 5 isoform X2	excluded:outside_clade	joint_side=270
+NCBI-0007__refseq__XP_014484388.1	PREDICTED: venom allergen 5-like	excluded:outside_clade	joint_side=270
+NCBI-0008__refseq__XP_029660552.1	venom allergen 5-like	excluded:outside_clade	joint_side=270
+NCBI-0009__refseq__XP_011148558.1	venom allergen 5 isoform X1	excluded:outside_clade	joint_side=270
+NCBI-0010__refseq__XP_012230072.1	venom allergen 5-like	excluded:outside_clade	joint_side=270
+NCBI-0011__refseq__XP_032679248.1	venom allergen 5-like isoform X4	excluded:outside_clade	joint_side=270
+NCBI-0012__refseq__XP_088933159.1	venom allergen 5	excluded:outside_clade	joint_side=270
+NCBI-0014__refseq__XP_011704086.1	PREDICTED: venom allergen 5-like	excluded:outside_clade	joint_side=270

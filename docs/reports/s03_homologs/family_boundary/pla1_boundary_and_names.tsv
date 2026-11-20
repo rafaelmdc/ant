@@ -1,0 +1,40 @@
+family	family_side	defining_support	out_anchor	joint_side	added_leaves	path_edges	path_supports
+pla1	140	1.0	ANCHOR__P06858	435	294	3	1;0.887;0.319
+pla1	140	1.0	ANCHOR__P16233	435	294	6	1;0.887;0.964;0.872;0.927;0.526
+
+protein	product	status	joint_side
+GAGA-0014__refseq__XP_011055802.1	phospholipase A1	excluded:outside_clade	joint_side=435
+GCF_003070985.1__refseq__XP_024873360.1	phospholipase A1-like, partial	excluded:outside_clade	joint_side=435
+GCF_003254395.2__refseq__XP_026301650.1	phospholipase A1 isoform X1	excluded:outside_clade	joint_side=435
+GCF_009193385.2__refseq__XP_016844424.1	phospholipase A1 isoform X1	excluded:outside_clade	joint_side=435
+GCF_030449975.1__refseq__XP_070153435.1	LOW QUALITY PROTEIN: phospholipase A1	excluded:outside_clade	joint_side=435
+NCBI-0007__refseq__XP_014483236.1	PREDICTED: phospholipase A1-like	excluded:outside_clade	joint_side=435
+NCBI-0011__refseq__XP_032679658.1	phospholipase A1-like	excluded:outside_clade	joint_side=435
+NCBI-0014__refseq__XP_011698772.1	PREDICTED: phospholipase A1-like	excluded:outside_clade	joint_side=435
+GAGA-0341__refseq__XP_029158480.1	phospholipase A1-like	excluded:outside_clade	joint_side=599
+GAGA-0341__refseq__XP_029173938.2	phospholipase A1 member A-like	excluded:outside_clade	joint_side=599
+GCF_003254395.2__refseq__XP_006571827.3	probable phospholipase A1 magnifin, partial	excluded:outside_clade	joint_side=599
+NCBI-0009__refseq__XP_025161589.1	phospholipase A1 member A-like	excluded:outside_clade	joint_side=599
+GAGA-0014__refseq__XP_011049919.1	phospholipase A1	excluded:outside_clade	joint_side=737
+GAGA-0341__refseq__XP_029164371.1	phospholipase A1	excluded:outside_clade	joint_side=737
+GCF_003254395.2__refseq__XP_394360.2	phospholipase A1	excluded:outside_clade	joint_side=737
+GCF_009193385.2__refseq__XP_001607221.2	phospholipase A1	excluded:outside_clade	joint_side=737
+GCF_021464435.1__refseq__XP_050458964.1	phospholipase A1 member A-like	excluded:outside_clade	joint_side=737
+GCF_025532165.1__refseq__XP_082955081.1	phospholipase A1	excluded:outside_clade	joint_side=737
+GCF_030444845.1__refseq__XP_082893789.1	phospholipase A1	excluded:outside_clade	joint_side=737
+GCF_905475345.1__refseq__XP_050852014.1	phospholipase A1	excluded:outside_clade	joint_side=737
+NCBI-0001__refseq__XP_011334830.1	phospholipase A1	excluded:outside_clade	joint_side=737
+NCBI-0002__refseq__XP_011156022.2	phospholipase A1	excluded:outside_clade	joint_side=737
+NCBI-0005__refseq__XP_011259105.1	phospholipase A1	excluded:outside_clade	joint_side=737
+NCBI-0008__refseq__XP_029676372.1	phospholipase A1 member A	excluded:outside_clade	joint_side=737
+NCBI-0011__refseq__XP_032685704.1	phospholipase A1-like	excluded:outside_clade	joint_side=737
+NCBI-0012__refseq__XP_088939985.1	phospholipase A1 isoform X2	excluded:outside_clade	joint_side=737
+NCBI-0014__refseq__XP_011702199.1	PREDICTED: phospholipase A1 member A	excluded:outside_clade	joint_side=737
+NCBI-0014__refseq__XP_011702569.1	PREDICTED: phospholipase A1-like	excluded:outside_clade	joint_side=737
+GAGA-0014__refseq__XP_011051730.2	phospholipase A1	excluded:outside_clade	joint_side=740
+GAGA-0341__refseq__XP_085338176.1	phospholipase A1-like isoform X1	excluded:outside_clade	joint_side=740
+GCF_009193385.2__refseq__XP_001608012.1	phospholipase A1-like	excluded:outside_clade	joint_side=740
+GCF_009193385.2__refseq__XP_003426142.1	phospholipase A1-like	excluded:outside_clade	joint_side=740
+GCF_905475345.1__refseq__XP_050847461.1	phospholipase A1-like	excluded:outside_clade	joint_side=740
+GCF_905475345.1__refseq__XP_050852083.1	phospholipase A1 VesT1.02-like	excluded:outside_clade	joint_side=740
+NCBI-0010__refseq__XP_012216705.2	phospholipase A1 VesT1.02-like, partial	excluded:outside_clade	joint_side=740

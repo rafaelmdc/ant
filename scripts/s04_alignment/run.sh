@@ -11,6 +11,7 @@ step_input config/params.toml results/s03_homologs "$phylo_lock"
 read -r -a mafft_args <<<"$(param s04_alignment.mafft_args)"
 read -r -a modes <<<"$(param s04_alignment.trimal_modes)"
 min_cys="$(param s04_alignment.cys_min_fraction)"
+min_occupancy="$(param s04_alignment.cys_min_occupancy)"
 
 seconds_since() { echo "$(($(date +%s) - $1))"; }
 
@@ -45,7 +46,7 @@ for family in $(param s03_homologs.families); do
   done
 
   ant_py "$here/cysteines.py" --family "$family" --alignment "$d/untrimmed.aln" \
-    --names "$d/names.tsv" --min-fraction "$min_cys" \
+    --names "$d/names.tsv" --min-fraction "$min_cys" --min-occupancy "$min_occupancy" \
     --columns "$OUT_DIR/cysteine_columns.tsv" --sequences "$OUT_DIR/cysteines.tsv"
 done
 

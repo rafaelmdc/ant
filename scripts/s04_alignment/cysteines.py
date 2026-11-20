@@ -2,12 +2,14 @@
 """Conserved cysteines in a family alignment (proposal Step 4; PDR, Steps 4-5 rules).
 
     cysteines.py --family ag5 --alignment ALN --names NAMES.tsv --min-fraction 0.9 \\
-        --columns OUT_COLUMNS.tsv --sequences OUT_SEQUENCES.tsv
+        --min-occupancy 0.5 --columns OUT_COLUMNS.tsv --sequences OUT_SEQUENCES.tsv
 
-A column is a conserved cysteine when at least --min-fraction of the sequences with a residue
-there have C. The sequence table lists, per sequence, how many of those columns it has a C in
-and which it lacks (1-based columns). Both tables append rows, so one run covers every family.
-The check reports; it never removes anything. Standard library only.
+A column is a conserved cysteine when at least --min-occupancy of the sequences have a residue
+there, and at least --min-fraction of those residues are C. Without the occupancy bar, a column
+where a few divergent sequences share a C would count, in alignments that are mostly gaps. The
+sequence table lists, per sequence, how many of those columns it has a C in and which it lacks
+(1-based columns). Both tables append rows, so one run covers every family. The check reports; it
+never removes anything. Standard library only.
 """
 
 import argparse
@@ -20,12 +22,16 @@ from names import read_names  # noqa: E402
 from search import read_fasta  # noqa: E402
 
 
-def conserved_columns(aln: dict[str, str], min_fraction: float) -> list[int]:
+def conserved_columns(
+    aln: dict[str, str], min_fraction: float, min_occupancy: float = 0.0
+) -> list[int]:
     width = len(next(iter(aln.values())))
     columns = []
     for i in range(width):
         residues = [seq[i] for seq in aln.values() if seq[i] not in "-?X"]
-        if residues and residues.count("C") / len(residues) >= min_fraction:
+        if len(residues) < min_occupancy * len(aln) or not residues:
+            continue
+        if residues.count("C") / len(residues) >= min_fraction:
             columns.append(i + 1)
     return columns
 
@@ -55,10 +61,11 @@ def main(argv: list[str] | None = None) -> int:
     for flag in ("--alignment", "--names", "--columns", "--sequences"):
         parser.add_argument(flag, type=Path, required=True)
     parser.add_argument("--min-fraction", type=float, required=True)
+    parser.add_argument("--min-occupancy", type=float, required=True)
     args = parser.parse_args(argv)
     back = read_names(args.names)
     aln = {back[name]: seq.upper() for name, seq in read_fasta(args.alignment)}
-    columns = conserved_columns(aln, args.min_fraction)
+    columns = conserved_columns(aln, args.min_fraction, args.min_occupancy)
     _append(args.columns, [{"family": args.family, "column": c} for c in columns],
             ["family", "column"])  # fmt: skip
     rows = [{"family": args.family, **r} for r in sequence_rows(aln, columns)]

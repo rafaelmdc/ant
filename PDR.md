@@ -148,7 +148,7 @@ Decided 19 November 2026. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/
 Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)) align each family's gene set and build its gene trees.
 
 - **Safe names.** Tools see `t0001`, `t0002`… instead of the gene-set names, whose `-` and `.` are punctuation in NEXUS. Every output maps them back.
-- **Alignments.** MAFFT L-INS-i on each family's gene set, then three versions: untrimmed, trimAl `-gappyout` and trimAl `-automated1`, as the proposal asks. Columns where at least 90% of the residues are cysteines are listed, with the sequences that lack them; the check reports and removes nothing.
+- **Alignments.** MAFFT L-INS-i on each family's gene set, then three versions: untrimmed, trimAl `-gappyout` and trimAl `-automated1`, as the proposal asks. Columns where at least half the sequences have a residue and at least 90% of those residues are cysteines are listed, with the sequences that lack them; the check reports and removes nothing.
 - **ML trees.** IQ-TREE on all three versions with ModelFinder, 1000 ultrafast bootstraps and 1000 SH-aLRT replicates. ModelFinder is limited to models MrBayes can also run (LG, WAG, JTT, Dayhoff, VT, Blosum62, cpREV, rtREV; no FreeRate, no empirical frequencies), so that both methods use the same model.
 - **Bayesian trees** (decided by the user, 20 November 2026, to keep MrBayes within a few hours per family). The strict criterion, ASDSF below 0.01, can take days for over 100 protein sequences on this machine (4 cores). The choices, each trading some rigour for time:
   - **One alignment.** MrBayes runs on the `gappyout` alignment only; the trimming comparison uses the ML trees of all three.

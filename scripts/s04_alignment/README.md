@@ -15,13 +15,14 @@ Each family's gene set was renamed to safe taxon names (`t0001`, `t0002`… in f
 
 The sequences were aligned with MAFFT 7.525 L-INS-i (Katoh & Standley 2013; `mafft_args`: `--localpair --maxiterate 1000`), on one thread. Two trimmed versions were made with trimAl 1.5.1 (Capella-Gutiérrez et al. 2009): `-gappyout` and `-automated1` (`trimal_modes`). For each version the step recorded the sequences, columns, sequences left without residues, gap fraction and run time.
 
-A column of the untrimmed alignment was taken as a conserved cysteine when at least `cys_min_fraction` (0.9) of the sequences with a residue there had a cysteine. For each sequence the step listed the conserved columns where it lacked one. The check reports and removes nothing.
+A column of the untrimmed alignment was taken as a conserved cysteine when at least half the sequences had a residue there (`cys_min_occupancy`, 0.5) and at least `cys_min_fraction` (0.9) of those residues were cysteines. For each sequence the step listed the conserved columns where it lacked one. The check reports and removes nothing.
 
 ## Decisions
 
 - Three alignment versions, untrimmed, `gappyout` and `automated1` — the proposal's design, so that nodes depending on trimming can be found (Step 5).
 - MAFFT on one thread — MAFFT's multithreaded iterative refinement need not give the same alignment twice; L-INS-i on about 130 sequences takes minutes on one thread.
 - Safe taxon names — MrBayes reads NEXUS, where `-` and `.` are punctuation; the same names are used by every tool so that trees can be compared directly.
+- An occupancy bar for conserved cysteines — the untrimmed alignments are about 75–80% gaps, so without it a column where a few divergent sequences share a cysteine counted as conserved (the first run, `20261120T190850Z`, found 34 such columns per family and every sequence lacking one).
 - Cysteines are reported, not enforced — a sequence missing a conserved cysteine may be a fragment or a divergent copy, which Step 3 already flags; Step 4 does not change the gene set.
 
 ## Outputs

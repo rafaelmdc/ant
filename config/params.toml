@@ -50,6 +50,7 @@ min_sh_support = 0.95        # FastTree SH-like support needed by the split defi
 mafft_args = ["--localpair", "--maxiterate", "1000"]   # MAFFT L-INS-i
 trimal_modes = ["none", "gappyout", "automated1"]
 cys_min_fraction = 0.9   # a column is a conserved cysteine when >= 90% of its residues are C
+cys_min_occupancy = 0.5  # ... and at least half the sequences have a residue there
 
 [s05_gene_trees]         # proposal Step 5; MrBayes choices agreed 2026-11-20 (PDR, Steps 4-5 rules)
 model = "MFP"            # IQ-TREE ModelFinder

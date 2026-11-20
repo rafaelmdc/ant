@@ -37,3 +37,9 @@ def test_sequence_rows_list_the_missing_columns():
 def test_summary_counts_empty_sequences_and_gaps():
     row = summary.describe({"a": "MK-", "b": "---"})
     assert row == {"sequences": 2, "columns": 3, "empty_sequences": 1, "gap_fraction": 0.6667}
+
+
+def test_a_column_most_sequences_skip_is_not_conserved():
+    # Column 2 has residues in only one of four sequences: all C, but not a conserved cysteine.
+    aln = {"a": "CC", "b": "C-", "c": "C-", "d": "C-"}
+    assert cysteines.conserved_columns(aln, 0.9, min_occupancy=0.5) == [1]

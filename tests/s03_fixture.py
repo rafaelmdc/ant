@@ -231,6 +231,7 @@ def tool_outputs(root: Path, interim: Path, tree: str = TREE) -> None:
     (family / "tree/exploratory.treefile").write_text(tree + "\n")
     (family / "tree/exploratory.iqtree").write_text("IQ-TREE report\n")
     (family / "tree/tree_input.aln").write_text(">x\nM\n")
+    (family / "tree/tree_input.trimmed.aln").write_text(">x\nM\n")
 
 
 def repo(tmp_path: Path) -> Path:

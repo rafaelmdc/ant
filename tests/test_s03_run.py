@@ -45,6 +45,15 @@ cp "$FAKE_SIGNALP" "$out/prediction_results.txt"
 echo "mafft $*" >> "$FAKE_CALLS"
 cat "${@: -1}"
 """,
+    "ant-phylo/bin/trimal": r"""#!/usr/bin/env bash
+echo "trimal $*" >> "$FAKE_CALLS"
+while [[ $# -gt 0 ]]; do
+  [[ "$1" == -in ]] && in="$2"
+  [[ "$1" == -out ]] && out="$2"
+  shift
+done
+cp "$in" "$out"
+""",
     "ant-phylo/bin/iqtree2": r"""#!/usr/bin/env bash
 echo "iqtree2 $*" >> "$FAKE_CALLS"
 while [[ $# -gt 0 ]]; do [[ "$1" == --prefix ]] && prefix="$2"; shift; done
@@ -159,7 +168,7 @@ def test_second_run_uses_cache(repo, tmp_path):
     assert run(repo, tmp_path).returncode == 0
     second = run(repo, tmp_path)
     assert second.returncode == 0, second.stderr
-    for tool in ("blastp", "hmmpress", "hmmscan", "signalp6", "iqtree2"):
+    for tool in ("blastp", "hmmpress", "hmmscan", "signalp6", "trimal", "iqtree2"):
         assert len(calls(tmp_path, tool)) == (3 if tool == "blastp" else 1), tool
     hits = (second.run_dir / "cache_hits.tsv").read_text().splitlines()
     assert len(hits) == 1 + 3 + 4  # header, three BLAST jobs, press + scan + SignalP + tree
@@ -189,8 +198,35 @@ def test_every_input_is_declared(repo, tmp_path):
 def test_tree_uses_standard_models_and_a_memory_cap(repo, tmp_path):
     assert run(repo, tmp_path).returncode == 0
     [tree] = calls(tmp_path, "iqtree2")
-    for flag in ("-m MFP", "--mset LG,WAG,JTT", "--mrate G", "--mem 8G", "-B 1000", "-T 8"):
+    for flag in ("-m MFP", "--mset LG,WAG,JTT", "--mrate G", "--mem 8G", "-B 1000", "-T 8",
+                 "-nm 300"):  # fmt: skip
         assert flag in tree, flag
+
+
+def test_tree_runs_on_the_gap_trimmed_alignment(repo, tmp_path):
+    assert run(repo, tmp_path).returncode == 0
+    [trim] = calls(tmp_path, "trimal")
+    [tree] = calls(tmp_path, "iqtree2")
+    assert "-gt 0.1" in trim and "-fasta" in trim
+    trimmed = trim.split("-out ")[1].split()[0]
+    assert trimmed.endswith("tree_input.trimmed.aln")
+    assert tree.split("-s ")[1].split()[0] == trimmed
+    out = repo / "results/s03_homologs/ag5"
+    assert (out / "tree_input.aln").is_file() and (out / "tree_input.trimmed.aln").is_file()
+
+
+def test_changed_tree_settings_rebuild_the_tree(repo, tmp_path):
+    assert run(repo, tmp_path).returncode == 0
+    params = repo / "config/params.toml"
+    params.write_text(
+        params.read_text().replace(
+            "exploratory_max_iterations = 300", "exploratory_max_iterations = 200"
+        )
+    )
+    assert "exploratory_max_iterations = 200" in params.read_text()
+    second = run(repo, tmp_path)
+    assert second.returncode == 0, second.stderr
+    assert len(calls(tmp_path, "iqtree2")) == 2 and "-nm 200" in calls(tmp_path, "iqtree2")[1]
 
 
 def test_signalp_writes_no_per_sequence_plots(repo, tmp_path):

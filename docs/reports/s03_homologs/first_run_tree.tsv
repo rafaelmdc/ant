@@ -1,0 +1,2 @@
+name	sequences	columns	iterations	wall_hours	ufboot_not_converged	best_loglik_at	best_loglik_final	gain_after
+ag5	342	2262	975	12.27	5	-64300.417	-64291.967	8.45

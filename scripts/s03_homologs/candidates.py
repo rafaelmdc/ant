@@ -231,7 +231,12 @@ def finish(ctx: context.Context, interim: Path, out: Path, family: str) -> int:
         ],
         FAMILY_FIELDS,
     )
-    for name in ("exploratory.treefile", "exploratory.iqtree", "tree_input.aln"):
+    for name in (
+        "exploratory.treefile",
+        "exploratory.iqtree",
+        "tree_input.aln",
+        "tree_input.trimmed.aln",
+    ):
         shutil.copy2(folder / "tree" / name, target / name)
     included = sum(r["status"] == "included" for r in rows)
     print(f"finish {family}: {included} included; defining UFBoot {support}")

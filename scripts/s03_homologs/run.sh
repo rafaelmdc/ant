@@ -33,6 +33,8 @@ mrate="$(param s03_homologs.exploratory_mrate)"
 mem="$(param s03_homologs.exploratory_mem)"
 ufboot="$(param s03_homologs.exploratory_ufboot)"
 tree_threads="$(param s03_homologs.exploratory_threads)"
+trim_gap="$(param s03_homologs.exploratory_trim_gap)"
+max_iter="$(param s03_homologs.exploratory_max_iterations)"
 pfam="data/raw/pfam/Pfam-A.$(param s03_homologs.pfam_release)/Pfam-A.hmm.gz"
 # BLAST runs single-threaded so its output order, and so tie-breaking, never depends on threads.
 blast_format="6 sseqid evalue bitscore qstart qend qlen sstart"
@@ -90,9 +92,12 @@ signalp_job() { # CANDIDATES
 
 tree_job() { # TREE_INPUT (MAFFT single-threaded and IQ-TREE's -T pinned, for reproducibility)
   in_env ant-phylo mafft --auto --thread 1 "$1" >"$tmp/tree_input.aln" 2>/dev/null
-  in_env ant-phylo iqtree2 -s "$tmp/tree_input.aln" -m "$model" --mset "$mset" --mrate "$mrate" \
-    -B "$ufboot" -seed "$seed" -T "$tree_threads" --mem "$mem" --prefix "$tmp/exploratory" \
-    -quiet >/dev/null
+  # Drop the near-empty columns that fragments and divergent copies open up (PDR, Step 3 rules).
+  in_env ant-phylo trimal -in "$tmp/tree_input.aln" -out "$tmp/tree_input.trimmed.aln" -fasta \
+    -gt "$trim_gap" >/dev/null
+  in_env ant-phylo iqtree2 -s "$tmp/tree_input.trimmed.aln" -m "$model" --mset "$mset" \
+    --mrate "$mrate" -B "$ufboot" -nm "$max_iter" -seed "$seed" -T "$tree_threads" --mem "$mem" \
+    --prefix "$tmp/exploratory" -quiet >/dev/null
 }
 
 cached pfam "$(key "$pfam" "$phylo_lock" str:hmmpress)" press_job
@@ -128,9 +133,10 @@ for family in $(param s03_homologs.families); do
   ant_py "$here/candidates.py" filter --root "$ANT_ROOT" --interim-dir "$INTERIM_DIR" \
     --family "$family"
   cached "tree:$family" "$(key "$work/tree_input.faa" "$phylo_lock" \
-    "str:mafft --auto --thread 1; iqtree2 -m $model --mset $mset --mrate $mrate -B $ufboot -seed $seed -T $tree_threads")" \
+    "str:mafft --auto --thread 1; trimal -gt $trim_gap; iqtree2 -m $model --mset $mset --mrate $mrate -B $ufboot -nm $max_iter -seed $seed -T $tree_threads")" \
     tree_job "$work/tree_input.faa"
-  cp "$entry/exploratory.treefile" "$entry/exploratory.iqtree" "$entry/tree_input.aln" "$work/tree/"
+  cp "$entry/exploratory.treefile" "$entry/exploratory.iqtree" "$entry/tree_input.aln" \
+    "$entry/tree_input.trimmed.aln" "$work/tree/"
 
   ant_py "$here/candidates.py" finish --root "$ANT_ROOT" --interim-dir "$INTERIM_DIR" \
     --out-dir "$OUT_DIR" --family "$family"

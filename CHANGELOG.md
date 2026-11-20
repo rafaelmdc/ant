@@ -2,6 +2,14 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-20
+
+### Changed: `s03_homologs` exploratory tree trims near-empty columns and caps iterations
+- **Decided by the user** after the first full run (`s03_homologs/20261119T173357Z`, stopped at the PLA1 tree): the Ag5 tree took 12 h 16 min (975 iterations, UFBoot never converged), and PLA1's 1,035 sequences would have taken days.
+- **trimAl `-gt 0.1`** (`exploratory_trim_gap`) removes columns with residues in fewer than 10% of the sequences before IQ-TREE (Ag5: 2,262 to 359 columns, keeping 94% of the residues). **IQ-TREE `-nm 300`** (`exploratory_max_iterations`) caps the search.
+- Models, UFBoot and the 95% support rule are unchanged. The trimmed alignment is also written to `results/s03_homologs/<family>/`.
+- **Evidence:** [exploratory_tree_runtime.md](docs/reports/s03_homologs/exploratory_tree_runtime.md), from the new `scripts/s03_homologs/tree_runtime.py`. Literature (Capella-Gutiérrez et al. 2009; Tan et al. 2015) in the [PDR](PDR.md#sources).
+
 ## 2026-11-19
 
 ### Fixed: `s03_homologs` review findings (before its first run)

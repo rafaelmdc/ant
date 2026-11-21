@@ -23,9 +23,9 @@ All tools saw the safe taxon names of Step 4; tables and trees were written back
 
 **Comparisons.** The three ML trees of a family were compared by Robinson–Foulds distance. A split of the `gappyout` ML tree was alignment-sensitive when the `untrimmed` or `automated1` ML tree lacked it. A split was robust when it was resolved in the `gappyout` ML tree and present in both the MrBayes consensus and the NJ tree.
 
-**AU tests.** For each hypothesis, IQ-TREE found the best tree with the hypothesis's clade constrained to be monophyletic. The AU test (Shimodaira 2002; 10,000 RELL replicates, `au_replicates`) compared it with the unconstrained `gappyout` ML tree. The hypothesis was rejected at p < 0.05 (`au_alpha`).
+**AU tests.** For each hypothesis, IQ-TREE found the best tree with the hypothesis's clade constrained to be monophyletic. The AU test (Shimodaira 2002; 10,000 RELL replicates, `au_replicates`) compared it with the unconstrained `gappyout` ML tree. The hypothesis was rejected at p < 0.05 (`au_alpha`). The hypotheses: all ant copies form one clade, and, for each subfamily with copies from at least 3 species in the family (`au_min_species`; `cli.py subfamilies`), its copies form one clade.
 
-**Rooting.** The outgroup copies were the members from the four outgroup species. The `gappyout` ML tree was rooted on them when they formed one side of a split. It was also rooted at the midpoint of its longest path. If the two roots differed, or the outgroup copies did not form one side, both rooted trees were kept for Step 8.
+**Rooting.** The outgroup copies were the members from the four outgroup species. The `gappyout` ML tree was rooted on them when they formed one side of a split. It was also rooted at the midpoint of its longest path. If the two roots differed, or the outgroup copies did not form one side, both rooted trees were kept for Step 8. When the ML tree split the outgroup copies and the AU test did not reject the constraint named by `rooting_constraint` (all ant copies form one clade), its constrained tree was rooted on them as well. For each outgroup species, the step recorded whether its copies form one side of a split, and the smallest side holding them and at least one other tip, with its support.
 
 ## Decisions
 
@@ -46,7 +46,8 @@ In `results/s05_gene_trees/<family>/`:
 - `sensitive_splits.tsv`: each split of the `gappyout` ML tree, and which versions lack it.
 - `robust_nodes.tsv`: each split of the `gappyout` ML tree, with its supports in the three methods.
 - `au.tsv`: AU test of each hypothesis.
-- `rooting.tsv` and `rooted_<outgroup|midpoint>.treefile`: the root decision and the rooted trees.
+- `rooting.tsv` and `rooted_<outgroup|midpoint|outgroup_constrained>.treefile`: the root decision and the rooted trees.
+- `outgroup_placement.tsv`: per outgroup species, whether its copies form a clade, and their nearest relatives with support.
 
 ## Run
 

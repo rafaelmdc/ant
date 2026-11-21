@@ -94,7 +94,6 @@ for family in $families; do
   # Comparisons, robust nodes and rooting, on the safe names; tables restore the names.
   cli compare "$family" "$w" "$w/bayes.con.tre" "$w/nj.treefile" "$(p min_ufboot)" \
     "$(p min_alrt)" "$names" "$d"
-  cli root "$w/ml_$bayes_version.treefile" "$names" "$manifest" "$family" "$d"
   for tree in nj.treefile bayes.con.tre; do
     ant_py "$ANT_ROOT/scripts/s04_alignment/names.py" restore-newick "$w/$tree" "$d/$tree" \
       "$names"
@@ -112,6 +111,7 @@ for family in $families; do
       "$phylo_lock" "str:iqtree2 -m $model -g -seed $seed -T $threads")" \
       iqtree_job "$aln" -m "$model" -g "$w/$hypothesis.constraint" -seed "$seed" -T "$threads"
     cat "$entry/ml.treefile" >>"$w/au_trees.nwk"
+    cp "$entry/ml.treefile" "$w/constrained_$hypothesis.treefile"
     echo "$hypothesis" >>"$w/au_hypotheses.txt"
   done < <(tail -n +2 "$ANT_ROOT/config/au_hypotheses.tsv")
   if [[ -s "$w/au_hypotheses.txt" ]]; then
@@ -123,6 +123,12 @@ for family in $families; do
   else
     printf 'hypothesis\ttree\tlogl\tp_au\trejected\n' >"$d/au.tsv"
   fi
+
+  # Rooting, after the AU tests: when the ML tree splits the outgroup copies, the constrained tree
+  # of rooting_constraint, if the AU test does not reject it, is rooted on them too.
+  constraint="$(p rooting_constraint)"
+  cli root "$w/ml_$bayes_version.treefile" "$names" "$manifest" "$family" "$d" "$d/au.tsv" \
+    "$w/constrained_$constraint.treefile" "$constraint"
 done
 
 step_output "$OUT_DIR"

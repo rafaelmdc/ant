@@ -53,3 +53,18 @@ def read_au(iqtree_report: Path) -> list[dict]:
         rows.append({"tree": int(row["Tree"]), "logl": float(row["logL"]),
                      "p_au": float(row["p-AU"])})  # fmt: skip
     return rows
+
+
+def subfamily_species(tips: list[str], datasets: dict[str, dict]) -> dict[str, int]:
+    """Ant subfamily -> number of species with copies among the tips (outgroups left out)."""
+    seen: dict[str, set[str]] = {}
+    for t in tips:
+        row = datasets[annotation_of(t)]
+        if row["role"] == "ant":
+            seen.setdefault(row["subfamily"], set()).add(row["species"])
+    return {s: len(v) for s, v in sorted(seen.items())}
+
+
+def well_sampled(tips: list[str], datasets: dict[str, dict], min_species: int) -> list[str]:
+    """Subfamilies with copies from at least min_species species: each gets a monophyly test."""
+    return [s for s, n in subfamily_species(tips, datasets).items() if n >= min_species]

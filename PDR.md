@@ -159,8 +159,11 @@ Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/is
   - **Speed without loss:** the 8 chains run in parallel (MrBayes with MPI) and the likelihood uses BEAGLE.
 - **Neighbour-joining** baseline: phangorn distances with ModelFinder's matrix, ape `nj`, 1000 bootstraps.
 - **Support.** A node is unresolved below UFBoot 95 or SH-aLRT 80. A node is robust when it is resolved in the `gappyout` ML tree and present in the MrBayes consensus and in the NJ tree. Nodes of the `gappyout` ML tree missing from the untrimmed or `automated1` ML tree are alignment-sensitive; the three ML trees are compared by Robinson–Foulds distance.
-- **AU tests** of hypotheses listed in `config/au_hypotheses.tsv`, each against its constrained ML tree, 10,000 RELL replicates; rejected at p < 0.05.
-- **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8.
+- **AU tests** of hypotheses listed in `config/au_hypotheses.tsv`, each against its constrained ML tree, 10,000 RELL replicates; rejected at p < 0.05. Each tip's role and subfamily are those of its own annotation (dataset and source). The hypotheses (decided by the user, 21 November 2026):
+  - all ant copies form one clade;
+  - for each subfamily with copies from at least 3 species in the family (`au_min_species`), its copies form one clade (`cli.py subfamilies` lists them);
+  - a venom hypothesis, to be chosen from Fig. 2 (where the copies nearest the venom references sit).
+- **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8. When the ML tree splits them and the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), that constrained tree is also rooted on the outgroup copies and goes to Step 8 (decided by the user, 21 November 2026). Where each outgroup species' copies sit is tabulated (`outgroup_placement.tsv`).
 
 ## Interpretation limits
 

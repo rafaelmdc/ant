@@ -1,3 +1,14 @@
 family	hypothesis	clade
 ag5	ant_copies_monophyletic	role=ant
+ag5	dolichoderinae_monophyletic	subfamily=Dolichoderinae
+ag5	dorylinae_monophyletic	subfamily=Dorylinae
+ag5	myrmicinae_monophyletic	subfamily=Myrmicinae
+ag5	ponerinae_monophyletic	subfamily=Ponerinae
+ag5	pseudomyrmecinae_monophyletic	subfamily=Pseudomyrmecinae
 pla1	ant_copies_monophyletic	role=ant
+pla1	dolichoderinae_monophyletic	subfamily=Dolichoderinae
+pla1	dorylinae_monophyletic	subfamily=Dorylinae
+pla1	formicinae_monophyletic	subfamily=Formicinae
+pla1	myrmicinae_monophyletic	subfamily=Myrmicinae
+pla1	ponerinae_monophyletic	subfamily=Ponerinae
+pla1	pseudomyrmecinae_monophyletic	subfamily=Pseudomyrmecinae

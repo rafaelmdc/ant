@@ -67,3 +67,19 @@ def summary(rows: list[dict], max_sd: float) -> dict:
             "max_sd": max((r["sd"] for r in found), default=None),
             "min_pp": min((r["pp"] for r in found), default=None),
             "over": sum(r["sd"] > max_sd for r in found)}  # fmt: skip
+
+
+def sd_by_support(tstat: str, bins: tuple[float, ...] = (0.95, 0.5, 0.1)) -> list[dict]:
+    """Between-run SD of all sampled splits, by class of posterior: [0.95, 1], [0.5, 0.95)...
+
+    Shows where the overall ASDSF comes from: well-supported splits or weak ones.
+    """
+    stats = list(read_tstat(tstat).values())
+    rows, top = [], 1.0
+    for low in bins:
+        sds = [s["sd"] for s in stats if low <= s["pp"] and (s["pp"] < top or top == 1.0)]
+        rows.append({"pp_from": low, "pp_to": top, "splits": len(sds),
+                     "mean_sd": sum(sds) / len(sds) if sds else None,
+                     "max_sd": max(sds, default=None)})  # fmt: skip
+        top = low
+    return rows

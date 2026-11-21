@@ -14,7 +14,7 @@ any check fails.
   every root listed has its rooted tree; the AU table holds the ML tree;
 - per family, when the MrBayes cache entry is given: MrBayes sampled every robust node, and the
   two runs agree on each of them (standard deviation of its split frequency between runs at most
-  `max_split_sd`; agreement.py), with a per-node table;
+  `max_split_sd`; agreement.py), with a per-node table and the SD of all splits by posterior;
 - info: ASDSF, ESS and convergence of MrBayes; robust and alignment-sensitive node counts.
 
 Standard library only.
@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "s03_homologs"))
 sys.path.insert(0, str(HERE.parent / "s04_alignment"))
-from agreement import robust_agreement, summary  # noqa: E402
+from agreement import robust_agreement, sd_by_support, summary  # noqa: E402
 from names import read_names  # noqa: E402
 from tree import leaf_names, parse_newick, splits  # noqa: E402
 
@@ -49,6 +49,11 @@ def _row(family, check, expected, observed, ok: bool | None) -> dict:
 def _tsv(path: Path) -> list[dict]:
     with path.open(newline="") as handle:
         return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def _write(path: Path, rows: list[dict], keys: tuple[str, ...]) -> None:
+    lines = ["\t".join("" if r[k] is None else str(r[k]) for k in keys) for r in rows]
+    path.write_text("\n".join(["\t".join(keys), *lines]) + "\n")
 
 
 def run_checks(run_dir: Path) -> list[dict]:
@@ -73,9 +78,10 @@ def agreement_checks(family: str, robust: list[dict], names: dict[str, str], mrb
                             (mrbayes / "mb.nex").read_text(), names)  # fmt: skip
     if out is not None:
         out.parent.mkdir(parents=True, exist_ok=True)
-        keys = ("split", "pp", "sd", "min", "max")
-        lines = ["\t".join("" if r[k] is None else str(r[k]) for k in keys) for r in rows]
-        out.write_text("\n".join(["\t".join(keys), *lines]) + "\n")
+        _write(out, rows, ("split", "pp", "sd", "min", "max"))
+        classes = sd_by_support((mrbayes / "mb.nex.tstat").read_text())
+        _write(out.with_name(f"{out.stem}_by_support.tsv"), classes,
+               ("pp_from", "pp_to", "splits", "mean_sd", "max_sd"))  # fmt: skip
     s = summary(rows, max_sd)
     observed = f"max SD {s['max_sd']}, {s['over']} over, min PP {s['min_pp']}"
     return [_row(family, "MrBayes sampled every robust node", 0, s["missing"], not s["missing"]),

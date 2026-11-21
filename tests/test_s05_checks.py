@@ -108,3 +108,12 @@ def test_the_per_node_table_is_written(tmp_path):
         "c,d\t1.0\t0.0\t1.0\t1.0",
         "c,d,e\t0.99\t0.0\t0.98\t1.0",
     ]
+
+
+def test_the_sd_by_support_table_is_written_beside_it(tmp_path):
+    entry = _mrbayes(tmp_path, sd_cde=0.02)
+    out = tmp_path / "agreement/ag5.tsv"
+    checks.family_checks(*_setup(tmp_path), "ag5", cap=700000, mrbayes=entry, max_sd=0.01,
+                         agreement_out=out)  # fmt: skip
+    lines = (tmp_path / "agreement/ag5_by_support.tsv").read_text().splitlines()
+    assert lines[:2] == ["pp_from\tpp_to\tsplits\tmean_sd\tmax_sd", "0.95\t1.0\t2\t0.01\t0.02"]

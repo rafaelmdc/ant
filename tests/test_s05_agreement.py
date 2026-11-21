@@ -87,3 +87,13 @@ def test_a_parts_table_written_twice_is_read_once():
     twice = PARTS + "ID\tPartition\n" + PARTS.split("Partition\n", 1)[1]
     taxa = agreement.matrix_taxa(NEXUS)
     assert agreement.read_parts(twice, taxa) == agreement.read_parts(PARTS, taxa)
+
+
+def test_sd_by_support_averages_each_posterior_class():
+    rows = agreement.sd_by_support(TSTAT, bins=(0.95, 0.5, 0.1))
+    assert rows == [
+        {"pp_from": 0.95, "pp_to": 1.0, "splits": 3, "mean_sd": pytest.approx(0.0228099),
+         "max_sd": pytest.approx(0.0456198)},
+        {"pp_from": 0.5, "pp_to": 0.95, "splits": 0, "mean_sd": None, "max_sd": None},
+        {"pp_from": 0.1, "pp_to": 0.5, "splits": 0, "mean_sd": None, "max_sd": None},
+    ]  # fmt: skip

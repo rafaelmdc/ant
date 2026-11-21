@@ -3,11 +3,14 @@
 A hypothesis names a clade by a rule over the tips' datasets: "role=<role>" or
 "subfamily=<name>" (download manifest columns, read for each tip's own annotation), or several
 values separated by commas; or it lists the copies, "tips=<protein ID>,<protein ID>,...", by
-the protein ID that ends each leaf name. Its constraint tree makes that clade
+the protein ID that ends each leaf name; or "clade_file=<path>" names a TSV under the repository
+root whose protein column lists them (with copy and species columns for the reader). Its
+constraint tree makes that clade
 monophyletic and leaves everything else free; IQ-TREE then finds the best tree under the
 constraint, and the AU test compares it with the unconstrained ML tree.
 """
 
+import csv
 from pathlib import Path
 
 
@@ -24,6 +27,16 @@ def annotations(rows: list[dict]) -> dict[str, dict]:
         return "gaga" if row["source"].startswith("GAGA") else "refseq"
 
     return {f"{r['dataset_id']}__{source(r)}": r for r in rows}
+
+
+def expand(rule: str, root: Path) -> str:
+    """A clade_file rule as the tips rule it stands for; any other rule unchanged."""
+    field, _, value = rule.partition("=")
+    if field != "clade_file":
+        return rule
+    with (root / value).open(newline="") as handle:
+        proteins = [row["protein"] for row in csv.DictReader(handle, delimiter="\t")]
+    return "tips=" + ",".join(proteins)
 
 
 def clade_for(rule: str, tips: list[str], datasets: dict[str, dict]) -> set[str]:

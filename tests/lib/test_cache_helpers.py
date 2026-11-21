@@ -1,6 +1,8 @@
 """Tests for the cache helpers in scripts/lib/common.sh (cache_init, cache_key, cached)."""
 
+import os
 import subprocess
+import sys
 
 from tests.conftest import ROOT
 
@@ -20,7 +22,11 @@ cat "$entry/out.txt"
 def _run(tmp_path, fail=""):
     script = SCRIPT.format(root=ROOT, run=tmp_path / "run", cache=tmp_path / "cache",
                            log=tmp_path / "calls.log", fail=fail)  # fmt: skip
-    return subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+    # cached calls ant_py; a fake ant-py environment runs this interpreter, so no conda is needed.
+    (tmp_path / "envs/ant-py/bin").mkdir(parents=True)
+    os.symlink(sys.executable, tmp_path / "envs/ant-py/bin/python")
+    env = dict(os.environ, ANT_CONDA_ENVS=str(tmp_path / "envs"))
+    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
 
 
 def test_cached_runs_a_job_once_then_lists_the_hit(tmp_path):

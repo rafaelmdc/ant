@@ -50,8 +50,11 @@ def test_every_checks_py_has_its_target(checks):
 
 
 def test_every_checks_target_has_its_checks_py():
-    stale = [t for t in _variable(MAKEFILE, "CHECKS")
-             if not list((ROOT / "scripts").glob(f"{t.removeprefix('checks-')}_*/checks.py"))]
+    stale = [
+        t
+        for t in _variable(MAKEFILE, "CHECKS")
+        if not list((ROOT / "scripts").glob(f"{t.removeprefix('checks-')}_*/checks.py"))
+    ]
     assert stale == []
 
 

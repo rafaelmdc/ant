@@ -182,7 +182,7 @@ Decided 21 November 2026. Step 10 reconstructs the evolution of the sting and of
 - A retained gene is not proof that its protein is present or active in venom.
 - An initial missing hit is not proof of gene loss; annotation and assembly gaps must be considered (Step 9).
 - A disagreement between trees does not by itself demonstrate functional change or duplication/loss. Weak phylogenetic signal and other explanations must be assessed.
-- Multiple species sharing a trait do not necessarily represent independent evolutionary transitions. Sting loss and sting reduction each occur once in the sample (proposal Step 10).
+- Multiple species sharing a trait do not necessarily represent independent evolutionary transitions. The proposal (Step 10) assumed that sting loss (Formicinae) and sting reduction (Dolichoderinae) each occur once in the sample. That was a subfamily-level picture. The species-level coding of Step 10 also codes reduction in *Dorylus*, *Atta* and *Cyphomyrmex* ([report](docs/reports/s10_trait_evolution/README.md)). How many independent losses and reductions the sample holds is a result of the ancestral-state reconstruction, not an assumption (revised 21 November 2026). With few events, the comparison stays descriptive.
 - Existing expression evidence can support a venom association. Claims of activation, deactivation or altered activity need expression or functional evidence.
 
 The project remains informative if Ag5 is retained in stingless lineages.

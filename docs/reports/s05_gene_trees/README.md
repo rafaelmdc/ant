@@ -1,12 +1,14 @@
 # Step 5: Ag5 and PLA1 gene trees
 
-**Run.** Produced by run `s05_gene_trees/20261121T040218Z` (commit `f13371b`, clean working tree, status success), from the Step 4 alignments (`s04_alignment/20261120T191238Z`). Its provenance record is [logs/s05_gene_trees/20261121T040218Z/provenance.json](../../../logs/s05_gene_trees/20261121T040218Z/provenance.json). Fig. 2 and Fig. S2 were drawn from it afterwards (`make fig-2`).
+**Run.** Produced by run `s05_gene_trees/20261121T131849Z` (commit `ddbcb69`, clean working tree, status success), from the Step 4 alignments (`s04_alignment/20261120T191238Z`). Its provenance record is [logs/s05_gene_trees/20261121T131849Z/provenance.json](../../../logs/s05_gene_trees/20261121T131849Z/provenance.json). Fig. 2 and Fig. S2 were drawn from it afterwards (`make fig-2`).
 
 **Earlier runs.** The long jobs (IQ-TREE, NJ, MrBayes) were computed by earlier runs and reused from the cache, since their inputs were unchanged:
 - `20261120T191409Z` stopped after Ag5 MrBayes. The tree parser could not read the `NA` labels of the NJ tree (fixed in `64de21f`).
 - `20261120T224648Z` completed, but its AU hypothesis left 22 GAGA ant copies out of the ant clade (see Methods).
 - `20261121T025429Z` used an interim AU rule (`role=ant,refseq_comparison`) that selected the same tips for the wrong reason.
-- `20261121T035155Z` repeated it with the fix, entirely from the cache. It tested the placeholder hypothesis only; this run adds the subfamily hypotheses, the constrained Ag5 root and the outgroup placement table. Its trees and other tables are identical.
+- `20261121T035155Z` repeated it with the fix, entirely from the cache. It tested the placeholder hypothesis only.
+- `20261121T040218Z` added the subfamily hypotheses, the constrained Ag5 root and the outgroup placement table.
+- This run adds the venom hypothesis (the Sol i 3 lineage). Its trees and tables are identical to those of `20261121T040218Z` except the Ag5 AU table.
 
 **Method and decisions:** [PDR, Steps 4–5 rules](../../../PDR.md#steps-45-rules) and the [s05 README](../../../scripts/s05_gene_trees/README.md).
 
@@ -21,10 +23,10 @@
   - Ag5: the outgroup copies (six *Nasonia*, one *Vespula*) do not form one side of the tree, so the tree is rooted at its midpoint only.
   - PLA1: the outgroup copies (five *Polistes*, two *Vespula*) form one side, and the outgroup and midpoint roots agree.
 - **AU test.**
-  - "All ant copies form one clade" is not rejected for either family (p = 0.40 for Ag5, 0.53 for PLA1). For Ag5 the outgroup copies can therefore be made one side without a significantly worse tree, and that constrained tree is rooted on them.
-  - Of the 13 subfamily hypotheses ("a subfamily's copies form one clade", for each subfamily with at least 3 species), only one is rejected: the Ag5 copies of Dorylinae (p = 0.014). The three doryline species each have a copy in two separate Ag5 lineages, so this points to a duplication before Dorylinae diversified. It would not survive a Bonferroni correction over Ag5's six hypotheses (0.05/6 = 0.008).
-  - The venom hypothesis is still to be chosen after Fig. 2.
-- **Figures.** [Fig. 2](figures/fig_2/fig_2_ag5.png) (Ag5) and [Fig. S2](figures/fig_2/fig_s2_pla1.png) (PLA1) show the rooted ML trees with subfamilies, robust nodes and the copies that model the venom allergens.
+  - "All ant copies form one clade" is not rejected for either family (p = 0.42 for Ag5, 0.53 for PLA1). For Ag5 the outgroup copies can therefore be made one side without a significantly worse tree, and that constrained tree is rooted on them.
+  - Of the 13 subfamily hypotheses ("a subfamily's copies form one clade", for each subfamily with at least 3 species), only one is rejected: the Ag5 copies of Dorylinae (p = 0.013). The three doryline species each have a copy in two separate Ag5 lineages, so this points to a duplication before Dorylinae diversified. It would not survive a Bonferroni correction over Ag5's seven hypotheses (0.05/7 = 0.007).
+  - **Venom hypothesis** (user's choice, 21 November 2026): the 12 myrmicine Ag5 copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade. It is not rejected (p = 0.18). The grouping costs 53.8 log-likelihood units and is consistent with the data, but no robust node supports it.
+- **Figures.** [Fig. 2](figures/fig_2/fig_2_ag5.png) (Ag5) and [Fig. S2](figures/fig_2/fig_s2_pla1.png) (PLA1) show the rooted ML trees with subfamilies, robust nodes and the copies that model the venom allergens. Tips are labelled by species and copy number (`#1`, `#2`, …); the tips tables give each copy's protein ID.
 - **Checks.** 21 of 23 [checks](checks/run_checks.tsv) pass or only report. The 2 failures are the agreement rows above, kept and reported by the user's decision (21 November 2026).
 
 ## Methods
@@ -55,18 +57,18 @@ The 128 Ag5 and 108 PLA1 sequences of Step 4 were used under their safe names, a
 - **Robust nodes:** splits resolved in the `gappyout` ML tree and present in the MrBayes consensus and the NJ tree.
 - **Run agreement:** for each robust node, the SD of its frequency between the two MrBayes runs, with a bar of 0.01 (`max_split_sd`; [check](checks/robust_agreement.md)).
 
-**AU test.** IQ-TREE found the best `gappyout` tree under each hypothesis's constraint, and compared it with the unconstrained ML tree by the AU test (Shimodaira 2002; 10,000 RELL replicates, rejection at p < 0.05). The hypotheses are in `config/au_hypotheses.tsv`, each a rule over the tips' annotation (`role=` or `subfamily=`), all tested in one AU test per family:
+**AU test.** IQ-TREE found the best `gappyout` tree under each hypothesis's constraint, and compared it with the unconstrained ML tree by the AU test (Shimodaira 2002; 10,000 RELL replicates, rejection at p < 0.05). The hypotheses are in `config/au_hypotheses.tsv`, each a rule over the tips' annotation (`role=` or `subfamily=`) or a list of copies (`tips=`), all tested in one AU test per family:
 - **All ant copies form one clade** (`ant_copies_monophyletic`, `role=ant`), in both families. It also decides the Ag5 root (see Rooting).
 - **A subfamily's copies form one clade**, for each subfamily with copies from at least 3 species (`au_min_species = 3`; user decision, 21 November 2026). That is Dolichoderinae, Dorylinae, Myrmicinae, Ponerinae and Pseudomyrmecinae in both families, and Formicinae in PLA1 only (no formicine has an Ag5 copy). With several copies per species, such a clade fails if a duplication predates the subfamily, so rejection means "the subfamily's copies come from more than one lineage", not that the subfamily is not monophyletic.
-- **The venom hypothesis** (whether the copies modelling the venom allergens form one clade) waits for the user's choice after Fig. 2.
+- **The Sol i 3 lineage forms one clade** (`sol_i_3_lineage_monophyletic`, Ag5 only; user's choice from Fig. 2, 21 November 2026). In the ML tree, most myrmicine copies form one large clade. The Sol i 3 model is outside it, in a clade of 7 myrmicine copies (*Wasmannia* #2, #5, #7, *Temnothorax curvispinosus* #2, *T. longispinosus* #2, *Solenopsis invicta* #3, *Myrmica rubra* #5). Five more myrmicine copies branch off next to it (*Tetramorium bicarinatum* #2, #5, *Vollenhovia emeryi* #5, *Myrmica rubra* #1, #6). The hypothesis is that these 12 copies form one clade, a myrmicine Ag5 lineage apart from the main one. The rule lists them by protein ID (`tips=`). *Vollenhovia emeryi* #6, a myrmicine copy beside the *Myrmecia* copies, is left out: the ML tree does not place it near the Sol i 3 model. The other hypothesis offered, that the Sol i 3 and Ves v 5 models group apart from the *Nasonia* copies, was not tested. It rests on Ag5's uncertain root.
 
-The p-values of an AU test depend on the set of trees compared, so the placeholder's p-values changed when the subfamily trees were added (Ag5 0.25 → 0.40, PLA1 0.55 → 0.53).
+The p-values of an AU test depend on the set of trees compared. So the Ag5 p-values changed when the subfamily trees were added (the placeholder: 0.25 → 0.40; PLA1 0.55 → 0.53), and again when the venom tree was added (0.40 → 0.42; the others by at most 0.017).
 
 Run `20261120T224648Z` defined that clade with `role=ant`, but it looked up each tip's role by dataset ID alone. The 13 comparison ants have two manifest rows under one ID, a GAGA row (role `ant`) and a RefSeq row (role `refseq_comparison`), and the second row won. So the 22 GAGA copies of those ants counted as non-ant, the constraint forced them out of the ant clade, and it was rejected trivially (p = 7 × 10⁻⁶³ and 2 × 10⁻⁴⁰). Roles are now read for each tip's own annotation (dataset and source).
 
 **Rooting.** The outgroup copies are the members from the outgroup species: *Nasonia* and *Vespula* for Ag5, *Polistes* and *Vespula* for PLA1. *Apis* has neither family, so the proposal's *Apis*/*Nasonia* root is not available. The `gappyout` ML tree was rooted on the outgroup copies when they formed one side of a split, and at the midpoint of its longest path. Both rooted trees go to Step 8 if the two roots differ. When the outgroup copies are not one side of the ML tree, and the AU test does not reject `ant_copies_monophyletic` (`rooting_constraint`), the best tree under that constraint is rooted on the outgroup copies as well (`rooted_outgroup_constrained.treefile`; user decision, 21 November 2026). `outgroup_placement.tsv` says, for each outgroup species, whether its copies form a clade and which ant copies are nearest.
 
-**Figures.** `make fig-2` (`scripts/s05_gene_trees/figure.sh`) draws the `gappyout` ML tree of each family with its first root, in ape. A copy models a venom allergen if it is the best blastp hit (bitscore) of the allergen's Step 3 anchor among the annotations of the allergen's species: Sol i 3 and Sol i 1 in *Solenopsis invicta*, Ves v 5 and Ves v 1 in *Vespula vulgaris*. The subfamily colours are those of Fig. S1.
+**Figures.** `make fig-2` (`scripts/s05_gene_trees/figure.sh`) draws the `gappyout` ML tree of each family with its first root, in ape. A copy models a venom allergen if it is the best blastp hit (bitscore) of the allergen's Step 3 anchor among the annotations of the allergen's species: Sol i 3 and Sol i 1 in *Solenopsis invicta*, Ves v 5 and Ves v 1 in *Vespula vulgaris*. The subfamily colours are those of Fig. S1. Tips are labelled by species and, for a species with several copies, a copy number: its copies are numbered `#1`, `#2`, … in protein-ID order. The `copy` and `protein` columns of `<family>_tips.tsv` map one to the other.
 
 ## Results
 
@@ -137,13 +139,14 @@ The robust nodes on which the two runs disagree (SD > 0.01), all recovered by bo
 
 | Family | Tree | Log-likelihood | p-AU | Rejected |
 | --- | --- | ---: | ---: | --- |
-| Ag5 | ML | −16,030.96 | 0.852 | |
-| Ag5 | all ant copies one clade | −16,051.05 | 0.402 | no |
-| Ag5 | Dolichoderinae copies one clade | −16,107.75 | 0.066 | no |
-| Ag5 | **Dorylinae copies one clade** | −16,128.56 | **0.014** | **yes** |
-| Ag5 | Myrmicinae copies one clade | −16,070.08 | 0.148 | no |
-| Ag5 | Ponerinae copies one clade | −16,056.45 | 0.373 | no |
-| Ag5 | Pseudomyrmecinae copies one clade | −16,087.23 | 0.108 | no |
+| Ag5 | ML | −16,030.96 | 0.860 | |
+| Ag5 | all ant copies one clade | −16,051.05 | 0.423 | no |
+| Ag5 | Dolichoderinae copies one clade | −16,107.75 | 0.073 | no |
+| Ag5 | **Dorylinae copies one clade** | −16,128.56 | **0.013** | **yes** |
+| Ag5 | Myrmicinae copies one clade | −16,070.08 | 0.165 | no |
+| Ag5 | Ponerinae copies one clade | −16,056.45 | 0.390 | no |
+| Ag5 | Pseudomyrmecinae copies one clade | −16,087.23 | 0.120 | no |
+| Ag5 | Sol i 3 lineage one clade (12 copies) | −16,084.71 | 0.184 | no |
 | PLA1 | ML | −30,033.49 | 0.461 | |
 | PLA1 | all ant copies one clade | −30,030.12 | 0.530 | no |
 | PLA1 | Dolichoderinae copies one clade | −30,032.40 | 0.439 | no |
@@ -156,6 +159,8 @@ The robust nodes on which the two runs disagree (SD > 0.01), all recovered by bo
 ([au.tsv](tables/ag5/au.tsv) per family.) For PLA1, the constrained search found a tree 3.4 log-likelihood units better than the unconstrained one. The constraint holds in the ML tree already, so this shows that IQ-TREE's unconstrained search stopped at a local optimum; the difference is not significant. The same happened for PLA1's Ponerinae constraint (5 units better).
 
 Ag5's Dorylinae copies sit in two lineages of the ML tree, and each of the three doryline species (*Ooceraea biroi*, *Dorylus orientalis*, *Cerapachys sulcinodus*) has copies in both ([Fig. 2](figures/fig_2/fig_2_ag5.png)). Joining them costs 97.6 log-likelihood units. PLA1's deep split of the myrmicine copies into two lineages (Fig. S2) is not significant: joining them costs 5.0 units (p = 0.34).
+
+The 12 copies of the Sol i 3 lineage do not form a clade in the ML tree. Joining them costs 53.8 log-likelihood units, and the AU test does not reject it (p = 0.18). The 7-copy clade at its core, around the Sol i 3 model, is resolved in the ML tree (SH-aLRT 91.3, UFBoot 98) and in the MrBayes consensus (PP 0.996). It is missing from the NJ tree, so it is not robust. It is also missing from the untrimmed and `automated1` ML trees, so it is alignment-sensitive.
 
 ### Rooting
 
@@ -196,13 +201,13 @@ The Ag5 rooted trees are [midpoint](trees/ag5/rooted_midpoint.treefile) (ML tree
 - **Ag5's root is uncertain.** The six *Nasonia* copies group together (SH-aLRT 94, UFBoot 85). The *Vespula* copy, annotated venom allergen 5, sits among the ant copies, next to two *Mystrium camillae* copies with weak support (SH-aLRT 52, UFBoot 51). The AU test does not reject a tree where all ant copies form one clade, so this placement is not significant. Step 8 therefore gets two Ag5 rooted trees: the midpoint-rooted ML tree and the outgroup-rooted tree under the ant-clade constraint.
 - **The gene trees rarely reject a subfamily grouping.** Only one of 13 subfamily hypotheses is rejected, and that one not after correction for multiple tests. Most of these trees' deep nodes are weak, so copies can be regrouped at little cost. Copy-number histories (Step 8) will have to allow for this uncertainty.
 - **The doryline Ag5 duplication is the strongest signal.** Two Ag5 lineages, each with a copy from all three doryline species, means the duplication happened before these species split (if the copies are not misassembled). Step 9's genome checks can confirm the copies.
-- **The venom hypothesis is open.** In Fig. 2 the Sol i 3 model is in a myrmicine group apart from the main one, and the Ves v 5 model is near the base of the ant copies. Two hypotheses could be tested: that the second myrmicine group holding the Sol i 3 model forms one clade, or that the Sol i 3 and Ves v 5 models fall together apart from the *Nasonia* copies. The choice is the user's; a rerun from the cache takes about an hour, mostly the constrained searches.
+- **A separate myrmicine Sol i 3 lineage is possible but not shown.** The Sol i 3 model sits outside the main myrmicine Ag5 clade, with copies from *Wasmannia*, *Temnothorax*, *Myrmica*, *Tetramorium* and *Vollenhovia*. The AU test does not reject these 12 copies forming one lineage (p = 0.18). But the ML tree does not group them, and its 7-copy core is neither robust nor stable to trimming. If the lineage is real, a duplication before these genera diverged gave the myrmicines a venom-type Ag5 copy beside the main one, and five genera kept it. The data allow this but do not show it. Step 8 should treat the grouping as an open hypothesis, not as a clade, and expression evidence for these copies would test it more directly than the tree can.
 
 ## Files
 
 - [trees/](trees/)`<family>/`: the ML trees (`ml_<version>.treefile`, labels SH-aLRT/UFBoot) with their IQ-TREE reports (`ml_<version>.iqtree`, local paths made relative), the NJ tree (`nj.treefile`, bootstrap percentages), the MrBayes consensus (`bayes.con.tre`, posteriors) and the rooted trees (`rooted_<outgroup|midpoint|outgroup_constrained>.treefile`), all with the gene-set names.
 - [tables/](tables/)`<family>/`: `rf.tsv`, `sensitive_splits.tsv`, `robust_nodes.tsv`, `mrbayes_diagnostics.tsv`, `au.tsv`, `rooting.tsv` and `outgroup_placement.tsv`.
-- [figures/fig_2/](figures/fig_2/): Fig. 2 (`fig_2_ag5.png`), Fig. S2 (`fig_s2_pla1.png`), both in `fig_2_gene_trees.pdf`, and the tables they were drawn from: `panels.tsv`, `<family>_tips.tsv` (each tip's species, subfamily, source and venom label), `<family>_venom_blast.tsv` and `<family>_venom_models.tsv`.
+- [figures/fig_2/](figures/fig_2/): Fig. 2 (`fig_2_ag5.png`), Fig. S2 (`fig_s2_pla1.png`), both in `fig_2_gene_trees.pdf`, and the tables they were drawn from: `panels.tsv`, `<family>_tips.tsv` (each tip's species, subfamily, source, protein ID, copy number and venom label), `<family>_venom_blast.tsv` and `<family>_venom_models.tsv`.
 - [checks/run_checks.tsv](checks/run_checks.tsv): the checks on the run (`scripts/s05_gene_trees/checks.py`).
 - [checks/robust_agreement.md](checks/robust_agreement.md): whether the two MrBayes runs agree on the robust nodes, with its data in [checks/robust_agreement/](checks/robust_agreement/).
 - [checks/mrbayes_pilot.md](checks/mrbayes_pilot.md): run times of each stage and the MrBayes generation caps, with its data in [checks/mrbayes_pilot/](checks/mrbayes_pilot/).

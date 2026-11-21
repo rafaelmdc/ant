@@ -2,7 +2,8 @@
 
 A hypothesis names a clade by a rule over the tips' datasets: "role=<role>" or
 "subfamily=<name>" (download manifest columns, read for each tip's own annotation), or several
-values separated by commas. Its constraint tree makes that clade
+values separated by commas; or it lists the copies, "tips=<protein ID>,<protein ID>,...", by
+the protein ID that ends each leaf name. Its constraint tree makes that clade
 monophyletic and leaves everything else free; IQ-TREE then finds the best tree under the
 constraint, and the AU test compares it with the unconstrained ML tree.
 """
@@ -26,11 +27,18 @@ def annotations(rows: list[dict]) -> dict[str, dict]:
 
 
 def clade_for(rule: str, tips: list[str], datasets: dict[str, dict]) -> set[str]:
-    """Tips whose annotation's manifest row has `field` in the rule's values (see annotations)."""
+    """Tips whose annotation's manifest row has `field` in the rule's values (see annotations),
+    or, for a tips rule, the tips with the listed protein IDs (each must be a tip)."""
     field, _, value = rule.partition("=")
-    if field not in ("role", "subfamily") or not value:
+    if field not in ("role", "subfamily", "tips") or not value:
         raise ValueError(f"unknown clade rule {rule!r}")
     values = set(value.split(","))  # subfamily=Myrmicinae,Formicinae: either
+    if field == "tips":
+        chosen = {t for t in tips if t.split("__")[-1] in values}
+        missing = values - {t.split("__")[-1] for t in chosen}
+        if missing:
+            raise ValueError(f"{rule!r}: no tip for {', '.join(sorted(missing))}")
+        return chosen
     return {t for t in tips if datasets.get(annotation_of(t), {}).get(field) in values}
 
 

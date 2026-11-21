@@ -162,7 +162,7 @@ Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/is
 - **AU tests** of hypotheses listed in `config/au_hypotheses.tsv`, each against its constrained ML tree, 10,000 RELL replicates; rejected at p < 0.05. Each tip's role and subfamily are those of its own annotation (dataset and source). The hypotheses (decided by the user, 21 November 2026):
   - all ant copies form one clade;
   - for each subfamily with copies from at least 3 species in the family (`au_min_species`), its copies form one clade (`cli.py subfamilies` lists them);
-  - a venom hypothesis, to be chosen from Fig. 2 (where the copies nearest the venom references sit).
+  - a venom hypothesis, chosen from Fig. 2 (decided by the user, 21 November 2026): for Ag5, the 12 myrmicine copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade (`sol_i_3_lineage_monophyletic`, listed by protein ID with a `tips=` rule). The alternative, that the Sol i 3 and Ves v 5 models group apart from the *Nasonia* copies, was not chosen, because it rests on Ag5's uncertain root.
 - **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8. When the ML tree splits them and the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), that constrained tree is also rooted on the outgroup copies and goes to Step 8 (decided by the user, 21 November 2026). Where each outgroup species' copies sit is tabulated (`outgroup_placement.tsv`).
 
 ## Interpretation limits
@@ -217,9 +217,9 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Ag5's trees are fragile: its `gappyout` alignment has 120 columns, and only 40 of 125 splits are robust. PLA1's are stable, with 53 of 105 robust.
    - MrBayes did not converge in its 3-hour caps, but its two runs agree on 84 of the 93 robust nodes. Its posteriors are secondary support.
    - Ag5 has two rooted trees for Step 8: the midpoint-rooted ML tree, and the outgroup-rooted tree under the ant-clade constraint, which the AU test does not reject (`s05_gene_trees/20261121T040218Z`).
-   - Of 13 subfamily AU hypotheses, only Ag5 Dorylinae is rejected (p = 0.014): two Ag5 lineages each carry a copy of all three doryline species.
-   - Fig. 2 (Ag5) and Fig. S2 (PLA1) are drawn ([figures](docs/reports/s05_gene_trees/figures/fig_2/)).
-   - **Open:** the venom AU hypothesis, to be chosen from Fig. 2, and whether Fig. 2 should label tips by species and copy number instead of protein IDs.
+   - Of 13 subfamily AU hypotheses, only Ag5 Dorylinae is rejected (p = 0.013): two Ag5 lineages each carry a copy of all three doryline species.
+   - The venom hypothesis, a separate myrmicine Ag5 lineage of 12 copies holding the Sol i 3 model, is not rejected (p = 0.18), but no robust node supports it (`s05_gene_trees/20261121T131849Z`). Step 8 treats it as open.
+   - Fig. 2 (Ag5) and Fig. S2 (PLA1) are drawn, with tips labelled by species and copy number ([figures](docs/reports/s05_gene_trees/figures/fig_2/)).
 6. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
 7. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 

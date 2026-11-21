@@ -8,7 +8,7 @@ Builds the Ag5 and PLA1 gene trees by maximum likelihood, Bayesian inference and
 
 - `results/s04_alignment/<family>/{untrimmed,gappyout,automated1}.aln` and `names.tsv` (Step 4).
 - `data/inventory/download_manifest.tsv`: each dataset's role (ant or outgroup) and subfamily.
-- `config/au_hypotheses.tsv`: the hypotheses tested, one row per family and hypothesis. A clade is a rule over the download manifest, `role=` or `subfamily=`, with commas for several values. Each tip's row is that of its own annotation, dataset and source: the 13 comparison ants have a GAGA and a RefSeq row under one dataset ID.
+- `config/au_hypotheses.tsv`: the hypotheses tested, one row per family and hypothesis. A clade is a rule over the download manifest, `role=` or `subfamily=`, with commas for several values, or a list of copies by protein ID, `tips=` (every listed copy must be in the gene set). Each tip's row is that of its own annotation, dataset and source: the 13 comparison ants have a GAGA and a RefSeq row under one dataset ID.
 - `config/params.toml`: `[s05_gene_trees]`, `global.seed`, `global.threads`.
 
 ## Method

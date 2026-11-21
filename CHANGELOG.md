@@ -4,6 +4,12 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-21
 
+### Step 5: the venom AU hypothesis and tips by species and copy (`s05_gene_trees/20261121T131849Z`)
+- **Venom hypothesis** (user decision, 21 November 2026; [report](docs/reports/s05_gene_trees/README.md#au-test)): the 12 myrmicine Ag5 copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade (`sol_i_3_lineage_monophyletic`). It is not rejected (p = 0.18, 53.8 log-likelihood units worse than the ML tree). Its 7-copy core is resolved in ML and MrBayes, but it is missing from the NJ tree and alignment-sensitive. Step 8 treats the lineage as an open hypothesis.
+- **Clade rules** can list copies by protein ID (`tips=`). Each listed copy must be in the gene set (`ddbcb69`).
+- **Figures:** Fig. 2 and Fig. S2 label tips by species and copy number (`#1`, `#2`, … in protein-ID order). The tips tables gain a `copy` column that maps each number to its protein ID.
+- **AU p-values** shift slightly with the added tree (Ag5 ant clade 0.40 → 0.42, Dorylinae 0.014 → 0.013); no decision changes.
+
 ### Rule: the Makefile stays complete
 - **[Design system §1](docs/design_system.md#1-principles)** (asked for by the user, 21 November 2026): every script a person runs gets a Make target in the PR that adds it, and READMEs and reports give the `make` command. `tests/layout/test_make_targets.py` enforces it for each step's `checks.py` and shell scripts.
 - **New targets** for the two Step 3 checks that had none: `make domain-coverage-s03` and `make tree-variants-s03 FAMILY= ALIGNMENTS= REFERENCE= [REFERENCE_MIN=] [VARIANTS=]`.

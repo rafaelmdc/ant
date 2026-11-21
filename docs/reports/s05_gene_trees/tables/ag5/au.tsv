@@ -1,8 +1,9 @@
 hypothesis	tree	logl	p_au	rejected
-ml	1	-16030.95914	0.852	
-ant_copies_monophyletic	2	-16051.05002	0.402	no
-dolichoderinae_monophyletic	3	-16107.75115	0.0664	no
-dorylinae_monophyletic	4	-16128.5606	0.0136	yes
-myrmicinae_monophyletic	5	-16070.07956	0.148	no
-ponerinae_monophyletic	6	-16056.4459	0.373	no
-pseudomyrmecinae_monophyletic	7	-16087.22557	0.108	no
+ml	1	-16030.95914	0.86	
+ant_copies_monophyletic	2	-16051.05002	0.423	no
+dolichoderinae_monophyletic	3	-16107.75115	0.0729	no
+dorylinae_monophyletic	4	-16128.5606	0.0132	yes
+myrmicinae_monophyletic	5	-16070.07956	0.165	no
+ponerinae_monophyletic	6	-16056.4459	0.39	no
+pseudomyrmecinae_monophyletic	7	-16087.22557	0.12	no
+sol_i_3_lineage_monophyletic	8	-16084.7131	0.184	no

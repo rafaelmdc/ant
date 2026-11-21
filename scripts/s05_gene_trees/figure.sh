@@ -38,6 +38,7 @@ for family in ag5 pla1; do
   copies="$(($(wc -l <"$out/${family}_tips.tsv") - 1))"
   species="$(tail -n +2 "$out/${family}_tips.tsv" | cut -f2 | sort -u | wc -l)"
   subtitle="ML tree of the gappyout alignment (IQ-TREE, $model), ${root_text[$root]}; $copies copies from $species species"
+  subtitle+=". A species' copies are numbered #1, #2, ... (protein IDs in ${family}_tips.tsv)"
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "${file[$family]}" "${title[$family]}" "$subtitle" \
     "$(rel "$d/rooted_$root.treefile")" "$(rel "$out/${family}_tips.tsv")" \
     "$(rel "$d/robust_nodes.tsv")" "$(rel "$d/sensitive_splits.tsv")" >>"$out/panels.tsv"

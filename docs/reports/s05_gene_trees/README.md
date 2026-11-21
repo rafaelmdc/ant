@@ -4,7 +4,7 @@
 
 **Earlier runs.** The long jobs (IQ-TREE, NJ, MrBayes) were computed by two earlier runs of the same code and reused from the cache, since their inputs were unchanged:
 - `20261120T191409Z` stopped after Ag5 MrBayes. The tree parser could not read the `NA` labels of the NJ tree (fixed in `64de21f`).
-- `20261120T224648Z` completed, but its AU hypothesis left the RefSeq ant copies out of the ant clade (fixed in `7f36951`; see Methods).
+- `20261120T224648Z` completed, but its AU hypothesis left 22 GAGA ant copies out of the ant clade (see Methods).
 
 **Method and decisions:** [PDR, Steps 4–5 rules](../../../PDR.md#steps-45-rules) and the [s05 README](../../../scripts/s05_gene_trees/README.md).
 
@@ -23,12 +23,12 @@
 
 ## Methods
 
-The 128 Ag5 and 108 PLA1 sequences of Step 4 were used under their safe names, and every tree was written back with the gene-set names. Each family's sequences come from three kinds of dataset:
+The 128 Ag5 and 108 PLA1 sequences of Step 4 were used under their safe names, and every tree was written back with the gene-set names. Each family's sequences come from three kinds of annotation (the 13 RefSeq comparison annotations of Step 3 have no members in the gene sets):
 
-| Family | Ant annotations | RefSeq comparison annotations (ants) | Outgroup copies |
+| Family | Ant copies, GAGA annotations | Ant copies, RefSeq annotations | Outgroup copies (RefSeq) |
 | --- | ---: | ---: | ---: |
-| Ag5 | 99 | 22 | 7 |
-| PLA1 | 79 | 22 | 7 |
+| Ag5 | 115 | 6 | 7 |
+| PLA1 | 91 | 10 | 7 |
 
 **Maximum likelihood.** IQ-TREE 2.4.0 (Minh et al. 2020) ran on each of the three alignments.
 - **Model:** ModelFinder (Kalyaanamoorthy et al. 2017) chose by BIC among the matrices MrBayes can also run: LG, WAG, JTT, Dayhoff, VT, Blosum62, cpREV and rtREV. The rate options were equal rates, invariant sites, gamma, or both, with the matrices' own frequencies.
@@ -49,7 +49,7 @@ The 128 Ag5 and 108 PLA1 sequences of Step 4 were used under their safe names, a
 - **Robust nodes:** splits resolved in the `gappyout` ML tree and present in the MrBayes consensus and the NJ tree.
 - **Run agreement:** for each robust node, the SD of its frequency between the two MrBayes runs, with a bar of 0.01 (`max_split_sd`; [check](checks/robust_agreement.md)).
 
-**AU test.** IQ-TREE found the best `gappyout` tree under each hypothesis's constraint, and compared it with the unconstrained ML tree by the AU test (Shimodaira 2002; 10,000 RELL replicates, rejection at p < 0.05). `config/au_hypotheses.tsv` holds one placeholder per family, "all ant copies form one clade", so the step and its checks could run; the hypotheses that Steps 6–8 need are still to be chosen. Run `20261120T224648Z` had defined that clade with `role=ant`. That left out the 22 RefSeq comparison copies, which are RefSeq annotations of the same ants, so the GAGA copies were forced apart from their own RefSeq versions and rejected trivially (p = 7 × 10⁻⁶³ and 2 × 10⁻⁴⁰). The rule is now `role=ant,refseq_comparison`.
+**AU test.** IQ-TREE found the best `gappyout` tree under each hypothesis's constraint, and compared it with the unconstrained ML tree by the AU test (Shimodaira 2002; 10,000 RELL replicates, rejection at p < 0.05). `config/au_hypotheses.tsv` holds one placeholder per family, "all ant copies form one clade", so the step and its checks could run; the hypotheses that Steps 6–8 need are still to be chosen. Run `20261120T224648Z` defined that clade with `role=ant`, but it looked up each tip's role by dataset ID alone. The 13 comparison ants have two manifest rows under one ID, a GAGA row (role `ant`) and a RefSeq row (role `refseq_comparison`), and the second row won. So the 22 GAGA copies of those ants counted as non-ant, the constraint forced them out of the ant clade, and it was rejected trivially (p = 7 × 10⁻⁶³ and 2 × 10⁻⁴⁰). Roles are now read for each tip's own annotation (dataset and source).
 
 **Rooting.** The outgroup copies are the members from the outgroup species: *Nasonia* and *Vespula* for Ag5, *Polistes* and *Vespula* for PLA1. *Apis* has neither family, so the proposal's *Apis*/*Nasonia* root is not available. The `gappyout` ML tree was rooted on the outgroup copies when they formed one side of a split, and at the midpoint of its longest path. Both rooted trees go to Step 8 if the two roots differ.
 

@@ -17,7 +17,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Fixes found by the run:**
   - the tree parser now reads a non-numeric support label (phangorn's `NA`, a split in no bootstrap tree) as no support (`64de21f`);
   - MrBayes's `.parts` table, which a long run writes twice, is read once (`cd54bb7`);
-  - the AU placeholder's ant clade now includes the RefSeq comparison copies (`role=ant,refseq_comparison`; `7f36951`). Run `20261120T224648Z` had rejected it trivially because those copies were left out.
+  - the AU clade rules and the outgroup lookup read each tip's role from its own annotation (dataset and source). By dataset ID alone, the 22 GAGA copies of the 13 comparison ants took their RefSeq row's role (`refseq_comparison`), so run `20261120T224648Z` left them out of the ant clade and rejected the placeholder trivially. A first fix, `role=ant,refseq_comparison` (`7f36951`), gave the right clade for a wrong reason and was replaced.
 
 ### Step 4 done: Ag5 and PLA1 alignments (`s04_alignment/20261120T191238Z`)
 - **[Report](docs/reports/s04_alignment/README.md):** MAFFT L-INS-i alignments of the 128 Ag5 and 108 PLA1 sequences, trimmed with trimAl `-gappyout` (120 and 258 columns) and `-automated1` (78 and 179). The untrimmed alignments are 74–80% gaps.

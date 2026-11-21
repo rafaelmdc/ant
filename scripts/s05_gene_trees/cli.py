@@ -46,8 +46,9 @@ def _write(path: Path, rows: list[dict], fields: list[str], names: Path | None =
 
 
 def _datasets(manifest: Path) -> dict[str, dict]:
+    """Manifest rows by annotation (au.annotations), not by dataset ID."""
     with manifest.open(newline="") as handle:
-        return {r["dataset_id"]: r for r in csv.DictReader(handle, delimiter="\t")}
+        return au.annotations(list(csv.DictReader(handle, delimiter="\t")))
 
 
 def main(argv: list[str]) -> int:

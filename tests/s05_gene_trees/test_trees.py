@@ -52,7 +52,7 @@ def test_robust_needs_resolution_and_all_three_methods():
 
 def test_outgroup_tips_come_from_dataset_roles():
     names = ["GCF_1__refseq__XP_1", "GAGA-0001__gaga__g1_i1"]
-    roles = {"GCF_1": "outgroup", "GAGA-0001": "ant"}
+    roles = {"GCF_1__refseq": "outgroup", "GAGA-0001__gaga": "ant"}
     assert rooting.outgroup_tips(names, roles) == {"GCF_1__refseq__XP_1"}
 
 
@@ -83,9 +83,9 @@ def test_rooting_carries_both_roots_when_they_disagree():
 
 def test_clade_rules_and_constraint_tree():
     tips = ["A__gaga__1", "B__gaga__2", "O__refseq__3"]
-    datasets = {"A": {"role": "ant", "subfamily": "Myrmicinae"},
-                "B": {"role": "ant", "subfamily": "Formicinae"},
-                "O": {"role": "outgroup", "subfamily": "Vespinae"}}  # fmt: skip
+    datasets = {"A__gaga": {"role": "ant", "subfamily": "Myrmicinae"},
+                "B__gaga": {"role": "ant", "subfamily": "Formicinae"},
+                "O__refseq": {"role": "outgroup", "subfamily": "Vespinae"}}  # fmt: skip
     assert au.clade_for("role=ant", tips, datasets) == {"A__gaga__1", "B__gaga__2"}
     assert au.clade_for("subfamily=Myrmicinae", tips, datasets) == {"A__gaga__1"}
     assert (
@@ -95,10 +95,9 @@ def test_clade_rules_and_constraint_tree():
 
 
 def test_a_clade_rule_can_name_several_values():
-    # The RefSeq comparison annotations are ants too: "ant copies" must include them.
     tips = ["A__gaga__1", "R__refseq__2", "O__refseq__3"]
-    datasets = {"A": {"role": "ant"}, "R": {"role": "refseq_comparison"},
-                "O": {"role": "outgroup"}}  # fmt: skip
+    datasets = {"A__gaga": {"role": "ant"}, "R__refseq": {"role": "refseq_comparison"},
+                "O__refseq": {"role": "outgroup"}}  # fmt: skip
     assert au.clade_for("role=ant,refseq_comparison", tips, datasets) == {
         "A__gaga__1",
         "R__refseq__2",
@@ -126,3 +125,22 @@ def test_read_au_parses_the_iqtree_table(tmp_path):
         {"tree": 1, "logl": -2688.113363, "p_au": 1.0},
         {"tree": 2, "logl": -2815.616059, "p_au": 9.36e-06},
     ]
+
+
+MANIFEST_ROWS = [
+    {"dataset_id": "NCBI-0002", "source": "GAGA study annotation (ERDA)", "role": "ant",
+     "subfamily": "Myrmicinae"},
+    {"dataset_id": "NCBI-0002", "source": "NCBI RefSeq", "role": "refseq_comparison",
+     "subfamily": "Myrmicinae"},
+    {"dataset_id": "GCF_9", "source": "NCBI RefSeq", "role": "outgroup", "subfamily": "Vespinae"},
+]  # fmt: skip
+
+
+def test_a_dataset_listed_twice_gives_each_tip_its_own_annotations_role():
+    # The 13 comparison ants have a GAGA and a RefSeq row under one dataset ID; their GAGA
+    # copies are ant copies (run 20261120T224648Z took the RefSeq row's role for them).
+    datasets = au.annotations(MANIFEST_ROWS)
+    tips = ["NCBI-0002__gaga__Sinv_g1_i1", "NCBI-0002__refseq__NP_1", "GCF_9__refseq__XP_2"]
+    assert au.clade_for("role=ant", tips, datasets) == {"NCBI-0002__gaga__Sinv_g1_i1"}
+    roles = {k: v["role"] for k, v in datasets.items()}
+    assert rooting.outgroup_tips(tips, roles) == {"GCF_9__refseq__XP_2"}

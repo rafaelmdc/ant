@@ -1,8 +1,8 @@
 """AU tests of gene-tree hypotheses (PDR, Steps 4-5 rules). Standard library only.
 
 A hypothesis names a clade by a rule over the tips' datasets: "role=<role>" or
-"subfamily=<name>" (download manifest columns), or several values separated by commas
-("role=ant,refseq_comparison": every ant copy). Its constraint tree makes that clade
+"subfamily=<name>" (download manifest columns, read for each tip's own annotation), or several
+values separated by commas. Its constraint tree makes that clade
 monophyletic and leaves everything else free; IQ-TREE then finds the best tree under the
 constraint, and the AU test compares it with the unconstrained ML tree.
 """
@@ -10,12 +10,28 @@ constraint, and the AU test compares it with the unconstrained ML tree.
 from pathlib import Path
 
 
+def annotation_of(tip: str) -> str:
+    """A tip's annotation, "<dataset_id>__<gaga|refseq>" (leaf names: dataset__source__protein)."""
+    return "__".join(tip.split("__")[:2])
+
+
+def annotations(rows: list[dict]) -> dict[str, dict]:
+    """Download-manifest rows keyed by annotation. A dataset ID alone is not enough: the 13
+    comparison ants have a GAGA row (role ant) and a RefSeq row (role refseq_comparison)."""
+
+    def source(row: dict) -> str:
+        return "gaga" if row["source"].startswith("GAGA") else "refseq"
+
+    return {f"{r['dataset_id']}__{source(r)}": r for r in rows}
+
+
 def clade_for(rule: str, tips: list[str], datasets: dict[str, dict]) -> set[str]:
+    """Tips whose annotation's manifest row has `field` in the rule's values (see annotations)."""
     field, _, value = rule.partition("=")
     if field not in ("role", "subfamily") or not value:
         raise ValueError(f"unknown clade rule {rule!r}")
-    values = set(value.split(","))  # role=ant,refseq_comparison: either role
-    return {t for t in tips if datasets.get(t.split("__")[0], {}).get(field) in values}
+    values = set(value.split(","))  # subfamily=Myrmicinae,Formicinae: either
+    return {t for t in tips if datasets.get(annotation_of(t), {}).get(field) in values}
 
 
 def constraint(names: list[str], clade: set[str]) -> str:

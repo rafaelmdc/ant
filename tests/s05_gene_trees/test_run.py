@@ -60,8 +60,10 @@ ORIGINAL = [
     "GAGA-0001__gaga__a1_i1", "GAGA-0001__gaga__a2_i1", "GAGA-0002__gaga__b1_i1",
     "GAGA-0002__gaga__b2_i1", "GCF_9.1__refseq__XP_1.1", "GCF_9.1__refseq__XP_2.1",
 ]  # fmt: skip
-MANIFEST = ("dataset_id\tspecies\tsubfamily\trole\nGAGA-0001\tA\tMyrmicinae\tant\n"
-            "GAGA-0002\tB\tPonerinae\tant\nGCF_9.1\tW\tVespinae\toutgroup\n")  # fmt: skip
+GAGA, REFSEQ = "GAGA study annotation (ERDA)", "NCBI RefSeq"
+MANIFEST = ("dataset_id\tspecies\tsubfamily\trole\tsource\n"
+            f"GAGA-0001\tA\tMyrmicinae\tant\t{GAGA}\nGAGA-0002\tB\tPonerinae\tant\t{GAGA}\n"
+            f"GCF_9.1\tW\tVespinae\toutgroup\t{REFSEQ}\n")  # fmt: skip
 
 
 @pytest.fixture

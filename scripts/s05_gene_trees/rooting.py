@@ -14,7 +14,8 @@ from tree import leaf_names, midpoint_side, parse_newick, splits  # noqa: E402
 
 
 def outgroup_tips(names: list[str], roles: dict[str, str]) -> set[str]:
-    return {name for name in names if roles.get(name.split("__")[0]) == "outgroup"}
+    """Tips whose annotation ("<dataset_id>__<gaga|refseq>", as au.annotations) is an outgroup."""
+    return {n for n in names if roles.get("__".join(n.split("__")[:2])) == "outgroup"}
 
 
 def _canonical(side: frozenset[str], everything: frozenset[str]) -> frozenset[str]:

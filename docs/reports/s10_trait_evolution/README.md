@@ -1,8 +1,10 @@
 # Step 10: sting and venom tip states
 
-**Run.** Produced by run `s10_trait_evolution/20261121T194252Z` (commit `0f4276e`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv`. Its provenance record is [logs/s10_trait_evolution/20261121T194252Z/provenance.json](../../../logs/s10_trait_evolution/20261121T194252Z/provenance.json). This is part 1 of Step 10: the tip states. The ancestral-state reconstruction (part 2) comes after the user's review of the table.
+**Run.** Produced by run `s10_trait_evolution/20261121T201742Z` (commit `1b962bd`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv`. Its provenance record is [logs/s10_trait_evolution/20261121T201742Z/provenance.json](../../../logs/s10_trait_evolution/20261121T201742Z/provenance.json). This is part 1 of Step 10: the tip states. The ancestral-state reconstruction (part 2) comes after the user's review of the table.
 
-**Earlier run.** `20261121T192557Z` (commit `c3560ae`, status success) produced the same five tables from the table before the final-review fixes; its [provenance record](../../../logs/s10_trait_evolution/20261121T192557Z/provenance.json) stays committed.
+**Earlier runs.**
+- `20261121T194252Z` (commit `0f4276e`, status success) produced the five tables from the table before the user's review decisions (no dolichoderine sting state, 19 uniform sting tips); its [provenance record](../../../logs/s10_trait_evolution/20261121T194252Z/provenance.json) stays committed.
+- `20261121T192557Z` (commit `c3560ae`, status success) produced the same five tables from the table before the final-review fixes; its [provenance record](../../../logs/s10_trait_evolution/20261121T192557Z/provenance.json) stays committed.
 
 **Method and decisions:** [PDR, Step 10 rules](../../../PDR.md#step-10-rules) and the [s10 README](../../../scripts/s10_trait_evolution/README.md).
 

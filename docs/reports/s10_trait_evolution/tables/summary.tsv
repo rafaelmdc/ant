@@ -23,9 +23,9 @@ chemistry	Pseudomyrmecinae	protein	genus	1
 chemistry	Pseudomyrmecinae	protein	species	2
 sting	Amblyoponinae	functional	genus	1
 sting	Amblyoponinae	unknown		1
-sting	Dolichoderinae	lost	species	1
+sting	Dolichoderinae	reduced	subfamily	2
 sting	Dolichoderinae	reduced|lost	species	1
-sting	Dolichoderinae	unknown		2
+sting	Dolichoderinae	reduced|lost	subfamily	1
 sting	Dorylinae	functional	species	1
 sting	Dorylinae	reduced	genus	1
 sting	Dorylinae	unknown		1

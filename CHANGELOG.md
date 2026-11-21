@@ -4,6 +4,11 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-21
 
+### Step 5: the PLA1 venom AU hypothesis, clade files (`s05_gene_trees/20261121T151041Z`)
+- **PLA1 venom hypothesis** (user decision, 21 November 2026; [report](docs/reports/s05_gene_trees/README.md#au-test)): the Ves v 1 model forms one clade with lineage A, the 71 ant copies that hold the Sol i 1 model (`ves_v_1_in_sol_i_1_lineage`). It is **rejected** (p = 3 × 10⁻³⁸, 114.7 log-likelihood units worse): all ant PLA1 copies form one robust clade apart from the *Vespula* copies, as Baumann et al. (2018) found for these allergens.
+- **One venom hypothesis per family, reported whatever the result** (user decision, 21 November 2026). The direct PLA1 counterpart of the Ag5 test is the Myrmicinae hypothesis (p = 0.34): the Sol i 1 lineage is already a clade in the ML tree, so testing it would show nothing.
+- **Clade files:** a clade can be a TSV in `config/au_clades/` (`clade_file=`; protein ID, copy number and species). Both venom hypotheses use one; the Ag5 file gives the same constraint as before, reused from the cache. The [config README](config/README.md) now lists the AU tables.
+
 ### Step 5: the venom AU hypothesis and tips by species and copy (`s05_gene_trees/20261121T131849Z`)
 - **Venom hypothesis** (user decision, 21 November 2026; [report](docs/reports/s05_gene_trees/README.md#au-test)): the 12 myrmicine Ag5 copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade (`sol_i_3_lineage_monophyletic`). It is not rejected (p = 0.18, 53.8 log-likelihood units worse than the ML tree). Its 7-copy core is resolved in ML and MrBayes, but it is missing from the NJ tree and alignment-sensitive. Step 8 treats the lineage as an open hypothesis.
 - **Clade rules** can list copies by protein ID (`tips=`). Each listed copy must be in the gene set (`ddbcb69`).

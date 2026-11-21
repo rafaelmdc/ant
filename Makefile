@@ -1,7 +1,7 @@
 # Entry points for the analysis. See docs/design_system.md.
 SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
-# The steps written so far: one per scripts/sNN_<name>/ folder (s06 … s11 are still to come).
+# The steps written so far: one per scripts/sNN_<name>/ folder (s06 … s09 and s11 are still to come).
 STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_*),$(firstword $(subst _, ,$(notdir $(d))))))
 # Steps with checks.py: make checks-sNN checks the run whose results are in results/ (.done).
 CHECKS := checks-s03 checks-s04 checks-s05

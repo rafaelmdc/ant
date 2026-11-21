@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """The sting and venom coding tables for the ancestral-state reconstruction (Step 10).
 
-    traits.py          (command-line checks are added in the next task)
+    traits.py --traits T --sources S --sample X --out DIR
+
+Validates the tables (one error per line on stderr, exit 1) and writes, to DIR, the tip-state
+matrices `sting_matrix.tsv` and `chemistry_matrix.tsv` (one row per ant, one probability per
+state; a tip with k known states gives 1/k to each, `unknown` gives 1/n to each of the n states),
+their `_species_only` versions (a genus-level state counts as unknown) and `summary.tsv`.
 
 config/sting_traits.tsv has one row per ant of config/taxa_selection.tsv (`role = ant`), with
 `dataset_id`, `species` and `subfamily` copied verbatim. Two characters are coded, each with a
@@ -19,7 +24,10 @@ The last column of each table is never empty, because the pre-commit hook strips
 Standard library only.
 """
 
+import argparse
 import csv
+import sys
+from collections import Counter
 from pathlib import Path
 
 STING = ("functional", "reduced", "lost")
@@ -38,8 +46,9 @@ SOURCE_FIELDS = ["key", "doi", "url", "citation"]
 
 
 def read_tsv(path: Path) -> list[dict]:
+    # QUOTE_NONE: evidence texts contain double quotes that are not field quoting.
     with open(path, newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
+        return list(csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
 def parse_state(code: str, states: tuple[str, ...]) -> tuple[str, ...]:
@@ -98,6 +107,17 @@ def _check_character(row: dict, name: str, source_keys: set[str], cited: set[str
 def validate(traits: list[dict], sources: list[dict], sample: list[dict]) -> list[str]:
     """Every problem found, each starting with its dataset_id or source key; [] when valid."""
     errors: list[str] = []
+    for name, rows, fields in (
+        ("traits", traits, TRAIT_FIELDS),
+        ("sources", sources, SOURCE_FIELDS),
+    ):
+        if rows and list(rows[0]) != fields:
+            errors.append(
+                f"{name} table header is {list(rows[0])}, expected {fields}"
+                f" (missing: {sorted(set(fields) - set(rows[0]))})"
+            )
+    if errors:
+        return errors
     ants = {r["dataset_id"]: r for r in sample if r["role"] == "ant"}
     seen: set[str] = set()
     source_keys: set[str] = set()
@@ -138,3 +158,67 @@ def validate(traits: list[dict], sources: list[dict], sample: list[dict]) -> lis
     ]
     errors += [f"{key}: source is not cited by any row" for key in sorted(source_keys - cited)]
     return errors
+
+
+def matrix(traits: list[dict], character: str, species_only: bool = False) -> list[dict]:
+    """One row per tip: `dataset_id` and each state's probability, as strings ("1", "0.3333")."""
+    states = CHARACTERS[character]
+    rows = []
+    for row in traits:
+        known = parse_state(row[character], states)
+        if species_only and row[f"{character}_level"] == "genus":
+            known = ()
+        chosen = known or states
+        rows.append(
+            {"dataset_id": row["dataset_id"]}
+            | {s: format(1 / len(chosen) if s in chosen else 0, ".4g") for s in states}
+        )
+    return rows
+
+
+def summary(traits: list[dict]) -> list[dict]:
+    """Tips per character, subfamily, state (`a|b` as written) and level."""
+    counts = Counter(
+        (name, row["subfamily"], row[name], row[f"{name}_level"])
+        for row in traits
+        for name in CHARACTERS
+    )
+    return [
+        {"character": c, "subfamily": f, "state": s, "level": lv, "n": n}
+        for (c, f, s, lv), n in sorted(counts.items())
+    ]
+
+
+def _write_tsv(path: Path, fields: list[str], rows: list[dict]) -> None:
+    with open(path, "w", newline="") as handle:
+        writer = csv.DictWriter(handle, fields, delimiter="\t", lineterminator="\n",
+                                quoting=csv.QUOTE_NONE, escapechar="\\")  # fmt: skip
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    for flag in ("traits", "sources", "sample", "out"):
+        parser.add_argument(f"--{flag}", required=True, type=Path)
+    args = parser.parse_args(argv)
+    rows = read_tsv(args.traits)
+    errors = validate(rows, read_tsv(args.sources), read_tsv(args.sample))
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    args.out.mkdir(parents=True, exist_ok=True)
+    for name, states in CHARACTERS.items():
+        for suffix, only in (("", False), ("_species_only", True)):
+            _write_tsv(
+                args.out / f"{name}_matrix{suffix}.tsv",
+                ["dataset_id", *states],
+                matrix(rows, name, species_only=only),
+            )
+    _write_tsv(args.out / "summary.tsv", ["character", "subfamily", "state", "level", "n"],
+               summary(rows))  # fmt: skip
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

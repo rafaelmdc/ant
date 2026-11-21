@@ -6,20 +6,20 @@
 
 **Method and decisions:** [PDR, Step 10 rules](../../../PDR.md#step-10-rules) and the [s10 README](../../../scripts/s10_trait_evolution/README.md).
 
-**Status: draft.** All 56 rows are `draft`. None has been checked by the user yet.
+**Status: draft.** All 56 rows are `draft`. The user's review decisions of 21 November 2026 are applied (genus-level states stay; the dolichoderine sting may be coded from the subfamily statement; the state definitions are confirmed), but no row has been checked one by one yet.
 
 ## Summary
 
-- **Coverage.** The 56 ants are coded for both characters from 59 sources. The sting is known for 37 ants and venom chemistry for 25.
+- **Coverage.** The 56 ants are coded for both characters from 60 sources. The sting is known for 39 ants and venom chemistry for 25.
 - **Evidence level.**
-  - Sting: 22 species-level, 15 genus-level, 19 `unknown`.
+  - Sting: 21 species-level, 15 genus-level, 3 subfamily-level, 17 `unknown`.
   - Chemistry: 17 species-level, 8 genus-level, 31 `unknown`.
-- **Two-state codes.** One: *Linepithema humile* sting `reduced|lost`. No chemistry tip has two states.
+- **Two-state codes.** Two, both sting `reduced|lost`: *Linepithema humile* (species-level) and *Tapinoma melanocephalum* (subfamily-level). No chemistry tip has two states.
 - **Sting by subfamily.**
-  - `lost`: 10 of 11 Formicinae (6 species-level) and *Tapinoma melanocephalum* (Dolichoderinae).
-  - `reduced`: 4 ants, all at genus level: *Dorylus orientalis* (Dorylinae), the two *Atta* and *Cyphomyrmex costatus* (Myrmicinae).
+  - `lost`: 10 of 11 Formicinae (6 species-level).
+  - `reduced`: 6 ants. Four are at genus level: *Dorylus orientalis* (Dorylinae), the two *Atta* and *Cyphomyrmex costatus* (Myrmicinae). Two are at subfamily level: *Iridomyrmex anceps* and *Liometopum microcephalum* (Dolichoderinae).
   - `functional`: 21 ants in 7 subfamilies: all known Paraponerinae, Ponerinae, Pseudomyrmecinae and Myrmeciinae (11), *Stigmatomma* (Amblyoponinae), *Ooceraea biroi* (Dorylinae) and 8 Myrmicinae.
-  - Dolichoderinae: *L. humile* `reduced|lost`, *Tapinoma* `lost`, *Iridomyrmex* and *Liometopum* `unknown`.
+  - Dolichoderinae: all four have a sting state. *Iridomyrmex* and *Liometopum* are `reduced` and *Tapinoma* is `reduced|lost`, all three from the subfamily statement of Wheeler (1910); *L. humile* is `reduced|lost` at species level.
 - **Chemistry by subfamily.**
   - `formic_acid`: 10 of 11 Formicinae (6 species-level).
   - `protein`: 11 ants: Paraponerinae (1), Ponerinae (2), Pseudomyrmecinae (3), Myrmeciinae (2) and Myrmicinae (3).
@@ -27,33 +27,34 @@
   - `non_venom_defence`: *L. humile* and *Tapinoma* (Dolichoderinae).
   - 15 of 20 Myrmicinae are `unknown`.
 - **Whole subfamilies.** Leptanillinae, Proceratiinae and Ectatomminae (5 ants) have no known state for either character. Paraponerinae, Pseudomyrmecinae and Myrmeciinae (6 ants) are known for both in every ant.
-- **Matrices.** Each character has a tip-probability matrix (56 rows) and a species-only version, in which the genus-level tips are `unknown`. The species-only matrices have 34 uniform sting tips (19 in the full matrix) and 39 uniform chemistry tips (31).
+- **Matrices.** Each character has a tip-probability matrix (56 rows) and a species-only version, in which the genus-level tips and the subfamily-level tips are `unknown`. The species-only matrices have 35 uniform sting tips (17 in the full matrix) and 39 uniform chemistry tips (31).
 
 ## Methods
 
 **Coding rules.** The rules were decided by the user on 21 November 2026 ([PDR, Step 10 rules](../../../PDR.md#step-10-rules)).
 - Sting: `functional`, the sting is present and used to pierce and inject; `reduced`, the sting is present but vestigial, or cannot pierce, or is used only to smear or daub; `lost`, there is no sting (for example an acidopore in its place).
 - Chemistry: `protein`, venom mainly peptides and proteins; `alkaloid`, venom dominated by alkaloids (piperidines, pyrrolidines, indolizidines, and others); `formic_acid`, venom dominated by formic acid; `non_venom_defence`, the venom gland is reduced and the main chemical defence comes from another gland (for example pygidial-gland iridoids). The fourth chemistry state was added by user decision on 21 November 2026.
-- Level: each state comes from evidence on the species or on its genus, and the level is recorded. The user's condition for a genus-level state is that the literature describes the genus as uniform; the uniformity condition was not applied to 20 of the 23 genus-level states (see Interpretation). A subfamily-wide statement is never used.
+- Level: each state comes from evidence on the species (`species`) or on a congener (`genus`), and the level is recorded. The first rule asked for a congener's state only when the literature describes the genus as uniform. That uniformity condition was not applied to 20 of the 23 genus-level states; the user decided to keep them (21 November 2026), so all 23 are labelled `genus` and the species-only matrices leave them out.
+- Subfamily exception: the sting of Dolichoderinae, and only that, may be coded from a subfamily-wide statement, labelled `subfamily` (user decision, 21 November 2026; `SUBFAMILY_EXCEPTIONS` in `traits.py`). No species- or genus-level source calls the dolichoderine sting vestigial, so without the exception sting reduction has almost no tips. A species-level source that disagrees is kept, which makes the tip two-state. The species-only matrices leave these states out. Elsewhere a subfamily-wide statement is never used.
 - A tip is `unknown`, one state, or two states `a|b` when the evidence does not settle between them.
 - A known state needs at least one source, with a DOI or URL, and a short evidence text, usually a quote. A state with no source stays `unknown`.
 
 **Search procedure.** Each ant was searched in this order:
 1. Species-level evidence: venom proteomics or chemistry, sting morphology or behaviour.
-2. If none was found, the genus. The state is then coded at genus level, and the evidence cell names the congeners it comes from.
+2. If none was found, the genus. The state is then coded at genus level, and the evidence cell names the congeners it comes from. For the dolichoderine sting only, a subfamily-wide statement was then accepted (level `subfamily`).
 3. Every source was opened before it was cited (DOI landing page, full text, or abstract where only the abstract could be reached; the citation or evidence cell says so). The evidence cell quotes the passage used.
 4. Split evidence gave a two-state code, explained in the evidence cell.
-5. With nothing at species or genus level, the tip was coded `unknown`, with no level or source.
+5. With nothing at these levels, the tip was coded `unknown`, with no level or source.
 
-The table was coded in three batches: A, Formicinae and Dolichoderinae (15 ants); B, Myrmicinae (20); C, the other ten subfamilies (21). A separate reviewer checked each batch against its sources (that every source exists, that each quote is verbatim, and that each state and level follows the rules), and the batch was corrected before the next one. These checks are not the second-person review of the rules: every row stays `draft` until the user checks it.
+The table was coded in three batches (the three dolichoderine sting rows were recoded afterwards, after the user's decision on the subfamily exception): A, Formicinae and Dolichoderinae (15 ants); B, Myrmicinae (20); C, the other ten subfamilies (21). A separate reviewer checked each batch against its sources (that every source exists, that each quote is verbatim, and that each state and level follows the rules), and the batch was corrected before the next one. These checks are not the second-person review of the rules: every row stays `draft` until the user checks it.
 
-**Run.** `traits.py` (Python 3.13, `ant-py` environment; standard library only) checked both tables. Each must have the expected columns; every ant of `config/taxa_selection.tsv` must have one row with the same `species` and `subfamily`; a known state must have a level, a source and an evidence text, and an `unknown` none of them; every source key must be defined and cited, with a DOI or URL. The run found no errors. It then wrote one matrix per character, one row per ant in table order. A tip with *k* known states gives 1/*k* to each of them; an `unknown` tip gives 1/*n* to each of the *n* states (1/3 for the sting, 1/4 for chemistry). The species-only matrices treat a genus-level state as `unknown`. The summary counts tips by character, subfamily, state and level.
+**Run.** `traits.py` (Python 3.13, `ant-py` environment; standard library only) checked both tables. Each must have the expected columns; every ant of `config/taxa_selection.tsv` must have one row with the same `species` and `subfamily`; a known state must have a level, a source and an evidence text, and an `unknown` none of them; every source key must be defined and cited, with a DOI or URL. The run found no errors. It then wrote one matrix per character, one row per ant in table order. A tip with *k* known states gives 1/*k* to each of them; an `unknown` tip gives 1/*n* to each of the *n* states (1/3 for the sting, 1/4 for chemistry). The species-only matrices treat a genus-level or subfamily-level state as `unknown`. The summary counts tips by character, subfamily, state and level.
 
 ## Results
 
 ### States by subfamily
 
-Counts of ants per state; the number of genus-level tips is in parentheses. Subfamilies are in table order. The same counts, by level, are in [summary.tsv](tables/summary.tsv).
+Counts of ants per state; the number of genus-level or subfamily-level tips is in parentheses. Subfamilies are in table order. The same counts, by level, are in [summary.tsv](tables/summary.tsv).
 
 **Sting**
 
@@ -67,11 +68,11 @@ Counts of ants per state; the number of genus-level tips is in parentheses. Subf
 | Dorylinae | 3 | 1 | 1 (1 genus) |  |  | 1 |
 | Pseudomyrmecinae | 3 | 3 |  |  |  |  |
 | Myrmeciinae | 2 | 2 |  |  |  |  |
-| Dolichoderinae | 4 |  |  | 1 | 1 | 2 |
+| Dolichoderinae | 4 |  | 2 (2 subfamily) |  | 2 (1 subfamily) |  |
 | Formicinae | 11 |  |  | 10 (4 genus) |  | 1 |
 | Ectatomminae | 2 |  |  |  |  | 2 |
 | Myrmicinae | 20 | 8 (4 genus) | 3 (3 genus) |  |  | 9 |
-| **All** | **56** | **21** (7 genus) | **4** (4 genus) | **11** (4 genus) | **1** | **19** |
+| **All** | **56** | **21** (7 genus) | **6** (4 genus, 2 subfamily) | **10** (4 genus) | **2** (1 subfamily) | **17** |
 
 **Chemistry**
 
@@ -116,9 +117,9 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 | GAGA-0517 | *Myrmecia pilosula* | Myrmeciinae | `functional` | species | `protein` | species | `nixon_2020`, `schmidt_2019`, `taylor_2015`; `nixon_2020`, `touchard_2016` |
 | GAGA-0522 | *Myrmecia croslandi 2n=4* | Myrmeciinae | `functional` | species | `protein` | genus | `taylor_2015`, `schmidt_2019`; `nixon_2020`, `dejean_2025` |
 | NCBI-0010 | *Linepithema humile* | Dolichoderinae | `reduced\|lost` | species | `non_venom_defence` | species | `salado_2021`, `llopart_2023`; `welzel_2018`, `salado_2021` |
-| GAGA-0337 | *Tapinoma melanocephalum* | Dolichoderinae | `lost` | species | `non_venom_defence` | species | `macgown_2016`; `tomalski_1987`, `billen_1993` |
-| GAGA-0363 | *Iridomyrmex anceps* | Dolichoderinae | `unknown` | – | `unknown` | – | –; – |
-| GAGA-0528 | *Liometopum microcephalum* | Dolichoderinae | `unknown` | – | `unknown` | – | –; – |
+| GAGA-0337 | *Tapinoma melanocephalum* | Dolichoderinae | `reduced\|lost` | subfamily | `non_venom_defence` | species | `wheeler_1910`, `macgown_2016`; `tomalski_1987`, `billen_1993` |
+| GAGA-0363 | *Iridomyrmex anceps* | Dolichoderinae | `reduced` | subfamily | `unknown` | – | `wheeler_1910`; – |
+| GAGA-0528 | *Liometopum microcephalum* | Dolichoderinae | `reduced` | subfamily | `unknown` | – | `wheeler_1910`; – |
 | NCBI-0005 | *Camponotus floridanus* | Formicinae | `lost` | species | `formic_acid` | species | `tragust_2020`, `hermann_1968`; `tragust_2020`, `koch_2026`, `koch_2025` |
 | GAGA-0024 | *Lasius flavus s1* | Formicinae | `lost` | species | `formic_acid` | species | `wang_2023`; `koch_2025`, `pull_2018`, `wang_2023` |
 | NCBI-0008 | *Formica exsecta* | Formicinae | `lost` | genus | `formic_acid` | species | `tragust_2020`; `koch_2025` |
@@ -158,12 +159,12 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 
 | Matrix | Rows | Uniform tips | Two-state tips | One-state tips |
 | --- | ---: | ---: | ---: | ---: |
-| [sting_matrix.tsv](tables/sting_matrix.tsv) | 56 | 19 | 1 | 36 |
-| [sting_matrix_species_only.tsv](tables/sting_matrix_species_only.tsv) | 56 | 34 | 1 | 21 |
+| [sting_matrix.tsv](tables/sting_matrix.tsv) | 56 | 17 | 2 | 37 |
+| [sting_matrix_species_only.tsv](tables/sting_matrix_species_only.tsv) | 56 | 35 | 1 | 20 |
 | [chemistry_matrix.tsv](tables/chemistry_matrix.tsv) | 56 | 31 | 0 | 25 |
 | [chemistry_matrix_species_only.tsv](tables/chemistry_matrix_species_only.tsv) | 56 | 39 | 0 | 17 |
 
-In the species-only sting matrix, no tip is `reduced` alone: the 4 `reduced` tips are all genus-level, and only *L. humile* (0.5 `reduced`, 0.5 `lost`) carries the state.
+In the species-only sting matrix, no tip is `reduced` alone: the 6 `reduced` tips are genus-level (4) or subfamily-level (2), and only *L. humile* (0.5 `reduced`, 0.5 `lost`) carries the state.
 
 ## Interpretation
 
@@ -172,16 +173,17 @@ These are points for the user's review of the table, not conclusions. Each is re
 **What the table can carry.**
 - **The formicine sting loss and formic acid are well coded.** 10 of 11 Formicinae are `lost` and 10 of 11 `formic_acid`, 6 of each at species level, from acidopore descriptions, dissections and formic-acid measurements.
 - **The stinging lineages are well coded.** All 11 known stings in Paraponerinae, Ponerinae, Pseudomyrmecinae and Myrmeciinae are `functional`, 9 at species level, and all 8 known venoms in these subfamilies are `protein`.
-- **The dolichoderine base is weaker** (below). Only 2 of 4 Dolichoderinae have a known sting, and neither is `reduced` alone.
+- **The dolichoderine sting rests on a 1910 subfamily statement** (below). All 4 Dolichoderinae have a sting state, but 3 of them come from that statement, and only 2 are `reduced` alone.
 
-**Where genus-level evidence carries the coding.** 15 sting and 8 chemistry tips are genus-level. Only three of them (*Dorylus orientalis* and the two *Atta*) rest on a statement about the whole genus. The other 20 rest on one or more congeners named in the evidence cell. The search procedure asked for a genus source that treats the genus as uniform; most congener-based rows do not meet that bar strictly, and *M. pharaonis* chemistry breaks it (below).
+**Where genus-level evidence carries the coding.** 15 sting and 8 chemistry tips are genus-level. Only three of them (*Dorylus orientalis* and the two *Atta*) rest on a statement about the whole genus. The other 20 rest on one or more congeners named in the evidence cell, without a statement that the genus is uniform. The user decided to keep them, labelled `genus`; the species-only matrices test the effect. *M. pharaonis* chemistry is the weakest of them, because the genus is known not to be uniform (below).
 
 **Caveats for the review, by lineage.**
 - **Dolichoderinae, the sting-reduction lineage of the proposal.**
-  - No genus- or species-level source calls a dolichoderine sting vestigial. *L. humile* is `reduced|lost` because its two sources disagree: "lacks a functional sting" (Salado et al. 2021) against "does not have a stinger" (Llopart et al. 2023). *Tapinoma* is `lost` because MacGown & Whitehouse (2016) write "sting lacking". *Iridomyrmex* and *Liometopum* are `unknown`.
+  - The sting of *Iridomyrmex anceps*, *Liometopum microcephalum* and *Tapinoma melanocephalum* is coded under the user's subfamily exception (21 November 2026), from one sentence in the diagnosis of the subfamily in Wheeler (1910, p. 142): "Sting very small (except in Aneuretus), vestigial, but not transformed into an organ to support the orifice of the vesicle." This is a 1910 subfamily diagnosis, not an observation of these species. Modern diagnoses of the subfamily could not be opened, so the statement was not checked against them. Collingwood (1979), reported in the review and not among the table's sources, says "vestigial or absent", which is looser than the 1910 wording. The two ants with no other source are `reduced`; *Tapinoma* is `reduced|lost` because MacGown & Whitehouse (2016) write "sting lacking" for the species, and that species-level source disagrees with the subfamily statement.
+  - No genus- or species-level source calls a dolichoderine sting vestigial. *L. humile* is `reduced|lost` at species level because its two sources disagree: "lacks a functional sting" (Salado et al. 2021) against "does not have a stinger" (Llopart et al. 2023).
   - *Tapinoma* chemistry `non_venom_defence` rests on two things: its pygidial-gland alarm-defence secretion (Tomalski et al. 1987), and Billen & Taylor (1993) describing dolichoderine venom glands, *Tapinoma* among them, as "short, bulbous". That paper does not use the word "reduced"; the coding reads it as a reduced venom gland. A stricter reading makes *Tapinoma* chemistry `unknown`.
   - Three points rest on subfamily-wide wording and are for the review, not recodes. The *L. humile* sting, coded at species level, rests partly on Salado et al. (2021) restating a subfamily generalisation: "like other Dolichoderinae, lacks a functional sting associated with poison gland (Billen 1986)". The *Tapinoma* chemistry is coded `species`, but its reduced-venom-gland half rests on Billen & Taylor (1993) writing about "all previously examined Dolichoderinae". The reduced-gland half of *L. humile* chemistry is inferred from Salado et al.'s "instead" ("most defensive secretions come from the extremely large pygidial gland instead").
-  - The PDR expects sting reduction once in the sample, in Dolichoderinae ([Interpretation limits](../../../PDR.md#interpretation-limits)). The table instead codes `reduced` in *Dorylus* and in the attines *Atta* and *Cyphomyrmex*, all at genus level, and no dolichoderine as `reduced` alone. It also codes `lost` in *Tapinoma* as well as in Formicinae.
+  - The PDR expects sting reduction once in the sample, in Dolichoderinae ([Interpretation limits](../../../PDR.md#interpretation-limits)). With the exception, two dolichoderines are `reduced` alone and two more carry `reduced` as one of two states. The table also codes `reduced` in *Dorylus* and in the attines *Atta* and *Cyphomyrmex*, all at genus level, so the reduction is not confined to Dolichoderinae. `lost` is coded in Formicinae, and as one of two states in *Tapinoma* and *L. humile*. The species-only matrices show which of these calls survive without genus- and subfamily-level evidence.
 - **Formicinae, the sting-loss lineage.**
   - Two tips are `unknown`: the *Polyergus mexicanus* sting (no source on the genus's sting or acidopore) and the *Prenolepis imparis* chemistry.
   - *Polyergus* `formic_acid` (genus) is a weak call: *P. rufescens* has 0.5% formic acid of body weight, and Koch et al. (2025) say mandible-fighting species have "only small amounts". It is the only venom constituent reported.
@@ -199,23 +201,23 @@ These are points for the user's review of the table, not conclusions. Each is re
   - The cryptic taxa are `unknown` for both characters: *Leptanilla*, *Proceratium*, *Probolomyrmex*, *Mystrium*, *Stictoponera*, *Cerapachys* and *Typhlomyrmex*. *Stigmatomma* has a genus-level sting but no chemistry.
 
 **What the unknowns mean for the reconstruction.**
-- An `unknown` tip enters the phytools reconstruction with a uniform prior (1/3 per sting state, 1/4 per chemistry state). It adds no information on its own state; the model infers it from the tree and from rates estimated on the known tips. 19 sting tips and 31 chemistry tips are uniform.
+- An `unknown` tip enters the phytools reconstruction with a uniform prior (1/3 per sting state, 1/4 per chemistry state). It adds no information on its own state; the model infers it from the tree and from rates estimated on the known tips. 17 sting tips and 31 chemistry tips are uniform.
 - Nodes whose descendants in the sample are all `unknown` are reconstructed from the model and the root prior, not from data. This holds for Leptanillinae, Proceratiinae and Ectatomminae on both characters, and for Amblyoponinae and Dorylinae on chemistry.
 - Chemistry has 4 states and few tips for two of them (2 `alkaloid`, 2 `non_venom_defence`), so rates into and out of those states will be poorly estimated.
-- **The species-only matrices give a sensitivity check.** They turn the 15 genus-level sting and 8 genus-level chemistry tips into uniform priors. A node whose reconstructed state changes between the full and the species-only matrix rests on genus-level evidence. The `reduced` state is the clearest case: on species-level evidence alone it survives only as half of *L. humile*.
+- **The species-only matrices give a sensitivity check.** They turn the 15 genus-level and 3 subfamily-level sting tips and the 8 genus-level chemistry tips into uniform priors. A node whose reconstructed state changes between the full and the species-only matrix rests on genus- or subfamily-level evidence. The `reduced` state is the clearest case: on species-level evidence alone it survives only as half of *L. humile*.
 
-**Rows to review first.** The one two-state row (*L. humile* sting), the 23 genus-level states, and the `unknown` rows, especially in Dolichoderinae (*Iridomyrmex*, *Liometopum*) and the attines.
+**Rows to review first.** The two two-state rows (*L. humile* and *Tapinoma* sting), the 3 subfamily-level dolichoderine stings, the 23 genus-level states, and the `unknown` rows, especially the attines.
 
 ## Files
 
 - [tables/sting_matrix.tsv](tables/sting_matrix.tsv) and [tables/chemistry_matrix.tsv](tables/chemistry_matrix.tsv): `dataset_id` and the probability of each state, one row per ant.
-- [tables/sting_matrix_species_only.tsv](tables/sting_matrix_species_only.tsv) and [tables/chemistry_matrix_species_only.tsv](tables/chemistry_matrix_species_only.tsv): the same, with genus-level states as `unknown`.
+- [tables/sting_matrix_species_only.tsv](tables/sting_matrix_species_only.tsv) and [tables/chemistry_matrix_species_only.tsv](tables/chemistry_matrix_species_only.tsv): the same, with genus-level and subfamily-level states as `unknown`.
 - [tables/summary.tsv](tables/summary.tsv): tips by `character`, `subfamily`, `state` and `level`.
 - The coding table and its sources stay in `config/`: [sting_traits.tsv](../../../config/sting_traits.tsv) (states, levels, source keys, evidence text and status) and [trait_sources.tsv](../../../config/trait_sources.tsv) (DOI, URL and citation of each source).
 
 ## Sources
 
-All 59 sources of [config/trait_sources.tsv](../../../config/trait_sources.tsv), with their source key.
+All 60 sources of [config/trait_sources.tsv](../../../config/trait_sources.tsv), with their source key.
 
 - Aili SR, Touchard A, Hayward R, Robinson SD, Pineda SS, Lalagüe H, Mrinalini, Vetter I, Undheim EAB, Kini RM, Escoubas P, Padula MP, Myers GSA, Nicholson GM (2020) An integrated proteomic and transcriptomic analysis reveals the venom complexity of the bullet ant Paraponera clavata. Toxins 12(5): 324. [doi:10.3390/toxins12050324](https://doi.org/10.3390/toxins12050324) (`aili_2020`)
 - Amor F, Ortega P (2014) Cataglyphis tartessica sp.n., a new ant species (Hymenoptera: Formicidae) in south-western Spain. Myrmecological News 19: 125-132 (DOI is the Zenodo deposit; worker description read in the Plazi treatment). [doi:10.5281/zenodo.19105](https://doi.org/10.5281/zenodo.19105) · [full text](https://treatment.plazi.org/id/0381406C-3614-484C-FF67-032FE7A9FA82) (`amor_2014`)
@@ -274,5 +276,6 @@ All 59 sources of [config/trait_sources.tsv](../../../config/trait_sources.tsv),
 - Wang B, Xiao Q, Li X, Wang J, Zhu J (2023) Proteinaceous venom expression of the yellow meadow ant, Lasius flavus (Hymenoptera: Formicidae). Toxins 15(2): 106. [doi:10.3390/toxins15020106](https://doi.org/10.3390/toxins15020106) (`wang_2023`)
 - Wang L, Chen J (2015) Fatty amines from little black ants, Monomorium minimum, and their biological activities against red imported fire ants, Solenopsis invicta. Journal of Chemical Ecology 41(8): 708-715 (abstract only read). [doi:10.1007/s10886-015-0609-3](https://doi.org/10.1007/s10886-015-0609-3) (`wang_2015`)
 - Welzel KF, Lee SH, Dossey AT, Chauhan KR, Choe DH (2018) Verification of Argentine ant defensive compounds and their behavioral effects on heterospecific competitors and conspecific nestmates. Scientific Reports 8: 1477. [doi:10.1038/s41598-018-19435-6](https://doi.org/10.1038/s41598-018-19435-6) (`welzel_2018`)
+- Wheeler WM (1910) Ants: their structure, development and behavior. New York: Columbia University Press. [doi:10.5962/bhl.title.1937](https://doi.org/10.5962/bhl.title.1937) · [full text](https://archive.org/details/antstheirstructu00whee) (`wheeler_1910`)
 - Whitehead SR, Reid E, Sapp J, Poveda K, Royer AM, Posto AL, Kessler A (2014) A specialist herbivore uses chemical camouflage to overcome the defenses of an ant-plant mutualism. PLoS ONE 9(7): e102604. [doi:10.1371/journal.pone.0102604](https://doi.org/10.1371/journal.pone.0102604) (`whitehead_2014`)
 - Williams MW, Williams CS (1965) Toxicity of ant venom, further studies of the venom from Pogonomyrmex barbatus. Proceedings of the Society for Experimental Biology and Medicine 119(2): 344-346. [doi:10.3181/00379727-119-30175](https://doi.org/10.3181/00379727-119-30175) (`williams_1965`)

@@ -53,10 +53,10 @@ In `results/s05_gene_trees/<family>/`:
 
 ## Run
 
-`bash scripts/s05_gene_trees/figure.sh docs/reports/s05_gene_trees/figures/fig_2` draws Fig. 2 (Ag5) and Fig. S2 (PLA1) from the last run, with the tables they were drawn from.
-
 `make s05` (after `make s04`). The generation caps `mrbayes_ngen` must first be set from the pilot:
 
 - `bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot [GENERATIONS [MINUTES]]` times MAFFT, IQ-TREE and a short MrBayes run per family ([pilot report](../../docs/reports/s05_gene_trees/checks/mrbayes_pilot.md)).
 
 - `bash -c 'source scripts/lib/common.sh && ant_py scripts/s05_gene_trees/checks.py --root . --run logs/s05_gene_trees/<run_id> --out docs/reports/s05_gene_trees/checks/run_checks.tsv'` checks a finished run: every tree holds exactly the gene set, every listed root has its tree, the robust-node table matches its trees, and MrBayes stopped by its rule or cap. It also checks that the two MrBayes runs agree on every robust node (split-frequency SD between runs at most `max_split_sd`, from MrBayes's `.parts` and `.tstat`; `agreement.py`), and writes `checks/robust_agreement/<family>.tsv` (per robust node) and `<family>_by_support.tsv` (the SD of all sampled splits by posterior class). It exits 1 on any failure.
+
+`bash scripts/s05_gene_trees/figure.sh docs/reports/s05_gene_trees/figures/fig_2` draws Fig. 2 (Ag5) and Fig. S2 (PLA1) from the last run, with the tables they were drawn from.

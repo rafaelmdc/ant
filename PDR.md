@@ -165,6 +165,17 @@ Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/is
   - a venom hypothesis, chosen from Fig. 2 (decided by the user, 21 November 2026): for Ag5, the 12 myrmicine copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade (`sol_i_3_lineage_monophyletic`, listed in a file of `config/au_clades/`). The alternative, that the Sol i 3 and Ves v 5 models group apart from the *Nasonia* copies, was not chosen, because it rests on Ag5's uncertain root. For PLA1, the Ves v 1 model forms one clade with lineage A, the ant copies that hold the Sol i 1 model (`ves_v_1_in_sol_i_1_lineage`; its root is stable). Both are reported whatever their result (decided by the user, 21 November 2026).
 - **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8. When the ML tree splits them and the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), that constrained tree is also rooted on the outgroup copies and goes to Step 8 (decided by the user, 21 November 2026). Where each outgroup species' copies sit is tabulated (`outgroup_placement.tsv`).
 
+## Step 10 rules
+
+Decided 21 November 2026. Step 10 reconstructs the evolution of the sting and of venom chemistry on the species tree. The tip states come from the literature, in `config/sting_traits.tsv`, and are never inferred from our own data.
+
+- **Sting** (decided by the user, 21 November 2026). `functional` when the ant stings, `reduced` when the sting is present but vestigial or not used to inject venom, `lost` when it is absent or has become a non-piercing structure.
+- **Chemistry** (decided by the user, 21 November 2026). The main defensive secretion: `protein` (venom proteins, such as the allergens of Step 3), `alkaloid`, `formic_acid`, or `non_venom_defence`, a fourth state for ants that defend with something other than venom (for example mandibular or pygidial secretions, or no secretion at all). Without it these ants would be forced into a venom state they do not have.
+- **Evidence levels** (decided by the user, 21 November 2026). A state is coded from evidence on the species or on its genus, and the level is recorded. There is no subfamily level: a subfamily-wide statement hides the variation that the reconstruction is meant to find.
+- **Uncertain states** (decided by the user, 21 November 2026). A tip is `unknown`, one state, or two states `a|b`, written in the order of the state list and never together with `unknown`. Evidence that does not settle between two states is recorded as both; it is not decided by hand.
+- **Sources and status** (decided by the user, 21 November 2026). A known state needs at least one source and a short evidence text. Every source is in `config/trait_sources.tsv` with a DOI or URL. A row is `draft` until a second person checks it, then `reviewed`.
+- **No fabrication.** A state with no source stays `unknown`. A state is never filled in from a close relative's subfamily, from memory or from a model's guess.
+
 ## Interpretation limits
 
 - A retained gene is not proof that its protein is present or active in venom.

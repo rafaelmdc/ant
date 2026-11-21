@@ -216,8 +216,10 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 5. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)) are done: alignments (`s04_alignment/20261120T191238Z`; [report](docs/reports/s04_alignment/README.md)) and gene trees (`s05_gene_trees/20261121T035155Z`; [report](docs/reports/s05_gene_trees/README.md)).
    - Ag5's trees are fragile: its `gappyout` alignment has 120 columns, and only 40 of 125 splits are robust. PLA1's are stable, with 53 of 105 robust.
    - MrBayes did not converge in its 3-hour caps, but its two runs agree on 84 of the 93 robust nodes. Its posteriors are secondary support.
-   - Ag5 is rooted at the midpoint only. Step 8 may also need an outgroup-rooted Ag5 tree under the ant-clade constraint, which the AU test does not reject.
-   - **Open:** the AU hypotheses for Steps 6–8 (`config/au_hypotheses.tsv` holds a placeholder per family).
+   - Ag5 has two rooted trees for Step 8: the midpoint-rooted ML tree, and the outgroup-rooted tree under the ant-clade constraint, which the AU test does not reject (`s05_gene_trees/20261121T040218Z`).
+   - Of 13 subfamily AU hypotheses, only Ag5 Dorylinae is rejected (p = 0.014): two Ag5 lineages each carry a copy of all three doryline species.
+   - Fig. 2 (Ag5) and Fig. S2 (PLA1) are drawn ([figures](docs/reports/s05_gene_trees/figures/fig_2/)).
+   - **Open:** the venom AU hypothesis, to be chosen from Fig. 2, and whether Fig. 2 should label tips by species and copy number instead of protein IDs.
 6. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
 7. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 

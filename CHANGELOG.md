@@ -4,6 +4,14 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-21
 
+### Step 5: subfamily AU tests, the Ag5 constrained root, Fig. 2 and Fig. S2 (`s05_gene_trees/20261121T040218Z`)
+- **AU hypotheses** (user decision, 21 November 2026): each subfamily with copies from at least 3 species (`au_min_species`) is tested for "its copies form one clade", 5 for Ag5 and 6 for PLA1 ([report](docs/reports/s05_gene_trees/README.md#au-test)). Only the Ag5 Dorylinae copies are rejected (p = 0.014, not significant after a Bonferroni correction); the three doryline species each have copies in two Ag5 lineages.
+- **Ag5 root** (user decision, 21 November 2026): since the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), the best tree under it is also rooted on the outgroup copies (`rooted_outgroup_constrained.treefile`). Step 8 gets it beside the midpoint-rooted ML tree.
+- **Outgroup placement:** `outgroup_placement.tsv` gives, for each outgroup species, whether its copies form a clade and which ant copies are nearest.
+- **Figures** ([Fig. 2](docs/reports/s05_gene_trees/figures/fig_2/fig_2_ag5.png), [Fig. S2](docs/reports/s05_gene_trees/figures/fig_2/fig_s2_pla1.png); `make fig-2`): the rooted `gappyout` ML trees with subfamilies, robust nodes and the copies modelling Sol i 3, Ves v 5, Sol i 1 and Ves v 1. The venom AU hypothesis is still to be chosen from them.
+- **Make:** targets for the step checks (`make checks-s03` … `checks-s05`, `make checks`), the figures (`make fig-s1`, `make fig-2`, `make figures`) and the MrBayes pilot (`make pilot-s05`); `STEPS` is read from `scripts/`.
+- **Tests** are organised in one folder per step under `tests/`, with `tests/lib/` and `tests/layout/`.
+
 ### Step 5 done: Ag5 and PLA1 gene trees (`s05_gene_trees/20261121T035155Z`)
 - **[Report](docs/reports/s05_gene_trees/README.md):**
   - Trees: three ML trees per family (untrimmed, `gappyout`, `automated1`), an NJ tree and a MrBayes consensus on `gappyout`. ModelFinder chose WAG+I+G4 for Ag5 and cpREV+I+G4 for PLA1.

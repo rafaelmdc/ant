@@ -4,7 +4,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-21
 
-### Step 10, part 1: sting and venom tip states, draft (`s10_trait_evolution/20261121T192557Z`)
+### Step 10, part 1: sting and venom tip states, draft (`s10_trait_evolution/20261121T194252Z`)
 - **[Step 10 rules](PDR.md#step-10-rules)** (decided by the user, 21 November 2026): sting `functional`, `reduced` or `lost`; chemistry `protein`, `alkaloid`, `formic_acid` or `non_venom_defence`; evidence on the species or its genus, never the subfamily; a tip is `unknown`, one state or two states `a|b`; every known state has a source and an evidence text. Open: the uniformity condition for genus-level states was not applied to 20 of 23; the user decides whether they stay or become `unknown`.
 - **Coding table:** `config/sting_traits.tsv` codes all 56 ants from the 59 sources in `config/trait_sources.tsv`, in three batches, each checked against its sources and corrected (`fa45f0f`…`c3560ae`). All rows are `draft` until the user reviews them.
 - **[Report](docs/reports/s10_trait_evolution/README.md):**

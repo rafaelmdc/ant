@@ -27,6 +27,8 @@ All tools saw the safe taxon names of Step 4; tables and trees were written back
 
 **Rooting.** The outgroup copies were the members from the four outgroup species. The `gappyout` ML tree was rooted on them when they formed one side of a split. It was also rooted at the midpoint of its longest path. If the two roots differed, or the outgroup copies did not form one side, both rooted trees were kept for Step 8. When the ML tree split the outgroup copies and the AU test did not reject the constraint named by `rooting_constraint` (all ant copies form one clade), its constrained tree was rooted on them as well. For each outgroup species, the step recorded whether its copies form one side of a split, and the smallest side holding them and at least one other tip, with its support.
 
+**Fig. 2 and Fig. S2** (`figure.sh`, after the run). Each family's ML tree of `gappyout` is drawn with its first root (outgroup when the outgroup copies are one side, else midpoint), tips coloured by subfamily (the Fig. S1 colours), robust nodes as dots (open when alignment-sensitive), and the copies that model the venom references starred. A reference's model is the member with the highest blastp bitscore against it in each annotation of the reference's own species (`venom.py`); for Sol i 3 and Sol i 1 these are the *S. invicta* models Step 3 checks.
+
 ## Decisions
 
 - MrBayes on one alignment, with a fixed model, starting trees from the ML tree, and a time cap — chosen by the user on 20 November 2026 to keep MrBayes within a few hours per family (PDR, Steps 4–5 rules); the ML trees remain the primary trees.
@@ -50,6 +52,8 @@ In `results/s05_gene_trees/<family>/`:
 - `outgroup_placement.tsv`: per outgroup species, whether its copies form a clade, and their nearest relatives with support.
 
 ## Run
+
+`bash scripts/s05_gene_trees/figure.sh docs/reports/s05_gene_trees/figures/fig_2` draws Fig. 2 (Ag5) and Fig. S2 (PLA1) from the last run, with the tables they were drawn from.
 
 `make s05` (after `make s04`). The generation caps `mrbayes_ngen` must first be set from the pilot:
 

@@ -8,7 +8,7 @@
 
 ## Summary
 
-- **Coverage.** The 56 ants are coded for both characters from 59 sources. The sting is known for 37 ants and venom chemistry for 25. 23 ants are known for both; 17 are `unknown` for both.
+- **Coverage.** The 56 ants are coded for both characters from 59 sources. The sting is known for 37 ants and venom chemistry for 25.
 - **Evidence level.**
   - Sting: 22 species-level, 15 genus-level, 19 `unknown`.
   - Chemistry: 17 species-level, 8 genus-level, 31 `unknown`.
@@ -30,9 +30,9 @@
 ## Methods
 
 **Coding rules.** The rules were decided by the user on 21 November 2026 ([PDR, Step 10 rules](../../../PDR.md#step-10-rules)).
-- Sting: `functional` when the ant stings, `reduced` when the sting is present but vestigial or not used to inject venom, `lost` when it is absent or has become a non-piercing structure.
-- Chemistry: the main defensive secretion, `protein`, `alkaloid`, `formic_acid` or `non_venom_defence` (defence by something other than venom).
-- Level: each state comes from evidence on the species or on its genus, and the level is recorded. A subfamily-wide statement is never used.
+- Sting: `functional`, the sting is present and used to pierce and inject; `reduced`, the sting is present but vestigial, or cannot pierce, or is used only to smear or daub; `lost`, there is no sting (for example an acidopore in its place).
+- Chemistry: `protein`, venom mainly peptides and proteins; `alkaloid`, venom dominated by alkaloids (piperidines, pyrrolidines, indolizidines, and others); `formic_acid`, venom dominated by formic acid; `non_venom_defence`, the venom gland is reduced and the main chemical defence comes from another gland (for example pygidial-gland iridoids). The fourth chemistry state was added by user decision on 21 November 2026.
+- Level: each state comes from evidence on the species or on its genus, and the level is recorded. The user's condition for a genus-level state is that the literature describes the genus as uniform; the uniformity condition was not applied to 20 of the 23 genus-level states (see Interpretation). A subfamily-wide statement is never used.
 - A tip is `unknown`, one state, or two states `a|b` when the evidence does not settle between them.
 - A known state needs at least one source, with a DOI or URL, and a short evidence text, usually a quote. A state with no source stays `unknown`.
 
@@ -178,6 +178,7 @@ These are points for the user's review of the table, not conclusions. Each is re
 - **Dolichoderinae, the sting-reduction lineage of the proposal.**
   - No genus- or species-level source calls a dolichoderine sting vestigial. *L. humile* is `reduced|lost` because its two sources disagree: "lacks a functional sting" (Salado et al. 2021) against "does not have a stinger" (Llopart et al. 2023). *Tapinoma* is `lost` because MacGown & Whitehouse (2016) write "sting lacking". *Iridomyrmex* and *Liometopum* are `unknown`.
   - *Tapinoma* chemistry `non_venom_defence` rests on two things: its pygidial-gland alarm-defence secretion (Tomalski et al. 1987), and Billen & Taylor (1993) describing dolichoderine venom glands, *Tapinoma* among them, as "short, bulbous". That paper does not use the word "reduced"; the coding reads it as a reduced venom gland. A stricter reading makes *Tapinoma* chemistry `unknown`.
+  - Three points rest on subfamily-wide wording and are for the review, not recodes. The *L. humile* sting, coded at species level, rests partly on Salado et al. (2021) restating a subfamily generalisation: "like other Dolichoderinae, lacks a functional sting associated with poison gland (Billen 1986)". The *Tapinoma* chemistry is coded `species`, but its reduced-venom-gland half rests on Billen & Taylor (1993) writing about "all previously examined Dolichoderinae". The reduced-gland half of *L. humile* chemistry is inferred from Salado et al.'s "instead" ("most defensive secretions come from the extremely large pygidial gland instead").
   - The PDR expects sting reduction once in the sample, in Dolichoderinae ([Interpretation limits](../../../PDR.md#interpretation-limits)). The table instead codes `reduced` in *Dorylus* and in the attines *Atta* and *Cyphomyrmex*, all at genus level, and no dolichoderine as `reduced` alone. It also codes `lost` in *Tapinoma* as well as in Formicinae.
 - **Formicinae, the sting-loss lineage.**
   - Two tips are `unknown`: the *Polyergus mexicanus* sting (no source on the genus's sting or acidopore) and the *Prenolepis imparis* chemistry.
@@ -192,11 +193,11 @@ These are points for the user's review of the table, not conclusions. Each is re
   - The *Ooceraea biroi* sting is `functional` from scored stinging attempts (Li et al. 2025). Piercing was not measured.
   - *Myrmecia pilosula*: Taylor (2015) split the species complex, and older venom studies may include the split-off species. Whether the cited studies and the GAGA sample are *M. pilosula* in the strict sense was not checked.
   - `protein` dominance is inferred, not measured, for *Pseudomyrmex gracilis* (peptides identified, venom cytolytic), *P. spinicola* (genus, from congeners) and *Odontomachus brunneus* (genus, "ponericins are very prevalent" in congeners).
-  - *Tetraponera rufonigra* is `protein` at species level, but its genus is not uniform: the evidence cites tetraponerine alkaloids in another *Tetraponera* (Touchard et al. 2016 Table 4), while `touchard_2016` is not in its chemistry sources.
+  - *Tetraponera rufonigra* is `protein` at species level, but its genus is not uniform: the evidence cites tetraponerine alkaloids in another *Tetraponera* (Touchard et al. 2016 Table 4).
   - The cryptic taxa are `unknown` for both characters: *Leptanilla*, *Proceratium*, *Probolomyrmex*, *Mystrium*, *Stictoponera*, *Cerapachys* and *Typhlomyrmex*. *Stigmatomma* has a genus-level sting but no chemistry.
 
 **What the unknowns mean for the reconstruction.**
-- An `unknown` tip enters the phytools reconstruction with a uniform prior (1/3 per sting state, 1/4 per chemistry state). It adds no information on its own state; the model infers it from the tree and from rates estimated on the known tips. 19 sting tips and 31 chemistry tips are uniform, and 17 ants are uniform for both.
+- An `unknown` tip enters the phytools reconstruction with a uniform prior (1/3 per sting state, 1/4 per chemistry state). It adds no information on its own state; the model infers it from the tree and from rates estimated on the known tips. 19 sting tips and 31 chemistry tips are uniform.
 - Nodes whose descendants in the sample are all `unknown` are reconstructed from the model and the root prior, not from data. This holds for Leptanillinae, Proceratiinae and Ectatomminae on both characters, and for Amblyoponinae and Dorylinae on chemistry.
 - Chemistry has 4 states and few tips for two of them (2 `alkaloid`, 2 `non_venom_defence`), so rates into and out of those states will be poorly estimated.
 - **The species-only matrices give a sensitivity check.** They turn the 15 genus-level sting and 8 genus-level chemistry tips into uniform priors. A node whose reconstructed state changes between the full and the species-only matrix rests on genus-level evidence. The `reduced` state is the clearest case: on species-level evidence alone it survives only as half of *L. humile*.

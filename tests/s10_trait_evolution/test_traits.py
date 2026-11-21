@@ -145,6 +145,21 @@ def test_a_traits_table_missing_a_column_is_one_clear_error():
     assert not any(e.startswith("GAGA-0001") for e in errors)
 
 
+def test_a_short_traits_row_is_one_clear_error_not_an_exception():
+    short = {k: v for k, v in formica().items() if k != "status"} | {"status": None}
+    errors = traits.validate([short, leptanilla_unknown()], SOURCES, SAMPLE)
+    n = len(traits.TRAIT_FIELDS)
+    assert [e for e in errors if e.startswith("GAGA-0001")] == [
+        f"GAGA-0001: row has {n - 1} fields, expected {n}"
+    ]
+
+
+def test_a_long_sources_row_is_one_clear_error_not_an_exception():
+    long = {"key": "a", "doi": "10.1/x", "url": "", "citation": "A (2000)", None: ["extra"]}
+    errors = traits.validate([formica(), leptanilla_unknown()], [long], SAMPLE)
+    assert "a: row has 5 fields, expected 4" in errors
+
+
 def test_a_sources_table_with_a_wrong_header_is_one_clear_error():
     bad = [{"key": "a", "doi": "10.1/x", "citation": "A (2000)"}]
     errors = traits.validate([formica(), leptanilla_unknown()], bad, SAMPLE)

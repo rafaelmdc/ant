@@ -104,6 +104,16 @@ def _check_character(row: dict, name: str, source_keys: set[str], cited: set[str
     return errors
 
 
+def _is_ragged(row: dict) -> bool:
+    """A row from a short or long line: DictReader gives a None value or a None key."""
+    return None in row or None in row.values()
+
+
+def _ragged_error(who: str, row: dict, expected: int) -> str:
+    n = sum(1 for k, v in row.items() if k is not None and v is not None) + len(row.get(None) or [])
+    return f"{who}: row has {n} fields, expected {expected}"
+
+
 def validate(traits: list[dict], sources: list[dict], sample: list[dict]) -> list[str]:
     """Every problem found, each starting with its dataset_id or source key; [] when valid."""
     errors: list[str] = []
@@ -111,17 +121,24 @@ def validate(traits: list[dict], sources: list[dict], sample: list[dict]) -> lis
         ("traits", traits, TRAIT_FIELDS),
         ("sources", sources, SOURCE_FIELDS),
     ):
-        if rows and list(rows[0]) != fields:
+        header = [k for k in rows[0] if k is not None] if rows else fields
+        if header != fields:
             errors.append(
-                f"{name} table header is {list(rows[0])}, expected {fields}"
-                f" (missing: {sorted(set(fields) - set(rows[0]))})"
+                f"{name} table header is {header}, expected {fields}"
+                f" (missing: {sorted(set(fields) - set(header))})"
             )
     if errors:
         return errors
     ants = {r["dataset_id"]: r for r in sample if r["role"] == "ant"}
     seen: set[str] = set()
     source_keys: set[str] = set()
-    for source in sources:
+    for line, source in enumerate(sources, start=2):
+        if _is_ragged(source):
+            key = source["key"] or f"sources line {line}"
+            errors.append(_ragged_error(key, source, len(SOURCE_FIELDS)))
+            if source["key"]:
+                source_keys.add(source["key"])
+            continue
         key = source["key"]
         if key in source_keys:
             errors.append(f"{key}: duplicate source key")
@@ -131,7 +148,13 @@ def validate(traits: list[dict], sources: list[dict], sample: list[dict]) -> lis
         if not source.get("citation", "").strip():
             errors.append(f"{key}: source needs a citation")
     cited: set[str] = set()
-    for row in traits:
+    for line, row in enumerate(traits, start=2):
+        if _is_ragged(row):
+            who = row["dataset_id"] or f"traits line {line}"
+            errors.append(_ragged_error(who, row, len(TRAIT_FIELDS)))
+            if row["dataset_id"]:
+                seen.add(row["dataset_id"])
+            continue
         who = row["dataset_id"]
         if who in seen:
             errors.append(f"{who}: duplicate row")

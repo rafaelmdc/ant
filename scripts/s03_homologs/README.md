@@ -74,8 +74,8 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 
 After a run, from the repository root:
 
-- `bash -c 'source scripts/lib/common.sh && ant_py scripts/s03_homologs/checks.py --root . --run logs/s03_homologs/<run_id> --out docs/reports/s03_homologs/checks/run_checks.tsv'` checks the outputs: anchors, support, the decision log, the FASTA, the copy-number table and the *S. invicta* reference models. It exits 1 on any failure.
-- `bash scripts/s03_homologs/figure.sh docs/reports/s03_homologs/figures/fig_s1` draws supplementary Fig. S1: one PNG per family and a PDF with one panel per page (`figure_tips.py`, then `figure_trees.R` in `ant-r`).
+- `make checks-s03` (the run in `results/`, by its `.done`) checks the outputs: anchors, support, the decision log, the FASTA, the copy-number table and the *S. invicta* reference models. It exits 1 on any failure.
+- `make fig-s1` (`figure.sh` into `docs/reports/s03_homologs/figures/fig_s1`) draws supplementary Fig. S1: one PNG per family and a PDF with one panel per page (`figure_tips.py`, then `figure_trees.R` in `ant-r`).
 
 Checks of method choices, each with its report:
 

@@ -22,7 +22,7 @@ Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and r
 PDR.md                    Project scope and decisions
 CHANGELOG.md              Decisions and notable changes, newest first
 CONTRIBUTING.md           Branch and pull-request workflow
-Makefile                  make help | envs | check | s00 … s11
+Makefile                  make help | envs | check | sNN | checks-sNN | figures | pilot-s05
 config/                   params.toml (all parameters and seeds), taxon selection, gene families
 envs/                     Conda environment specs, lock files, Notung fetcher
 scripts/
@@ -50,7 +50,7 @@ Downloads go in `data/raw/`, intermediate files in `data/interim/<step>/` and st
 
 ## Running steps
 
-Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a methods-style `README.md`. Run a step from the repository root with `make sNN`; `make help` lists the targets. For example, `make s00` rebuilds the inventory and reference tables from committed snapshots ([s00_preparation](scripts/s00_preparation/README.md)).
+Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a methods-style `README.md`. Run a step from the repository root with `make sNN`, check its run with `make checks-sNN`, and draw the report figures with `make figures`; `make help` lists the targets. For example, `make s00` rebuilds the inventory and reference tables from committed snapshots ([s00_preparation](scripts/s00_preparation/README.md)).
 
 ## Current status
 

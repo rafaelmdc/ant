@@ -43,28 +43,7 @@ blast_args="blastp -evalue $evalue -seg no -max_target_seqs all -num_threads 1 -
 signalp_version="$(in_env ant-signalp python -c \
   'import importlib.metadata as m; print(m.version("signalp6"))' 2>/dev/null || echo unknown)"
 
-cache="$ANT_ROOT/data/cache/$STEP"
-mkdir -p "$cache"
-printf 'name\tcache_key\n' >"$RUN_DIR/cache_hits.tsv"
-
-key() { ant_py -m antpipe.cache key "$@"; }
-
-# cached NAME KEY JOB [ARGS...]: run JOB, which writes into "$tmp", unless KEY is already cached.
-# Afterwards "$entry" is the cache entry; reused entries are listed in cache_hits.tsv.
-cached() {
-  local name="$1" k="$2"
-  shift 2
-  entry="$cache/$k"
-  if [[ -d "$entry" ]]; then
-    printf '%s\t%s\n' "$name" "$k" >>"$RUN_DIR/cache_hits.tsv"
-    return 0
-  fi
-  tmp="$cache/tmp.$k"
-  rm -rf "$tmp"
-  mkdir -p "$tmp"
-  "$@"
-  ant_py -m antpipe.cache commit "$tmp" "$entry"
-}
+cache_init
 
 blast_job() { # PROTEOME QUERY
   gzip -dc "$1" >"$tmp/db.faa"
@@ -113,13 +92,13 @@ build_tree() { # FAMILY TREE_INPUT: build (or reuse) the tree, then copy its fil
   method="$(param "s03_homologs.exploratory_method.$1")"
   case "$method" in
     iqtree) # this key is the 2026-11-19 run's, so its Ag5 tree is reused
-      cached "tree:$1" "$(key "$2" "$phylo_lock" "str:mafft --auto --thread 1; iqtree2 -m $model \
+      cached "tree:$1" "$(cache_key "$2" "$phylo_lock" "str:mafft --auto --thread 1; iqtree2 -m $model \
 --mset $mset --mrate $mrate -B $ufboot -seed $seed -T $tree_threads")" iqtree_job "$2"
       cp "$entry"/{exploratory.treefile,exploratory.log,exploratory.iqtree,tree_input.aln} \
         "$INTERIM_DIR/$1/tree/"
       ;;
     fasttree)
-      cached "tree:$1" "$(key "$2" "$phylo_lock" "$busco_lock" \
+      cached "tree:$1" "$(cache_key "$2" "$phylo_lock" "$busco_lock" \
         "str:mafft --auto --thread 1; trimal -gt $trim_gap; fasttree ${fasttree_args[*]} -seed $seed")" \
         fasttree_job "$2"
       cp "$entry"/{exploratory.treefile,exploratory.log,tree_input.aln,tree_input.trimmed.aln} \
@@ -132,7 +111,7 @@ build_tree() { # FAMILY TREE_INPUT: build (or reuse) the tree, then copy its fil
   esac
 }
 
-cached pfam "$(key "$pfam" "$phylo_lock" str:hmmpress)" press_job
+cached pfam "$(cache_key "$pfam" "$phylo_lock" str:hmmpress)" press_job
 pressed="$entry/Pfam-A.hmm"
 
 outputs=()
@@ -143,7 +122,7 @@ for family in $(param s03_homologs.families); do
   anchors_faa="$ANT_ROOT/data/references/anchors/$family.faa"
   # One BLAST job per proteome; fd 3 keeps the loop's input away from the commands inside it.
   while IFS=$'\t' read -r name proteome <&3; do
-    cached "blast:$family:$name" "$(key "$proteome" "$query" "$phylo_lock" "str:$blast_args")" \
+    cached "blast:$family:$name" "$(cache_key "$proteome" "$query" "$phylo_lock" "str:$blast_args")" \
       blast_job "$proteome" "$query"
     cp "$entry/hits.tsv" "$INTERIM_DIR/blast/$family/$name.tsv"
   done 3< <(ant_py "$here/candidates.py" datasets --root "$ANT_ROOT")
@@ -151,15 +130,15 @@ for family in $(param s03_homologs.families); do
   ant_py "$here/candidates.py" extract --root "$ANT_ROOT" --interim-dir "$INTERIM_DIR" \
     --family "$family"
   # The in-anchors set how much of the model a complete member covers (candidates.py).
-  cached "hmmscan:anchors:$family" "$(key "$anchors_faa" "$pfam" "$phylo_lock" \
+  cached "hmmscan:anchors:$family" "$(cache_key "$anchors_faa" "$pfam" "$phylo_lock" \
     "str:hmmscan --cut_ga")" scan_job "$anchors_faa"
   cp "$entry/domains.domtbl" "$work/anchors.domtbl"
   faa="$work/candidates.faa"
   if [[ -s "$faa" ]]; then
-    cached "hmmscan:$family" "$(key "$faa" "$pfam" "$phylo_lock" "str:hmmscan --cut_ga")" \
+    cached "hmmscan:$family" "$(cache_key "$faa" "$pfam" "$phylo_lock" "str:hmmscan --cut_ga")" \
       scan_job "$faa"
     cp "$entry/domains.domtbl" "$work/domains.domtbl"
-    cached "signalp:$family" "$(key "$faa" "$signalp_lock" \
+    cached "signalp:$family" "$(cache_key "$faa" "$signalp_lock" \
       "str:signalp6 $signalp_version --organism eukarya --mode $signalp_mode")" signalp_job "$faa"
     cp "$entry/prediction_results.txt" "$work/signalp/prediction_results.txt"
   else

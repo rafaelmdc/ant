@@ -49,18 +49,35 @@ min_sh_support = 0.95        # FastTree SH-like support needed by the split defi
 [s04_alignment]          # proposal Step 4
 mafft_args = ["--localpair", "--maxiterate", "1000"]   # MAFFT L-INS-i
 trimal_modes = ["none", "gappyout", "automated1"]
+cys_min_fraction = 0.9   # a column is a conserved cysteine when >= 90% of its residues are C
+cys_min_occupancy = 0.5  # ... and at least half the sequences have a residue there
 
-[s05_gene_trees]         # proposal Step 5
+[s05_gene_trees]         # proposal Step 5; MrBayes choices agreed 2026-11-20 (PDR, Steps 4-5 rules)
 model = "MFP"            # IQ-TREE ModelFinder
+# ModelFinder limited to what MrBayes can also run: these matrices, no FreeRate, no +F.
+iqtree_mset = "LG,WAG,JTT,Dayhoff,VT,Blosum62,cpREV,rtREV"
+iqtree_mrate = "E,I,G,I+G"
+iqtree_mfreq = "FU"      # the matrix's own frequencies (IQ-TREE option -mfreq, one dash)
 ufboot = 1000
 alrt = 1000
 min_ufboot = 95          # nodes below these are unresolved
 min_alrt = 80
+nj_bootstrap = 1000      # neighbour-joining baseline (phangorn), bootstrap replicates
+mrbayes_alignment = "gappyout"   # the one alignment MrBayes runs on
 mrbayes_runs = 2
 mrbayes_chains = 4
-max_asdsf = 0.01
-min_ess = 200
-au_replicates = 10000
+mrbayes_processes = 8    # mb-mpi processes: one per chain (4 cores, 8 hardware threads)
+mrbayes_nperts = 5       # random perturbations of the ML starting tree, per chain
+mrbayes_samplefreq = 500
+mrbayes_diagnfreq = 5000
+mrbayes_burninfrac = 0.25
+mrbayes_budget_hours = 3 # per family; sets mrbayes_ngen from the pilot
+mrbayes_ngen = { ag5 = 700000, pla1 = 530000 }  # 3 h at the pilot's speed; 0 = pilot not run
+au_alpha = 0.05          # AU test: a hypothesis is rejected below this p-value
+au_replicates = 10000    # RELL replicates (-zb)
+max_asdsf = 0.01         # MrBayes stop rule (stopval) and convergence: ASDSF below this
+min_ess = 200            # convergence also needs every parameter's ESS above this
+max_split_sd = 0.01      # check: each robust node's split-frequency SD between MrBayes runs, at most this
 
 [s07_species_tree]       # proposal Step 7
 min_taxon_occupancy = 0.9   # BUSCO genes present in at least 90% of species

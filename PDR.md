@@ -143,6 +143,25 @@ Decided 19 November 2026. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/
   - a GAGA fragment beside a complete RefSeq copy.
 - **Names vs homology.** GAGA and RefSeq names are tabulated against the families, as the proposal asks, to show that names do not track homology.
 
+## Steps 4–5 rules
+
+Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)) align each family's gene set and build its gene trees.
+
+- **Safe names.** Tools see `t0001`, `t0002`… instead of the gene-set names, whose `-` and `.` are punctuation in NEXUS. Every output maps them back.
+- **Alignments.** MAFFT L-INS-i on each family's gene set, then three versions: untrimmed, trimAl `-gappyout` and trimAl `-automated1`, as the proposal asks. Columns where at least half the sequences have a residue and at least 90% of those residues are cysteines are listed, with the sequences that lack them; the check reports and removes nothing.
+- **ML trees.** IQ-TREE on all three versions with ModelFinder, 1000 ultrafast bootstraps and 1000 SH-aLRT replicates. ModelFinder is limited to models MrBayes can also run (LG, WAG, JTT, Dayhoff, VT, Blosum62, cpREV, rtREV; no FreeRate, no empirical frequencies), so that both methods use the same model.
+- **Bayesian trees** (decided by the user, 20 November 2026, to keep MrBayes within a few hours per family). The strict criterion, ASDSF below 0.01, can take days for over 100 protein sequences on this machine (4 cores). The choices, each trading some rigour for time:
+  - **One alignment.** MrBayes runs on the `gappyout` alignment only; the trimming comparison uses the ML trees of all three.
+  - **Fixed model.** The model is ModelFinder's best for that alignment, fixed, instead of averaging over MrBayes's ten matrices (which excludes LG). Model uncertainty is therefore not in the posterior.
+  - **Starting trees.** Every chain starts from the ML tree with 5 random perturbations, so the two runs start apart but skip most of the burn-in. The risk, two runs agreeing because they started close, is limited by the perturbations and is stated in the report.
+  - **Stopping.** The runs stop when ASDSF falls below 0.01 or at a generation cap set from a timed pilot for 3 hours per family, whichever comes first. The report gives the ASDSF, ESS and PSRF reached. A run stopped by the cap is not called converged, and its posterior probabilities are secondary support to the ML tree.
+  - **Agreement on the robust nodes** (decided by the user, 21 November 2026). Because ASDSF averages over weak splits too, the report also checks each robust node: its split-frequency standard deviation between the two runs should be at most 0.01 (`max_split_sd`). Nodes above it are listed, not dropped; no conclusion rests on a Bayesian posterior alone.
+  - **Speed without loss:** the 8 chains run in parallel (MrBayes with MPI) and the likelihood uses BEAGLE.
+- **Neighbour-joining** baseline: phangorn distances with ModelFinder's matrix, ape `nj`, 1000 bootstraps.
+- **Support.** A node is unresolved below UFBoot 95 or SH-aLRT 80. A node is robust when it is resolved in the `gappyout` ML tree and present in the MrBayes consensus and in the NJ tree. Nodes of the `gappyout` ML tree missing from the untrimmed or `automated1` ML tree are alignment-sensitive; the three ML trees are compared by Robinson–Foulds distance.
+- **AU tests** of hypotheses listed in `config/au_hypotheses.tsv`, each against its constrained ML tree, 10,000 RELL replicates; rejected at p < 0.05.
+- **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8.
+
 ## Interpretation limits
 
 - A retained gene is not proof that its protein is present or active in venom.
@@ -191,9 +210,13 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - In the 13 comparison ants, GAGA and RefSeq disagree on 15 of 41 loci in shared assemblies, which bounds how far copy-number differences can be read.
    - No formicine annotation has an Ag5 member.
    - 51 items go to Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)).
-   - Next are Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)): alignments and gene trees from `results/s03_homologs/<family>/<family>.faa`.
-5. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
-6. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
+5. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)) are done: alignments (`s04_alignment/20261120T191238Z`; [report](docs/reports/s04_alignment/README.md)) and gene trees (`s05_gene_trees/20261121T035155Z`; [report](docs/reports/s05_gene_trees/README.md)).
+   - Ag5's trees are fragile: its `gappyout` alignment has 120 columns, and only 40 of 125 splits are robust. PLA1's are stable, with 53 of 105 robust.
+   - MrBayes did not converge in its 3-hour caps, but its two runs agree on 84 of the 93 robust nodes. Its posteriors are secondary support.
+   - Ag5 is rooted at the midpoint only. Step 8 may also need an outgroup-rooted Ag5 tree under the ant-clade constraint, which the AU test does not reject.
+   - **Open:** the AU hypotheses for Steps 6–8 (`config/au_hypotheses.tsv` holds a placeholder per family).
+6. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
+7. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources
 

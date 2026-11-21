@@ -8,7 +8,7 @@ CHECKS := checks-s03 checks-s04 checks-s05
 ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
 
 .PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-2 \
-  pilot-s05 sources refresh check-urls $(FETCH_TARGETS)
+  pilot-s05 domain-coverage-s03 tree-variants-s03 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -53,6 +53,18 @@ figures: fig-s1 fig-2 ## Draw every report figure
 
 pilot-s05: ## Time MAFFT, IQ-TREE and a short MrBayes run per family (sets mrbayes_ngen)
 	@bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot
+
+# Step 3's reported checks (docs/reports/s03_homologs/checks/).
+domain-coverage-s03: ## Score the anchors with s03's hmmscan against the fragment rule (domain_coverage.md)
+	@pfam=( data/cache/s03_homologs/*/Pfam-A.hmm ) && [[ $${#pfam[@]} == 1 && -f "$${pfam[0]}" ]] || \
+	  { echo "need exactly one pressed Pfam-A.hmm in data/cache/s03_homologs/ (make s03)" >&2; exit 2; }; \
+	  bash scripts/s03_homologs/domain_coverage.sh "$$PWD/$${pfam[0]}" docs/reports/s03_homologs/checks/domain_coverage
+
+tree-variants-s03: ## Score exploratory-tree variants: FAMILY= ALIGNMENTS= REFERENCE= [REFERENCE_MIN=95] [VARIANTS=...]
+	@[[ -n "$(FAMILY)" && -n "$(ALIGNMENTS)" && -n "$(REFERENCE)" ]] || \
+	  { echo "usage: make tree-variants-s03 FAMILY=ag5 ALIGNMENTS=DIR REFERENCE=TREEFILE [REFERENCE_MIN=95] [VARIANTS='a b']" >&2; exit 2; }
+	@bash scripts/s03_homologs/tree_variants.sh "$(FAMILY)" "$(ALIGNMENTS)" "$(REFERENCE)" \
+	  "data/interim/s03_homologs_variants/$(FAMILY)" "$(or $(REFERENCE_MIN),95)" $(VARIANTS)
 
 fetch-erda: ## Snapshot GAGA's ERDA bundle listing (network)
 	@$(PY) $(FETCH)/erda.py

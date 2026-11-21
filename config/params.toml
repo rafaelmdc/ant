@@ -77,6 +77,7 @@ au_alpha = 0.05          # AU test: a hypothesis is rejected below this p-value
 au_replicates = 10000    # RELL replicates (-zb)
 max_asdsf = 0.01         # MrBayes stop rule (stopval) and convergence: ASDSF below this
 min_ess = 200            # convergence also needs every parameter's ESS above this
+max_split_sd = 0.01      # check: each robust node's split-frequency SD between MrBayes runs, at most this
 
 [s07_species_tree]       # proposal Step 7
 min_taxon_occupancy = 0.9   # BUSCO genes present in at least 90% of species

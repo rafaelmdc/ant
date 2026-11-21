@@ -85,5 +85,5 @@ max_split_sd = 0.01      # check: each robust node's split-frequency SD between 
 min_taxon_occupancy = 0.9   # BUSCO genes present in at least 90% of species
 scfl = 100                  # quartets for site concordance factors
 
-[s10_trait_evolution]    # proposal Step 10
+[s10_trait_evolution]    # proposal Step 10; the ancestral-state parameters come with the reconstruction
 stochastic_maps = 500

@@ -10,7 +10,7 @@ The check therefore fails, as it should. The user decided (21 November 2026) to 
 
 The high ASDSF comes from the weak splits. Splits with a posterior of at least 0.95 have a mean SD of 0.003 (Ag5) and 0.002 (PLA1). Splits below 0.95 have a mean SD of 0.05–0.11.
 
-**Script and data.** `scripts/s05_gene_trees/checks.py` with `agreement.py`, on run `s05_gene_trees/20261121T025429Z`. The MrBayes runs are those of `20261120T224648Z`, reused from the cache. The script reads MrBayes's split tables (`mb.nex.parts`, `mb.nex.tstat`, written by `sumt`). Data in [`robust_agreement/`](robust_agreement/):
+**Script and data.** `scripts/s05_gene_trees/checks.py` with `agreement.py`, on run `s05_gene_trees/20261121T035155Z`. The MrBayes runs are those of `20261120T224648Z`, reused from the cache. The script reads MrBayes's split tables (`mb.nex.parts`, `mb.nex.tstat`, written by `sumt`). Data in [`robust_agreement/`](robust_agreement/):
 - `<family>.tsv`: each robust node with its posterior, its SD between runs, and its minimum and maximum over the two runs;
 - `<family>_by_support.tsv`: the SD of all sampled splits by posterior class.
 

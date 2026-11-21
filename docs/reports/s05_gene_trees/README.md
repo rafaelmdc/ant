@@ -1,10 +1,11 @@
 # Step 5: Ag5 and PLA1 gene trees
 
-**Run.** Produced by run `s05_gene_trees/20261121T025429Z` (commit `49959d6`, clean working tree, status success), from the Step 4 alignments (`s04_alignment/20261120T191238Z`). Its provenance record is [logs/s05_gene_trees/20261121T025429Z/provenance.json](../../../logs/s05_gene_trees/20261121T025429Z/provenance.json).
+**Run.** Produced by run `s05_gene_trees/20261121T035155Z` (commit `022489e`, clean working tree, status success), from the Step 4 alignments (`s04_alignment/20261120T191238Z`). Its provenance record is [logs/s05_gene_trees/20261121T035155Z/provenance.json](../../../logs/s05_gene_trees/20261121T035155Z/provenance.json).
 
-**Earlier runs.** The long jobs (IQ-TREE, NJ, MrBayes) were computed by two earlier runs of the same code and reused from the cache, since their inputs were unchanged:
+**Earlier runs.** The long jobs (IQ-TREE, NJ, MrBayes) were computed by earlier runs and reused from the cache, since their inputs were unchanged:
 - `20261120T191409Z` stopped after Ag5 MrBayes. The tree parser could not read the `NA` labels of the NJ tree (fixed in `64de21f`).
 - `20261120T224648Z` completed, but its AU hypothesis left 22 GAGA ant copies out of the ant clade (see Methods).
+- `20261121T025429Z` gave the results reported here with an interim AU rule (`role=ant,refseq_comparison`) that selected the same tips for the wrong reason; this run repeats it with the fix, entirely from the cache, and its tables are identical.
 
 **Method and decisions:** [PDR, Steps 4–5 rules](../../../PDR.md#steps-45-rules) and the [s05 README](../../../scripts/s05_gene_trees/README.md).
 

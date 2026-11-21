@@ -4,7 +4,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-21
 
-### Step 5 done: Ag5 and PLA1 gene trees (`s05_gene_trees/20261121T025429Z`)
+### Step 5 done: Ag5 and PLA1 gene trees (`s05_gene_trees/20261121T035155Z`)
 - **[Report](docs/reports/s05_gene_trees/README.md):**
   - Trees: three ML trees per family (untrimmed, `gappyout`, `automated1`), an NJ tree and a MrBayes consensus on `gappyout`. ModelFinder chose WAG+I+G4 for Ag5 and cpREV+I+G4 for PLA1.
   - Robust nodes (resolved in ML, present in MrBayes and NJ): 40 of 125 Ag5 splits and 53 of 105 PLA1 splits.

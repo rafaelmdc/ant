@@ -8,7 +8,10 @@
     cli.py compare FAMILY ML_DIR BAYES NJ MIN_UFBOOT MIN_ALRT NAMES OUT_DIR
     cli.py constraint ALN NAMES MANIFEST RULE OUT     (exit 3 when the clade is empty or everything)
     cli.py au REPORT HYPOTHESES_TSV ALPHA OUT
-    cli.py root TREEFILE NAMES MANIFEST FAMILY OUT_DIR
+    cli.py root TREEFILE NAMES MANIFEST FAMILY OUT_DIR AU_TSV CONSTRAINED_TREEFILE HYPOTHESIS
+                                         (also writes outgroup_placement.tsv)
+    cli.py subfamilies NAMES MANIFEST MIN_SPECIES FAMILY -> family, subfamily, species, tested
+                                         (the subfamily rows of config/au_hypotheses.tsv)
 
 Trees are read and written with safe names; tables and the rooted trees are written with the
 gene-set names (NAMES.tsv from s04_alignment). Standard library only.
@@ -43,6 +46,11 @@ def _write(path: Path, rows: list[dict], fields: list[str], names: Path | None =
     text += "".join("\t".join("" if r[f] is None else str(r[f]) for f in fields) + "\n"
                     for r in rows)  # fmt: skip
     path.write_text(restore_newick(text, names) if names else text)
+
+
+def _rows(path: Path) -> list[dict]:
+    with path.open(newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
 
 
 def _datasets(manifest: Path) -> dict[str, dict]:
@@ -112,22 +120,45 @@ def main(argv: list[str]) -> int:
             rows.append({"hypothesis": hypothesis, **r, "rejected": rejected})
         _write(Path(out), rows, ["hypothesis", "tree", "logl", "p_au", "rejected"])
     elif command == "root":
-        treefile, names, manifest, family, out_dir = args
+        treefile, names, manifest, family, out_dir, au_tsv, constrained, hypothesis = args
         table, out = Path(names), Path(out_dir)
         newick = Path(treefile).read_text()
         back = read_names(table)
-        roles = {k: v["role"] for k, v in _datasets(Path(manifest)).items()}
+        datasets = _datasets(Path(manifest))
+        roles = {k: v["role"] for k, v in datasets.items()}
         safe_of = {back[s]: s for s in leaf_names(parse_newick(newick))}
         outgroup = {safe_of[o] for o in rooting.outgroup_tips(list(safe_of), roles)}
         decision = rooting.root_decision(newick, outgroup)
-        for root in decision["roots"]:
-            side = (
-                frozenset(outgroup) if root == "outgroup" else midpoint_side(parse_newick(newick))
+        trees = {root: newick for root in decision["roots"]}
+        if rooting.use_constrained(decision, _rows(Path(au_tsv)), hypothesis):
+            trees["outgroup_constrained"] = Path(constrained).read_text()
+            decision["roots"].append("outgroup_constrained")
+            decision["reason"] += f"; the {hypothesis} tree, not rejected by AU, is rooted on them"
+        for root, tree in trees.items():
+            side = frozenset(outgroup) if root.startswith("outgroup") else None
+            rooted = write_newick(
+                reroot(parse_newick(tree), side or midpoint_side(parse_newick(tree)))
             )
-            rooted = write_newick(reroot(parse_newick(newick), side))
             (out / f"rooted_{root}.treefile").write_text(restore_newick(rooted, table) + "\n")
         row = {"family": family, **decision, "roots": ",".join(decision["roots"])}
         _write(out / "rooting.tsv", [row], list(row), table)
+        species = {}
+        for safe in outgroup:
+            species.setdefault(datasets[au.annotation_of(back[safe])]["species"], set()).add(safe)
+        placed = rooting.outgroup_placement(newick, species)
+        for r in placed:
+            r["nearest_others"] = ",".join(
+                sorted(back[t] for t in r["nearest_others"].split(",") if t)
+            )
+        _write(out / "outgroup_placement.tsv", placed, list(rooting.PLACEMENT_FIELDS))
+    elif command == "subfamilies":
+        names, manifest, min_species, family = args
+        tips = list(read_names(Path(names)).values())
+        datasets = _datasets(Path(manifest))
+        tested = set(au.well_sampled(tips, datasets, int(min_species)))
+        print("family\tsubfamily\tspecies\ttested")
+        for subfamily, n in au.subfamily_species(tips, datasets).items():
+            print(f"{family}\t{subfamily}\t{n}\t{'yes' if subfamily in tested else 'no'}")
     else:
         raise SystemExit(f"unknown command {command}")
     return 0

@@ -1,13 +1,13 @@
 family	check	expected	observed	pass
 	run succeeded from a clean tree	status success, git_dirty False	status success, git_dirty False	yes
 ag5	every tree holds exactly the gene set	0	0	yes
-ag5	a rooted tree for every root	midpoint	all present	yes
+ag5	a rooted tree for every root	midpoint,outgroup_constrained	all present	yes
 ag5	robust-node table covers the gappyout ML splits	125	125	yes
 ag5	robust nodes are resolved and in all three trees	0	0	yes
 ag5	MrBayes sampled every robust node	0	0	yes
 ag5	robust nodes agree between the MrBayes runs	SD <= 0.01	max SD 0.06391546, 7 over, min PP 0.8834443	no
 ag5	MrBayes stopped by its rule or at its cap	<= 700000	700000 (cap)	yes
-ag5	AU table holds the ML tree	ml	ml,ant_copies_monophyletic	yes
+ag5	AU table holds the ML tree	ml	ml,ant_copies_monophyletic,dolichoderinae_monophyletic,dorylinae_monophyletic,myrmicinae_monophyletic,ponerinae_monophyletic,pseudomyrmecinae_monophyletic	yes
 ag5	MrBayes final ASDSF / min ESS / converged		0.040281 / 438.1319 / False	info
 ag5	robust nodes		40	info
 ag5	alignment-sensitive splits		78	info
@@ -18,7 +18,7 @@ pla1	robust nodes are resolved and in all three trees	0	0	yes
 pla1	MrBayes sampled every robust node	0	0	yes
 pla1	robust nodes agree between the MrBayes runs	SD <= 0.01	max SD 0.01510153, 2 over, min PP 0.9616834	no
 pla1	MrBayes stopped by its rule or at its cap	<= 530000	530000 (cap)	yes
-pla1	AU table holds the ML tree	ml	ml,ant_copies_monophyletic	yes
+pla1	AU table holds the ML tree	ml	ml,ant_copies_monophyletic,dolichoderinae_monophyletic,dorylinae_monophyletic,formicinae_monophyletic,myrmicinae_monophyletic,ponerinae_monophyletic,pseudomyrmecinae_monophyletic	yes
 pla1	MrBayes final ASDSF / min ESS / converged		0.056319 / 371.4855 / False	info
 pla1	robust nodes		53	info
 pla1	alignment-sensitive splits		41	info

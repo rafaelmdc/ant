@@ -23,9 +23,11 @@ All tools saw the safe taxon names of Step 4; tables and trees were written back
 
 **Comparisons.** The three ML trees of a family were compared by Robinson–Foulds distance. A split of the `gappyout` ML tree was alignment-sensitive when the `untrimmed` or `automated1` ML tree lacked it. A split was robust when it was resolved in the `gappyout` ML tree and present in both the MrBayes consensus and the NJ tree.
 
-**AU tests.** For each hypothesis, IQ-TREE found the best tree with the hypothesis's clade constrained to be monophyletic. The AU test (Shimodaira 2002; 10,000 RELL replicates, `au_replicates`) compared it with the unconstrained `gappyout` ML tree. The hypothesis was rejected at p < 0.05 (`au_alpha`).
+**AU tests.** For each hypothesis, IQ-TREE found the best tree with the hypothesis's clade constrained to be monophyletic. The AU test (Shimodaira 2002; 10,000 RELL replicates, `au_replicates`) compared it with the unconstrained `gappyout` ML tree. The hypothesis was rejected at p < 0.05 (`au_alpha`). The hypotheses: all ant copies form one clade, and, for each subfamily with copies from at least 3 species in the family (`au_min_species`; `cli.py subfamilies`), its copies form one clade.
 
-**Rooting.** The outgroup copies were the members from the four outgroup species. The `gappyout` ML tree was rooted on them when they formed one side of a split. It was also rooted at the midpoint of its longest path. If the two roots differed, or the outgroup copies did not form one side, both rooted trees were kept for Step 8.
+**Rooting.** The outgroup copies were the members from the four outgroup species. The `gappyout` ML tree was rooted on them when they formed one side of a split. It was also rooted at the midpoint of its longest path. If the two roots differed, or the outgroup copies did not form one side, both rooted trees were kept for Step 8. When the ML tree split the outgroup copies and the AU test did not reject the constraint named by `rooting_constraint` (all ant copies form one clade), its constrained tree was rooted on them as well. For each outgroup species, the step recorded whether its copies form one side of a split, and the smallest side holding them and at least one other tip, with its support.
+
+**Fig. 2 and Fig. S2** (`figure.sh`, after the run). Each family's ML tree of `gappyout` is drawn with its first root (outgroup when the outgroup copies are one side, else midpoint), tips coloured by subfamily (the Fig. S1 colours), robust nodes as dots (open when alignment-sensitive), and the copies that model the venom references starred. A reference's model is the member with the highest blastp bitscore against it in each annotation of the reference's own species (`venom.py`); for Sol i 3 and Sol i 1 these are the *S. invicta* models Step 3 checks.
 
 ## Decisions
 
@@ -46,12 +48,15 @@ In `results/s05_gene_trees/<family>/`:
 - `sensitive_splits.tsv`: each split of the `gappyout` ML tree, and which versions lack it.
 - `robust_nodes.tsv`: each split of the `gappyout` ML tree, with its supports in the three methods.
 - `au.tsv`: AU test of each hypothesis.
-- `rooting.tsv` and `rooted_<outgroup|midpoint>.treefile`: the root decision and the rooted trees.
+- `rooting.tsv` and `rooted_<outgroup|midpoint|outgroup_constrained>.treefile`: the root decision and the rooted trees.
+- `outgroup_placement.tsv`: per outgroup species, whether its copies form a clade, and their nearest relatives with support.
 
 ## Run
 
 `make s05` (after `make s04`). The generation caps `mrbayes_ngen` must first be set from the pilot:
 
-- `bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot [GENERATIONS [MINUTES]]` times MAFFT, IQ-TREE and a short MrBayes run per family ([pilot report](../../docs/reports/s05_gene_trees/checks/mrbayes_pilot.md)).
+- `make pilot-s05` (`pilot/pilot.sh data/interim/s05_gene_trees_pilot [GENERATIONS [MINUTES]]`) times MAFFT, IQ-TREE and a short MrBayes run per family ([pilot report](../../docs/reports/s05_gene_trees/checks/mrbayes_pilot.md)).
 
-- `bash -c 'source scripts/lib/common.sh && ant_py scripts/s05_gene_trees/checks.py --root . --run logs/s05_gene_trees/<run_id> --out docs/reports/s05_gene_trees/checks/run_checks.tsv'` checks a finished run: every tree holds exactly the gene set, every listed root has its tree, the robust-node table matches its trees, and MrBayes stopped by its rule or cap. It also checks that the two MrBayes runs agree on every robust node (split-frequency SD between runs at most `max_split_sd`, from MrBayes's `.parts` and `.tstat`; `agreement.py`), and writes `checks/robust_agreement/<family>.tsv` (per robust node) and `<family>_by_support.tsv` (the SD of all sampled splits by posterior class). It exits 1 on any failure.
+- `make checks-s05` (the run in `results/`, by its `.done`) checks a finished run: every tree holds exactly the gene set, every listed root has its tree, the robust-node table matches its trees, and MrBayes stopped by its rule or cap. It also checks that the two MrBayes runs agree on every robust node (split-frequency SD between runs at most `max_split_sd`, from MrBayes's `.parts` and `.tstat`; `agreement.py`), and writes `checks/robust_agreement/<family>.tsv` (per robust node) and `<family>_by_support.tsv` (the SD of all sampled splits by posterior class). It exits 1 on any failure.
+
+`make fig-2` (`figure.sh` into `docs/reports/s05_gene_trees/figures/fig_2`) draws Fig. 2 (Ag5) and Fig. S2 (PLA1) from the last run, with the tables they were drawn from.

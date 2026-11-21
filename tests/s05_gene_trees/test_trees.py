@@ -16,7 +16,7 @@ def _load(name):
     return module
 
 
-compare, rooting, au = _load("compare"), _load("rooting"), _load("au")
+compare, rooting, au, cli = _load("compare"), _load("rooting"), _load("au"), _load("cli")
 
 # Six leaves; splits {a,b}, {c,d} and {e,f} (as sides without "a": {c,d,e,f}, {c,d}, {e,f}).
 ML = "((a:1,b:1)99.5/100:0.2,(c:1,d:1)85/97:0.2,(e:1,f:1)70/90:0.2);"
@@ -144,3 +144,80 @@ def test_a_dataset_listed_twice_gives_each_tip_its_own_annotations_role():
     assert au.clade_for("role=ant", tips, datasets) == {"NCBI-0002__gaga__Sinv_g1_i1"}
     roles = {k: v["role"] for k, v in datasets.items()}
     assert rooting.outgroup_tips(tips, roles) == {"GCF_9__refseq__XP_2"}
+
+
+PLACEMENT_TREE = "((o1:1,o2:1)90/80:1,(a:1,(b:1,o3:1)50/40:1)99/99:1,c:1);"
+
+
+def test_outgroup_copies_that_form_a_clade_report_its_support():
+    [row] = rooting.outgroup_placement(PLACEMENT_TREE, {"Nasonia": {"o1", "o2"}})
+    assert row == {"species": "Nasonia", "copies": 2, "own_clade": "yes",
+                   "own_support": "90/80", "nearest_size": 3, "nearest_support": "99/99",
+                   "nearest_others": "c"}  # fmt: skip
+
+
+def test_a_single_outgroup_copy_reports_its_nearest_relatives():
+    [row] = rooting.outgroup_placement(PLACEMENT_TREE, {"Vespula": {"o3"}})
+    assert row["own_clade"] == "single copy" and row["own_support"] == ""
+    assert (row["nearest_size"], row["nearest_support"], row["nearest_others"]) == (2, "50/40", "b")
+
+
+def test_split_outgroup_copies_are_not_their_own_clade():
+    [row] = rooting.outgroup_placement(PLACEMENT_TREE, {"both": {"o1", "o3"}})
+    # No side of any split holds both, so the nearest group is the whole tree, without support.
+    assert (row["own_clade"], row["nearest_size"], row["nearest_support"]) == ("no", 6, "")
+    assert row["nearest_others"] == "a,b,c,o2"
+
+
+def _decision(one_side, copies=7):
+    return {"outgroup_copies": copies, "outgroup_is_one_side": one_side, "roots": ["midpoint"]}
+
+
+AU_ROWS = [{"hypothesis": "ml", "rejected": ""},
+           {"hypothesis": "ant_copies_monophyletic", "rejected": "no"}]  # fmt: skip
+
+
+def test_the_constrained_tree_is_rooted_when_the_ml_tree_splits_the_outgroup():
+    assert rooting.use_constrained(_decision(False), AU_ROWS, "ant_copies_monophyletic")
+
+
+def test_no_constrained_root_when_the_ml_tree_already_has_one():
+    assert not rooting.use_constrained(_decision(True), AU_ROWS, "ant_copies_monophyletic")
+
+
+def test_no_constrained_root_when_the_au_test_rejects_the_constraint():
+    rejected = [{**r, "rejected": "yes"} if r["hypothesis"] != "ml" else r for r in AU_ROWS]
+    assert not rooting.use_constrained(_decision(False), rejected, "ant_copies_monophyletic")
+
+
+def test_no_constrained_root_without_outgroup_copies_or_the_hypothesis():
+    assert not rooting.use_constrained(_decision(False, copies=0), AU_ROWS,
+                                       "ant_copies_monophyletic")  # fmt: skip
+    assert not rooting.use_constrained(_decision(False), AU_ROWS, "absent")
+
+
+def test_well_sampled_subfamilies_have_ant_copies_from_enough_species():
+    datasets = {"A__gaga": {"role": "ant", "subfamily": "Myrmicinae", "species": "a"},
+                "B__gaga": {"role": "ant", "subfamily": "Myrmicinae", "species": "b"},
+                "C__gaga": {"role": "ant", "subfamily": "Ponerinae", "species": "c"},
+                "O__refseq": {"role": "outgroup", "subfamily": "Vespinae",
+                              "species": "o"}}  # fmt: skip
+    tips = ["A__gaga__1", "A__gaga__2", "B__gaga__3", "C__gaga__4", "O__refseq__5"]
+    assert au.subfamily_species(tips, datasets) == {"Myrmicinae": 2, "Ponerinae": 1}
+    assert au.well_sampled(tips, datasets, min_species=2) == ["Myrmicinae"]
+
+
+def test_the_subfamilies_command_lists_the_tested_ones(tmp_path, capsys):
+    (tmp_path / "names.tsv").write_text(
+        "safe\tname\nt0001\tA__gaga__1\nt0002\tB__gaga__2\nt0003\tO__refseq__3\n")  # fmt: skip
+    (tmp_path / "manifest.tsv").write_text(
+        "dataset_id\tspecies\tsubfamily\trole\tsource\n"
+        "A\ta\tMyrmicinae\tant\tGAGA study annotation (ERDA)\n"
+        "B\tb\tMyrmicinae\tant\tGAGA study annotation (ERDA)\n"
+        "O\to\tVespinae\toutgroup\tNCBI RefSeq\n")  # fmt: skip
+    cli.main(["subfamilies", str(tmp_path / "names.tsv"), str(tmp_path / "manifest.tsv"), "2",
+              "ag5"])  # fmt: skip
+    assert capsys.readouterr().out.splitlines() == [
+        "family\tsubfamily\tspecies\ttested",
+        "ag5\tMyrmicinae\t2\tyes",
+    ]

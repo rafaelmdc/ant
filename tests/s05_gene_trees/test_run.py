@@ -153,6 +153,8 @@ def test_run_builds_every_output(repo, tmp_path):
     assert root["roots"] == "outgroup" and root["outgroup_copies"] == "2"
     au = {r["hypothesis"]: r for r in rows(d / "au.tsv")}
     assert au["ant_copies_monophyletic"]["rejected"] == "yes"
+    [placed] = rows(d / "outgroup_placement.tsv")
+    assert (placed["species"], placed["copies"], placed["own_clade"]) == ("W", "2", "yes")
 
 
 def test_mrbayes_runs_on_gappyout_with_eight_mpi_processes(repo, tmp_path):

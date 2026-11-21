@@ -41,3 +41,43 @@ def root_decision(newick: str, outgroup: set[str]) -> dict:
     return {"outgroup_copies": len(outgroup), "outgroup_is_one_side": one_side,
             "midpoint_side": ",".join(sorted(midpoint)), "agree": agree, "roots": roots,
             "reason": reason}  # fmt: skip
+
+
+PLACEMENT_FIELDS = ("species", "copies", "own_clade", "own_support", "nearest_size",
+                    "nearest_support", "nearest_others")  # fmt: skip
+
+
+def outgroup_placement(newick: str, groups: dict[str, set[str]]) -> list[dict]:
+    """Where each outgroup species' copies sit in an unrooted tree, one row per species.
+
+    own_clade: whether the copies are one side of a split (with its label as own_support);
+    nearest_*: the smallest split side that holds all the copies and at least one other tip, its
+    label, and its other tips. When no side holds them all, it is the whole tree, without support.
+    """
+    root = parse_newick(newick)
+    everything = frozenset(leaf_names(root))
+    sides = []
+    for side, label in splits(root).items():
+        sides += [(side, label), (everything - side, label)]
+    rows = []
+    for species, copies in groups.items():
+        copies = frozenset(copies)
+        own = [label for side, label in sides if side == copies]
+        holding = [(len(s), sorted(s), label) for s, label in sides if copies < s]
+        size, members, label = min(holding, default=(len(everything), sorted(everything), ""))
+        rows.append({
+            "species": species, "copies": len(copies),
+            "own_clade": "single copy" if len(copies) == 1 else ("yes" if own else "no"),
+            "own_support": own[0] if own and len(copies) > 1 else "",
+            "nearest_size": size, "nearest_support": label,
+            "nearest_others": ",".join(m for m in members if m not in copies),
+        })  # fmt: skip
+    return rows
+
+
+def use_constrained(decision: dict, au_rows: list[dict], hypothesis: str) -> bool:
+    """Also root the hypothesis's constrained tree on the outgroup copies? Only when the ML tree
+    splits them and the AU test does not reject the constraint (PDR, Steps 4-5 rules)."""
+    row = next((r for r in au_rows if r["hypothesis"] == hypothesis), None)
+    return (decision["outgroup_copies"] > 0 and not decision["outgroup_is_one_side"]
+            and row is not None and row["rejected"] == "no")  # fmt: skip

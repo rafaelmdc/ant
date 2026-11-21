@@ -1,10 +1,14 @@
 # Entry points for the analysis. See docs/design_system.md.
 SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
-STEPS := s00 s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11
+# The steps written so far: one per scripts/sNN_<name>/ folder (s06 … s11 are still to come).
+STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_*),$(firstword $(subst _, ,$(notdir $(d))))))
+# Steps with checks.py: make checks-sNN checks the run whose results are in results/ (.done).
+CHECKS := checks-s03 checks-s04 checks-s05
 ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
 
-.PHONY: help envs check check-signalp $(STEPS) sources refresh check-urls $(FETCH_TARGETS)
+.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-2 \
+  pilot-s05 domain-coverage-s03 tree-variants-s03 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -14,7 +18,7 @@ FETCH_TARGETS := fetch-erda fetch-ncbi-datasets fetch-busco fetch-pfam fetch-uni
 
 help: ## List the available targets
 	@grep -E '^[a-z0-9 -]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 12
-	@echo "s00 … s11   Run one analysis step (FORCE=1 reruns a finished step)"
+	@echo "$(firstword $(STEPS)) … $(lastword $(STEPS))   Run one analysis step (FORCE=1 reruns a finished step)"
 
 envs: ## Create the conda environments from their lock files and fetch Notung
 	@for e in $(ENVS); do \
@@ -31,6 +35,36 @@ check-signalp: ## Check an installed SignalP 6.0 against UniProt's signal peptid
 
 $(STEPS):
 	@bash scripts/lib/run_step.sh $@
+
+checks-s03 checks-s04 checks-s05: ## Check a step's last run into its report's checks/run_checks.tsv
+	@step="$$(basename scripts/$(@:checks-%=%)_*)" && run="$$(cat "results/$$step/.done")" && \
+	  source scripts/lib/common.sh && ant_py "scripts/$$step/checks.py" --root . \
+	  --run "logs/$$step/$$run" --out "docs/reports/$$step/checks/run_checks.tsv"
+
+checks: $(CHECKS) ## Run every step's checks on its last run
+
+fig-s1: ## Draw Fig. S1 (exploratory trees) from the last s03 run into its report folder
+	@bash scripts/s03_homologs/figure.sh docs/reports/s03_homologs/figures/fig_s1
+
+fig-2: ## Draw Fig. 2 and Fig. S2 (gene trees) from the last s05 run into its report folder
+	@bash scripts/s05_gene_trees/figure.sh docs/reports/s05_gene_trees/figures/fig_2
+
+figures: fig-s1 fig-2 ## Draw every report figure
+
+pilot-s05: ## Time MAFFT, IQ-TREE and a short MrBayes run per family (sets mrbayes_ngen)
+	@bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot
+
+# Step 3's reported checks (docs/reports/s03_homologs/checks/).
+domain-coverage-s03: ## Score the anchors with s03's hmmscan against the fragment rule (domain_coverage.md)
+	@pfam=( data/cache/s03_homologs/*/Pfam-A.hmm ) && [[ $${#pfam[@]} == 1 && -f "$${pfam[0]}" ]] || \
+	  { echo "need exactly one pressed Pfam-A.hmm in data/cache/s03_homologs/ (make s03)" >&2; exit 2; }; \
+	  bash scripts/s03_homologs/domain_coverage.sh "$$PWD/$${pfam[0]}" docs/reports/s03_homologs/checks/domain_coverage
+
+tree-variants-s03: ## Score exploratory-tree variants: FAMILY= ALIGNMENTS= REFERENCE= [REFERENCE_MIN=95] [VARIANTS=...]
+	@[[ -n "$(FAMILY)" && -n "$(ALIGNMENTS)" && -n "$(REFERENCE)" ]] || \
+	  { echo "usage: make tree-variants-s03 FAMILY=ag5 ALIGNMENTS=DIR REFERENCE=TREEFILE [REFERENCE_MIN=95] [VARIANTS='a b']" >&2; exit 2; }
+	@bash scripts/s03_homologs/tree_variants.sh "$(FAMILY)" "$(ALIGNMENTS)" "$(REFERENCE)" \
+	  "data/interim/s03_homologs_variants/$(FAMILY)" "$(or $(REFERENCE_MIN),95)" $(VARIANTS)
 
 fetch-erda: ## Snapshot GAGA's ERDA bundle listing (network)
 	@$(PY) $(FETCH)/erda.py

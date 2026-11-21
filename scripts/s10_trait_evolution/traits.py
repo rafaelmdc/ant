@@ -6,7 +6,8 @@
 Validates the tables (one error per line on stderr, exit 1) and writes, to DIR, the tip-state
 matrices `sting_matrix.tsv` and `chemistry_matrix.tsv` (one row per ant, one probability per
 state; a tip with k known states gives 1/k to each, `unknown` gives 1/n to each of the n states),
-their `_species_only` versions (a genus-level state counts as unknown) and `summary.tsv`.
+their `_species_only` versions (a genus- or subfamily-level state counts as unknown) and
+`summary.tsv`.
 
 config/sting_traits.tsv has one row per ant of config/taxa_selection.tsv (`role = ant`), with
 `dataset_id`, `species` and `subfamily` copied verbatim. Two characters are coded, each with a
@@ -16,10 +17,11 @@ state, an evidence level, source keys and an evidence text:
     chemistry  protein | alkaloid | formic_acid | non_venom_defence
 
 A state is `unknown`, one state, or two uncertain states `a|b` in the order of the lists above
-(never with `unknown`). A known state needs an evidence level (`species` or `genus`, never
-subfamily), at least one source key (`;`-separated) and an evidence text; `unknown` leaves the
-level, sources and text empty. `status` is `draft` or `reviewed`. Every source key is defined in
-config/trait_sources.tsv (`key`, `doi`, `url`, `citation`; a DOI or URL is required) and is cited.
+(never with `unknown`). A known state needs an evidence level (`species` or `genus`; `subfamily`
+only for the dolichoderine sting, SUBFAMILY_EXCEPTIONS), at least one source key (`;`-separated)
+and an evidence text; `unknown` leaves the level, sources and text empty. `status` is `draft` or
+`reviewed`. Every source key is defined in config/trait_sources.tsv (`key`, `doi`, `url`,
+`citation`; a DOI or URL is required) and is cited.
 The last column of each table is never empty, because the pre-commit hook strips trailing tabs.
 Standard library only.
 """
@@ -34,7 +36,10 @@ STING = ("functional", "reduced", "lost")
 CHEMISTRY = ("protein", "alkaloid", "formic_acid", "non_venom_defence")
 CHARACTERS = {"sting": STING, "chemistry": CHEMISTRY}
 UNKNOWN = "unknown"
-LEVELS = ("species", "genus")
+LEVELS = ("species", "genus", "subfamily")
+# The only (subfamily, character) where a subfamily-wide statement may code a state: the reduced
+# dolichoderine sting (PDR, Step 10 rules; decided by the user, 21 November 2026).
+SUBFAMILY_EXCEPTIONS = {("Dolichoderinae", "sting")}
 STATUSES = ("draft", "reviewed")
 TRAIT_FIELDS = [
     "dataset_id", "species", "subfamily",
@@ -92,6 +97,11 @@ def _check_character(row: dict, name: str, source_keys: set[str], cited: set[str
         return errors
     if level not in LEVELS:
         errors.append(f"{who}: {name}_level {level!r} is not one of {', '.join(LEVELS)}")
+    elif level == "subfamily" and (row.get("subfamily"), name) not in SUBFAMILY_EXCEPTIONS:
+        errors.append(
+            f"{who}: {name}_level 'subfamily' is allowed only for"
+            f" {', '.join(f'{s} {c}' for s, c in sorted(SUBFAMILY_EXCEPTIONS))}"
+        )
     if not _keys(sources):
         errors.append(f"{who}: {name} is known and needs at least one source key")
     errors += [
@@ -189,7 +199,7 @@ def matrix(traits: list[dict], character: str, species_only: bool = False) -> li
     rows = []
     for row in traits:
         known = parse_state(row[character], states)
-        if species_only and row[f"{character}_level"] == "genus":
+        if species_only and row[f"{character}_level"] != "species":
             known = ()
         chosen = known or states
         rows.append(

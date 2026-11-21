@@ -189,6 +189,32 @@ def test_species_only_matrix_keeps_every_row_and_drops_genus_states():
     assert rows[0]["formic_acid"] == "1" and rows[0]["protein"] == "0"
 
 
+def test_subfamily_level_is_allowed_only_for_the_dolichoderine_sting():
+    sample = SAMPLE + [{"dataset_id": "GAGA-0003", "species": "Tapinoma sp.",
+                        "subfamily": "Dolichoderinae", "role": "ant"}]  # fmt: skip
+    tapinoma = leptanilla_unknown(
+        dataset_id="GAGA-0003", species="Tapinoma sp.", subfamily="Dolichoderinae",
+        sting="reduced", sting_level="subfamily", sting_sources="a", sting_evidence="vestigial",
+    )  # fmt: skip
+    assert traits.validate([formica(), leptanilla_unknown(), tapinoma], SOURCES, sample) == []
+    chemistry = {"chemistry": "non_venom_defence", "chemistry_level": "subfamily",
+                 "chemistry_sources": "a", "chemistry_evidence": "iridoids"}  # fmt: skip
+    errors = traits.validate(
+        [formica(), leptanilla_unknown(), {**tapinoma, **chemistry}], SOURCES, sample
+    )
+    assert any(e.startswith("GAGA-0003") and "chemistry" in e for e in errors)
+    errors = traits.validate(
+        [formica(sting_level="subfamily"), leptanilla_unknown()], SOURCES, SAMPLE
+    )
+    assert any(e.startswith("GAGA-0001") and "subfamily" in e for e in errors)
+
+
+def test_species_only_matrix_drops_subfamily_states():
+    rows = traits.matrix([formica(sting_level="subfamily")], "sting", species_only=True)
+    assert rows[0] == {"dataset_id": "GAGA-0001", "functional": "0.3333",
+                       "reduced": "0.3333", "lost": "0.3333"}  # fmt: skip
+
+
 def test_summary_counts_states_by_subfamily_and_level():
     rows = traits.summary([formica(), leptanilla_unknown()])
     assert {

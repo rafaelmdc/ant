@@ -1,7 +1,8 @@
 """AU tests of gene-tree hypotheses (PDR, Steps 4-5 rules). Standard library only.
 
 A hypothesis names a clade by a rule over the tips' datasets: "role=<role>" or
-"subfamily=<name>" (download manifest columns). Its constraint tree makes that clade
+"subfamily=<name>" (download manifest columns), or several values separated by commas
+("role=ant,refseq_comparison": every ant copy). Its constraint tree makes that clade
 monophyletic and leaves everything else free; IQ-TREE then finds the best tree under the
 constraint, and the AU test compares it with the unconstrained ML tree.
 """
@@ -13,7 +14,8 @@ def clade_for(rule: str, tips: list[str], datasets: dict[str, dict]) -> set[str]
     field, _, value = rule.partition("=")
     if field not in ("role", "subfamily") or not value:
         raise ValueError(f"unknown clade rule {rule!r}")
-    return {t for t in tips if datasets.get(t.split("__")[0], {}).get(field) == value}
+    values = set(value.split(","))  # role=ant,refseq_comparison: either role
+    return {t for t in tips if datasets.get(t.split("__")[0], {}).get(field) in values}
 
 
 def constraint(names: list[str], clade: set[str]) -> str:

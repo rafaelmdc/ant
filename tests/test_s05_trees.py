@@ -94,6 +94,17 @@ def test_clade_rules_and_constraint_tree():
     )
 
 
+def test_a_clade_rule_can_name_several_values():
+    # The RefSeq comparison annotations are ants too: "ant copies" must include them.
+    tips = ["A__gaga__1", "R__refseq__2", "O__refseq__3"]
+    datasets = {"A": {"role": "ant"}, "R": {"role": "refseq_comparison"},
+                "O": {"role": "outgroup"}}  # fmt: skip
+    assert au.clade_for("role=ant,refseq_comparison", tips, datasets) == {
+        "A__gaga__1",
+        "R__refseq__2",
+    }
+
+
 AU_REPORT = """USER TREES
 ----------
 

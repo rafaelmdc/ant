@@ -1,3 +1,3 @@
 family	hypothesis	clade
-ag5	ant_copies_monophyletic	role=ant
-pla1	ant_copies_monophyletic	role=ant
+ag5	ant_copies_monophyletic	role=ant,refseq_comparison
+pla1	ant_copies_monophyletic	role=ant,refseq_comparison

@@ -60,5 +60,17 @@ def test_tips_carry_species_subfamily_source_and_venom_mark():
     rows = figure_tips.tips(tips, DATASETS, models)
     assert rows[0] == {"tip": "NCBI-0002__gaga__Sinv_g1_i1", "species": "Solenopsis invicta",
                        "subfamily": "Myrmicinae", "role": "ant", "source": "GAGA",
-                       "protein": "Sinv_g1_i1", "venom": "Sol i 3"}  # fmt: skip
+                       "protein": "Sinv_g1_i1", "copy": "", "venom": "Sol i 3"}  # fmt: skip
     assert (rows[2]["role"], rows[2]["source"], rows[2]["venom"]) == ("outgroup", "RefSeq", "")
+
+
+def test_a_species_copies_are_numbered_by_protein_id_and_a_single_copy_is_not():
+    tips = ["NCBI-0002__gaga__Sinv_g9_i1", "GAGA-0001__gaga__Pbar_g1_i1",
+            "NCBI-0002__gaga__Sinv_g10_i2", "NCBI-0002__gaga__Sinv_g2_i1"]  # fmt: skip
+    rows = figure_tips.tips(tips, DATASETS, [])
+    assert [(r["protein"], r["copy"]) for r in rows] == [
+        ("Sinv_g9_i1", "2"),
+        ("Pbar_g1_i1", ""),
+        ("Sinv_g10_i2", "3"),
+        ("Sinv_g2_i1", "1"),
+    ]

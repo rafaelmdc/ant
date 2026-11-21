@@ -58,7 +58,7 @@ split_match <- function(splits, keys, tree) {
 
 draw <- function(p) {
   tree <- ladderize(read.tree(p$tree), right = FALSE)
-  tips <- read.delim(p$tips, stringsAsFactors = FALSE)
+  tips <- read.delim(p$tips, colClasses = "character")  # a blank copy stays "", not NA
   tips <- tips[match(tree$tip.label, tips$tip), ]
   robust <- read.delim(p$robust, stringsAsFactors = FALSE)
   sensitive <- read.delim(p$sensitive, stringsAsFactors = FALSE)
@@ -67,7 +67,8 @@ draw <- function(p) {
   keys <- clade_keys(tree)
   is_robust <- split_match(robust$split[robust$robust == "yes"], keys, tree)
   is_sensitive <- split_match(sensitive$split[sensitive$sensitive == "yes"], keys, tree)
-  label <- paste0(tips$species, "  ", tips$protein, ifelse(tips$source == "RefSeq", " (RefSeq)", ""))
+  # Species and copy number; the tips table maps each copy to its protein ID.
+  label <- ifelse(tips$copy == "", tips$species, paste(tips$species, tips$copy))
   label <- ifelse(tips$venom != "", paste0(label, "   [", tips$venom, " model]"), label)
   tree$tip.label <- label
   n <- Ntip(tree)

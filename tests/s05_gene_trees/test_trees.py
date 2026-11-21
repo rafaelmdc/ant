@@ -3,6 +3,8 @@
 import importlib.util
 import sys
 
+import pytest
+
 from tests.conftest import ROOT
 
 STEP = ROOT / "scripts/s05_gene_trees"
@@ -102,6 +104,19 @@ def test_a_clade_rule_can_name_several_values():
         "A__gaga__1",
         "R__refseq__2",
     }
+
+
+def test_a_tips_rule_names_copies_by_protein_id():
+    tips = ["A__gaga__Sinv_g1_i1", "B__gaga__Waur_g2_i1", "C__refseq__XP_3.1"]
+    assert au.clade_for("tips=Sinv_g1_i1,XP_3.1", tips, {}) == {
+        "A__gaga__Sinv_g1_i1",
+        "C__refseq__XP_3.1",
+    }
+
+
+def test_a_tips_rule_with_an_unknown_protein_is_an_error():
+    with pytest.raises(ValueError, match="Waur_g9_i1"):
+        au.clade_for("tips=Sinv_g1_i1,Waur_g9_i1", ["A__gaga__Sinv_g1_i1"], {})
 
 
 AU_REPORT = """USER TREES

@@ -4,6 +4,16 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-21
 
+### Step 10, part 1: sting and venom tip states, draft (`s10_trait_evolution/20261121T192557Z`)
+- **[Step 10 rules](PDR.md#step-10-rules)** (decided by the user, 21 November 2026): sting `functional`, `reduced` or `lost`; chemistry `protein`, `alkaloid`, `formic_acid` or `non_venom_defence`; evidence on the species or its genus, never the subfamily; a tip is `unknown`, one state or two states `a|b`; every known state has a source and an evidence text.
+- **Coding table:** `config/sting_traits.tsv` codes all 56 ants from the 59 sources in `config/trait_sources.tsv`, in three batches, each checked against its sources and corrected (`fa45f0f`…`c3560ae`). All rows are `draft` until the user reviews them.
+- **[Report](docs/reports/s10_trait_evolution/README.md):**
+  - Sting: 22 species-level, 15 genus-level, 19 `unknown`; one two-state tip (*Linepithema humile*, `reduced|lost`). Chemistry: 17 species-level, 8 genus-level, 31 `unknown`.
+  - Formicinae: 10 of 11 `lost` and 10 of 11 `formic_acid`, 6 of each at species level.
+  - Dolichoderinae: no source calls the sting vestigial; *Tapinoma* is `lost`, *Iridomyrmex* and *Liometopum* `unknown`. `reduced` is coded only at genus level (*Dorylus*, *Atta*, *Cyphomyrmex*).
+  - Caveats for the review: weak calls (*Polyergus* and *Oecophylla* formic acid, *Monomorium pharaonis* alkaloid from a congener), blanket or behavioural species-level evidence (*Myrmecia croslandi*, *Ooceraea biroi*) and 7 cryptic genera `unknown` for both characters.
+- **Step:** `scripts/s10_trait_evolution/traits.py` validates both tables and writes one tip-probability matrix per character (an `unknown` tip is uniform), a species-only version with genus-level states as `unknown`, and a summary (`make s10`; tests in `tests/s10_trait_evolution/`).
+
 ### Step 5: the PLA1 venom AU hypothesis, clade files (`s05_gene_trees/20261121T151041Z`)
 - **PLA1 venom hypothesis** (user decision, 21 November 2026; [report](docs/reports/s05_gene_trees/README.md#au-test)): the Ves v 1 model forms one clade with lineage A, the 71 ant copies that hold the Sol i 1 model (`ves_v_1_in_sol_i_1_lineage`). It is **rejected** (p = 3 × 10⁻³⁸, 114.7 log-likelihood units worse): all ant PLA1 copies form one robust clade apart from the *Vespula* copies, as Baumann et al. (2018) found for these allergens.
 - **One venom hypothesis per family, reported whatever the result** (user decision, 21 November 2026). The direct PLA1 counterpart of the Ag5 test is the Myrmicinae hypothesis (p = 0.34): the Sol i 1 lineage is already a clade in the ML tree, so testing it would show nothing.

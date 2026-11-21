@@ -1,0 +1,46 @@
+character	subfamily	state	level	n
+chemistry	Amblyoponinae	unknown		2
+chemistry	Dolichoderinae	non_venom_defence	species	2
+chemistry	Dolichoderinae	unknown		2
+chemistry	Dorylinae	unknown		3
+chemistry	Ectatomminae	unknown		2
+chemistry	Formicinae	formic_acid	genus	4
+chemistry	Formicinae	formic_acid	species	6
+chemistry	Formicinae	unknown		1
+chemistry	Leptanillinae	unknown		1
+chemistry	Myrmeciinae	protein	genus	1
+chemistry	Myrmeciinae	protein	species	1
+chemistry	Myrmicinae	alkaloid	genus	1
+chemistry	Myrmicinae	alkaloid	species	1
+chemistry	Myrmicinae	protein	species	3
+chemistry	Myrmicinae	unknown		15
+chemistry	Paraponerinae	protein	species	1
+chemistry	Ponerinae	protein	genus	1
+chemistry	Ponerinae	protein	species	1
+chemistry	Ponerinae	unknown		3
+chemistry	Proceratiinae	unknown		2
+chemistry	Pseudomyrmecinae	protein	genus	1
+chemistry	Pseudomyrmecinae	protein	species	2
+sting	Amblyoponinae	functional	genus	1
+sting	Amblyoponinae	unknown		1
+sting	Dolichoderinae	lost	species	1
+sting	Dolichoderinae	reduced|lost	species	1
+sting	Dolichoderinae	unknown		2
+sting	Dorylinae	functional	species	1
+sting	Dorylinae	reduced	genus	1
+sting	Dorylinae	unknown		1
+sting	Ectatomminae	unknown		2
+sting	Formicinae	lost	genus	4
+sting	Formicinae	lost	species	6
+sting	Formicinae	unknown		1
+sting	Leptanillinae	unknown		1
+sting	Myrmeciinae	functional	species	2
+sting	Myrmicinae	functional	genus	4
+sting	Myrmicinae	functional	species	4
+sting	Myrmicinae	reduced	genus	3
+sting	Myrmicinae	unknown		9
+sting	Paraponerinae	functional	species	1
+sting	Ponerinae	functional	genus	2
+sting	Ponerinae	functional	species	3
+sting	Proceratiinae	unknown		2
+sting	Pseudomyrmecinae	functional	species	3

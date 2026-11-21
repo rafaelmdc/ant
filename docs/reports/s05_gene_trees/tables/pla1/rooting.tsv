@@ -1,0 +1,2 @@
+family	outgroup_copies	outgroup_is_one_side	midpoint_side	agree	roots	reason
+pla1	7	True	GCF_001313835.1__refseq__XP_014608405.1,GCF_001313835.1__refseq__XP_014608406.1,GCF_001313835.1__refseq__XP_014608407.1,GCF_001313835.1__refseq__XP_014608408.1,GCF_001313835.1__refseq__XP_014608409.1,GCF_905475345.1__refseq__XP_050856744.1,GCF_905475345.1__refseq__XP_050856748.1	True	outgroup	outgroup and midpoint roots agree

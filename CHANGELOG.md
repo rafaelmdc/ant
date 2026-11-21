@@ -2,6 +2,29 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-21
+
+### Step 5 done: Ag5 and PLA1 gene trees (`s05_gene_trees/20261121T025429Z`)
+- **[Report](docs/reports/s05_gene_trees/README.md):**
+  - Trees: three ML trees per family (untrimmed, `gappyout`, `automated1`), an NJ tree and a MrBayes consensus on `gappyout`. ModelFinder chose WAG+I+G4 for Ag5 and cpREV+I+G4 for PLA1.
+  - Robust nodes (resolved in ML, present in MrBayes and NJ): 40 of 125 Ag5 splits and 53 of 105 PLA1 splits.
+  - Trimming: the Ag5 ML trees differ widely (normalised RF 0.42–0.62; 78 alignment-sensitive splits); PLA1 much less (0.16–0.35; 41).
+  - MrBayes stopped at its 3-hour caps without converging (ASDSF 0.040 and 0.056). The runs agree on 84 of the 93 robust nodes; the other 9 are recovered by both runs with imprecise posteriors.
+  - Rooting: Ag5 at the midpoint only, since its outgroup copies are not one side of the tree; PLA1 on its outgroup copies, which agrees with the midpoint.
+  - AU test: the placeholder "all ant copies form one clade" is not rejected for either family. The hypotheses for Steps 6–8 are still to be chosen.
+- **New check** (decided by the user, 21 November 2026; [check](docs/reports/s05_gene_trees/checks/robust_agreement.md)): each robust node's split-frequency SD between the two MrBayes runs must be at most 0.01 (`max_split_sd`; `scripts/s05_gene_trees/agreement.py`). The 9 nodes above it are reported, not dropped; no conclusion rests on a Bayesian posterior alone.
+- **Checks** ([run_checks.tsv](docs/reports/s05_gene_trees/checks/run_checks.tsv)): 21 of 23 rows pass or report; the 2 failures are the agreement rows above.
+- **Fixes found by the run:**
+  - the tree parser now reads a non-numeric support label (phangorn's `NA`, a split in no bootstrap tree) as no support (`64de21f`);
+  - MrBayes's `.parts` table, which a long run writes twice, is read once (`cd54bb7`);
+  - the AU placeholder's ant clade now includes the RefSeq comparison copies (`role=ant,refseq_comparison`; `7f36951`). Run `20261120T224648Z` had rejected it trivially because those copies were left out.
+
+### Step 4 done: Ag5 and PLA1 alignments (`s04_alignment/20261120T191238Z`)
+- **[Report](docs/reports/s04_alignment/README.md):** MAFFT L-INS-i alignments of the 128 Ag5 and 108 PLA1 sequences, trimmed with trimAl `-gappyout` (120 and 258 columns) and `-automated1` (78 and 179). The untrimmed alignments are 74–80% gaps.
+- **Conserved cysteines:** 8 columns in Ag5 and 11 in PLA1, at occupancy ≥ 0.5 and ≥ 90% C. 30 Ag5 and 46 PLA1 sequences lack at least one.
+- **Checks:** all 17 pass.
+- **Method for Steps 4–5** ([PDR, Steps 4–5 rules](PDR.md#steps-45-rules)), with the MrBayes limits the user chose on 20 November 2026: one alignment (`gappyout`), ModelFinder's model fixed, starting trees from the perturbed ML tree, and stopping at ASDSF < 0.01 or a 3-hour cap per family set from a [timed pilot](docs/reports/s05_gene_trees/checks/mrbayes_pilot.md).
+
 ## 2026-11-20
 
 ### Reports reorganised for writing the manuscript

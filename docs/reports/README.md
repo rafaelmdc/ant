@@ -9,7 +9,7 @@ One folder per step, each laid out the same way so that the manuscript can be wr
 | 2: BUSCO | [BUSCO completeness](s02_busco_qc/README.md) | [tables](s02_busco_qc/tables/) | | `s02_busco_qc/20261118T201132Z` |
 | 3: homologs | [Ag5 and PLA1 gene sets](s03_homologs/README.md) | [Fig. S1](s03_homologs/figures/fig_s1/), [tables](s03_homologs/tables/), [gene sets](s03_homologs/gene_sets/) | [exploratory tree method](s03_homologs/checks/exploratory_tree_method.md), [complete-domain bar](s03_homologs/checks/domain_coverage.md), [family boundary](s03_homologs/checks/family_boundary.md), [run checks](s03_homologs/checks/run_checks.tsv) | `s03_homologs/20261120T150035Z` |
 | 4: alignment | [Ag5 and PLA1 alignments](s04_alignment/README.md) | [alignments](s04_alignment/alignments/), [tables](s04_alignment/tables/) | | `s04_alignment/20261120T191238Z` |
-| 5: gene trees | [Ag5 and PLA1 gene trees](s05_gene_trees/README.md) (run pending) | | [MrBayes pilot](s05_gene_trees/checks/mrbayes_pilot.md) | |
+| 5: gene trees | [Ag5 and PLA1 gene trees](s05_gene_trees/README.md) | [trees](s05_gene_trees/trees/), [tables](s05_gene_trees/tables/) | [MrBayes pilot](s05_gene_trees/checks/mrbayes_pilot.md), [MrBayes run agreement](s05_gene_trees/checks/robust_agreement.md), [run checks](s05_gene_trees/checks/run_checks.tsv) | `s05_gene_trees/20261121T025429Z` |
 
 ## Writing the manuscript from these reports
 
@@ -36,7 +36,8 @@ docs/reports/<step>/
   checks/         <check>.md, one per method check, with its data in <check>/;
                   run_checks.tsv, the checks on the run itself
   <deliverable>/  curated outputs that later steps or readers need (Step 3: gene_sets/,
-                  Step 4: alignments/)
+                  Step 4: alignments/,
+                  Step 5: trees/)
 ```
 
 `tests/test_report_layout.py` enforces this layout. Bulk outputs stay in the ignored `results/` directory, and downloaded or intermediate data never belongs here.

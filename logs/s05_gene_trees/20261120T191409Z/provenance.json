@@ -1,0 +1,163 @@
+{
+  "step": "s05_gene_trees",
+  "run_id": "20261120T191409Z",
+  "started_utc": "2026-11-20T19:14:09.799512+00:00",
+  "command": [
+    "bash",
+    "scripts/s05_gene_trees/run.sh"
+  ],
+  "git_commit": "04dd563771ed0d4ba631b9935bffa600e99929fb",
+  "git_dirty": false,
+  "params_sha256": "74f57cc92f93f4f15d1146942c22f203c42ac03c64509b8606f4982194492d86",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s05_gene_trees": {
+      "model": "MFP",
+      "iqtree_mset": "LG,WAG,JTT,Dayhoff,VT,Blosum62,cpREV,rtREV",
+      "iqtree_mrate": "E,I,G,I+G",
+      "iqtree_mfreq": "FU",
+      "ufboot": 1000,
+      "alrt": 1000,
+      "min_ufboot": 95,
+      "min_alrt": 80,
+      "nj_bootstrap": 1000,
+      "mrbayes_alignment": "gappyout",
+      "mrbayes_runs": 2,
+      "mrbayes_chains": 4,
+      "mrbayes_processes": 8,
+      "mrbayes_nperts": 5,
+      "mrbayes_samplefreq": 500,
+      "mrbayes_diagnfreq": 5000,
+      "mrbayes_burninfrac": 0.25,
+      "mrbayes_budget_hours": 3,
+      "mrbayes_ngen": {
+        "ag5": 700000,
+        "pla1": 530000
+      },
+      "au_alpha": 0.05,
+      "au_replicates": 10000,
+      "max_asdsf": 0.01,
+      "min_ess": 200
+    }
+  },
+  "finished_utc": "2026-11-20T22:44:04.519236+00:00",
+  "status": "failed",
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "config/params.toml",
+      "sha256": "74f57cc92f93f4f15d1146942c22f203c42ac03c64509b8606f4982194492d86"
+    },
+    {
+      "path": "config/au_hypotheses.tsv",
+      "sha256": "a92bf2fa58cb72dcb9248593f4dd0953add27c32563cc0184afd7efe84383107"
+    },
+    {
+      "path": "results/s04_alignment/.done",
+      "sha256": "018b44dbc4942b34d30a57abb6f604d6a3cf6f0902a058a88c3b064f69c620ef"
+    },
+    {
+      "path": "results/s04_alignment/ag5/automated1.aln",
+      "sha256": "9b96d1d04ffbeb36755001771100d0d633e7943562696afe415084cb274efe59"
+    },
+    {
+      "path": "results/s04_alignment/ag5/automated1.named.aln",
+      "sha256": "96ce975ffac1d257eb7216a243978c11e1d7c9766427ed08401330a488e7ca8a"
+    },
+    {
+      "path": "results/s04_alignment/ag5/gappyout.aln",
+      "sha256": "504a9ac7a6135aba2ffa184b93b63fb6f78ece726991cbc639d3b962f8f4e40e"
+    },
+    {
+      "path": "results/s04_alignment/ag5/gappyout.named.aln",
+      "sha256": "5cf35fce7faa69f99dc615eb39fb990cecf00348beecc3b288743e6e559c405d"
+    },
+    {
+      "path": "results/s04_alignment/ag5/names.tsv",
+      "sha256": "7d23729fa0a14eb99673b23dbe7f6eac5befdda0047111c9209ba55724dc4bd0"
+    },
+    {
+      "path": "results/s04_alignment/ag5/untrimmed.aln",
+      "sha256": "1cf04980e9141c9bdaa5a85ff9bd9a52507c9c30ad803704f88b6d425b4228cf"
+    },
+    {
+      "path": "results/s04_alignment/ag5/untrimmed.named.aln",
+      "sha256": "5adcb6b941620f9631a78790b2eb06368077bc7df686439d1f108af9c29c86fd"
+    },
+    {
+      "path": "results/s04_alignment/alignment_summary.tsv",
+      "sha256": "60a2f73284456f142dc23af2a241766de7087aabc73018fa838ef13eed028d74"
+    },
+    {
+      "path": "results/s04_alignment/cysteine_columns.tsv",
+      "sha256": "b889b0bbfa3975049a5671498022d0958d154c65501e157bbae63752ab22d71d"
+    },
+    {
+      "path": "results/s04_alignment/cysteines.tsv",
+      "sha256": "3a230424faa33ef0566ed927d2af7578e0fce43a3a6290af81c78d358aee2a1b"
+    },
+    {
+      "path": "results/s04_alignment/pla1/automated1.aln",
+      "sha256": "c7ee5726c744ea7f7b30fad407df04a50267083d32ac87046bd5544c709c5c7a"
+    },
+    {
+      "path": "results/s04_alignment/pla1/automated1.named.aln",
+      "sha256": "532cc31f51070cf475068be30127c6e041b2bf223ef74a4ebdfe2286c5416187"
+    },
+    {
+      "path": "results/s04_alignment/pla1/gappyout.aln",
+      "sha256": "898117d9927184dc40f284461e8c5ab567c49fcb19ac442d4a655c5a00386c53"
+    },
+    {
+      "path": "results/s04_alignment/pla1/gappyout.named.aln",
+      "sha256": "3ed2e95c02fafce6ac1587d3aa8a45e96ebf3e32bd7c09507c401e8b5c66f8d1"
+    },
+    {
+      "path": "results/s04_alignment/pla1/names.tsv",
+      "sha256": "7dcfcad23c16df1d8680c8e1f3b32cc435eda0f36da9ae4333e75d7a203b0df7"
+    },
+    {
+      "path": "results/s04_alignment/pla1/untrimmed.aln",
+      "sha256": "978a161c0788b2ee9e2755a49dbac9563e3034a7e8a226b7d4d35d7ceb64414b"
+    },
+    {
+      "path": "results/s04_alignment/pla1/untrimmed.named.aln",
+      "sha256": "7503f034e2e59fde17b98b0b93f98b59d73dea1e059614a58d9476ea25699c95"
+    },
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "envs/ant-phylo.linux-64.lock.txt",
+      "sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e"
+    },
+    {
+      "path": "envs/ant-r.linux-64.lock.txt",
+      "sha256": "a3281220db1b6cd3159f02b6629743a84f0fc1d57fc0d1d73ea3bb6abbf2e879"
+    }
+  ],
+  "outputs": [],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-phylo",
+      "lock_sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-r",
+      "lock_sha256": "a3281220db1b6cd3159f02b6629743a84f0fc1d57fc0d1d73ea3bb6abbf2e879",
+      "matches_lock": true
+    }
+  ]
+}

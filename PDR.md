@@ -210,9 +210,13 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - In the 13 comparison ants, GAGA and RefSeq disagree on 15 of 41 loci in shared assemblies, which bounds how far copy-number differences can be read.
    - No formicine annotation has an Ag5 member.
    - 51 items go to Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)).
-   - Next are Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)): alignments and gene trees from `results/s03_homologs/<family>/<family>.faa`.
-5. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
-6. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
+5. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)) are done: alignments (`s04_alignment/20261120T191238Z`; [report](docs/reports/s04_alignment/README.md)) and gene trees (`s05_gene_trees/20261121T025429Z`; [report](docs/reports/s05_gene_trees/README.md)).
+   - Ag5's trees are fragile: its `gappyout` alignment has 120 columns, and only 40 of 125 splits are robust. PLA1's are stable, with 53 of 105 robust.
+   - MrBayes did not converge in its 3-hour caps, but its two runs agree on 84 of the 93 robust nodes. Its posteriors are secondary support.
+   - Ag5 is rooted at the midpoint only. Step 8 may also need an outgroup-rooted Ag5 tree under the ant-clade constraint, which the AU test does not reject.
+   - **Open:** the AU hypotheses for Steps 6–8 (`config/au_hypotheses.tsv` holds a placeholder per family).
+6. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
+7. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)) can start now. Several added lineages, such as *Leptanilla*, *Proceratium* and *Probolomyrmex*, may need to be coded as unknown.
 
 ## Sources
 

@@ -7,7 +7,7 @@ ag5	robust nodes are resolved and in all three trees	0	0	yes
 ag5	MrBayes sampled every robust node	0	0	yes
 ag5	robust nodes agree between the MrBayes runs	SD <= 0.01	max SD 0.06391546, 7 over, min PP 0.8834443	no
 ag5	MrBayes stopped by its rule or at its cap	<= 700000	700000 (cap)	yes
-ag5	AU table holds the ML tree	ml	ml,ant_copies_monophyletic,dolichoderinae_monophyletic,dorylinae_monophyletic,myrmicinae_monophyletic,ponerinae_monophyletic,pseudomyrmecinae_monophyletic	yes
+ag5	AU table holds the ML tree	ml	ml,ant_copies_monophyletic,dolichoderinae_monophyletic,dorylinae_monophyletic,myrmicinae_monophyletic,ponerinae_monophyletic,pseudomyrmecinae_monophyletic,sol_i_3_lineage_monophyletic	yes
 ag5	MrBayes final ASDSF / min ESS / converged		0.040281 / 438.1319 / False	info
 ag5	robust nodes		40	info
 ag5	alignment-sensitive splits		78	info

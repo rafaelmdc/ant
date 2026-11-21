@@ -68,7 +68,8 @@ draw <- function(p) {
   is_robust <- split_match(robust$split[robust$robust == "yes"], keys, tree)
   is_sensitive <- split_match(sensitive$split[sensitive$sensitive == "yes"], keys, tree)
   # Species and copy number; the tips table maps each copy to its protein ID.
-  label <- ifelse(tips$copy == "", tips$species, paste(tips$species, tips$copy))
+  # "#" because a species name can end in a number (Myrmecia croslandi 2n=4).
+  label <- ifelse(tips$copy == "", tips$species, paste0(tips$species, " #", tips$copy))
   label <- ifelse(tips$venom != "", paste0(label, "   [", tips$venom, " model]"), label)
   tree$tip.label <- label
   n <- Ntip(tree)

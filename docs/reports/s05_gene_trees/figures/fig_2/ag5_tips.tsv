@@ -1,129 +1,129 @@
-tip	species	subfamily	role	source	protein	venom
-GAGA-0025__gaga__Mana_g05678_i1	Megaponera analis	Ponerinae	ant	GAGA	Mana_g05678_i1	
-NCBI-0009__gaga__Hsal_g07516_i1	Harpegnathos saltator	Ponerinae	ant	GAGA	Hsal_g07516_i1	
-GAGA-0552__gaga__Pcla_g04427_i3	Paraponera clavata	Paraponerinae	ant	GAGA	Pcla_g04427_i3	
-GAGA-0552__gaga__Pcla_g08274_i1	Paraponera clavata	Paraponerinae	ant	GAGA	Pcla_g08274_i1	
-NCBI-0011__gaga__Obru_g01493_i1	Odontomachus brunneus	Ponerinae	ant	GAGA	Obru_g01493_i1	
-GAGA-0391__gaga__Stsp_g05656_i1	Stigmatomma sp.	Amblyoponinae	ant	GAGA	Stsp_g05656_i1	
-GAGA-0391__gaga__Stsp_g05662_i1	Stigmatomma sp.	Amblyoponinae	ant	GAGA	Stsp_g05662_i1	
-GAGA-0404__gaga__Mcam_g09830_i1	Mystrium camillae	Amblyoponinae	ant	GAGA	Mcam_g09830_i1	
-GAGA-0404__gaga__Mcam_g09831_i1	Mystrium camillae	Amblyoponinae	ant	GAGA	Mcam_g09831_i1	
-GCF_905475345.1__refseq__XP_050851915.1	Vespula vulgaris	Vespinae	outgroup	RefSeq	XP_050851915.1	Ves v 5
-GAGA-0234__gaga__Trog_g02638_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02638_i1	
-GAGA-0234__gaga__Trog_g02639_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02639_i1	
-GAGA-0234__gaga__Trog_g02640_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02640_i1	
-GAGA-0306__gaga__Gbic_g16713_i3	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16713_i3	
-GAGA-0306__gaga__Gbic_g16714_i3	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16714_i3	
-GAGA-0306__gaga__Gbic_g17555_i1	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g17555_i1	
-GAGA-0306__gaga__Gbic_g16715_i1	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16715_i1	
-GAGA-0306__gaga__Gbic_g16716_i1	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16716_i1	
-GAGA-0343__gaga__Pspi_g12105_i1	Pseudomyrmex spinicola	Pseudomyrmecinae	ant	GAGA	Pspi_g12105_i1	
-GAGA-0365__gaga__Truf_g13088_i1	Tetraponera rufonigra	Pseudomyrmecinae	ant	GAGA	Truf_g13088_i1	
-GCF_002006095.1__refseq__XP_020284652.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	RefSeq	XP_020284652.1	
-GAGA-0517__gaga__Mpil_g01239_i1	Myrmecia pilosula	Myrmeciinae	ant	GAGA	Mpil_g01239_i1	
-GAGA-0522__gaga__Mcr2_g06732_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06732_i1	
-GAGA-0517__gaga__Mpil_g01240_i1	Myrmecia pilosula	Myrmeciinae	ant	GAGA	Mpil_g01240_i1	
-GAGA-0522__gaga__Mcr2_g06733_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06733_i1	
-GAGA-0337__gaga__Tmel_g08699_i3	Tapinoma melanocephalum	Dolichoderinae	ant	GAGA	Tmel_g08699_i3	
-GAGA-0337__gaga__Tmel_g08700_i1	Tapinoma melanocephalum	Dolichoderinae	ant	GAGA	Tmel_g08700_i1	
-GAGA-0528__gaga__Lmic_g11117_i1	Liometopum microcephalum	Dolichoderinae	ant	GAGA	Lmic_g11117_i1	
-NCBI-0010__gaga__Lhum_g08342_i1	Linepithema humile	Dolichoderinae	ant	GAGA	Lhum_g08342_i1	
-GAGA-0528__gaga__Lmic_g11118_i1	Liometopum microcephalum	Dolichoderinae	ant	GAGA	Lmic_g11118_i1	
-GAGA-0363__gaga__Ianc_g01888_i1	Iridomyrmex anceps	Dolichoderinae	ant	GAGA	Ianc_g01888_i1	
-GAGA-0379__gaga__Csul_g00372_i1	Cerapachys sulcinodis	Dorylinae	ant	GAGA	Csul_g00372_i1	
-GAGA-0534__gaga__Dori_g10008_i1	Dorylus orientalis	Dorylinae	ant	GAGA	Dori_g10008_i1	
-NCBI-0001__gaga__Obir_g02318_i1	Ooceraea biroi	Dorylinae	ant	GAGA	Obir_g02318_i1	
-GAGA-0537__gaga__Pbru_g08145_i1	Proceratium cf. bruelheidei	Proceratiinae	ant	GAGA	Pbru_g08145_i1	
-GAGA-0580__gaga__Prsp_g00878_i1	Probolomyrmex sp.	Proceratiinae	ant	GAGA	Prsp_g00878_i1	
-GAGA-0580__gaga__Prsp_g07795_i1	Probolomyrmex sp.	Proceratiinae	ant	GAGA	Prsp_g07795_i1	
-GAGA-0537__gaga__Pbru_g03175_i1	Proceratium cf. bruelheidei	Proceratiinae	ant	GAGA	Pbru_g03175_i1	
-GAGA-0234__gaga__Trog_g02637_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02637_i1	
-GCF_009193385.2__refseq__NP_001155154.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	NP_001155154.1	
-GCF_009193385.2__refseq__XP_031786258.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_031786258.1	
-GCF_009193385.2__refseq__XP_031786448.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_031786448.1	
-GCF_009193385.2__refseq__XP_001603551.4	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_001603551.4	
-GCF_009193385.2__refseq__XP_032452574.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_032452574.1	
-GCF_009193385.2__refseq__XP_031786283.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_031786283.1	
-NCBI-0007__gaga__Dqua_g03340_i1	Dinoponera quadriceps	Ponerinae	ant	GAGA	Dqua_g03340_i1	
-GAGA-0365__gaga__Truf_g13089_i1	Tetraponera rufonigra	Pseudomyrmecinae	ant	GAGA	Truf_g13089_i1	
-GCF_002006095.1__refseq__XP_020284653.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	RefSeq	XP_020284653.1	
-GAGA-0392__gaga__Lesp_g00053_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g00053_i1	
-GAGA-0392__gaga__Lesp_g04327_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g04327_i1	
-GAGA-0392__gaga__Lesp_g04324_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g04324_i1	
-GAGA-0392__gaga__Lesp_g01635_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g01635_i1	
-GAGA-0392__gaga__Lesp_g12859_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g12859_i1	
-GAGA-0392__gaga__Lesp_g11771_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11771_i1	
-GAGA-0392__gaga__Lesp_g11772_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11772_i1	
-GAGA-0392__gaga__Lesp_g04886_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g04886_i1	
-GAGA-0392__gaga__Lesp_g12283_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g12283_i1	
-GAGA-0392__gaga__Lesp_g11773_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11773_i1	
-GAGA-0392__gaga__Lesp_g11252_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11252_i1	
-GAGA-0392__gaga__Lesp_g14888_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g14888_i1	
-GAGA-0392__gaga__Lesp_g13235_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g13235_i1	
-GAGA-0343__gaga__Pspi_g12104_i1	Pseudomyrmex spinicola	Pseudomyrmecinae	ant	GAGA	Pspi_g12104_i1	
-GCF_002006095.1__refseq__XP_020284654.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	RefSeq	XP_020284654.1	
-GAGA-0379__gaga__Csul_g00373_i1	Cerapachys sulcinodis	Dorylinae	ant	GAGA	Csul_g00373_i1	
-GAGA-0534__gaga__Dori_g10009_i1	Dorylus orientalis	Dorylinae	ant	GAGA	Dori_g10009_i1	
-NCBI-0001__gaga__Obir_g02315_i2	Ooceraea biroi	Dorylinae	ant	GAGA	Obir_g02315_i2	
-NCBI-0001__gaga__Obir_g02317_i1	Ooceraea biroi	Dorylinae	ant	GAGA	Obir_g02317_i1	
-GAGA-0379__gaga__Csul_g00374_i1	Cerapachys sulcinodis	Dorylinae	ant	GAGA	Csul_g00374_i1	
-GAGA-0028__gaga__Mrub_g01435_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g01435_i1	
-GAGA-0028__gaga__Mrub_g11537_i2	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11537_i2	
-GAGA-0333__gaga__Tbic_g11515_i1	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11515_i1	
-GAGA-0333__gaga__Tbic_g11625_i1	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11625_i1	
-NCBI-0013__gaga__Vene_g09829_i1	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09829_i1	
-GAGA-0028__gaga__Mrub_g11536_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11536_i1	
-NCBI-0002__gaga__Sinv_g12585_i2	Solenopsis invicta	Myrmicinae	ant	GAGA	Sinv_g12585_i2	Sol i 3
-GAGA-0223__gaga__Tlon_g17874_i1	Temnothorax longispinosus	Myrmicinae	ant	GAGA	Tlon_g17874_i1	
-GCF_003070985.1__refseq__XP_024889087.1	Temnothorax curvispinosus	Myrmicinae	ant	RefSeq	XP_024889087.1	
-NCBI-0014__gaga__Waur_g13870_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g13870_i1	
-NCBI-0014__gaga__Waur_g14594_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14594_i1	
-NCBI-0014__gaga__Waur_g14642_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14642_i1	
-GAGA-0337__gaga__Tmel_g08698_i1	Tapinoma melanocephalum	Dolichoderinae	ant	GAGA	Tmel_g08698_i1	
-GAGA-0363__gaga__Ianc_g01887_i1	Iridomyrmex anceps	Dolichoderinae	ant	GAGA	Ianc_g01887_i1	
-NCBI-0010__gaga__Lhum_g08341_i1	Linepithema humile	Dolichoderinae	ant	GAGA	Lhum_g08341_i1	
-GAGA-0528__gaga__Lmic_g11116_i1	Liometopum microcephalum	Dolichoderinae	ant	GAGA	Lmic_g11116_i1	
-GAGA-0517__gaga__Mpil_g01244_i1	Myrmecia pilosula	Myrmeciinae	ant	GAGA	Mpil_g01244_i1	
-GAGA-0522__gaga__Mcr2_g06737_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06737_i1	
-GAGA-0522__gaga__Mcr2_g06731_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06731_i1	
-NCBI-0013__gaga__Vene_g09830_i4	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09830_i4	
-NCBI-0013__gaga__Vene_g09826_i1	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09826_i1	
-GAGA-0245__gaga__Mpha_g01323_i2	Monomorium pharaonis	Myrmicinae	ant	GAGA	Mpha_g01323_i2	
-GAGA-0080__gaga__Ppal_g10891_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10891_i1	
-GAGA-0080__gaga__Ppal_g10894_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10894_i1	
-GAGA-0080__gaga__Ppal_g10895_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10895_i1	
-GAGA-0333__gaga__Tbic_g11150_i2	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11150_i2	
-GAGA-0333__gaga__Tbic_g11516_i3	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11516_i3	
-GAGA-0333__gaga__Tbic_g11517_i1	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11517_i1	
-GAGA-0223__gaga__Tlon_g15295_i1	Temnothorax longispinosus	Myrmicinae	ant	GAGA	Tlon_g15295_i1	
-GAGA-0510__gaga__Tnyl_g05068_i1	Temnothorax nylanderi	Myrmicinae	ant	GAGA	Tnyl_g05068_i1	
-GCF_003070985.1__refseq__XP_024876528.1	Temnothorax curvispinosus	Myrmicinae	ant	RefSeq	XP_024876528.1	
-GAGA-0245__gaga__Mpha_g01322_i3	Monomorium pharaonis	Myrmicinae	ant	GAGA	Mpha_g01322_i3	
-NCBI-0013__gaga__Vene_g04377_i3	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g04377_i3	
-NCBI-0013__gaga__Vene_g09828_i2	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09828_i2	
-GAGA-0223__gaga__Tlon_g17875_i3	Temnothorax longispinosus	Myrmicinae	ant	GAGA	Tlon_g17875_i3	
-GAGA-0224__gaga__Tame_g14612_i4	Temnothorax americanus	Myrmicinae	ant	GAGA	Tame_g14612_i4	
-GCF_003070985.1__refseq__XP_024889111.1	Temnothorax curvispinosus	Myrmicinae	ant	RefSeq	XP_024889111.1	
-GAGA-0510__gaga__Tnyl_g15494_i1	Temnothorax nylanderi	Myrmicinae	ant	GAGA	Tnyl_g15494_i1	
-GAGA-0515__gaga__Cobs_g02733_i1	Cardiocondyla obscurior	Myrmicinae	ant	GAGA	Cobs_g02733_i1	
-NCBI-0013__gaga__Vene_g09827_i3	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09827_i3	
-NCBI-0002__gaga__Sinv_g12582_i1	Solenopsis invicta	Myrmicinae	ant	GAGA	Sinv_g12582_i1	
-NCBI-0002__gaga__Sinv_g12583_i1	Solenopsis invicta	Myrmicinae	ant	GAGA	Sinv_g12583_i1	
-GAGA-0028__gaga__Mrub_g11533_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11533_i1	
-GAGA-0028__gaga__Mrub_g11534_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11534_i1	
-GAGA-0028__gaga__Mrub_g11535_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11535_i1	
-NCBI-0012__gaga__Pbar_g12888_i1	Pogonomyrmex barbatus	Myrmicinae	ant	GAGA	Pbar_g12888_i1	
-NCBI-0014__gaga__Waur_g12834_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g12834_i1	
-NCBI-0014__gaga__Waur_g13876_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g13876_i1	
-GAGA-0080__gaga__Ppal_g10892_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10892_i1	
-NCBI-0014__gaga__Waur_g14454_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14454_i1	
-NCBI-0014__gaga__Waur_g14595_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14595_i1	
-NCBI-0015__gaga__Tzet_g14211_i1	Trachymyrmex zeteki	Myrmicinae	ant	GAGA	Tzet_g14211_i1	
-NCBI-0016__gaga__Tsep_g05641_i1	Trachymyrmex septentrionalis	Myrmicinae	ant	GAGA	Tsep_g05641_i1	
-NCBI-0015__gaga__Tzet_g14212_i1	Trachymyrmex zeteki	Myrmicinae	ant	GAGA	Tzet_g14212_i1	
-NCBI-0003__gaga__Acep_g00161_i1	Atta cephalotes	Myrmicinae	ant	GAGA	Acep_g00161_i1	
-NCBI-0004__gaga__Acol_g06413_i1	Atta colombica	Myrmicinae	ant	GAGA	Acol_g06413_i1	
-NCBI-0017__gaga__Tcor_g01840_i1	Trachymyrmex cornetzi	Myrmicinae	ant	GAGA	Tcor_g01840_i1	
-NCBI-0006__gaga__Ccos_g10962_i1	Cyphomyrmex costatus	Myrmicinae	ant	GAGA	Ccos_g10962_i1	
-GAGA-0014__gaga__Aech_g01012_i1	Acromyrmex echinatior	Myrmicinae	ant	GAGA	Aech_g01012_i1	
-NCBI-0016__gaga__Tsep_g05649_i1	Trachymyrmex septentrionalis	Myrmicinae	ant	GAGA	Tsep_g05649_i1	
+tip	species	subfamily	role	source	protein	copy	venom
+GAGA-0025__gaga__Mana_g05678_i1	Megaponera analis	Ponerinae	ant	GAGA	Mana_g05678_i1		
+NCBI-0009__gaga__Hsal_g07516_i1	Harpegnathos saltator	Ponerinae	ant	GAGA	Hsal_g07516_i1		
+GAGA-0552__gaga__Pcla_g04427_i3	Paraponera clavata	Paraponerinae	ant	GAGA	Pcla_g04427_i3	1	
+GAGA-0552__gaga__Pcla_g08274_i1	Paraponera clavata	Paraponerinae	ant	GAGA	Pcla_g08274_i1	2	
+NCBI-0011__gaga__Obru_g01493_i1	Odontomachus brunneus	Ponerinae	ant	GAGA	Obru_g01493_i1		
+GAGA-0391__gaga__Stsp_g05656_i1	Stigmatomma sp.	Amblyoponinae	ant	GAGA	Stsp_g05656_i1	1	
+GAGA-0391__gaga__Stsp_g05662_i1	Stigmatomma sp.	Amblyoponinae	ant	GAGA	Stsp_g05662_i1	2	
+GAGA-0404__gaga__Mcam_g09830_i1	Mystrium camillae	Amblyoponinae	ant	GAGA	Mcam_g09830_i1	1	
+GAGA-0404__gaga__Mcam_g09831_i1	Mystrium camillae	Amblyoponinae	ant	GAGA	Mcam_g09831_i1	2	
+GCF_905475345.1__refseq__XP_050851915.1	Vespula vulgaris	Vespinae	outgroup	RefSeq	XP_050851915.1		Ves v 5
+GAGA-0234__gaga__Trog_g02638_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02638_i1	2	
+GAGA-0234__gaga__Trog_g02639_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02639_i1	3	
+GAGA-0234__gaga__Trog_g02640_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02640_i1	4	
+GAGA-0306__gaga__Gbic_g16713_i3	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16713_i3	1	
+GAGA-0306__gaga__Gbic_g16714_i3	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16714_i3	2	
+GAGA-0306__gaga__Gbic_g17555_i1	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g17555_i1	5	
+GAGA-0306__gaga__Gbic_g16715_i1	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16715_i1	3	
+GAGA-0306__gaga__Gbic_g16716_i1	Stictoponera bicolor	Ectatomminae	ant	GAGA	Gbic_g16716_i1	4	
+GAGA-0343__gaga__Pspi_g12105_i1	Pseudomyrmex spinicola	Pseudomyrmecinae	ant	GAGA	Pspi_g12105_i1	2	
+GAGA-0365__gaga__Truf_g13088_i1	Tetraponera rufonigra	Pseudomyrmecinae	ant	GAGA	Truf_g13088_i1	1	
+GCF_002006095.1__refseq__XP_020284652.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	RefSeq	XP_020284652.1	1	
+GAGA-0517__gaga__Mpil_g01239_i1	Myrmecia pilosula	Myrmeciinae	ant	GAGA	Mpil_g01239_i1	1	
+GAGA-0522__gaga__Mcr2_g06732_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06732_i1	2	
+GAGA-0517__gaga__Mpil_g01240_i1	Myrmecia pilosula	Myrmeciinae	ant	GAGA	Mpil_g01240_i1	2	
+GAGA-0522__gaga__Mcr2_g06733_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06733_i1	3	
+GAGA-0337__gaga__Tmel_g08699_i3	Tapinoma melanocephalum	Dolichoderinae	ant	GAGA	Tmel_g08699_i3	2	
+GAGA-0337__gaga__Tmel_g08700_i1	Tapinoma melanocephalum	Dolichoderinae	ant	GAGA	Tmel_g08700_i1	3	
+GAGA-0528__gaga__Lmic_g11117_i1	Liometopum microcephalum	Dolichoderinae	ant	GAGA	Lmic_g11117_i1	2	
+NCBI-0010__gaga__Lhum_g08342_i1	Linepithema humile	Dolichoderinae	ant	GAGA	Lhum_g08342_i1	2	
+GAGA-0528__gaga__Lmic_g11118_i1	Liometopum microcephalum	Dolichoderinae	ant	GAGA	Lmic_g11118_i1	3	
+GAGA-0363__gaga__Ianc_g01888_i1	Iridomyrmex anceps	Dolichoderinae	ant	GAGA	Ianc_g01888_i1	2	
+GAGA-0379__gaga__Csul_g00372_i1	Cerapachys sulcinodis	Dorylinae	ant	GAGA	Csul_g00372_i1	1	
+GAGA-0534__gaga__Dori_g10008_i1	Dorylus orientalis	Dorylinae	ant	GAGA	Dori_g10008_i1	1	
+NCBI-0001__gaga__Obir_g02318_i1	Ooceraea biroi	Dorylinae	ant	GAGA	Obir_g02318_i1	3	
+GAGA-0537__gaga__Pbru_g08145_i1	Proceratium cf. bruelheidei	Proceratiinae	ant	GAGA	Pbru_g08145_i1	2	
+GAGA-0580__gaga__Prsp_g00878_i1	Probolomyrmex sp.	Proceratiinae	ant	GAGA	Prsp_g00878_i1	1	
+GAGA-0580__gaga__Prsp_g07795_i1	Probolomyrmex sp.	Proceratiinae	ant	GAGA	Prsp_g07795_i1	2	
+GAGA-0537__gaga__Pbru_g03175_i1	Proceratium cf. bruelheidei	Proceratiinae	ant	GAGA	Pbru_g03175_i1	1	
+GAGA-0234__gaga__Trog_g02637_i1	Typhlomyrmex rogenhoferi	Ectatomminae	ant	GAGA	Trog_g02637_i1	1	
+GCF_009193385.2__refseq__NP_001155154.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	NP_001155154.1	1	
+GCF_009193385.2__refseq__XP_031786258.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_031786258.1	3	
+GCF_009193385.2__refseq__XP_031786448.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_031786448.1	5	
+GCF_009193385.2__refseq__XP_001603551.4	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_001603551.4	2	
+GCF_009193385.2__refseq__XP_032452574.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_032452574.1	6	
+GCF_009193385.2__refseq__XP_031786283.1	Nasonia vitripennis	Pteromalinae	outgroup	RefSeq	XP_031786283.1	4	
+NCBI-0007__gaga__Dqua_g03340_i1	Dinoponera quadriceps	Ponerinae	ant	GAGA	Dqua_g03340_i1		
+GAGA-0365__gaga__Truf_g13089_i1	Tetraponera rufonigra	Pseudomyrmecinae	ant	GAGA	Truf_g13089_i1	2	
+GCF_002006095.1__refseq__XP_020284653.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	RefSeq	XP_020284653.1	2	
+GAGA-0392__gaga__Lesp_g00053_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g00053_i1	1	
+GAGA-0392__gaga__Lesp_g04327_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g04327_i1	4	
+GAGA-0392__gaga__Lesp_g04324_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g04324_i1	3	
+GAGA-0392__gaga__Lesp_g01635_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g01635_i1	2	
+GAGA-0392__gaga__Lesp_g12859_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g12859_i1	11	
+GAGA-0392__gaga__Lesp_g11771_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11771_i1	7	
+GAGA-0392__gaga__Lesp_g11772_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11772_i1	8	
+GAGA-0392__gaga__Lesp_g04886_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g04886_i1	5	
+GAGA-0392__gaga__Lesp_g12283_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g12283_i1	10	
+GAGA-0392__gaga__Lesp_g11773_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11773_i1	9	
+GAGA-0392__gaga__Lesp_g11252_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g11252_i1	6	
+GAGA-0392__gaga__Lesp_g14888_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g14888_i1	13	
+GAGA-0392__gaga__Lesp_g13235_i1	Leptanilla sp.	Leptanillinae	ant	GAGA	Lesp_g13235_i1	12	
+GAGA-0343__gaga__Pspi_g12104_i1	Pseudomyrmex spinicola	Pseudomyrmecinae	ant	GAGA	Pspi_g12104_i1	1	
+GCF_002006095.1__refseq__XP_020284654.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	RefSeq	XP_020284654.1	3	
+GAGA-0379__gaga__Csul_g00373_i1	Cerapachys sulcinodis	Dorylinae	ant	GAGA	Csul_g00373_i1	2	
+GAGA-0534__gaga__Dori_g10009_i1	Dorylus orientalis	Dorylinae	ant	GAGA	Dori_g10009_i1	2	
+NCBI-0001__gaga__Obir_g02315_i2	Ooceraea biroi	Dorylinae	ant	GAGA	Obir_g02315_i2	1	
+NCBI-0001__gaga__Obir_g02317_i1	Ooceraea biroi	Dorylinae	ant	GAGA	Obir_g02317_i1	2	
+GAGA-0379__gaga__Csul_g00374_i1	Cerapachys sulcinodis	Dorylinae	ant	GAGA	Csul_g00374_i1	3	
+GAGA-0028__gaga__Mrub_g01435_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g01435_i1	1	
+GAGA-0028__gaga__Mrub_g11537_i2	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11537_i2	6	
+GAGA-0333__gaga__Tbic_g11515_i1	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11515_i1	2	
+GAGA-0333__gaga__Tbic_g11625_i1	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11625_i1	5	
+NCBI-0013__gaga__Vene_g09829_i1	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09829_i1	5	
+GAGA-0028__gaga__Mrub_g11536_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11536_i1	5	
+NCBI-0002__gaga__Sinv_g12585_i2	Solenopsis invicta	Myrmicinae	ant	GAGA	Sinv_g12585_i2	3	Sol i 3
+GAGA-0223__gaga__Tlon_g17874_i1	Temnothorax longispinosus	Myrmicinae	ant	GAGA	Tlon_g17874_i1	2	
+GCF_003070985.1__refseq__XP_024889087.1	Temnothorax curvispinosus	Myrmicinae	ant	RefSeq	XP_024889087.1	2	
+NCBI-0014__gaga__Waur_g13870_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g13870_i1	2	
+NCBI-0014__gaga__Waur_g14594_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14594_i1	5	
+NCBI-0014__gaga__Waur_g14642_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14642_i1	7	
+GAGA-0337__gaga__Tmel_g08698_i1	Tapinoma melanocephalum	Dolichoderinae	ant	GAGA	Tmel_g08698_i1	1	
+GAGA-0363__gaga__Ianc_g01887_i1	Iridomyrmex anceps	Dolichoderinae	ant	GAGA	Ianc_g01887_i1	1	
+NCBI-0010__gaga__Lhum_g08341_i1	Linepithema humile	Dolichoderinae	ant	GAGA	Lhum_g08341_i1	1	
+GAGA-0528__gaga__Lmic_g11116_i1	Liometopum microcephalum	Dolichoderinae	ant	GAGA	Lmic_g11116_i1	1	
+GAGA-0517__gaga__Mpil_g01244_i1	Myrmecia pilosula	Myrmeciinae	ant	GAGA	Mpil_g01244_i1	3	
+GAGA-0522__gaga__Mcr2_g06737_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06737_i1	4	
+GAGA-0522__gaga__Mcr2_g06731_i1	Myrmecia croslandi 2n=4	Myrmeciinae	ant	GAGA	Mcr2_g06731_i1	1	
+NCBI-0013__gaga__Vene_g09830_i4	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09830_i4	6	
+NCBI-0013__gaga__Vene_g09826_i1	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09826_i1	2	
+GAGA-0245__gaga__Mpha_g01323_i2	Monomorium pharaonis	Myrmicinae	ant	GAGA	Mpha_g01323_i2	2	
+GAGA-0080__gaga__Ppal_g10891_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10891_i1	1	
+GAGA-0080__gaga__Ppal_g10894_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10894_i1	3	
+GAGA-0080__gaga__Ppal_g10895_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10895_i1	4	
+GAGA-0333__gaga__Tbic_g11150_i2	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11150_i2	1	
+GAGA-0333__gaga__Tbic_g11516_i3	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11516_i3	3	
+GAGA-0333__gaga__Tbic_g11517_i1	Tetramorium bicarinatum	Myrmicinae	ant	GAGA	Tbic_g11517_i1	4	
+GAGA-0223__gaga__Tlon_g15295_i1	Temnothorax longispinosus	Myrmicinae	ant	GAGA	Tlon_g15295_i1	1	
+GAGA-0510__gaga__Tnyl_g05068_i1	Temnothorax nylanderi	Myrmicinae	ant	GAGA	Tnyl_g05068_i1	1	
+GCF_003070985.1__refseq__XP_024876528.1	Temnothorax curvispinosus	Myrmicinae	ant	RefSeq	XP_024876528.1	1	
+GAGA-0245__gaga__Mpha_g01322_i3	Monomorium pharaonis	Myrmicinae	ant	GAGA	Mpha_g01322_i3	1	
+NCBI-0013__gaga__Vene_g04377_i3	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g04377_i3	1	
+NCBI-0013__gaga__Vene_g09828_i2	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09828_i2	4	
+GAGA-0223__gaga__Tlon_g17875_i3	Temnothorax longispinosus	Myrmicinae	ant	GAGA	Tlon_g17875_i3	3	
+GAGA-0224__gaga__Tame_g14612_i4	Temnothorax americanus	Myrmicinae	ant	GAGA	Tame_g14612_i4		
+GCF_003070985.1__refseq__XP_024889111.1	Temnothorax curvispinosus	Myrmicinae	ant	RefSeq	XP_024889111.1	3	
+GAGA-0510__gaga__Tnyl_g15494_i1	Temnothorax nylanderi	Myrmicinae	ant	GAGA	Tnyl_g15494_i1	2	
+GAGA-0515__gaga__Cobs_g02733_i1	Cardiocondyla obscurior	Myrmicinae	ant	GAGA	Cobs_g02733_i1		
+NCBI-0013__gaga__Vene_g09827_i3	Vollenhovia emeryi	Myrmicinae	ant	GAGA	Vene_g09827_i3	3	
+NCBI-0002__gaga__Sinv_g12582_i1	Solenopsis invicta	Myrmicinae	ant	GAGA	Sinv_g12582_i1	1	
+NCBI-0002__gaga__Sinv_g12583_i1	Solenopsis invicta	Myrmicinae	ant	GAGA	Sinv_g12583_i1	2	
+GAGA-0028__gaga__Mrub_g11533_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11533_i1	2	
+GAGA-0028__gaga__Mrub_g11534_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11534_i1	3	
+GAGA-0028__gaga__Mrub_g11535_i1	Myrmica rubra	Myrmicinae	ant	GAGA	Mrub_g11535_i1	4	
+NCBI-0012__gaga__Pbar_g12888_i1	Pogonomyrmex barbatus	Myrmicinae	ant	GAGA	Pbar_g12888_i1		
+NCBI-0014__gaga__Waur_g12834_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g12834_i1	1	
+NCBI-0014__gaga__Waur_g13876_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g13876_i1	3	
+GAGA-0080__gaga__Ppal_g10892_i1	Pheidole pallidula	Myrmicinae	ant	GAGA	Ppal_g10892_i1	2	
+NCBI-0014__gaga__Waur_g14454_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14454_i1	4	
+NCBI-0014__gaga__Waur_g14595_i1	Wasmannia auropunctata	Myrmicinae	ant	GAGA	Waur_g14595_i1	6	
+NCBI-0015__gaga__Tzet_g14211_i1	Trachymyrmex zeteki	Myrmicinae	ant	GAGA	Tzet_g14211_i1	1	
+NCBI-0016__gaga__Tsep_g05641_i1	Trachymyrmex septentrionalis	Myrmicinae	ant	GAGA	Tsep_g05641_i1	1	
+NCBI-0015__gaga__Tzet_g14212_i1	Trachymyrmex zeteki	Myrmicinae	ant	GAGA	Tzet_g14212_i1	2	
+NCBI-0003__gaga__Acep_g00161_i1	Atta cephalotes	Myrmicinae	ant	GAGA	Acep_g00161_i1		
+NCBI-0004__gaga__Acol_g06413_i1	Atta colombica	Myrmicinae	ant	GAGA	Acol_g06413_i1		
+NCBI-0017__gaga__Tcor_g01840_i1	Trachymyrmex cornetzi	Myrmicinae	ant	GAGA	Tcor_g01840_i1		
+NCBI-0006__gaga__Ccos_g10962_i1	Cyphomyrmex costatus	Myrmicinae	ant	GAGA	Ccos_g10962_i1		
+GAGA-0014__gaga__Aech_g01012_i1	Acromyrmex echinatior	Myrmicinae	ant	GAGA	Aech_g01012_i1		
+NCBI-0016__gaga__Tsep_g05649_i1	Trachymyrmex septentrionalis	Myrmicinae	ant	GAGA	Tsep_g05649_i1	2	

@@ -119,6 +119,17 @@ def test_a_tips_rule_with_an_unknown_protein_is_an_error():
         au.clade_for("tips=Sinv_g1_i1,Waur_g9_i1", ["A__gaga__Sinv_g1_i1"], {})
 
 
+def test_a_clade_file_becomes_a_tips_rule(tmp_path):
+    (tmp_path / "config/au_clades").mkdir(parents=True)
+    (tmp_path / "config/au_clades/lineage.tsv").write_text(
+        "protein\tcopy\tspecies\nSinv_g1_i1\t1\tSolenopsis invicta\nXP_3.1\t\tVespula vulgaris\n"
+    )
+    assert au.expand("clade_file=config/au_clades/lineage.tsv", tmp_path) == (
+        "tips=Sinv_g1_i1,XP_3.1"
+    )
+    assert au.expand("role=ant", tmp_path) == "role=ant"
+
+
 AU_REPORT = """USER TREES
 ----------
 

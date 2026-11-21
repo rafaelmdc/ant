@@ -104,6 +104,7 @@ def main(argv: list[str]) -> int:
         back = read_names(Path(names))
         safe = [name for name, _ in read_fasta(Path(aln))]
         original = [back[s] for s in safe]
+        rule = au.expand(rule, HERE.parents[1])  # clade files are relative to the repository
         clade = au.clade_for(rule, original, _datasets(Path(manifest)))
         if not 2 <= len(clade) < len(original):
             print(f"{rule}: {len(clade)} of {len(original)} tips; not a testable clade")

@@ -10,7 +10,7 @@ manifest="$ANT_ROOT/data/inventory/download_manifest.tsv"
 phylo_lock="envs/ant-phylo.linux-64.lock.txt"
 r_lock="envs/ant-r.linux-64.lock.txt"
 
-step_input config/params.toml config/au_hypotheses.tsv results/s04_alignment \
+step_input config/params.toml config/au_hypotheses.tsv config/au_clades results/s04_alignment \
   data/inventory/download_manifest.tsv "$phylo_lock" "$r_lock"
 
 p() { param "s05_gene_trees.$1"; }

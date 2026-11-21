@@ -84,10 +84,11 @@ def repo(tmp_path):
         params.read_text(),
     )  # the real caps, whatever they are, replaced by small ones
     params.write_text(text)
-    # A tips= rule names copies of the real gene set, which the fixture does not have.
+    # tips= and clade_file= rules name copies of the real gene set, which the fixture lacks.
     hypotheses = root / "config/au_hypotheses.tsv"
     lines = hypotheses.read_text().splitlines(keepends=True)
-    hypotheses.write_text("".join(line for line in lines if "\ttips=" not in line))
+    hypotheses.write_text("".join(line for line in lines if "\ttips=" not in line
+                                  and "\tclade_file=" not in line))  # fmt: skip
     (root / "data/inventory").mkdir(parents=True)
     (root / "data/inventory/download_manifest.tsv").write_text(MANIFEST)
     for family in ("ag5", "pla1"):

@@ -3,7 +3,7 @@
 import pytest
 
 from tests.conftest import ROOT
-from tests.test_step_layout import STEP_NAMES
+from tests.layout.test_step_layout import STEP_NAMES
 
 HEADINGS = ["## Summary", "## Methods", "## Results", "## Interpretation", "## Files"]
 OPTIONAL_LAST = ["## Sources"]

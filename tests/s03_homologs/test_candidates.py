@@ -7,8 +7,8 @@ import sys
 
 import pytest
 
-from tests import s03_fixture as fx
 from tests.conftest import ROOT
+from tests.s03_homologs import fixture as fx
 
 
 def _load(name, path):

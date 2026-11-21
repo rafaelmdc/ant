@@ -21,7 +21,7 @@ def _load(name, path):
 
 cache = _load("s02_busco_cache", ROOT / "scripts/s02_busco_qc/busco_cache.py")
 summarise = _load("s02_summarise", ROOT / "scripts/s02_busco_qc/summarise.py")
-FIXTURE = ROOT / "tests/fixtures/s02/short_summary.json"
+FIXTURE = ROOT / "tests/s02_busco_qc/fixtures/short_summary.json"
 LINEAGE = "hymenoptera_odb10.2024-01-08"
 
 

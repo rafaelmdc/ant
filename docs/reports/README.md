@@ -40,6 +40,6 @@ docs/reports/<step>/
                   Step 5: trees/)
 ```
 
-`tests/test_report_layout.py` enforces this layout. Bulk outputs stay in the ignored `results/` directory, and downloaded or intermediate data never belongs here.
+`tests/layout/test_report_layout.py` enforces this layout. Bulk outputs stay in the ignored `results/` directory, and downloaded or intermediate data never belongs here.
 
 Planning documents and data findings are in [gaga_inventory.md](../gaga_inventory.md) and the [project decision record](../../PDR.md).

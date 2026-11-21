@@ -4,9 +4,9 @@ import importlib.util
 import json
 import sys
 
-from tests import s03_fixture as fx
 from tests.conftest import ROOT
-from tests.test_s03_candidates import pipeline, tables
+from tests.s03_homologs import fixture as fx
+from tests.s03_homologs.test_candidates import pipeline, tables
 
 sys.path.insert(0, str(ROOT / "scripts/s03_homologs"))
 spec = importlib.util.spec_from_file_location("s03_checks", ROOT / "scripts/s03_homologs/checks.py")

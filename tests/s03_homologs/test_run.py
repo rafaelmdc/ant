@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from tests import s03_fixture as fx
 from tests.conftest import ROOT
+from tests.s03_homologs import fixture as fx
 
 # Stand-ins: each logs its call, then writes what the real tool would, from files the test sets.
 FAKES = {

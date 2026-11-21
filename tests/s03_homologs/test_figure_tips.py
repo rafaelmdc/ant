@@ -3,8 +3,8 @@
 import importlib.util
 import sys
 
-from tests import s03_fixture as fx
 from tests.conftest import ROOT
+from tests.s03_homologs import fixture as fx
 
 sys.path.insert(0, str(ROOT / "scripts/s03_homologs"))
 spec = importlib.util.spec_from_file_location(

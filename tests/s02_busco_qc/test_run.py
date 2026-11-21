@@ -110,7 +110,7 @@ def run(repo: Path, tmp_path: Path, **extra: str) -> subprocess.CompletedProcess
         os.environ, ANT_ROOT=str(repo), ANT_CONDA_ENVS=str(tmp_path / "envs"), STEP="s02_busco_qc",
         OUT_DIR=str(out), INTERIM_DIR=str(interim), RUN_DIR=str(run_dir),
         FAKE_BUSCO_ARGS=str(tmp_path / "busco_args.txt"),
-        FAKE_FIXTURE=str(ROOT / "tests/fixtures/s02/short_summary.json"), **extra,
+        FAKE_FIXTURE=str(ROOT / "tests/s02_busco_qc/fixtures/short_summary.json"), **extra,
     )  # fmt: skip
     result = subprocess.run(
         ["bash", str(repo / "scripts/s02_busco_qc/run.sh")], cwd=repo, env=env,

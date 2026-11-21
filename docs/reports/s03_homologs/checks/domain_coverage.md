@@ -4,7 +4,7 @@
 
 **Answer.** It holds for Ag5 and misfires for PLA1. Sol i 1, a complete venom PLA1, covers only 53% of the Pfam Lipase model, so the flat 0.8 bar flagged 118 of PLA1's 138 members. The bar is now 0.8 times the lowest in-anchor coverage: 0.8 for Ag5 and 0.424 for PLA1. With it, 5 PLA1 members are flagged, and the family keeps the same 138 genes. Decided by the user on 20 November 2026.
 
-**Script and data.** `scripts/s03_homologs/domain_coverage.sh "$PWD/data/cache/s03_homologs/<pfam entry>/Pfam-A.hmm" docs/reports/s03_homologs/checks/domain_coverage`. It runs the step's `hmmscan --cut_ga` on `data/references/anchors/<family>.faa` and scores the hits with `domains.py` through `domain_coverage.py`. Outputs are in [`domain_coverage/`](domain_coverage/).
+**Script and data.** `make domain-coverage-s03`, which runs `scripts/s03_homologs/domain_coverage.sh "$PWD/data/cache/s03_homologs/<pfam entry>/Pfam-A.hmm" docs/reports/s03_homologs/checks/domain_coverage`. It runs the step's `hmmscan --cut_ga` on `data/references/anchors/<family>.faa` and scores the hits with `domains.py` through `domain_coverage.py`. Outputs are in [`domain_coverage/`](domain_coverage/).
 
 ## Anchors
 

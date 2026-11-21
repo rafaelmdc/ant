@@ -8,6 +8,7 @@ The rules for how analysis work is organised, run and recorded in this repositor
 - **Immutable raw data.** Downloaded data is never edited; every transformation is a step that writes somewhere else.
 - **Methods written once.** Each step's methods and decisions live in its own README, which becomes the report's methods section.
 - **One way to run.** Steps run through `make sNN`; nothing that produces a reported result is run by hand.
+- **The Makefile stays complete.** Every script a person runs is a Make target, added in the PR that adds the script: a step's post-run checks (`make checks-sNN`, and `make checks` for all), its figures (`make fig-…`, and `make figures` for all), pilots and reported checks (`make <name>-sNN`). READMEs and reports give the `make` command, not the script's, and `make help` lists only steps that exist (`tests/layout/test_make_targets.py`).
 - **No unrecorded checks.** Every check, lookup or comparison whose result informs a decision or the report is a committed script, and its finding is written up in `docs/reports/<step>/` in the methods style of section 4. A one-off terminal check is only exploration until then.
 
 ## 2. Repository layout
@@ -141,7 +142,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Before a PR:** run `make check` (pre-commit hooks plus the pytest suite). CI runs the same checks on every PR and on `main`.
 - **Tests:** Python logic gets tests in `tests/`. A bug fix starts with a test that reproduces the bug. The suite mirrors `scripts/`: `tests/sNN_<name>/` holds a step's tests (`test_<topic>.py`) and its fixtures, `tests/lib/` the tests of `scripts/lib/`, and `tests/layout/` the repository-wide layout and link tests. Shared fixtures stay in `tests/conftest.py`. No test file sits directly in `tests/` (`tests/layout/test_tests_layout.py`).
-- **Enforcement:** `tests/layout/test_step_layout.py` checks step folder names and README headings. `tests/layout/test_report_layout.py` checks the layout and headings of the step reports. `tests/layout/test_docs_links.py` checks every relative link in the Markdown files. `tests/layout/test_tests_layout.py` checks the layout of the suite.
+- **Enforcement:** `tests/layout/test_step_layout.py` checks step folder names and README headings. `tests/layout/test_report_layout.py` checks the layout and headings of the step reports. `tests/layout/test_docs_links.py` checks every relative link in the Markdown files. `tests/layout/test_tests_layout.py` checks the layout of the suite. `tests/layout/test_make_targets.py` checks that every step's `checks.py` and every step shell script other than `run.sh` has a Make target, and that no README runs a step script by hand.
 - **Workflow:** branches and PRs follow [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 11. Adding a step
@@ -151,5 +152,6 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 3. Add the step's parameters to `config/params.toml`, in a `[sNN_<name>]` table.
 4. Write `run.sh` and any Python modules, with tests for the modules.
 5. Write the README in the section 4 format.
-6. Run `make sNN` from a clean tree and commit the provenance record.
-7. Update `CHANGELOG.md`, then run `make check` and open the PR.
+6. Give every other script someone will run a Make target (section 1): `checks.py` goes in `CHECKS`, a figure in `figures`.
+7. Run `make sNN` from a clean tree and commit the provenance record.
+8. Update `CHANGELOG.md`, then run `make check` and open the PR.

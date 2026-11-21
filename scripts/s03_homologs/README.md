@@ -79,8 +79,8 @@ After a run, from the repository root:
 
 Checks of method choices, each with its report:
 
-- [Exploratory trees](../../docs/reports/s03_homologs/checks/exploratory_tree_method.md): `tree_runtime.py` summarises the runtimes, `tree_variants.sh` builds the tree variants, and `compare_trees.py` compares them with the reference family.
-- [Domain coverage](../../docs/reports/s03_homologs/checks/domain_coverage.md): `domain_coverage.sh` and `domain_coverage.py`, and `compare_family_genes.py` for the family before and after the rule change.
+- [Exploratory trees](../../docs/reports/s03_homologs/checks/exploratory_tree_method.md): `tree_runtime.py` summarises the runtimes, `tree_variants.sh` builds the tree variants (`make tree-variants-s03 FAMILY= ALIGNMENTS= REFERENCE=`), and `compare_trees.py` compares them with the reference family.
+- [Domain coverage](../../docs/reports/s03_homologs/checks/domain_coverage.md): `domain_coverage.sh` and `domain_coverage.py` (`make domain-coverage-s03`), and `compare_family_genes.py` for the family before and after the rule change.
 - [Family boundary](../../docs/reports/s03_homologs/checks/family_boundary.md): `boundary_margin.py`.
 
 Results of the run used: [Step 3 report](../../docs/reports/s03_homologs/README.md) (`s03_homologs/20261120T150035Z`).

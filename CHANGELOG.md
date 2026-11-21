@@ -4,6 +4,10 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-21
 
+### Rule: the Makefile stays complete
+- **[Design system §1](docs/design_system.md#1-principles)** (asked for by the user, 21 November 2026): every script a person runs gets a Make target in the PR that adds it, and READMEs and reports give the `make` command. `tests/layout/test_make_targets.py` enforces it for each step's `checks.py` and shell scripts.
+- **New targets** for the two Step 3 checks that had none: `make domain-coverage-s03` and `make tree-variants-s03 FAMILY= ALIGNMENTS= REFERENCE= [REFERENCE_MIN=] [VARIANTS=]`.
+
 ### Step 5: subfamily AU tests, the Ag5 constrained root, Fig. 2 and Fig. S2 (`s05_gene_trees/20261121T040218Z`)
 - **AU hypotheses** (user decision, 21 November 2026): each subfamily with copies from at least 3 species (`au_min_species`) is tested for "its copies form one clade", 5 for Ag5 and 6 for PLA1 ([report](docs/reports/s05_gene_trees/README.md#au-test)). Only the Ag5 Dorylinae copies are rejected (p = 0.014, not significant after a Bonferroni correction); the three doryline species each have copies in two Ag5 lineages.
 - **Ag5 root** (user decision, 21 November 2026): since the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), the best tree under it is also rooted on the outgroup copies (`rooted_outgroup_constrained.treefile`). Step 8 gets it beside the midpoint-rooted ML tree.

@@ -51,8 +51,8 @@ All four give exactly the run's family: the same 138 proteins, none gained or lo
 
 ```
 A=data/interim/s03_homologs_variants/pla1_alignments  # the run's tree_input*.aln and exploratory.treefile
-scripts/s03_homologs/tree_variants.sh pla1 $A $A/exploratory.treefile data/interim/s03_homologs_variants/pla1 \
-  0.95 fasttree_untrimmed fasttree_accurate_trimmed fasttree_accurate_untrimmed iqtree_fast_trimmed
+make tree-variants-s03 FAMILY=pla1 ALIGNMENTS=$A REFERENCE=$A/exploratory.treefile REFERENCE_MIN=0.95 \
+  VARIANTS='fasttree_untrimmed fasttree_accurate_trimmed fasttree_accurate_untrimmed iqtree_fast_trimmed'
 ```
 
 Boundary measurements:

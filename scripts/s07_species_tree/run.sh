@@ -41,8 +41,9 @@ if [[ "${1:-}" == gene ]]; then
   exit 0
 fi
 
-step_input config/params.toml config/taxa_selection.tsv results/s02_busco_qc \
-  data/sources/gaga/reference_tree.tre "$phylo_lock"
+# Step 2's BUSCO folder holds ~420,000 files: its checksum manifest stands in for them.
+step_input config/params.toml config/taxa_selection.tsv results/s02_busco_qc/busco_summary.tsv \
+  results/s02_busco_qc/busco.sha256 data/sources/gaga/reference_tree.tre "$phylo_lock"
 cache_init
 mkdir -p "$entries"
 

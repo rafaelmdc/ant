@@ -8,7 +8,7 @@ CHECKS := checks-s03 checks-s04 checks-s05 checks-s07
 ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
 
 .PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 \
-  pilot-s05 domain-coverage-s03 tree-variants-s03 sources refresh check-urls $(FETCH_TARGETS)
+  pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -68,6 +68,11 @@ tree-variants-s03: ## Score exploratory-tree variants: FAMILY= ALIGNMENTS= REFER
 	  { echo "usage: make tree-variants-s03 FAMILY=ag5 ALIGNMENTS=DIR REFERENCE=TREEFILE [REFERENCE_MIN=95] [VARIANTS='a b']" >&2; exit 2; }
 	@bash scripts/s03_homologs/tree_variants.sh "$(FAMILY)" "$(ALIGNMENTS)" "$(REFERENCE)" \
 	  "data/interim/s03_homologs_variants/$(FAMILY)" "$(or $(REFERENCE_MIN),95)" $(VARIANTS)
+
+differences-s07: ## List where the concatenated, ASTRAL and GAGA trees differ (tree_differences.md)
+	@source scripts/lib/common.sh && ant_py scripts/s07_species_tree/differences.py \
+	  --results results/s07_species_tree --gaga data/sources/gaga/reference_tree.tre \
+	  --out docs/reports/s07_species_tree/checks/tree_differences
 
 fetch-erda: ## Snapshot GAGA's ERDA bundle listing (network)
 	@$(PY) $(FETCH)/erda.py

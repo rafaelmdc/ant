@@ -130,6 +130,16 @@ def test_gene_stage_keeps_usable_genes_and_lists_the_rest(repo, tmp_path):
     assert all("-m LG+G4 -fast -T 1 -seed 20261117" in c for c in iqtree)
 
 
+def test_busco_inputs_are_declared_by_their_checksum_manifest(repo, tmp_path):
+    # Declaring results/s02_busco_qc itself hashes its ~420,000 files into an 83 MB provenance
+    # record; Step 2 writes busco.sha256 so that later steps declare it instead.
+    assert run(repo, tmp_path).returncode == 0
+    declared = (tmp_path / "run0" / "inputs.txt").read_text().split()
+    assert "results/s02_busco_qc/busco.sha256" in declared
+    assert "results/s02_busco_qc/busco_summary.tsv" in declared
+    assert not any(d.rstrip("/").endswith("s02_busco_qc") or "/busco/" in d for d in declared)
+
+
 def test_dataset_ids_with_dots_survive_the_pipeline(repo, tmp_path):
     assert run(repo, tmp_path).returncode == 0
     trees = (repo / "results/s07_species_tree/genetrees.nwk").read_text()

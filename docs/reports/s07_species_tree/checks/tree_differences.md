@@ -6,7 +6,7 @@
 - **Poneroids.** These are the relationships among Ponerinae, *Paraponera*, Amblyoponinae and Proceratiinae. ASTRAL agrees with GAGA here; the concatenated tree does not.
 - **Base of Myrmicinae.** These are the positions of *Myrmica*, *Pogonomyrmex*, *Cardiocondyla* and *Tetramorium*. The concatenated tree agrees with GAGA here; ASTRAL does not.
 
-Every disputed clade is in under 27% of the gene trees, and its site concordance is 29–42%, close to the 33% expected with no signal. No region has both of our trees disagreeing with GAGA.
+Every disputed clade is in under 27% of the gene trees. In the poneroids the sites split about equally between the three possible arrangements (31–35% each, against 33% with no signal). At the *Cardiocondyla*/*Tetramorium* branch of the Myrmicinae, the sites favour ASTRAL's arrangement (42.5% against about 29%), while the genes slightly favour the concatenated one. No region has both of our trees disagreeing with GAGA.
 
 **Method.** `scripts/s07_species_tree/differences.py` (`make differences-s07`) reads the trees of run `s07_species_tree/20261122T172112Z` and `data/sources/gaga/reference_tree.tre`. It prunes each pair of trees to the taxa they share and compares them unrooted, like the Robinson–Foulds distances in [comparison.tsv](../tables/comparison.tsv). It then lists every clade found in one tree of the pair only, as the smaller side of its split, by species name. Clades of our two trees carry their support (SH-aLRT, or local posterior probability for ASTRAL), gCF and sCF. The GAGA tree has 50 of our 56 ants and none of the outgroups, so each comparison with it uses those 50 ants. As a result, the root of the ants is not compared with GAGA.
 

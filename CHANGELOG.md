@@ -15,7 +15,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **[Report](docs/reports/s07_species_tree/README.md):**
   - 1,202 genes, none excluded.
   - The concatenated and ASTRAL trees differ by 4 of 57 branches (RF 8), in the poneroids and at the base of Myrmicinae. Each differs from the GAGA tree by 2 branches on 50 shared ants, and ASTRAL agrees with GAGA on the poneroids, the concatenation on the Myrmicinae ([check](docs/reports/s07_species_tree/checks/tree_differences.md)).
-  - The disputed branches have gCF 12–27% and sCF near 33%.
+  - The disputed branches have gCF 12–27%. Their sites split about equally in the poneroids; at the base of Myrmicinae, genes and sites prefer different arrangements.
   - Pseudomyrmecinae is a clade, sister to Myrmeciinae.
   - Step 8 runs on both trees (#18).
 - **Fig. 1** (`make fig-1`): both trees with support/gCF/sCF and the Step 10 sting states. The ASTRAL tree is drawn as a cladogram, since its lengths are coalescent units.

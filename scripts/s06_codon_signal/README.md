@@ -60,4 +60,4 @@ In `results/s06_codon_signal/`:
 
 ## Run
 
-`make s06` (rerun with `FORCE=1 make s06`). `make checks-s06` checks the last run into `docs/reports/s06_codon_signal/checks/run_checks.tsv` (`checks.py`): the codon alignments against Step 4's `gappyout` alignments, the trees' copies, and the comparison's completeness. `make fig-4` draws Fig. 4 (`figure.sh`, `figure.R`): saturation by codon position, and each data type's gene tree against the concatenated species tree.
+`make s06` (rerun with `FORCE=1 make s06`). `make checks-s06` checks the last run into `docs/reports/s06_codon_signal/checks/run_checks.tsv` (`checks.py`): the codon alignments against Step 4's `gappyout` alignments, the trees' copies, and the comparison's completeness. `make summary-s06` writes the report's tables of saturation by pair class and of distances between the protein and nucleotide trees (`summary.py`). `make fig-4` draws Fig. 4 (`figure.sh`, `figure.R`): saturation by codon position, and each data type's gene tree against the concatenated species tree.

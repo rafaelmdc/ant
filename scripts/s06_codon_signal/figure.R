@@ -55,7 +55,7 @@ saturation <- function() {
 agreement <- function() {
   data <- c(aa = "amino acids", nt = "nucleotides,\nall positions",
             nt12 = "nucleotides,\npositions 1+2")
-  par(mfrow = c(1, length(families)), mar = c(5, 4.5, 3.2, 1), oma = c(0, 0, 3, 0))
+  par(mfrow = c(1, length(families)), mar = c(6.5, 4.5, 3.2, 1), oma = c(0, 0, 3, 0))
   c0 <- comparison[comparison$species_tree == "concat", ]
   for (f in families) {
     d <- c0[c0$family == f, ][match(names(data), c0$data[c0$family == f]), ]
@@ -66,12 +66,15 @@ agreement <- function() {
          xlab = "", ylab = "share of supported nodes that are duplications",
          main = fam_label(f), col = "#7570B3")
     points(x, shallow, pch = 1, col = "#1B9E77", cex = 1.2)
-    axis(1, at = x, labels = data, padj = 0.5, cex.axis = 0.8)
+    counts <- sprintf("\n%d deep, %d shallow", d$deep_nodes, d$shallow_nodes)
+    axis(1, at = x, labels = FALSE)
+    # mtext, not axis labels: axis() silently drops labels that would touch.
+    mtext(paste0(data, counts), side = 1, line = 0.8, at = x, padj = 1, cex = 0.62)
   }
   mtext("Fig. 4b. Gene trees against the concatenated species tree", outer = TRUE, adj = 0,
         font = 2, line = 1.4)
   mtext(paste("Filled: deep nodes (spanning more than one subfamily).",
-              "Open: shallow nodes (within one subfamily)."),
+              "Open: shallow nodes (within one subfamily). Supported nodes under each label."),
         outer = TRUE, adj = 0, line = 0.2, cex = 0.75)
 }
 
@@ -79,7 +82,7 @@ png(file.path(dir, "fig_4_saturation.png"), width = 9, height = 4.2 * length(fam
     units = "in", res = 200)
 saturation()
 invisible(dev.off())
-png(file.path(dir, "fig_4_comparison.png"), width = 4.2 * length(families) + 1, height = 4.8,
+png(file.path(dir, "fig_4_comparison.png"), width = 4.2 * length(families) + 1, height = 5.4,
     units = "in", res = 200)
 agreement()
 invisible(dev.off())

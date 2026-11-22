@@ -266,6 +266,10 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - The disputed branches have gCF 12–27%. Their sites split about equally in the poneroids; at the base of Myrmicinae, genes and sites prefer different arrangements. These data do not resolve them.
    - Pseudomyrmecinae is a clade, sister to Myrmeciinae, in both trees.
    - Following #18, Step 8 reconciles the gene trees with both species trees; inferences that depend on the disputed branches are reported as uncertain.
+9. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)) is done (`s06_codon_signal/20261122T232436Z`; [report](docs/reports/s06_codon_signal/README.md)). It took 7 minutes on the laptop.
+   - Third codon positions are saturated between subfamilies, not within them; positions 1+2 are not saturated.
+   - By the Step 6 rule, both families use the all-nucleotide trees downstream: PLA1 clearly, Ag5 by a margin of less than one duplication.
+   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Whether Step 8 also reconciles the protein trees, at least for Ag5, is to be decided before Step 8.
 
 ## Sources
 

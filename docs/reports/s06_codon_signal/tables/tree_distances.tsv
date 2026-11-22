@@ -1,0 +1,7 @@
+family	a	b	copies	rf	rf_normalised	resolved_a	resolved_b	resolved_in_both
+ag5	aa	nt	128	106	0.424	49	61	37
+ag5	aa	nt12	128	108	0.432	49	48	35
+ag5	nt	nt12	128	100	0.4	61	48	41
+pla1	aa	nt	107	44	0.2115	55	65	49
+pla1	aa	nt12	107	48	0.2308	55	55	48
+pla1	nt	nt12	107	38	0.1827	65	55	52

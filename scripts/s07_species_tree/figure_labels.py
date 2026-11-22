@@ -7,10 +7,10 @@
 PREFIX.cf.stat and PREFIX.cf.branch are IQ-TREE's concordance tables for that species tree.
 A node label is `support/gCF/sCF` (gCF and sCF rounded to whole percent; support is SH-aLRT for
 the concatenated tree, the local posterior probability for ASTRAL). The tips table has
-`dataset_id`, `species`, `subfamily`, `role` and `sting` (the Step 10 code; `outgroup` for the
-outgroups, `unknown` for an ant without a row). `--cladogram` drops the branch lengths (for the
-ASTRAL tree, whose lengths are coalescent units, none on the terminal branches). Standard library
-only.
+`dataset_id`, `species`, `subfamily`, `role` and `sting` (the code from the literature,
+`config/sting_traits.tsv`; `outgroup` for the outgroups, `unknown` for an ant without a row).
+`--cladogram` drops the branch lengths (for the ASTRAL tree, whose lengths are coalescent units,
+none on the terminal branches). Standard library only.
 """
 
 import argparse

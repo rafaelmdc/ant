@@ -61,7 +61,7 @@ Under incomplete lineage sorting (ILS) alone, the two alternatives are about equ
 
 ### The trees
 
-[Fig. 1](figures/fig_1/fig_1_concat.png) shows the concatenated tree with branch lengths. [Fig. 1b](figures/fig_1/fig_1_astral.png) shows the ASTRAL topology. Its branch lengths, in coalescent units, are not drawn: ASTRAL gives the terminal branches none, and the concordance run keeps the input lengths. Both panels give support/gCF/sCF on each branch and the sting state of each ant (Step 10, draft).
+[Fig. 1](figures/fig_1/fig_1_concat.png) shows the concatenated tree with branch lengths. [Fig. 1b](figures/fig_1/fig_1_astral.png) shows the ASTRAL topology. Its branch lengths, in coalescent units, are not drawn: ASTRAL gives the terminal branches none, and the concordance run keeps the input lengths, so every branch is drawn the same length. Both panels give support/gCF/sCF beside each node. They also give the sting state of each ant: functional, reduced, lost or unknown, as coded from the literature (draft) for the ancestral-state reconstruction of the sting.
 
 | Tree | Data | Internal branches | Weak support | gCF median (range) | Branches with gCF < 50% |
 |---|---|---|---|---|---|
@@ -102,7 +102,7 @@ All values are percentages except support, which is SH-aLRT for the concatenated
 
 ### Pseudomyrmecinae
 
-In both trees the three pseudomyrmecines (*Pseudomyrmex gracilis*, *P. spinicola*, *Tetraponera rufonigra*) form a clade, with gCF 96% and sCF 85–86%. That clade is sister to Myrmeciinae (*Myrmecia croslandi*, *M. pilosula*), with SH-aLRT 100 and local PP 1 but only 22% of the gene trees. Both groups are coded with a functional sting in Step 10 (Fig. 1). The placement is in [tables/pseudomyrmecinae.tsv](tables/pseudomyrmecinae.tsv).
+In both trees the three pseudomyrmecines (*Pseudomyrmex gracilis*, *P. spinicola*, *Tetraponera rufonigra*) form a clade, with gCF 96% and sCF 85–86%. That clade is sister to Myrmeciinae (*Myrmecia croslandi*, *M. pilosula*), with SH-aLRT 100 and local PP 1 but only 22% of the gene trees. In the literature, both groups have a functional sting (Fig. 1). The placement is in [tables/pseudomyrmecinae.tsv](tables/pseudomyrmecinae.tsv).
 
 ### Outgroups
 
@@ -116,7 +116,7 @@ The trees put *Apis* with the two vespid wasps, with weak concordance (SH-aLRT 7
   - At the base of Myrmicinae, the alternatives are unequal: gDF1 14.1 against gDF2 22.6 at the *Myrmica* + *Pogonomyrmex* branch, and sDF1 42.6 against sDF2 28.5 at the *Cardiocondyla* + *Tetramorium* branch. ILS alone does not predict this. Gene-tree error, model misspecification (one LG+F+G4 model for 200 genes) or gene flow could each produce it, and these data cannot tell them apart.
   - Each method's resolution of these branches should be read as one of two near-equal answers. GAGA's tree, built from more genes and more taxa, takes the ASTRAL answer for the poneroids and the concatenated answer for the Myrmicinae.
 - **High support is not agreement among genes.** Many branches have SH-aLRT 100 or local PP 1 with gCF below 30%. Both measures grow with the amount of data, so with hundreds of genes they are high even when genes conflict (Minh et al. 2020b). Statements in the manuscript about the order of formicoid subfamilies should cite the gCF and sCF, not the support alone.
-- **For Step 8 and Step 10.** Step 8 reconciles each gene tree with both species trees (#18). A gene duplication or loss inferred on one tree only, at the poneroid or basal-myrmicine branches, is an artefact of the species-tree uncertainty and should be reported as such. The sting-loss lineages (Formicinae, and the reduced or lost dolichoderine and myrmicine stings of Step 10) are placed the same way in both trees.
+- **For Step 8 and the ancestral-state reconstruction of the sting.** Step 8 reconciles each gene tree with both species trees (#18). A gene duplication or loss inferred on one tree only, at the poneroid or basal-myrmicine branches, is an artefact of the species-tree uncertainty and should be reported as such. The sting-loss lineages (Formicinae, and the dolichoderine and myrmicine stings the literature describes as reduced or lost) are placed the same way in both trees.
 
 ### Limitations
 
@@ -132,14 +132,14 @@ Each choice was made for run time on the 4-core laptop (decided by the user, 22 
   On 25 genes, the fast and full searches found the same tree with the same likelihood. An unpartitioned model can mislead on short branches, which is one possible cause of the unequal discordance at the base of Myrmicinae.
 - **Parsimony sCF**, not the likelihood version, which would take hours rather than seconds.
 - **Four outgroups.** They root the ants securely, but their own arrangement (*Apis* with the vespids) disagrees with published aculeate trees. No outgroup is closer to the ants than *Apis*.
-- **No dated tree.** Step 10's ancestral-state reconstruction will need branch lengths in time or substitutions. The concatenated tree supplies substitutions; dating was not attempted.
+- **No dated tree.** The ancestral-state reconstruction of the sting will need branch lengths in time or substitutions. The concatenated tree supplies substitutions; dating was not attempted.
 - **The comparison with GAGA is unrooted and covers 50 of the 56 ants.** It does not test the root of the ants or the placement of the 6 ants missing from GAGA.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| [figures/fig_1/fig_1_concat.png](figures/fig_1/fig_1_concat.png), [fig_1_astral.png](figures/fig_1/fig_1_astral.png), [fig_1_species_trees.pdf](figures/fig_1/fig_1_species_trees.pdf) | Fig. 1 and Fig. 1b. The folder also holds the labelled trees and tips table drawn from (`concat.tre`, `astral.tre`, `tips.tsv`, `panels.tsv`). |
+| [figures/fig_1/fig_1_concat.png](figures/fig_1/fig_1_concat.png), [fig_1_astral.png](figures/fig_1/fig_1_astral.png), [fig_1_species_trees.pdf](figures/fig_1/fig_1_species_trees.pdf) | Fig. 1 and Fig. 1b. The folder also holds the labelled trees and tips table drawn from (`concat.tre`, `astral.tre`, `tips.tsv`, `panels.tsv`), and each panel's layout (`fig_1_*_layout.tsv`), from which a test checks that no node label touches a branch or another label. |
 | [trees/concat.treefile](trees/concat.treefile), [trees/astral.tre](trees/astral.tre) | The two species trees, unrooted, with SH-aLRT or local PP. ASTRAL's lengths are in coalescent units. |
 | [trees/concat_rooted.tre](trees/concat_rooted.tre), [trees/astral_rooted.tre](trees/astral_rooted.tre) | The same trees rooted on the outgroups, for Step 8. |
 | [trees/concat_cf.tre](trees/concat_cf.tre), [trees/astral_cf.tre](trees/astral_cf.tre) | The trees labelled `support/gCF/sCF`. |

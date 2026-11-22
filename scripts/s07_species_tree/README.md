@@ -30,7 +30,7 @@ On each species tree, IQ-TREE then computed concordance factors with the topolog
 - gCF from all gene trees;
 - sCF by parsimony, from 100 quartets per branch on the supermatrix.
 
-That run keeps the input branch lengths, so `cf_astral.cf.tree` keeps ASTRAL's coalescent-unit lengths, and Fig. 1b draws the ASTRAL tree as a cladogram.
+That run keeps the input branch lengths, so `cf_astral.cf.tree` keeps ASTRAL's coalescent-unit lengths, and Fig. 1b draws the ASTRAL tree as a cladogram, every branch one unit long. `figure.R` places each node label beside its node, clear of the branches, the legends and the other labels.
 
 `compare.py` rooted both trees on the 4 outgroups. Each pair of trees (concatenated, ASTRAL, GAGA) was pruned to the taxa it shares and compared by Robinson–Foulds distance on the unrooted trees, using Step 5's `rf`. It also listed:
 - the splits found in only one species tree, with their support, gCF and sCF, and the shares of genes and sites for each of the two alternative resolutions (gDF1/gDF2, sDF1/sDF2; gDFP is the share of gene trees with neither). Under incomplete lineage sorting the two alternatives are about equally frequent;

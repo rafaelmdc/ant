@@ -18,7 +18,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - The disputed branches have gCF 12–27%. Their sites split about equally in the poneroids; at the base of Myrmicinae, genes and sites prefer different arrangements.
   - Pseudomyrmecinae is a clade, sister to Myrmeciinae.
   - Step 8 runs on both trees (#18).
-- **Fig. 1** (`make fig-1`): both trees with support/gCF/sCF and the Step 10 sting states. The ASTRAL tree is drawn as a cladogram, since its lengths are coalescent units.
+- **Fig. 1** (`make fig-1`): both trees with support/gCF/sCF and the sting states coded from the literature for the ancestral-state reconstruction. The ASTRAL tree is drawn as a cladogram, since its lengths are coalescent units. Node labels are placed clear of the branches, the legends and each other; a test checks every panel's layout.
 - **Speed:** `scripts/lib/common.sh` looks up conda's base folder once per run instead of on every tool call (1.8 s each, about 40 min of the Step 7 run; `95dfb09`).
 - **Provenance:** Step 7 declares Step 2's checksum manifest (`busco.sha256`) rather than its ~420,000 BUSCO files, which had made each provenance record 83 MB. The two earlier runs' records are kept locally, not committed.
 - **Make:** `make s07`, `make checks-s07`, `make differences-s07`, `make fig-1`; the pilot target was removed with the pilot.

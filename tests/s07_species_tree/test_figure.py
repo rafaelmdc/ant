@@ -1,6 +1,12 @@
-"""Tests for the Fig. 1 inputs of s07_species_tree (figure_labels.py)."""
+"""Tests for Fig. 1 of s07_species_tree: its inputs (figure_labels.py) and drawing (figure.R)."""
 
+import csv
 import importlib.util
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
 
 from tests.conftest import ROOT
 
@@ -42,3 +48,70 @@ def test_cladogram_drops_branch_lengths():
     out = figure_labels.label(ROOTED, cf, lengths=False)
     assert ":" not in out
     assert "(A,B)1/62/40" in out
+
+
+FIG = ROOT / "docs/reports/s07_species_tree/figures/fig_1"
+
+
+def _ant_r() -> bool:
+    found = subprocess.run(["bash", "-c", "source scripts/lib/common.sh && env_prefix ant-r"],
+                           cwd=ROOT, capture_output=True)  # fmt: skip
+    return found.returncode == 0
+
+
+def _draw(tmp_path: Path) -> dict[str, list[dict]]:
+    """Draw both Fig. 1 panels from the committed trees; each panel's layout rows by kind."""
+    panels = tmp_path / "panels.tsv"
+    panels.write_text(
+        "file\ttitle\tsubtitle\ttree\ttips\n"
+        + "".join(
+            f"fig_1_{n}\tT\tS\t{FIG / f'{n}.tre'}\t{FIG / 'tips.tsv'}\n"
+            for n in ("concat", "astral")
+        )
+    )
+    run = subprocess.run(
+        ["bash", "-c", 'source scripts/lib/common.sh && in_env ant-r Rscript "$@"', "_",
+         "scripts/s07_species_tree/figure.R", str(tmp_path), str(panels)],
+        cwd=ROOT, capture_output=True, text=True)  # fmt: skip
+    assert run.returncode == 0, run.stderr
+    layouts = {}
+    for n in ("concat", "astral"):
+        with (tmp_path / f"fig_1_{n}_layout.tsv").open(newline="") as handle:
+            layouts[n] = list(csv.DictReader(handle, delimiter="\t"))
+    return layouts
+
+
+def _box(r: dict) -> tuple[float, float, float, float]:
+    return tuple(float(r[k]) for k in ("x0", "y0", "x1", "y1"))
+
+
+def _overlap(a, b) -> bool:
+    """Whether two boxes (x0, y0, x1, y1) share interior; a segment is a box of zero width."""
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3] or (
+        (a[0] == a[2] and b[0] < a[0] < b[2] and a[1] < b[3] and b[1] < a[3])
+        or (a[1] == a[3] and b[1] < a[1] < b[3] and a[0] < b[2] and b[0] < a[2]))  # fmt: skip
+
+
+@pytest.mark.skipif(not _ant_r(), reason="needs the ant-r environment")
+def test_labels_and_legends_touch_no_branch_and_labels_no_label(tmp_path):
+    for name, rows in _draw(tmp_path).items():
+        labels = [r for r in rows if r["kind"] == "label"]
+        n_labelled = len(
+            re.findall(r"\)[0-9.]+/[0-9.]+/[0-9.]+", (FIG / f"{name}.tre").read_text())
+        )
+        assert len(labels) == n_labelled, name  # every node label drawn
+        others = [r for r in rows if r["kind"] in ("branch", "legend")]
+        for i, lab in enumerate(labels):
+            hits = [o["kind"] for o in others + labels[i + 1 :] if _overlap(_box(o), _box(lab))]
+            assert not hits, (name, lab["text"], hits)
+        branches = [r for r in rows if r["kind"] == "branch"]
+        for legend in (r for r in rows if r["kind"] == "legend"):
+            assert not any(_overlap(_box(b), _box(legend)) for b in branches), (name, legend)
+
+
+@pytest.mark.skipif(not _ant_r(), reason="needs the ant-r environment")
+def test_sting_legend_names_its_source_not_a_pipeline_step(tmp_path):
+    for name, rows in _draw(tmp_path).items():
+        legends = " ".join(r["text"] for r in rows if r["kind"] == "legend")
+        assert "Step" not in legends, name
+        assert "literature" in legends and "ancestral-state reconstruction" in legends, name

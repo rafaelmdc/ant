@@ -40,16 +40,17 @@ manifest="$out/manifest.tsv"
 # shellcheck disable=SC2016 # the inner shell expands $1 and $@
 PHY=(bash -c 'source "$1"; shift; in_env ant-phylo "$@"' _ "$ANT_ROOT/scripts/lib/common.sh")
 
-# timed STAGE CHOICE N THREADS TAG COMMAND...: run under /usr/bin/time -v and record the result.
+# timed STAGE CHOICE N THREADS TAG COMMAND...: run under /usr/bin/time -v and record the result;
+# a failed run is recorded too (status `failed`), so a crash or a kill at large N stays visible.
 timed() {
-  local stage="$1" choice="$2" n="$3" thr="$4" tag="$5" file
+  local stage="$1" choice="$2" n="$3" thr="$4" tag="$5" file status=ok
   shift 5
   file="$out/times/$stage.$choice.$tag.time"
-  if /usr/bin/time -v -o "$file" "$@" >"$file.log" 2>&1; then
-    printf '%s\t%s\t%s\t%s\t%s\n' "$stage" "$choice" "$n" "$thr" "$file" >>"$manifest"
-  else
+  if ! /usr/bin/time -v -o "$file" "$@" >"$file.log" 2>&1; then
+    status=failed
     echo "FAILED: $stage $choice $tag (see $file.log)" >&2
   fi
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$stage" "$choice" "$n" "$thr" "$file" "$status" >>"$manifest"
 }
 
 # slot: wait until fewer than `threads` background jobs run.
@@ -152,6 +153,7 @@ for n in "${concat_n[@]}"; do
   }
   d="$out/concat/n$n"
   mkdir -p "$d"
+  rm -f "$d"/*_t*.treefile # the gates below must not see a tree from an earlier run
   files=()
   for g in "${concat_genes[@]:0:$n}"; do files+=("$out/aln/$g.aln"); done
   ant_py "$here/pilot/pilot_tools.py" concat "$d/super" "$out/models.tsv" "${files[@]}"
@@ -200,11 +202,12 @@ if ((cf_n > 0)) && [[ -s "$out/concat/n$cf_n/iii_t$threads.treefile" ]]; then
   done
   n_gcf=$(($(wc -l <"$out/gcf_genetrees.trees")))
   d="$out/concat/n$cf_n"
-  # IQ-TREE refuses --gcf with --scfl in one run, and -t would start a tree search: two runs on
-  # the fixed tree (-te); sCFL uses the fixed per-gene models, gCF needs no likelihood.
-  timed gcf gcf "$n_gcf" "$threads" "n$cf_n" "${PHY[@]}" iqtree2 \
-    -te "$d/iii_t$threads.treefile" --gcf "$out/gcf_genetrees.trees" -s "$d/super.faa" \
-    -p "$d/super.parts.nex" -T "$threads" -seed "$seed" --prefix "$d/gcf" -quiet -redo
+  # IQ-TREE refuses --gcf with --scfl in one run: two runs. gCF counts gene-tree splits, so it
+  # needs no alignment (-t with no -s does not search; its cost is per gene tree); sCFL uses the
+  # fixed per-gene models on the fixed tree (-te).
+  timed gcf gcf "$n_gcf" 1 "n$cf_n" "${PHY[@]}" iqtree2 \
+    -t "$d/iii_t$threads.treefile" --gcf "$out/gcf_genetrees.trees" \
+    -seed "$seed" --prefix "$d/gcf" -quiet -redo
   timed gcf scfl "$cf_n" "$threads" "n$cf_n" "${PHY[@]}" iqtree2 \
     -te "$d/iii_t$threads.treefile" --scfl "$scfl" -s "$d/super.faa" \
     -p "$d/super.models.nex" -T "$threads" -seed "$seed" --prefix "$d/scfl" -quiet -redo
@@ -214,3 +217,8 @@ ant_py "$here/pilot/pilot_tools.py" table "$manifest" "$out/pilot.tsv"
 ant_py "$here/pilot/pilot_tools.py" estimates "$out/pilot.tsv" "$n_total" "$out/estimates.tsv"
 head -5 "$out/pilot.tsv" >&2
 echo "wrote $out/pilot.tsv and $out/estimates.tsv" >&2
+n_failed="$(awk -F'\t' '$6 == "failed"' "$manifest" | wc -l)"
+((n_failed == 0)) || {
+  echo "$n_failed runs failed (status failed in pilot.tsv; see times/*.log)" >&2
+  exit 1
+}

@@ -101,3 +101,43 @@ def test_concat_pads_missing_taxa_and_writes_partitions(tmp_path):
     assert (tmp_path / "s.faa").read_text() == ">A\nMKVWW\n>B\nMKL--\n"
     assert "charset g2 = 4-5;" in (tmp_path / "s.parts.nex").read_text()
     assert "charpartition fixed = LG+G4:g1, WAG:g2;" in (tmp_path / "s.models.nex").read_text()
+
+
+def test_failed_runs_are_left_out_of_fits_and_mark_larger_n_infeasible():
+    rows = [row("concat", "i", n, 4, 10.0 * n, 100.0) for n in (10, 25)]
+    rows += [row("concat", "i", 50, 4, 9999.0, 9000.0) | {"status": "failed"}]
+    out = {r["n_genes"]: r for r in pilot_tools.estimates(rows, 5776, [20, 200], [4])}
+    assert out[20]["hours"] == pytest.approx(200.0 / 3600)  # the failed point is not fitted
+    assert out[20]["feasible_here"] is True
+    assert out[200]["feasible_here"] is False  # at or above the N that failed
+    assert out[200]["failed_at"] == "50"
+    assert out[200]["max_measured_n"] == 25
+
+
+def test_feasibility_is_judged_only_for_this_pc():
+    rows = [row("genetree", "b_noboot", 1, 1, 10.0, 50.0)]
+    out = {r["cores"]: r for r in pilot_tools.estimates(rows, 5776, [200], [4, 16])}
+    assert out[4]["feasible_here"] is True
+    assert out[16]["feasible_here"] == "n/a"
+
+
+def test_a_thread_ratio_below_1_counts_as_no_speed_up():
+    rows = [row("concat", "iii", n, 4, 10.0 * n, 100.0) for n in (10, 25)]
+    rows += [row("concat", "iii", 25, 2, 200.0, 100.0)]  # half the threads, yet faster
+    assert pilot_tools.thread_ratio(rows) == 1.0
+
+
+def test_astral_memory_keeps_the_jvm_baseline_instead_of_scaling_it():
+    rows = [row("astral", "default", n, 1, 1.0 * n, 500.0 + n) for n in (8, 32)]
+    out = pilot_tools.estimates(rows, 5776, [1000], [4])
+    assert out[0]["peak_gb"] == pytest.approx(1500.0 / 1024)
+
+
+def test_table_reads_old_and_new_manifest_lines(tmp_path):
+    timefile = tmp_path / "x.time"
+    timefile.write_text(TIME_V.format(wall="0:10.00"))
+    manifest = tmp_path / "manifest.tsv"
+    manifest.write_text(f"align\tmafft\t1\t1\t{timefile}\nconcat\ti\t50\t4\t{timefile}\tfailed\n")
+    pilot_tools.main(["table", str(manifest), str(tmp_path / "pilot.tsv")])
+    rows = pilot_tools.read_tsv(tmp_path / "pilot.tsv")
+    assert [r["status"] for r in rows] == ["ok", "failed"]

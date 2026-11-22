@@ -26,7 +26,6 @@ PER_GENE = {
     "genetree",
     "prep_align",
     "prep_models",
-    "prep_genetrees",
 }  # one job per gene: time scales with N, divided by cores
 SINGLE_THREAD = {"astral"}  # one process however many cores there are
 THREAD_SCALED = {
@@ -69,6 +68,21 @@ def _linear_through_origin(points: list[tuple[float, float]]) -> float:
     return sum(x * y for x, y in points) / sum(x * x for x, _ in points)
 
 
+def _linear(points: list[tuple[float, float]]) -> tuple[float, float]:
+    """(intercept, slope) by least squares; through the origin from a single point."""
+    if len({x for x, _ in points}) < 2:
+        return 0.0, _linear_through_origin(points)
+    mx = sum(x for x, _ in points) / len(points)
+    my = sum(y for _, y in points) / len(points)
+    slope = sum((x - mx) * (y - my) for x, y in points) / sum((x - mx) ** 2 for x, _ in points)
+    return my - slope * mx, slope
+
+
+def ok(row: dict) -> bool:
+    """A run that finished (rows from before the `status` column count as finished)."""
+    return row.get("status", "ok") == "ok"
+
+
 def main_threads(rows: list[dict]) -> float:
     """The thread count of the pilot's concatenation runs (the most threads used)."""
     return max((_num(r, "threads") for r in rows if r["stage"] == "concat"), default=1.0)
@@ -77,13 +91,15 @@ def main_threads(rows: list[dict]) -> float:
 def thread_ratio(rows: list[dict]) -> float | None:
     """Seconds with half the threads / seconds with the main thread count, same run otherwise."""
     main = main_threads(rows)
+    rows = [r for r in rows if ok(r)]
     half = [r for r in rows if r["stage"] == "concat" and _num(r, "threads") == main / 2]
     for rh in half:
         for rm in rows:
             same = (rm["stage"], rm["choice"], _num(rm, "n_genes")) == (
                 rh["stage"], rh["choice"], _num(rh, "n_genes"))  # fmt: skip
             if same and _num(rm, "threads") == main and _num(rm, "seconds") > 0:
-                return _num(rh, "seconds") / _num(rm, "seconds")
+                # More threads never modelled as slower: a noisy ratio below 1 counts as 1.
+                return max(1.0, _num(rh, "seconds") / _num(rm, "seconds"))
     return None
 
 
@@ -95,12 +111,19 @@ def estimates(pilot_rows: list[dict], n_genes_total: int, candidate_n: list[int]
     Concatenation, gCF: power-law fit of the main-thread-count times over N (gCF, timed once,
     scales linearly), then to other core counts by the measured half -> main thread ratio per
     doubling; memory linear in N through the origin. ASTRAL: power-law fit over the number of
-    gene trees, one thread. `feasible_here` is peak_gb <= 8 (this PC's memory).
+    gene trees, one thread; memory with an intercept (the JVM's baseline). Failed runs are left
+    out of every fit and listed in `failed_at`; `max_measured_n` is the largest N timed, so the
+    size of the extrapolation shows. `feasible_here` is peak_gb <= 8 for the first core count
+    (this PC), `n/a` for the others, and False from the smallest N that failed upwards.
     """
     ratio = thread_ratio(pilot_rows)
     main = main_threads(pilot_rows)
     groups: dict[tuple[str, str], list[dict]] = {}
+    failed: dict[tuple[str, str], list[int]] = {}
     for r in pilot_rows:
+        if not ok(r):
+            failed.setdefault((r["stage"], r["choice"]), []).append(int(_num(r, "n_genes")))
+            continue
         if r["stage"] == "concat" and _num(r, "threads") != main:
             continue  # the half-threads scaling run only gives the ratio
         groups.setdefault((r["stage"], r["choice"]), []).append(r)
@@ -108,6 +131,8 @@ def estimates(pilot_rows: list[dict], n_genes_total: int, candidate_n: list[int]
     for (stage, choice), rows in groups.items():
         times = sorted({(_num(r, "n_genes"), _num(r, "seconds")) for r in rows})
         mem = [(_num(r, "n_genes"), _num(r, "peak_mb")) for r in rows]
+        fails = sorted(set(failed.get((stage, choice), [])))
+        measured = int(max(n for n, _ in times))
         for n in candidate_n:
             if n > n_genes_total:
                 continue
@@ -122,15 +147,25 @@ def estimates(pilot_rows: list[dict], n_genes_total: int, candidate_n: list[int]
                         seconds = curve[0] * n ** curve[1]
                     elif stage == "gcf" and len(times) == 1 and times[0][1] > 0:
                         seconds = times[0][1] / times[0][0] * n
-                    peak_mb = n * _linear_through_origin(mem)
+                    if stage in SINGLE_THREAD:
+                        intercept, slope = _linear(mem)
+                        peak_mb = intercept + slope * n
+                    else:
+                        peak_mb = n * _linear_through_origin(mem)
                     if seconds is not None and stage in THREAD_SCALED and c != main:
                         seconds = seconds / ratio ** math.log2(c / main) if ratio else None
                 hours = "not estimated" if seconds is None else seconds / 3600
                 peak = peak_mb / 1024
+                if c != cores[0]:
+                    feasible = "n/a"
+                elif fails and n >= fails[0]:
+                    feasible = False
+                else:
+                    feasible = peak <= MAX_GB if hours != "not estimated" else "not estimated"
                 out.append({"stage": stage, "choice": choice, "n_genes": n, "cores": c,
-                            "hours": hours, "peak_gb": peak,
-                            "feasible_here": peak <= MAX_GB if hours != "not estimated"
-                            else "not estimated"})  # fmt: skip
+                            "hours": hours, "peak_gb": peak, "feasible_here": feasible,
+                            "max_measured_n": measured,
+                            "failed_at": ",".join(map(str, fails)) or "-"})  # fmt: skip
     return out
 
 
@@ -204,17 +239,21 @@ def main(argv: list[str]) -> int:
         print(int(parse_time_v(Path(args[0]).read_text())[0]))
     elif command == "table":
         manifest, out = map(Path, args)
-        lines = ["stage\tchoice\tn_genes\tthreads\tseconds\tpeak_mb\n"]
+        lines = ["stage\tchoice\tn_genes\tthreads\tseconds\tpeak_mb\tstatus\n"]
         for line in manifest.read_text().splitlines():
-            stage, choice, n, threads, timefile = line.split("\t")
+            stage, choice, n, threads, timefile, *status = line.split("\t")
             seconds, peak = parse_time_v(Path(timefile).read_text())
-            lines.append(f"{stage}\t{choice}\t{n}\t{threads}\t{seconds:.2f}\t{peak:.1f}\n")
+            lines.append(
+                f"{stage}\t{choice}\t{n}\t{threads}\t{seconds:.2f}\t{peak:.1f}"
+                f"\t{status[0] if status else 'ok'}\n"
+            )
         out.write_text("".join(lines))
     elif command == "estimates":
         pilot, total, out = args
         rows = estimates(read_tsv(Path(pilot)), int(total), CANDIDATE_N, CORES)
         fmt = lambda v: f"{v:.4g}" if isinstance(v, float) else str(v)  # noqa: E731
-        keys = ["stage", "choice", "n_genes", "cores", "hours", "peak_gb", "feasible_here"]
+        keys = ["stage", "choice", "n_genes", "cores", "hours", "peak_gb", "feasible_here",
+                "max_measured_n", "failed_at"]  # fmt: skip
         Path(out).write_text("\t".join(keys) + "\n" + "".join(
             "\t".join(fmt(r[k]) for k in keys) + "\n" for r in rows))  # fmt: skip
     else:

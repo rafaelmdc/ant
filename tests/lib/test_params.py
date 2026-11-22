@@ -45,6 +45,9 @@ def test_real_params_file_has_required_keys():
         "s03_homologs.blastp_evalue": 1e-5,
         "s05_gene_trees.min_ufboot": 95,
         "s05_gene_trees.min_alrt": 80,
+        "s06_codon_signal.model": "MFP",
+        "s06_codon_signal.ufboot": 1000,
+        "s06_codon_signal.alrt": 1000,
         "s07_species_tree.min_taxon_occupancy": 1.0,
         "s10_trait_evolution.stochastic_maps": 500,
     }

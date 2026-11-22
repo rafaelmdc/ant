@@ -81,6 +81,15 @@ max_asdsf = 0.01         # MrBayes stop rule (stopval) and convergence: ASDSF be
 min_ess = 200            # convergence also needs every parameter's ESS above this
 max_split_sd = 0.01      # check: each robust node's split-frequency SD between MrBayes runs, at most this
 
+[s06_codon_signal]       # proposal Step 6; decisions of 2026-11-22 (PDR, Step 6 rules)
+# Families: s03_homologs.families. Support thresholds: s05_gene_trees.min_ufboot and min_alrt.
+pal2nal_options = "-output fasta -codontable 1"   # mismatched codons are gapped by codons.py
+model = "MFP"            # ModelFinder per codon-position partition (-p), no merging
+ufboot = 1000
+alrt = 1000
+parallel = 4             # nucleotide trees at once, one thread each (4 cores)
+saturation_model = "TN93"    # ape dist.dna model for the corrected distance
+
 [s07_species_tree]       # proposal Step 7; barebones for this 4-core laptop (PDR, Step 7 rules)
 min_taxon_occupancy = 1.0   # BUSCO genes single-copy in all 60 taxa (1,202 genes)
 concat_genes = 200          # seeded sample of the used genes for the concatenation (~3 GB)

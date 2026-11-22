@@ -29,8 +29,9 @@ fi
 families="$(param s03_homologs.families)"
 # The raw CDS files are declared through Step 1's checksum manifest and the download manifest.
 step_input config/params.toml data/checksums/raw.sha256 data/inventory/download_manifest.tsv \
-  results/s03_homologs results/s04_alignment envs/ant-phylo.linux-64.lock.txt \
-  envs/ant-r.linux-64.lock.txt
+  results/s03_homologs results/s04_alignment results/s07_species_tree/rooted \
+  results/s07_species_tree/taxa.tsv envs/ant-phylo.linux-64.lock.txt envs/ant-r.linux-64.lock.txt
+for family in $families; do step_input "results/s05_gene_trees/$family/ml_gappyout.treefile"; done
 read -r -a pal2nal_options <<<"$(p pal2nal_options)"
 
 for family in $families; do
@@ -66,5 +67,14 @@ for family in $families; do
   done
   in_env ant-r Rscript "$here/saturation.R" "$d/codon_gappyout.fna" "$d/saturation.tsv" \
     "$(p saturation_model)"
+  # Each data type's tree against both species trees; the protein tree is Step 5's.
+  s07="$ANT_ROOT/results/s07_species_tree"
+  ant_py "$here/compare.py" family --family "$family" \
+    --aa "$ANT_ROOT/results/s05_gene_trees/$family/ml_gappyout.treefile" \
+    --nt "$d/ml_nt.treefile" --nt12 "$d/ml_nt12.treefile" \
+    --species "concat=$s07/rooted/concat.tre" "astral=$s07/rooted/astral.tre" \
+    --taxa "$s07/taxa.tsv" --min-ufboot "$(param s05_gene_trees.min_ufboot)" \
+    --min-alrt "$(param s05_gene_trees.min_alrt)" --out "$OUT_DIR"
 done
+ant_py "$here/compare.py" decide --out "$OUT_DIR"
 step_output "$OUT_DIR"

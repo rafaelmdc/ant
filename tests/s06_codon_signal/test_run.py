@@ -53,6 +53,7 @@ def repo(tmp_path):
         "scripts/lib",
         "scripts/s03_homologs",
         "scripts/s04_alignment",
+        "scripts/s05_gene_trees",
         "scripts/s06_codon_signal",
         "scripts/s07_species_tree",
     ):
@@ -91,6 +92,19 @@ def repo(tmp_path):
         (a / "names.tsv").write_text(names)
         (a / "untrimmed.aln").write_text(safe)
         (a / "gappyout.aln").write_text(safe.replace("MKL", "ML"))
+    star = "(" + ",".join(COPIES) + ");\n"
+    for family in ("ag5", "pla1"):
+        t = root / f"results/s05_gene_trees/{family}"
+        t.mkdir(parents=True)
+        (t / "ml_gappyout.treefile").write_text(star)
+    s07 = root / "results/s07_species_tree"
+    (s07 / "rooted").mkdir(parents=True)
+    for name in ("concat", "astral"):
+        (s07 / "rooted" / f"{name}.tre").write_text("((GAGA-0001,GAGA-0002),GCF_9.1);\n")
+    (s07 / "taxa.tsv").write_text("dataset_id\tspecies\tsubfamily\trole\n"
+                                  "GAGA-0001\tA a\tMyrmicinae\tant\n"
+                                  "GAGA-0002\tB b\tPonerinae\tant\n"
+                                  "GCF_9.1\tW w\tVespinae\toutgroup\n")  # fmt: skip
     envs = tmp_path / "envs"
     (envs / "ant-py/bin").mkdir(parents=True)
     os.symlink(sys.executable, envs / "ant-py/bin/python")
@@ -140,6 +154,15 @@ def test_each_family_gets_codon_alignments_and_two_nucleotide_trees(repo, tmp_pa
         assert (d / "nt12_gappyout.fna").read_text().count("ATCT") == 3
         for f in d.iterdir():
             assert "t0001" not in f.read_text(), f  # real names in every result
+    out = repo / "results/s06_codon_signal"
+    comparison = (out / "comparison.tsv").read_text().splitlines()
+    assert len(comparison) == 1 + 2 * 3 * 2  # families x data types x species trees
+    assert (out / "decision.tsv").read_text().splitlines()[1:] == [
+        "ag5\taa\tno nucleotide tree has fewer duplications per supported node under every "
+        "species tree",
+        "pla1\taa\tno nucleotide tree has fewer duplications per supported node under every "
+        "species tree",
+    ]
     iqtree = calls(tmp_path, "iqtree2")
     assert len(iqtree) == 4
     for c in iqtree:

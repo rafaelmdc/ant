@@ -26,10 +26,20 @@ Saturation was measured with ape 5.8-1 (`saturation.R`). For every pair of seque
 
 IQ-TREE 2.4.0 built two nucleotide trees per family: one on all codon positions, partitioned by position, and one on positions 1 and 2, partitioned likewise. ModelFinder chose a model for each partition without merging partitions (`model = "MFP"`, `-p`, branch lengths proportional across partitions). Support is 1,000 ultrafast bootstraps (`ufboot`) and 1,000 SH-aLRT replicates (`alrt`), seed 20261117. The four trees ran at once, one thread each (`parallel = 4`). The protein tree is Step 5's maximum-likelihood tree on the `gappyout` alignment, not rerun.
 
+`compare.py` reconciled each family's three trees (protein, all nucleotides, positions 1+2) with both Step 7 species trees, rooted on the outgroups. The protein tree was first pruned to the copies of the nucleotide trees.
+- Each gene-tree node was mapped to the smallest species clade holding the species of its copies (LCA mapping). A node is a duplication when one of its children maps to the same clade, and losses are counted on the species-tree branches its lineages skip.
+- Every branch of the unrooted gene tree was tried as the root. The root implying the fewest duplications was kept, then the one with fewest losses, then the one whose smaller side sorts first.
+- A node is supported when each of its child branches leads to a single copy or has SH-aLRT ≥ 80 and UFBoot ≥ 95 (Step 5's `min_alrt`, `min_ufboot`). It is deep when its species clade spans more than one group (an ant subfamily; each outgroup species is its own group), and shallow otherwise.
+- For each tree, `comparison.tsv` gives the duplications and losses, and the supported nodes and duplications, all, deep and shallow. `share` is the share of supported nodes that are duplications.
+
+`decision.tsv` applies the rule of the PDR: amino acids, unless a nucleotide tree has a lower share than the protein tree under both species trees.
+
 ## Decisions
 
 - Back-translate the `gappyout` alignment — the decision of the user (22 November 2026): the protein and nucleotide trees then share their columns, and the protein tree is Step 5's main tree.
 - Nucleotide trees as Step 5's protein trees (ModelFinder, 1,000 UFBoot, 1,000 SH-aLRT) — the decision of the user (22 November 2026): support values are then comparable; the four trees take minutes.
+- Agreement with the species tree as LCA duplications at supported nodes, deep and shallow, under the minimum-duplication root — the decision of the user (22 November 2026): Ag5 and PLA1 are multi-copy, so a Robinson–Foulds distance to the species tree is undefined; a gene tree that conflicts with the species tree needs extra duplications.
+- The share of supported nodes that are duplications decides, not their number — the nucleotide trees have three times the sites and resolve more nodes.
 - Gap a codon that encodes another residue; leave out a copy whose CDS is frameshifted against its protein — the decision of the user (22 November 2026). Only *Polistes canadensis* `XP_014608407.1` (PLA1) is frameshifted.
 - X over a mismatched residue for PAL2NAL — PAL2NAL 14.1 rejects such a pair even with `-nomismatch`, and reports it on standard output with exit status 0. The codons are gapped afterwards, and `check` verifies the result.
 - CDS files are read one at a time, keeping only the gene-set records — holding every dataset's CDS file exhausted the laptop's memory.
@@ -41,6 +51,10 @@ In `results/s06_codon_signal/<family>/`:
 - `codon_gappyout.fna`, `nt12_gappyout.fna`: the codon alignment and its positions 1+2.
 - `ml_nt.treefile`, `ml_nt.iqtree`, `ml_nt12.treefile`, `ml_nt12.iqtree`: the nucleotide trees and their reports.
 - `saturation.tsv`: each pair of sequences, codon positions (`12` or `3`), p-distance and TN93 distance.
+
+In `results/s06_codon_signal/`:
+- `comparison.tsv`: per family, data type (`aa`, `nt`, `nt12`) and species tree (`concat`, `astral`), the chosen root, duplications, losses and the supported, deep and shallow counts.
+- `decision.tsv`: the data type each family uses downstream, and why.
 
 `data/interim/s06_codon_signal/<family>/` holds the safe-named files the tools saw.
 

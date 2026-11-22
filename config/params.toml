@@ -81,10 +81,15 @@ max_asdsf = 0.01         # MrBayes stop rule (stopval) and convergence: ASDSF be
 min_ess = 200            # convergence also needs every parameter's ESS above this
 max_split_sd = 0.01      # check: each robust node's split-frequency SD between MrBayes runs, at most this
 
-[s07_species_tree]       # proposal Step 7
-min_taxon_occupancy = 0.9   # BUSCO genes present in at least 90% of species
-scfl = 100                  # quartets for site concordance factors
+[s07_species_tree]       # proposal Step 7; barebones for this 4-core laptop (PDR, Step 7 rules)
+min_taxon_occupancy = 1.0   # BUSCO genes single-copy in all 60 taxa (1,202 genes)
+concat_genes = 200          # seeded sample of the used genes for the concatenation (~3 GB)
 min_gene_sites = 50         # genes with fewer alignment sites after trimming are dropped
+threads = 4                 # physical cores: hyperthreads made IQ-TREE 10x slower
+gene_tree_model = "LG+G4"   # fixed model for the gene trees (-fast search, no support)
+concat_model = "LG+F+G4"    # one model for the unpartitioned concatenation (-fast)
+alrt = 1000                 # SH-aLRT replicates on the concatenated tree
+scf_quartets = 100          # quartets for the parsimony site concordance factors
 
 [s10_trait_evolution]    # proposal Step 10; the ancestral-state parameters come with the reconstruction
 stochastic_maps = 500

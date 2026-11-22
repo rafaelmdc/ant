@@ -45,7 +45,7 @@ def test_real_params_file_has_required_keys():
         "s03_homologs.blastp_evalue": 1e-5,
         "s05_gene_trees.min_ufboot": 95,
         "s05_gene_trees.min_alrt": 80,
-        "s07_species_tree.min_taxon_occupancy": 0.9,
+        "s07_species_tree.min_taxon_occupancy": 1.0,
         "s10_trait_evolution.stochastic_maps": 500,
     }
     for key, value in expected.items():

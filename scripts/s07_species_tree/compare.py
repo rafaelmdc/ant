@@ -6,9 +6,9 @@
 
 `--cf-*` are IQ-TREE concordance prefixes (PREFIX.cf.stat, PREFIX.cf.branch). Writes to DIR:
 `comparison.tsv` (each pair of trees pruned to their shared taxa: RF distance), `conflicts.tsv`
-(splits in one species tree only, with support, gCF and sCF), `decision.tsv` (the #18 rule),
-`pseudomyrmecinae.tsv`, `rooting.tsv`, and `rooted/concat.tre` and `rooted/astral.tre` (rooted on
-the outgroups). Splits are compared unrooted. Standard library only.
+(splits in one species tree only, with support and concordance and discordance factors),
+`decision.tsv` (the #18 rule), `pseudomyrmecinae.tsv`, `rooting.tsv`, and `rooted/concat.tre` and
+`rooted/astral.tre` (rooted on the outgroups). Splits are compared unrooted. Standard library only.
 """
 
 import argparse
@@ -77,8 +77,13 @@ def decision(rows: list[dict]) -> dict:
             "reason": f"the topologies differ (RF {row['rf']}): Step 8 runs on both"}  # fmt: skip
 
 
+CF_FIELDS = ["gCF", "gDF1", "gDF2", "gDFP", "sCF", "sDF1", "sDF2"]
+
+
 def cf_table(stat_text: str, branch_newick: str) -> dict[frozenset[str], dict]:
-    """Split -> {support, gCF, sCF} from IQ-TREE's PREFIX.cf.stat and PREFIX.cf.branch."""
+    """Split -> {support, gCF, sCF and the discordance factors} from IQ-TREE's PREFIX.cf.stat
+    and PREFIX.cf.branch. gDF1/gDF2 and sDF1/sDF2 are the two alternative resolutions of the
+    branch; gDFP is the share of gene trees with neither."""
     lines = [line for line in stat_text.splitlines() if line and not line.startswith("#")]
     rows = list(csv.DictReader(lines, delimiter="\t"))
     by_id = {r["ID"]: r for r in rows}
@@ -86,8 +91,8 @@ def cf_table(stat_text: str, branch_newick: str) -> dict[frozenset[str], dict]:
     for side, branch_id in splits(parse_newick(branch_newick)).items():
         r = by_id.get(branch_id)
         if r is not None:
-            table[side] = {"support": r.get("Label", ""), "gCF": r.get("gCF", ""),
-                           "sCF": r.get("sCF", "")}  # fmt: skip
+            table[side] = {"support": r.get("Label", ""),
+                           **{k: r.get(k, "") for k in CF_FIELDS}}  # fmt: skip
     return table
 
 
@@ -102,8 +107,8 @@ def conflicts(concat: str, astral: str, cf: dict[str, dict]) -> list[dict]:
         for side in sorted(trees[name] - trees[other], key=lambda s: (len(s), sorted(s))):
             info = cf.get(name, {}).get(side, {})
             rows.append({"tree": name, "split": ",".join(sorted(side)),
-                         "support": info.get("support", ""), "gCF": info.get("gCF", ""),
-                         "sCF": info.get("sCF", "")})  # fmt: skip
+                         "support": info.get("support", ""),
+                         **{k: info.get(k, "") for k in CF_FIELDS}})  # fmt: skip
     return rows
 
 

@@ -71,6 +71,39 @@ def test_conflicts_list_splits_in_one_tree_only_with_their_support():
     assert (cd["support"], cd["gCF"], cd["sCF"]) == ("95/100", "40", "35")
 
 
+def test_cf_table_and_conflicts_carry_the_discordance_factors():
+    # gDF1/gDF2 (and sDF1/sDF2) are the two alternative resolutions of a branch: about equal
+    # under incomplete lineage sorting, unequal under a bias. gDFP: trees with neither.
+    stat = (
+        "# comment\nID\tgCF\tgDF1\tgDF2\tgDFP\tsCF\tsDF1\tsDF2\tLabel\tLength\n"
+        "7\t40\t20\t15\t25\t35\t33\t32\t95/100\t0.1\n"
+    )
+    table = compare.cf_table(stat, "(O,((A,B)6,((C,D)7,E)8)9);")
+    cd = table[frozenset({"C", "D"})]
+    assert (cd["gDF1"], cd["gDF2"], cd["gDFP"], cd["sDF1"], cd["sDF2"]) == (
+        "20",
+        "15",
+        "25",
+        "33",
+        "32",
+    )
+    rows = compare.conflicts(CONCAT, ASTRAL, {"concat": table, "astral": {}})
+    [row] = [r for r in rows if r["split"] == "C,D"]
+    assert list(row) == [
+        "tree",
+        "split",
+        "support",
+        "gCF",
+        "gDF1",
+        "gDF2",
+        "gDFP",
+        "sCF",
+        "sDF1",
+        "sDF2",
+    ]
+    assert (row["gDF1"], row["sDF2"]) == ("20", "32")
+
+
 def test_rooting_needs_the_outgroups_on_one_side():
     assert compare.outgroup_is_one_side(CONCAT, {"O"})
     assert compare.outgroup_is_one_side(CONCAT, {"C", "D"})

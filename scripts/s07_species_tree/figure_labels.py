@@ -2,13 +2,15 @@
 """The inputs of Fig. 1: a rooted species tree with support/gCF/sCF node labels, and the tips.
 
     figure_labels.py --tree ROOTED --cf PREFIX --taxa taxa.tsv --traits sting_traits.tsv \\
-        --out-tree LABELLED.tre --out-tips TIPS.tsv
+        --out-tree LABELLED.tre --out-tips TIPS.tsv [--cladogram]
 
 PREFIX.cf.stat and PREFIX.cf.branch are IQ-TREE's concordance tables for that species tree.
 A node label is `support/gCF/sCF` (gCF and sCF rounded to whole percent; support is SH-aLRT for
 the concatenated tree, the local posterior probability for ASTRAL). The tips table has
 `dataset_id`, `species`, `subfamily`, `role` and `sting` (the Step 10 code; `outgroup` for the
-outgroups, `unknown` for an ant without a row). Standard library only.
+outgroups, `unknown` for an ant without a row). `--cladogram` drops the branch lengths (for the
+ASTRAL tree, whose lengths are coalescent units, none on the terminal branches). Standard library
+only.
 """
 
 import argparse
@@ -29,9 +31,9 @@ cf_table = _compare.cf_table
 TIP_FIELDS = ["dataset_id", "species", "subfamily", "role", "sting"]
 
 
-def label(rooted: str, cf: dict[frozenset[str], dict]) -> str:
+def label(rooted: str, cf: dict[frozenset[str], dict], lengths: bool = True) -> str:
     """The tree with each internal node labelled support/gCF/sCF (its split once, unlabelled if
-    the split has no concordance row)."""
+    the split has no concordance row); without branch lengths if `lengths` is False."""
     root = parse_newick(rooted)
     everything = frozenset(leaf_names(root))
     first = min(everything)
@@ -49,6 +51,8 @@ def label(rooted: str, cf: dict[frozenset[str], dict]) -> str:
             else:
                 n.label = ""
             seen.add(side)
+        if not lengths:
+            n.length = None
         return below
 
     walk(root)
@@ -75,9 +79,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for flag in ("tree", "cf", "taxa", "traits", "out-tree", "out-tips"):
         parser.add_argument(f"--{flag}", type=Path, required=True)
+    parser.add_argument("--cladogram", action="store_true")
     a = parser.parse_args(argv)
     cf = cf_table(Path(f"{a.cf}.cf.stat").read_text(), Path(f"{a.cf}.cf.branch").read_text())
-    a.out_tree.write_text(label(a.tree.read_text(), cf) + "\n")
+    a.out_tree.write_text(label(a.tree.read_text(), cf, lengths=not a.cladogram) + "\n")
     rows = tips(_tsv(a.taxa), _tsv(a.traits))
     a.out_tips.write_text("\t".join(TIP_FIELDS) + "\n" + "".join(
         "\t".join(r[k] for k in TIP_FIELDS) + "\n" for r in rows))  # fmt: skip

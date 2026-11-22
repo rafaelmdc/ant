@@ -30,10 +30,10 @@ On each species tree, IQ-TREE then computed concordance factors with the topolog
 - gCF from all gene trees;
 - sCF by parsimony, from 100 quartets per branch on the supermatrix.
 
-That run re-estimated the branch lengths on the supermatrix. As a result, `cf_astral.cf.tree` has the ASTRAL topology with lengths in substitutions per site.
+That run keeps the input branch lengths, so `cf_astral.cf.tree` keeps ASTRAL's coalescent-unit lengths, and Fig. 1b draws the ASTRAL tree as a cladogram.
 
 `compare.py` rooted both trees on the 4 outgroups. Each pair of trees (concatenated, ASTRAL, GAGA) was pruned to the taxa it shares and compared by Robinson–Foulds distance on the unrooted trees, using Step 5's `rf`. It also listed:
-- the splits found in only one species tree, with their support, gCF and sCF;
+- the splits found in only one species tree, with their support, gCF and sCF, and the shares of genes and sites for each of the two alternative resolutions (gDF1/gDF2, sDF1/sDF2; gDFP is the share of gene trees with neither). Under incomplete lineage sorting the two alternatives are about equally frequent;
 - whether the 3 pseudomyrmecines form a clade, and the subfamilies of their sister clade.
 
 The decision follows issue #18. If the concatenated and ASTRAL topologies are the same, Step 8 uses that tree; otherwise Step 8 runs on both.
@@ -60,8 +60,8 @@ In `results/s07_species_tree/`:
 - `astral.tre` (local PP labels, coalescent-unit lengths) and `astral.log`;
 - `cf_concat.cf.*` and `cf_astral.cf.*`: the concordance trees (`.cf.tree`), the per-branch table (`.cf.stat`: gCF, sCF and the input support as `Label`) and the branch IDs (`.cf.branch`);
 - `rooted/concat.tre` and `rooted/astral.tre`: rooted on the outgroups;
-- `comparison.tsv` (`a`, `b`, `shared_taxa`, `rf`, `rf_normalised`), `conflicts.tsv`, `decision.tsv`, `pseudomyrmecinae.tsv` and `rooting.tsv`.
+- `comparison.tsv` (`a`, `b`, `shared_taxa`, `rf`, `rf_normalised`), `conflicts.tsv` (`tree`, `split`, `support`, `gCF`, `gDF1`, `gDF2`, `gDFP`, `sCF`, `sDF1`, `sDF2`), `decision.tsv`, `pseudomyrmecinae.tsv` and `rooting.tsv`.
 
 ## Run
 
-`make s07`. It takes about 3 h on the 4-core laptop. If it is interrupted, run `make s07` again: finished genes come from the cache. `make checks-s07` checks the last run into `docs/reports/s07_species_tree/checks/run_checks.tsv`.
+`make s07`. It took 3 h 17 min on the 4-core laptop (run 20261122T134945Z), almost all of it in the gene stage; with the gene cache full, a rerun takes minutes. If it is interrupted, run `make s07` again: finished genes come from the cache. `make checks-s07` checks the last run into `docs/reports/s07_species_tree/checks/run_checks.tsv`.

@@ -33,3 +33,12 @@ def test_tips_have_species_subfamily_and_sting():
         {"dataset_id": "O", "species": "Oo", "subfamily": "Vespinae", "role": "outgroup",
          "sting": "outgroup"},
     ]  # fmt: skip
+
+
+def test_cladogram_drops_branch_lengths():
+    # ASTRAL's lengths are coalescent units with none on the terminals, and the concordance run
+    # does not re-estimate them: its panel is drawn as a cladogram.
+    cf = {frozenset({"A", "B"}): {"support": "1", "gCF": "61.5", "sCF": "40.24"}}
+    out = figure_labels.label(ROOTED, cf, lengths=False)
+    assert ":" not in out
+    assert "(A,B)1/62/40" in out

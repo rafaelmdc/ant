@@ -8,6 +8,7 @@
 # when the two topologies differ. figure_labels.py writes each panel's labelled tree and tips
 # table; figure.R draws them (ant-r). Writes OUT_DIR/fig_1_<tree>.png,
 # OUT_DIR/fig_1_species_trees.pdf and the tables drawn from (panels.tsv, <tree>.tre, tips.tsv).
+# The ASTRAL tree is drawn as a cladogram: its lengths are coalescent units, none on terminals.
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 out="$(realpath -m "$1")" here="$ANT_ROOT/scripts/s07_species_tree"
@@ -20,13 +21,15 @@ declare -A support=([concat]="SH-aLRT" [astral]="local posterior probability")
 n_trees="$(wc -l <"$results/genetrees.nwk")"
 n_concat="$(wc -l <"$results/concat_genes.txt")"
 declare -A method=([concat]="IQ-TREE, LG+F+G4, $n_concat genes"
-  [astral]="ASTRAL-III, $n_trees gene trees; branch lengths re-estimated on the $n_concat-gene supermatrix")
+  [astral]="ASTRAL-III, $n_trees gene trees; topology only (no branch lengths)")
 trees="$(awk -F'\t' 'NR == 2 { print $1 }' "$results/decision.tsv" | tr ',' ' ')"
 printf 'file\ttitle\tsubtitle\ttree\ttips\n' >"$out/panels.tsv"
 for name in $trees; do
+  shape=()
+  [[ "$name" == astral ]] && shape=(--cladogram)
   ant_py "$here/figure_labels.py" --tree "$results/rooted/$name.tre" --cf "$results/cf_$name" \
     --taxa "$results/taxa.tsv" --traits "$ANT_ROOT/config/sting_traits.tsv" \
-    --out-tree "$out/$name.tre" --out-tips "$out/tips.tsv"
+    --out-tree "$out/$name.tre" --out-tips "$out/tips.tsv" "${shape[@]}"
   subtitle="${method[$name]}; rooted on the outgroups. Node labels: ${support[$name]}/gCF/sCF (%)"
   printf '%s\t%s\t%s\t%s\t%s\n' "fig_1_$name" "${title[$name]}" "$subtitle" \
     "$(rel "$out/$name.tre")" "$(rel "$out/tips.tsv")" >>"$out/panels.tsv"

@@ -34,10 +34,11 @@ draw <- function(p) {
   tree$tip.label <- tips$species
   n <- Ntip(tree)
   has_lengths <- !is.null(tree$edge.length)
+  span <- if (has_lengths) max(node.depth.edgelength(tree)) else max(node.depth(tree))
 
   par(mar = c(3, 0.5, 4, 0.5), xpd = NA)
   plot(tree, type = "phylogram", cex = 0.6, font = 3, align.tip.label = TRUE,
-       use.edge.length = has_lengths, label.offset = 0.09 * max(node.depth.edgelength(tree)),
+       use.edge.length = has_lengths, label.offset = 0.09 * span,
        tip.color = sub_cols[group], edge.width = 0.8, no.margin = FALSE,
        show.node.label = FALSE)
   pp <- get("last_plot.phylo", envir = .PlotPhyloEnv)

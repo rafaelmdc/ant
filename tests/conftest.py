@@ -23,6 +23,13 @@ def run_module(module: str, *args: str, cwd: Path | None = None) -> subprocess.C
     )
 
 
+def has_env(name: str) -> bool:
+    """Whether the conda environment `name` is installed (CI has none: tests that need one skip)."""
+    found = subprocess.run(["bash", "-c", f"source scripts/lib/common.sh && env_prefix {name}"],
+                           cwd=ROOT, capture_output=True)  # fmt: skip
+    return found.returncode == 0
+
+
 @pytest.fixture
 def git_repo(tmp_path: Path) -> Path:
     """A temporary git repository with one commit and a minimal params file."""

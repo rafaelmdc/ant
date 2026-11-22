@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.conftest import ROOT
+from tests.conftest import ROOT, has_env
 
 _spec = importlib.util.spec_from_file_location(
     "figure_labels", ROOT / "scripts/s07_species_tree/figure_labels.py"
@@ -53,12 +53,6 @@ def test_cladogram_drops_branch_lengths():
 FIG = ROOT / "docs/reports/s07_species_tree/figures/fig_1"
 
 
-def _ant_r() -> bool:
-    found = subprocess.run(["bash", "-c", "source scripts/lib/common.sh && env_prefix ant-r"],
-                           cwd=ROOT, capture_output=True)  # fmt: skip
-    return found.returncode == 0
-
-
 def _draw(tmp_path: Path) -> dict[str, list[dict]]:
     """Draw both Fig. 1 panels from the committed trees; each panel's layout rows by kind."""
     panels = tmp_path / "panels.tsv"
@@ -92,7 +86,7 @@ def _overlap(a, b) -> bool:
         or (a[1] == a[3] and b[1] < a[1] < b[3] and a[0] < b[2] and b[0] < a[2]))  # fmt: skip
 
 
-@pytest.mark.skipif(not _ant_r(), reason="needs the ant-r environment")
+@pytest.mark.skipif(not has_env("ant-r"), reason="needs the ant-r environment")
 def test_labels_and_legends_touch_no_branch_and_labels_no_label(tmp_path):
     for name, rows in _draw(tmp_path).items():
         labels = [r for r in rows if r["kind"] == "label"]
@@ -109,7 +103,7 @@ def test_labels_and_legends_touch_no_branch_and_labels_no_label(tmp_path):
             assert not any(_overlap(_box(b), _box(legend)) for b in branches), (name, legend)
 
 
-@pytest.mark.skipif(not _ant_r(), reason="needs the ant-r environment")
+@pytest.mark.skipif(not has_env("ant-r"), reason="needs the ant-r environment")
 def test_sting_legend_names_its_source_not_a_pipeline_step(tmp_path):
     for name, rows in _draw(tmp_path).items():
         legends = " ".join(r["text"] for r in rows if r["kind"] == "legend")

@@ -4,12 +4,11 @@ A real IQ-TREE run (ant-phylo) on a 5-taxon toy of two genes; it takes a few sec
 """
 
 import random
-import shutil
 import subprocess
 
 import pytest
 
-from tests.conftest import ROOT
+from tests.conftest import ROOT, has_env
 
 TREE = "((a,b),(c,d),e);"  # a topology the random data would not favour by chance
 
@@ -19,9 +18,8 @@ def _fasta(rng, n):
                    for t in "abcde")  # fmt: skip
 
 
+@pytest.mark.skipif(not has_env("ant-phylo"), reason="needs the ant-phylo environment")
 def test_concordance_keeps_the_species_tree_topology(tmp_path):
-    if not shutil.which("bash"):
-        pytest.skip("bash missing")
     rng = random.Random(20261117)
     g1, g2 = _fasta(rng, 60), _fasta(rng, 60)
     super_faa = "".join(  # the two genes side by side

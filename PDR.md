@@ -250,6 +250,11 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Sting: 22 species-level, 15 genus-level and 19 `unknown`; one two-state tip (*Linepithema humile*, `reduced|lost`). Chemistry: 17 species-level, 8 genus-level and 31 `unknown`.
    - Formicinae are well coded (10 of 11 `lost` and `formic_acid`). No source calls a dolichoderine sting vestigial, and `reduced` is coded only at genus level, in *Dorylus*, *Atta* and *Cyphomyrmex*.
    - Review first: the two-state row, the 23 genus-level states and the `unknown` rows. The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) follows the review.
+8. Step 7 ([#16](https://github.com/rafaelmdc/ant/issues/16)–[#18](https://github.com/rafaelmdc/ant/issues/18)) is done (`s07_species_tree/20261122T172112Z`; [report](docs/reports/s07_species_tree/README.md)). It used 1,202 BUSCO genes single-copy in all 60 taxa and took 3 h 17 min on the laptop.
+   - The concatenated tree (200 genes) and the ASTRAL tree (1,202 gene trees) differ by 4 of 57 branches (RF 8), in the poneroids and at the base of Myrmicinae. Each differs from the GAGA tree by 2 branches on the 50 shared ants.
+   - The disputed branches have gCF 12–27% and sCF near 33%: these data do not resolve them.
+   - Pseudomyrmecinae is a clade, sister to Myrmeciinae, in both trees.
+   - Following #18, Step 8 reconciles the gene trees with both species trees; inferences that depend on the disputed branches are reported as uncertain.
 
 ## Sources
 

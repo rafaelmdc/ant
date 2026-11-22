@@ -1,0 +1,16 @@
+check	expected	observed	pass
+run succeeded from a clean tree	status success, git_dirty False	status success, git_dirty False	yes
+concat.treefile holds the 60 taxa	60	60 tips; missing -; extra -	yes
+astral.tre holds the 60 taxa	60	60 tips; missing -; extra -	yes
+rooted/concat.tre holds the 60 taxa	60	60 tips; missing -; extra -	yes
+rooted/astral.tre holds the 60 taxa	60	60 tips; missing -; extra -	yes
+selected genes = used + excluded	1202	1202 used + 0 excluded	yes
+the concatenation used concat_genes genes	200	200	yes
+concat root on the 4 outgroups	True	True	yes
+astral root on the 4 outgroups	True	True	yes
+comparison has the 3 pairs	3	3	yes
+RF concat vs astral (60 shared taxa)		8 (0.0702)	info
+RF concat vs gaga (50 shared taxa)		4 (0.0426)	info
+RF astral vs gaga (50 shared taxa)		4 (0.0426)	info
+decision recorded	1	1	yes
+decision		concat,astral: the topologies differ (RF 8): Step 8 runs on both	info

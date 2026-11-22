@@ -1,0 +1,4 @@
+a	b	shared_taxa	rf	rf_normalised
+concat	astral	60	8	0.0702
+concat	gaga	50	4	0.0426
+astral	gaga	50	4	0.0426

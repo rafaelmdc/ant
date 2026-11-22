@@ -1,0 +1,17 @@
+a	b	shared_taxa	only_in	n	clade	support	gCF	sCF
+concat	astral	60	concat	2	Myrmica rubra, Pogonomyrmex barbatus	96.5	26.87	35.51
+concat	astral	60	concat	2	Cardiocondyla obscurior, Tetramorium bicarinatum	100	16.39	28.91
+concat	astral	60	concat	4	Mystrium camillae, Probolomyrmex sp., Proceratium cf. bruelheidei, Stigmatomma sp.	100	15.06	35.04
+concat	astral	60	concat	6	Dinoponera quadriceps, Harpegnathos saltator, Leptogenys diminuta, Megaponera analis, Odontomachus brunneus, Paraponera clavata	81.2	13.64	34.13
+concat	astral	60	astral	3	Mystrium camillae, Paraponera clavata, Stigmatomma sp.	0.88	17.64	35.21
+concat	astral	60	astral	5	Mystrium camillae, Paraponera clavata, Probolomyrmex sp., Proceratium cf. bruelheidei, Stigmatomma sp.	0.85	12.23	34.56
+concat	astral	60	astral	6	Temnothorax americanus, Temnothorax curvispinosus, Temnothorax longispinosus, Temnothorax nylanderi, Tetramorium bicarinatum, Vollenhovia emeryi	1	13.56	42.47
+concat	astral	60	astral	19	Acromyrmex echinatior, Atta cephalotes, Atta colombica, Cardiocondyla obscurior, Cyphomyrmex costatus, Monomorium pharaonis, Myrmica rubra, Pheidole pallidula, Solenopsis invicta, Temnothorax americanus, Temnothorax curvispinosus, Temnothorax longispinosus, Temnothorax nylanderi, Tetramorium bicarinatum, Trachymyrmex cornetzi, Trachymyrmex septentrionalis, Trachymyrmex zeteki, Vollenhovia emeryi, Wasmannia auropunctata	0.55	22.63	36.54
+concat	gaga	50	concat	4	Mystrium camillae, Probolomyrmex sp., Proceratium cf. bruelheidei, Stigmatomma sp.	100	15.06	35.04
+concat	gaga	50	concat	6	Dinoponera quadriceps, Harpegnathos saltator, Leptogenys diminuta, Megaponera analis, Odontomachus brunneus, Paraponera clavata	81.2	13.64	34.13
+concat	gaga	50	gaga	3	Mystrium camillae, Paraponera clavata, Stigmatomma sp.			
+concat	gaga	50	gaga	5	Mystrium camillae, Paraponera clavata, Probolomyrmex sp., Proceratium cf. bruelheidei, Stigmatomma sp.			
+astral	gaga	50	astral	5	Temnothorax americanus, Temnothorax longispinosus, Temnothorax nylanderi, Tetramorium bicarinatum, Vollenhovia emeryi	1	13.56	42.47
+astral	gaga	50	astral	18	Acromyrmex echinatior, Atta cephalotes, Atta colombica, Cardiocondyla obscurior, Cyphomyrmex costatus, Monomorium pharaonis, Myrmica rubra, Pheidole pallidula, Solenopsis invicta, Temnothorax americanus, Temnothorax longispinosus, Temnothorax nylanderi, Tetramorium bicarinatum, Trachymyrmex cornetzi, Trachymyrmex septentrionalis, Trachymyrmex zeteki, Vollenhovia emeryi, Wasmannia auropunctata	0.55	22.63	36.54
+astral	gaga	50	gaga	2	Myrmica rubra, Pogonomyrmex barbatus			
+astral	gaga	50	gaga	2	Cardiocondyla obscurior, Tetramorium bicarinatum			

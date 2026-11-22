@@ -2,6 +2,27 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-22
+
+### Step 7: the BUSCO species tree (`s07_species_tree/20261122T172112Z`)
+- **[Step 7 rules](PDR.md#step-7-rules)** (decided by the user, 22 November 2026): the timing pilot was stopped once it showed the full design would take days to weeks on the only machine, a 4-core laptop (there are no 16-core PCs for the project). The analysis is the smallest the user judged scientifically acceptable:
+  - genes single-copy in all 60 taxa;
+  - fixed-model (LG+G4) fast gene trees;
+  - a 200-gene unpartitioned LG+F+G4 concatenation with SH-aLRT;
+  - ASTRAL-III with local PP;
+  - gCF and parsimony sCF.
+  The measured times are in [checks/pilot.md](docs/reports/s07_species_tree/checks/pilot.md).
+- **[Report](docs/reports/s07_species_tree/README.md):**
+  - 1,202 genes, none excluded.
+  - The concatenated and ASTRAL trees differ by 4 of 57 branches (RF 8), in the poneroids and at the base of Myrmicinae. Each differs from the GAGA tree by 2 branches on 50 shared ants, and ASTRAL agrees with GAGA on the poneroids, the concatenation on the Myrmicinae ([check](docs/reports/s07_species_tree/checks/tree_differences.md)).
+  - The disputed branches have gCF 12–27% and sCF near 33%.
+  - Pseudomyrmecinae is a clade, sister to Myrmeciinae.
+  - Step 8 runs on both trees (#18).
+- **Fig. 1** (`make fig-1`): both trees with support/gCF/sCF and the Step 10 sting states. The ASTRAL tree is drawn as a cladogram, since its lengths are coalescent units.
+- **Speed:** `scripts/lib/common.sh` looks up conda's base folder once per run instead of on every tool call (1.8 s each, about 40 min of the Step 7 run; `95dfb09`).
+- **Provenance:** Step 7 declares Step 2's checksum manifest (`busco.sha256`) rather than its ~420,000 BUSCO files, which had made each provenance record 83 MB. The two earlier runs' records are kept locally, not committed.
+- **Make:** `make s07`, `make checks-s07`, `make differences-s07`, `make fig-1`; the pilot target was removed with the pilot.
+
 ## 2026-11-21
 
 ### Step 10, part 1: sting and venom tip states, draft with the user's review decisions (`s10_trait_evolution/20261121T201742Z`)

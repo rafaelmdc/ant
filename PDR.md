@@ -165,6 +165,18 @@ Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/is
   - a venom hypothesis, chosen from Fig. 2 (decided by the user, 21 November 2026): for Ag5, the 12 myrmicine copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade (`sol_i_3_lineage_monophyletic`, listed in a file of `config/au_clades/`). The alternative, that the Sol i 3 and Ves v 5 models group apart from the *Nasonia* copies, was not chosen, because it rests on Ag5's uncertain root. For PLA1, the Ves v 1 model forms one clade with lineage A, the ant copies that hold the Sol i 1 model (`ves_v_1_in_sol_i_1_lineage`; its root is stable). Both are reported whatever their result (decided by the user, 21 November 2026).
 - **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8. When the ML tree splits them and the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), that constrained tree is also rooted on the outgroup copies and goes to Step 8 (decided by the user, 21 November 2026). Where each outgroup species' copies sit is tabulated (`outgroup_placement.tsv`).
 
+## Step 7 rules
+
+Decided 22 November 2026. The only machine is a 4-core laptop (Ryzen 7 3700U, 8 hardware threads, about 9 GB of memory); the group has no 16-core PCs for this project. The user asked for the analysis that is scientifically acceptable and nothing more, with run time as the deciding factor, and stopped the timing pilot of 21 November 2026 once its partial results showed that the full design would take days to weeks. The measurements behind each rule are in the Step 7 report (`checks/pilot.md`).
+
+- **Genes** (decided by the user, 22 November 2026). The BUSCO genes single-copy in all 60 taxa: 1,202 of the 5,776 present in at least 90%. No missing data; still more than the proposal's "several hundred".
+- **Gene trees** (decided by the user, 22 November 2026). IQ-TREE with one fixed model (LG+G4), the fast search and no support values: 4–15 s per gene, against 5–28 min with model selection or the full search. On weak genes the fast search reaches worse trees; ASTRAL is consistent under such error, and 1,202 fast trees are preferred to about 100 careful ones in the same time.
+- **Concatenation** (decided by the user, 22 November 2026). A seeded sample of 200 of the genes, one LG+F+G4 model without partitions, the fast search, and SH-aLRT support. UFBoot needs the full search (about 16 h at 200 genes); all 1,202 genes would need about 18 GB of memory. On 25 genes the fast search found the same tree, with the same likelihood, as the full search.
+- **ASTRAL** (decided by the user, 22 November 2026). ASTRAL-III on all gene trees, with its local posterior probabilities as support.
+- **Concordance factors** (decided by the user, 22 November 2026). gCF from all gene trees and the parsimony sCF (100 quartets) on the 200-gene supermatrix, for both species trees.
+- **Threads.** 4: IQ-TREE on the 8 hardware threads was 10× slower than on the 4 cores.
+- **Not done**, each a stated limitation: the genes present in 90–99% of taxa, partitioned or mixture models, UFBoot, gene-tree support and collapsing weak gene-tree branches, dating.
+
 ## Step 10 rules
 
 Decided 21 November 2026. Step 10 reconstructs the evolution of the sting and of venom chemistry on the species tree. The tip states come from the literature, in `config/sting_traits.tsv`, and are never inferred from our own data.
@@ -189,7 +201,7 @@ The project remains informative if Ag5 is retained in stingless lineages.
 
 ## Computing and feasibility
 
-- The group has 16-core PCs. Step 2 gives the first runtime figure: BUSCO took 13–15 minutes per proteome with 8 threads on an 8-core machine with about 10 GB of memory, about 16 hours for all 73.
+- All computing is on one 4-core laptop (Ryzen 7 3700U, 8 hardware threads, about 9 GB of memory); there are no 16-core PCs for this project (22 November 2026). Step 7 is sized to it ([Step 7 rules](#step-7-rules)). Step 2 gives the first runtime figure: BUSCO took 13–15 minutes per proteome with 8 threads on an 8-core machine with about 10 GB of memory, about 16 hours for all 73.
 - The 73 downloaded datasets take 16.3 GB on disk, 13.7 GB of it the 50 GAGA datasets with their unpacked bundles (Step 1).
 - With 56 ants and 4 outgroups, the Ag5 and PLA1 alignments might have exceeded the roughly 200 sequences for which the proposal chose MAFFT L-INS-i. Step 3 gives 128 Ag5 and 108 PLA1 sequences, so L-INS-i stands. MrBayes run time is still to be measured in Step 5.
 - Step 3's exploratory trees had 342 (Ag5) and 1,035 (PLA1) sequences, both annotations of the 13 comparison ants included. IQ-TREE with 1000 ultrafast bootstraps took 12 h 16 min for Ag5 on 8 threads, which is why PLA1's exploratory tree is FastTree; it took seconds ([report](docs/reports/s03_homologs/checks/exploratory_tree_method.md)).
@@ -238,6 +250,11 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Sting: 22 species-level, 15 genus-level and 19 `unknown`; one two-state tip (*Linepithema humile*, `reduced|lost`). Chemistry: 17 species-level, 8 genus-level and 31 `unknown`.
    - Formicinae are well coded (10 of 11 `lost` and `formic_acid`). No source calls a dolichoderine sting vestigial, and `reduced` is coded only at genus level, in *Dorylus*, *Atta* and *Cyphomyrmex*.
    - Review first: the two-state row, the 23 genus-level states and the `unknown` rows. The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) follows the review.
+8. Step 7 ([#16](https://github.com/rafaelmdc/ant/issues/16)–[#18](https://github.com/rafaelmdc/ant/issues/18)) is done (`s07_species_tree/20261122T172112Z`; [report](docs/reports/s07_species_tree/README.md)). It used 1,202 BUSCO genes single-copy in all 60 taxa and took 3 h 17 min on the laptop.
+   - The concatenated tree (200 genes) and the ASTRAL tree (1,202 gene trees) differ by 4 of 57 branches (RF 8), in the poneroids and at the base of Myrmicinae. Each differs from the GAGA tree by 2 branches on the 50 shared ants.
+   - The disputed branches have gCF 12–27%. Their sites split about equally in the poneroids; at the base of Myrmicinae, genes and sites prefer different arrangements. These data do not resolve them.
+   - Pseudomyrmecinae is a clade, sister to Myrmeciinae, in both trees.
+   - Following #18, Step 8 reconciles the gene trees with both species trees; inferences that depend on the disputed branches are reported as uncertain.
 
 ## Sources
 

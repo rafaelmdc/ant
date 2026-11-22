@@ -1,0 +1,3 @@
+file	title	subtitle	tree	tips
+fig_1_concat	Fig. 1. Species tree (concatenation)	IQ-TREE, LG+F+G4, 200 genes; rooted on the outgroups. Node labels: SH-aLRT/gCF/sCF (%)	docs/reports/s07_species_tree/figures/fig_1/concat.tre	docs/reports/s07_species_tree/figures/fig_1/tips.tsv
+fig_1_astral	Fig. 1b. Species tree (ASTRAL)	ASTRAL-III, 1202 gene trees; topology only (no branch lengths); rooted on the outgroups. Node labels: local posterior probability/gCF/sCF (%)	docs/reports/s07_species_tree/figures/fig_1/astral.tre	docs/reports/s07_species_tree/figures/fig_1/tips.tsv

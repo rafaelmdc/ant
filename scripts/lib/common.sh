@@ -9,6 +9,13 @@ ANT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 export ANT_ROOT
 export PYTHONPATH="${ANT_ROOT}/scripts/lib${PYTHONPATH:+:${PYTHONPATH}}"
 
+# The environments folder: ANT_CONDA_ENVS if set, else conda's base. `conda info --base` costs
+# about 2 s of CPU, so it runs once and child processes inherit the result.
+if [[ -z "${ANT_CONDA_ENVS:-}" ]] && command -v conda >/dev/null 2>&1; then
+  ANT_CONDA_ENVS="$(conda info --base)/envs"
+  export ANT_CONDA_ENVS
+fi
+
 # env_prefix <name>: print the conda environment's prefix; fail if it is not installed.
 env_prefix() {
   local base

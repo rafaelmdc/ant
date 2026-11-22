@@ -8,7 +8,7 @@ CHECKS := checks-s03 checks-s04 checks-s05
 ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
 
 .PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-2 \
-  pilot-s05 domain-coverage-s03 tree-variants-s03 sources refresh check-urls $(FETCH_TARGETS)
+  pilot-s05 pilot-s07 domain-coverage-s03 tree-variants-s03 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -53,6 +53,9 @@ figures: fig-s1 fig-2 ## Draw every report figure
 
 pilot-s05: ## Time MAFFT, IQ-TREE and a short MrBayes run per family (sets mrbayes_ngen)
 	@bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot
+
+pilot-s07: ## Time every Step 7 stage on gene samples and extrapolate (choices for the full run)
+	@bash scripts/s07_species_tree/pilot/pilot.sh data/interim/s07_species_tree_pilot
 
 # Step 3's reported checks (docs/reports/s03_homologs/checks/).
 domain-coverage-s03: ## Score the anchors with s03's hmmscan against the fragment rule (domain_coverage.md)

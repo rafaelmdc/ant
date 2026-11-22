@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Helpers for the Step 7 timing pilot (pilot.sh): sampling, supermatrix, table and estimates.
+
+    pilot_tools.py sample SELECTED SEED N_TREES N_CONCAT OUT_DIR
+    pilot_tools.py usable MIN_SEQS MIN_SITES ALN... > usable alignments, one path per line
+    pilot_tools.py concat OUT_PREFIX MODELS.tsv ALN...
+    pilot_tools.py seconds TIMEFILE
+    pilot_tools.py table MANIFEST.tsv OUT.tsv
+    pilot_tools.py estimates PILOT.tsv N_GENES_TOTAL OUT.tsv
+
+`estimates` turns the measured rows into hours and peak memory for each stage, choice, number of
+genes and number of cores (see `estimates()`). Standard library only.
+"""
+
+import math
+import random
+import re
+import sys
+from pathlib import Path
+
+CANDIDATE_N = [200, 500, 1202, 5776]  # 1,202 = genes in all 60 taxa; 5,776 = every gene
+CORES = [8, 16]
+MAX_GB = 8.0
+PER_GENE = {
+    "align",
+    "genetree",
+    "prep_align",
+    "prep_models",
+    "prep_genetrees",
+}  # one job per gene: time scales with N, divided by cores
+SINGLE_THREAD = {"astral"}  # one process however many cores there are
+THREAD_SCALED = {"concat", "gcf"}  # IQ-TREE -T 8 jobs: scaled to other cores by the 4 -> 8 ratio
+
+
+def parse_time_v(text: str) -> tuple[float, float]:
+    """(wall seconds, peak memory in MB) from `/usr/bin/time -v` output."""
+    wall = re.search(r"Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): (\S+)", text)
+    rss = re.search(r"Maximum resident set size \(kbytes\): (\d+)", text)
+    if not wall or not rss:
+        raise ValueError("not /usr/bin/time -v output")
+    seconds = 0.0
+    for part in wall.group(1).split(":"):
+        seconds = seconds * 60 + float(part)
+    return seconds, int(rss.group(1)) / 1024
+
+
+def fit(points: list[tuple[float, float]]) -> tuple[float, float] | None:
+    """Power law y = a * x**b, least squares on log-log; (a, b), or None with < 2 usable points."""
+    pts = [(math.log(x), math.log(y)) for x, y in points if x > 0 and y > 0]
+    if len(pts) < 2:
+        return None
+    mx = sum(p[0] for p in pts) / len(pts)
+    my = sum(p[1] for p in pts) / len(pts)
+    sxx = sum((x - mx) ** 2 for x, _ in pts)
+    if sxx == 0:
+        return None
+    b = sum((x - mx) * (y - my) for x, y in pts) / sxx
+    return math.exp(my - b * mx), b
+
+
+def _num(row: dict, key: str) -> float:
+    return float(row[key])
+
+
+def _linear_through_origin(points: list[tuple[float, float]]) -> float:
+    return sum(x * y for x, y in points) / sum(x * x for x, _ in points)
+
+
+def thread_ratio(rows: list[dict]) -> float | None:
+    """Seconds with 4 threads / seconds with 8 threads, for the choice timed at both."""
+    four = [r for r in rows if r["stage"] == "concat" and _num(r, "threads") == 4]
+    for r4 in four:
+        for r8 in rows:
+            same = (r8["stage"], r8["choice"], _num(r8, "n_genes")) == (
+                r4["stage"], r4["choice"], _num(r4, "n_genes"))  # fmt: skip
+            if same and _num(r8, "threads") == 8 and _num(r8, "seconds") > 0:
+                return _num(r4, "seconds") / _num(r8, "seconds")
+    return None
+
+
+def estimates(pilot_rows: list[dict], n_genes_total: int, candidate_n: list[int],
+              cores: list[int]) -> list[dict]:  # fmt: skip
+    """One row per (stage, choice, N, cores): hours and peak_gb, or "not estimated".
+
+    Per-gene stages: mean per-gene seconds * N / cores; memory is one job's peak per core.
+    Concatenation, gCF: power-law fit of the 8-thread times over N (gCF, timed once, scales
+    linearly), then 8 -> 16 cores by the measured 4 -> 8 thread ratio; memory linear in N through
+    the origin. ASTRAL: power-law fit over the number of gene trees, one thread. `feasible_here`
+    is peak_gb <= 8 (this PC's memory).
+    """
+    ratio = thread_ratio(pilot_rows)
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for r in pilot_rows:
+        if r["stage"] == "concat" and _num(r, "threads") != 8:
+            continue  # the 4-thread scaling run only gives the ratio
+        groups.setdefault((r["stage"], r["choice"]), []).append(r)
+    out = []
+    for (stage, choice), rows in groups.items():
+        times = sorted({(_num(r, "n_genes"), _num(r, "seconds")) for r in rows})
+        mem = [(_num(r, "n_genes"), _num(r, "peak_mb")) for r in rows]
+        for n in candidate_n:
+            if n > n_genes_total:
+                continue
+            for c in cores:
+                seconds = peak_mb = None
+                if stage in PER_GENE:
+                    seconds = sum(_num(r, "seconds") for r in rows) / len(rows) * n / c
+                    peak_mb = max(_num(r, "peak_mb") for r in rows) * c
+                else:
+                    curve = fit(times)
+                    if curve:
+                        seconds = curve[0] * n ** curve[1]
+                    elif stage == "gcf" and len(times) == 1 and times[0][1] > 0:
+                        seconds = times[0][1] / times[0][0] * n
+                    peak_mb = n * _linear_through_origin(mem)
+                    if seconds is not None and stage in THREAD_SCALED and c != 8:
+                        seconds = seconds / ratio ** math.log2(c / 8) if ratio else None
+                hours = "not estimated" if seconds is None else seconds / 3600
+                peak = peak_mb / 1024
+                out.append({"stage": stage, "choice": choice, "n_genes": n, "cores": c,
+                            "hours": hours, "peak_gb": peak,
+                            "feasible_here": peak <= MAX_GB if hours != "not estimated"
+                            else "not estimated"})  # fmt: skip
+    return out
+
+
+def read_tsv(path: Path) -> list[dict]:
+    lines = path.read_text().splitlines()
+    header = lines[0].split("\t")
+    return [dict(zip(header, line.split("\t"), strict=True)) for line in lines[1:] if line]
+
+
+def read_fasta(path: Path) -> dict[str, str]:
+    records: dict[str, str] = {}
+    name = None
+    for line in path.read_text().splitlines():
+        if line.startswith(">"):
+            name = line[1:].split()[0]
+            records[name] = ""
+        elif name is not None:
+            records[name] += line.strip()
+    return records
+
+
+def concat(prefix: str, models: dict[str, str], alns: list[Path]) -> None:
+    """Supermatrix (missing taxa as gaps), a NEXUS partition file and one with each gene's model."""
+    genes = [(p.stem, read_fasta(p)) for p in alns]
+    taxa = sorted({t for _, rec in genes for t in rec})
+    seqs = {t: [] for t in taxa}
+    sets, parts, start = [], [], 1
+    for gene, rec in genes:
+        width = len(next(iter(rec.values())))
+        for t in taxa:
+            seqs[t].append(rec.get(t, "-" * width))
+        sets.append(f"  charset {gene} = {start}-{start + width - 1};")
+        parts.append(f"{models[gene]}:{gene}" if gene in models else f"LG+G4:{gene}")
+        start += width
+    Path(f"{prefix}.faa").write_text("".join(f">{t}\n{''.join(s)}\n" for t, s in seqs.items()))
+    body = "\n".join(sets)
+    Path(f"{prefix}.parts.nex").write_text(f"#nexus\nbegin sets;\n{body}\nend;\n")
+    Path(f"{prefix}.models.nex").write_text(
+        f"#nexus\nbegin sets;\n{body}\n  charpartition fixed = {', '.join(parts)};\nend;\n"
+    )
+
+
+def main(argv: list[str]) -> int:
+    command, *args = argv
+    if command == "sample":
+        selected, seed, n_trees, n_concat, out = args
+        genes = Path(selected).read_text().split()
+        out = Path(out)
+        out.mkdir(parents=True, exist_ok=True)
+        # Two independent seeded samples; the concatenation sizes are prefixes of one shuffle,
+        # so the 25 genes sit inside the 50, the 100 and the 200.
+        shuffled = random.Random(int(seed)).sample(genes, min(int(n_concat), len(genes)))
+        trees = random.Random(int(seed) + 1).sample(genes, min(int(n_trees), len(genes)))
+        (out / "concat_genes.txt").write_text("".join(f"{g}\n" for g in shuffled))
+        (out / "tree_genes.txt").write_text("".join(f"{g}\n" for g in trees))
+    elif command == "usable":
+        min_seqs, min_sites, *alns = args
+        for aln in alns:
+            rec = read_fasta(Path(aln)) if Path(aln).is_file() else {}
+            if (
+                len(rec) >= int(min_seqs)
+                and rec
+                and len(next(iter(rec.values()))) >= int(min_sites)
+            ):
+                print(aln)
+    elif command == "concat":
+        prefix, models_tsv, *alns = args
+        models = dict(line.split("\t") for line in Path(models_tsv).read_text().splitlines())
+        concat(prefix, models, [Path(a) for a in alns])
+    elif command == "seconds":
+        print(int(parse_time_v(Path(args[0]).read_text())[0]))
+    elif command == "table":
+        manifest, out = map(Path, args)
+        lines = ["stage\tchoice\tn_genes\tthreads\tseconds\tpeak_mb\n"]
+        for line in manifest.read_text().splitlines():
+            stage, choice, n, threads, timefile = line.split("\t")
+            seconds, peak = parse_time_v(Path(timefile).read_text())
+            lines.append(f"{stage}\t{choice}\t{n}\t{threads}\t{seconds:.2f}\t{peak:.1f}\n")
+        out.write_text("".join(lines))
+    elif command == "estimates":
+        pilot, total, out = args
+        rows = estimates(read_tsv(Path(pilot)), int(total), CANDIDATE_N, CORES)
+        fmt = lambda v: f"{v:.4g}" if isinstance(v, float) else str(v)  # noqa: E731
+        keys = ["stage", "choice", "n_genes", "cores", "hours", "peak_gb", "feasible_here"]
+        Path(out).write_text("\t".join(keys) + "\n" + "".join(
+            "\t".join(fmt(r[k]) for k in keys) + "\n" for r in rows))  # fmt: skip
+    else:
+        raise SystemExit(f"unknown command {command}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -27,15 +27,31 @@ while [[ $# -gt 0 ]]; do
 done
 cp "$in" "$out"
 """,
-    # A star tree of the alignment's own labels, so a renamed label would show.
+    # A star tree of the alignment's own labels, so a renamed label would show; with -te, the
+    # given tree back with stand-in concordance tables.
     "ant-phylo/bin/iqtree2": r"""#!/usr/bin/env bash
 echo "iqtree2 $*" >> "$FAKE_CALLS"
 while [[ $# -gt 0 ]]; do
-  case "$1" in -s) aln="$2" ;; --prefix) prefix="$2" ;; esac
+  case "$1" in -s) aln="$2" ;; --prefix) prefix="$2" ;; -te) te="$2" ;; esac
   shift
 done
-names=$(grep '>' "$aln" | sed 's/>//' | paste -sd, -)
-echo "($names);" > "$prefix.treefile"
+if [[ -n "${te:-}" ]]; then
+  cp "$te" "$prefix.cf.tree"
+  cp "$te" "$prefix.cf.branch"
+  printf 'ID\tgCF\tsCF\tLabel\n' > "$prefix.cf.stat"
+else
+  names=$(grep '>' "$aln" | sed 's/>//' | paste -sd, -)
+  echo "($names);" > "$prefix.treefile"
+  echo "IQ-TREE report" > "$prefix.iqtree"
+fi
+""",
+    "ant-phylo/bin/astral": r"""#!/usr/bin/env bash
+echo "astral $*" >> "$FAKE_CALLS"
+while [[ $# -gt 0 ]]; do
+  case "$1" in -i) in="$2" ;; -o) out="$2" ;; esac
+  shift
+done
+head -1 "$in" > "$out"
 """,
 }
 
@@ -46,9 +62,17 @@ def repo(tmp_path):
     ignore = shutil.ignore_patterns("__pycache__")
     for part in ("scripts/lib", "scripts/s05_gene_trees", "scripts/s07_species_tree"):
         shutil.copytree(ROOT / part, root / part, ignore=ignore)
-    for part in ("config/params.toml", "envs/ant-phylo.linux-64.lock.txt"):
+    for part in ("config/params.toml", "envs/ant-phylo.linux-64.lock.txt", "scripts/s03_homologs"):
         (root / part).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / part, root / part)
+        if (ROOT / part).is_dir():
+            shutil.copytree(ROOT / part, root / part, ignore=ignore)
+        else:
+            shutil.copy(ROOT / part, root / part)
+    params = root / "config/params.toml"
+    params.write_text(params.read_text().replace("concat_genes = 200", "concat_genes = 2"))
+    gaga = root / "data/sources/gaga/reference_tree.tre"
+    gaga.parent.mkdir(parents=True)
+    gaga.write_text("((GAGA-0001:1,GAGA-0002:1):1,(NCBI-0003:1,GAGA-0999:1):1);\n")
     (root / "config/taxa_selection.tsv").write_text(SELECTION)
     qc = root / "results/s02_busco_qc"
     lines = ["dataset_id\trole\tsource\tkey"]
@@ -101,7 +125,7 @@ def test_gene_stage_keeps_usable_genes_and_lists_the_rest(repo, tmp_path):
     assert (out / "used.txt").read_text() == "g1\ng2\n"
     assert (out / "excluded.tsv").read_text() == "gene\treason\ng3\t10 sites < 50\n"
     assert len((out / "genetrees.nwk").read_text().splitlines()) == 2
-    iqtree = calls(tmp_path, "iqtree2")
+    iqtree = [c for c in calls(tmp_path, "iqtree2") if "trim.faa" in c]  # the gene trees
     assert len(iqtree) == 2  # no tree for the excluded gene
     assert all("-m LG+G4 -fast -T 1 -seed 20261117" in c for c in iqtree)
 
@@ -118,3 +142,20 @@ def test_second_run_reuses_every_gene_job(repo, tmp_path):
     result = run(repo, tmp_path)
     assert result.returncode == 0, result.stderr
     assert calls(tmp_path, "iqtree2") == [] and calls(tmp_path, "mafft") == []
+
+
+def test_species_trees_concordance_and_comparison(repo, tmp_path):
+    result = run(repo, tmp_path)
+    assert result.returncode == 0, result.stderr
+    out = repo / "results/s07_species_tree"
+    for name in ("concat.treefile", "astral.tre", "cf_concat.cf.tree", "cf_astral.cf.tree",
+                 "comparison.tsv", "conflicts.tsv", "decision.tsv", "pseudomyrmecinae.tsv",
+                 "rooting.tsv", "rooted/concat.tre", "rooted/astral.tre"):  # fmt: skip
+        assert (out / name).is_file(), name
+    assert (out / "concat_genes.txt").read_text() == "g1\ng2\n"
+    [concat] = [c for c in calls(tmp_path, "iqtree2") if "super.faa" in c and "-te" not in c]
+    assert "-m LG+F+G4 -fast -alrt 1000 -T 4 -seed 20261117" in concat
+    cf = [c for c in calls(tmp_path, "iqtree2") if "-te" in c]
+    assert len(cf) == 2 and all("--scf 100" in c and "--gcf" in c for c in cf)
+    assert len(calls(tmp_path, "astral")) == 1
+    assert "GCF_003070985.1" in (out / "rooted/astral.tre").read_text()

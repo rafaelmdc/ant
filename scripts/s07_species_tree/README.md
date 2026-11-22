@@ -8,6 +8,7 @@ Proposal Step 7: the species tree of the 56 ants and 4 outgroups from BUSCO sing
 
 - `results/s02_busco_qc/busco_summary.tsv` and `results/s02_busco_qc/busco/<source>_<key>/single_copy_busco_sequences/`: the BUSCO runs of Step 2 (`hymenoptera_odb10`). Only the 60 sample datasets (`role` `ant` or `outgroup`) are used.
 - `config/taxa_selection.tsv`: species and subfamily of each dataset.
+- `data/sources/gaga/reference_tree.tre`: the published dated GAGA tree (Vizueta et al. 2025), whose tips are our dataset IDs. 50 of our 56 ants are on it.
 - `config/params.toml`, `[s07_species_tree]`.
 
 ## Method
@@ -21,11 +22,31 @@ Each gene was then processed on its own, 4 at a time (`threads = 4`, the laptop'
 
 Each gene job is cached, so an interrupted run resumes where it stopped.
 
+Two species trees were built from these genes.
+- **Concatenated tree.** `genes.py` drew a seeded sample of 200 of the used genes (`concat_genes`) and concatenated their alignments. IQ-TREE estimated one ML tree on this supermatrix with one LG+F+G4 model, unpartitioned, using the fast search and 4 threads. Support is SH-aLRT with 1,000 replicates.
+- **ASTRAL tree.** ASTRAL-III 5.7.8 summarised all gene trees, with its local posterior probabilities as support. Its branch lengths are in coalescent units, and its terminal branches have none.
+
+On each species tree, IQ-TREE then computed concordance factors with the topology fixed (`-te`):
+- gCF from all gene trees;
+- sCF by parsimony, from 100 quartets per branch on the supermatrix.
+
+That run re-estimated the branch lengths on the supermatrix. As a result, `cf_astral.cf.tree` has the ASTRAL topology with lengths in substitutions per site.
+
+`compare.py` rooted both trees on the 4 outgroups. Each pair of trees (concatenated, ASTRAL, GAGA) was pruned to the taxa it shares and compared by Robinson–Foulds distance on the unrooted trees, using Step 5's `rf`. It also listed:
+- the splits found in only one species tree, with their support, gCF and sCF;
+- whether the 3 pseudomyrmecines form a clade, and the subfamilies of their sister clade.
+
+The decision follows issue #18. If the concatenated and ASTRAL topologies are the same, Step 8 uses that tree; otherwise Step 8 runs on both.
+
 ## Decisions
 
 - Genes in all 60 taxa only. This leaves no missing data. The 1,202 such genes are more than the proposal's "several hundred", and the 4,574 genes in 90–99% of taxa would add about 9 h.
 - One fixed model and the fast search for the gene trees. ModelFinder and the full search cost 50–100× more per gene. ASTRAL tolerates gene-tree error, and many fast trees beat few careful ones in the same time.
 - 4 jobs at once, not 8. The laptop's 8 hardware threads share 4 cores, and IQ-TREE on 8 threads was 10× slower than on 4.
+- 200 genes for the concatenation, the fast search and SH-aLRT. UFBoot needs the full search, about 16 h at 200 genes. All 1,202 genes would need about 18 GB of memory, and 200 need about 3 GB. On 25 genes the fast search found the same tree as the full search.
+- No partitions and no model selection for the concatenation. Merging partitions took 2.5 h at 25 genes.
+- Parsimony sCF rather than the likelihood sCFL: it takes seconds, not hours.
+- Rooting on the outgroups only, with no midpoint root, because ASTRAL's terminal branches have no lengths.
 
 ## Outputs
 
@@ -35,7 +56,12 @@ In `results/s07_species_tree/`:
 - `used.txt` and `excluded.tsv` (`gene`, `reason`);
 - `genetrees.nwk`: one gene tree per used gene, in `selected.txt` order;
 - `alignments/<gene>.faa`: the trimmed alignments.
+- `concat_genes.txt`, `concat.treefile` (SH-aLRT labels), `concat.iqtree`;
+- `astral.tre` (local PP labels, coalescent-unit lengths) and `astral.log`;
+- `cf_concat.cf.*` and `cf_astral.cf.*`: the concordance trees (`.cf.tree`), the per-branch table (`.cf.stat`: gCF, sCF and the input support as `Label`) and the branch IDs (`.cf.branch`);
+- `rooted/concat.tre` and `rooted/astral.tre`: rooted on the outgroups;
+- `comparison.tsv` (`a`, `b`, `shared_taxa`, `rf`, `rf_normalised`), `conflicts.tsv`, `decision.tsv`, `pseudomyrmecinae.tsv` and `rooting.tsv`.
 
 ## Run
 
-`make s07`. It takes about 3 h on the 4-core laptop. If it is interrupted, run `make s07` again: finished genes come from the cache.
+`make s07`. It takes about 3 h on the 4-core laptop. If it is interrupted, run `make s07` again: finished genes come from the cache. `make checks-s07` checks the last run into `docs/reports/s07_species_tree/checks/run_checks.tsv`.

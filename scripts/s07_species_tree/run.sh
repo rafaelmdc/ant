@@ -17,7 +17,7 @@ orth="$INTERIM_DIR/orthologs" entries="$INTERIM_DIR/entries"
 gene_job() { # GENE: align, trim, check, and build the gene tree unless excluded
   local g="$1"
   # shellcheck disable=SC2016 # $1 and $2 expand in the inner shell
-  in_env ant-phylo bash -c 'mafft --localpair --maxiterate 1000 --thread 1 "$1" >"$2/aln.faa" &&
+  in_env ant-phylo bash -c 'mafft --quiet --localpair --maxiterate 1000 --thread 1 "$1" >"$2/aln.faa" &&
     trimal -in "$2/aln.faa" -out "$2/trim.faa" -gappyout' _ "$orth/genes/$g.faa" "$tmp"
   local status=0
   ant_py "$here/genes.py" check "$tmp/trim.faa" "$min_sites" >"$tmp/excluded.txt" || status=$?

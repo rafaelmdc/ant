@@ -4,10 +4,10 @@ SHELL := /bin/bash
 # The steps written so far: one per scripts/sNN_<name>/ folder (s06 … s09 and s11 are still to come).
 STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_*),$(firstword $(subst _, ,$(notdir $(d))))))
 # Steps with checks.py: make checks-sNN checks the run whose results are in results/ (.done).
-CHECKS := checks-s03 checks-s04 checks-s05 checks-s07
+CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07
 ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
 
-.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 \
+.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 \
   pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
@@ -36,7 +36,7 @@ check-signalp: ## Check an installed SignalP 6.0 against UniProt's signal peptid
 $(STEPS):
 	@bash scripts/lib/run_step.sh $@
 
-checks-s03 checks-s04 checks-s05 checks-s07: ## Check a step's last run into its report's checks/run_checks.tsv
+checks-s03 checks-s04 checks-s05 checks-s06 checks-s07: ## Check a step's last run into its report's checks/run_checks.tsv
 	@step="$$(basename scripts/$(@:checks-%=%)_*)" && run="$$(cat "results/$$step/.done")" && \
 	  source scripts/lib/common.sh && ant_py "scripts/$$step/checks.py" --root . \
 	  --run "logs/$$step/$$run" --out "docs/reports/$$step/checks/run_checks.tsv"
@@ -52,7 +52,10 @@ fig-2: ## Draw Fig. 2 and Fig. S2 (gene trees) from the last s05 run into its re
 fig-1: ## Draw Fig. 1 (species tree, sting states) from the last s07 run into its report folder
 	@bash scripts/s07_species_tree/figure.sh docs/reports/s07_species_tree/figures/fig_1
 
-figures: fig-s1 fig-1 fig-2 ## Draw every report figure
+fig-4: ## Draw Fig. 4 (saturation, protein vs nucleotide trees) from the last s06 run
+	@bash scripts/s06_codon_signal/figure.sh docs/reports/s06_codon_signal/figures/fig_4
+
+figures: fig-s1 fig-1 fig-2 fig-4 ## Draw every report figure
 
 pilot-s05: ## Time MAFFT, IQ-TREE and a short MrBayes run per family (sets mrbayes_ngen)
 	@bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot

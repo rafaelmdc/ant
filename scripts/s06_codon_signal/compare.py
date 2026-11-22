@@ -36,7 +36,8 @@ _spec.loader.exec_module(_s07)
 
 FIELDS = ["family", "data", "species_tree", "tips", "root", "duplications", "losses",
           "supported_nodes", "supported_duplications", "deep_nodes", "deep_duplications",
-          "shallow_nodes", "shallow_duplications", "share"]  # fmt: skip
+          "shallow_nodes", "shallow_duplications", "share", "tied_roots", "share_min",
+          "share_max"]  # fmt: skip
 DECISION_FIELDS = ["family", "data", "reason"]
 
 
@@ -142,7 +143,7 @@ def reconcile(gene: str, species: str, groups: dict[str, str], min_ufboot: float
         return memo[(node, came)]
 
     everything = frozenset(names.values())
-    best = None
+    roots = []
     for u in adj:
         for v, _label in adj[u]:
             if u > v:
@@ -150,15 +151,22 @@ def reconcile(gene: str, species: str, groups: dict[str, str], min_ufboot: float
             a, b = down(v, u), down(u, v)
             mapped, dups, losses, _ = _join([a, b], sp)
             small = min(a[3], b[3], key=lambda s: (len(s), sorted(s)))
-            key = (dups, losses, sorted(small))
-            if best is None or key < best[0]:
-                best = (key, u, v, small)
-    _, u, v, small = best
-    nodes = _nodes(adj, names, u, v, sp, groups, min_ufboot, min_alrt)
-    assert frozenset().union(*(n["leaves"] for n in nodes[:1])) == everything
-    return {"root": ",".join(sorted(small)), "duplications": best[0][0], "losses": best[0][1],
-            "nodes": [{k: n[k] for k in ("clade", "duplication", "supported", "deep")}
-                      for n in nodes]}  # fmt: skip
+            roots.append(((dups, losses, sorted(small)), u, v, small))
+    roots.sort(key=lambda r: r[0])
+    # Roots with as few duplications and losses as the chosen one: equally parsimonious, so the
+    # counts at supported nodes are reported over all of them too.
+    tied = [r for r in roots if r[0][:2] == roots[0][0][:2]]
+    keep = ("clade", "duplication", "supported", "deep")
+
+    def nodes_at(r) -> list[dict]:
+        found = _nodes(adj, names, r[1], r[2], sp, groups, min_ufboot, min_alrt)
+        assert found[0]["leaves"] == everything
+        return [{k: n[k] for k in keep} for n in found]
+
+    (dups, losses, _), _, _, small = roots[0]
+    return {"root": ",".join(sorted(small)), "duplications": dups, "losses": losses,
+            "nodes": nodes_at(roots[0]), "tied_roots": len(tied),
+            "tied_nodes": [nodes_at(r) for r in tied]}  # fmt: skip
 
 
 def _join(children: list[tuple[int, int, int, frozenset[str]]], sp: SpeciesTree):
@@ -183,7 +191,10 @@ def _nodes(adj, names, u, v, sp, groups, min_ufboot, min_alrt) -> list[dict]:
         mapped = kids[0][0]
         for k in kids[1:]:
             mapped = sp.lca(mapped, k[0])
-        supported = all(k in names or _resolved(x, min_ufboot, min_alrt) for k, _, x in edges)
+        # A branch to a single copy is resolved; so is either half of a root placed on a
+        # terminal branch, whose split is trivial (k or p is the copy).
+        supported = all(k in names or p in names or _resolved(x, min_ufboot, min_alrt)
+                        for k, p, x in edges)  # fmt: skip
         clade = sp.clades[mapped]
         out.append({"clade": frozenset(clade), "duplication": any(k[0] == mapped for k in kids),
                     "supported": supported, "deep": len({groups[s] for s in clade}) > 1,
@@ -210,12 +221,18 @@ def summary(family: str, data: str, species_tree: str, rec: dict) -> dict:
 
     tips = len(nodes) + 1  # a rooted binary tree has one more leaf than internal nodes
     n_sup, d_sup = count(sup)
+    shares = []
+    for alt in rec.get("tied_nodes", [nodes]):
+        n, d = count([x for x in alt if x["supported"]])
+        shares.append(round(d / n, 3) if n else 0.0)
     return {"family": family, "data": data, "species_tree": species_tree, "tips": tips,
             "root": rec["root"], "duplications": rec["duplications"], "losses": rec["losses"],
             "supported_nodes": n_sup, "supported_duplications": d_sup,
             "deep_nodes": count(sup, True)[0], "deep_duplications": count(sup, True)[1],
             "shallow_nodes": count(sup, False)[0], "shallow_duplications": count(sup, False)[1],
-            "share": round(d_sup / n_sup, 3) if n_sup else 0.0}  # fmt: skip
+            "share": round(d_sup / n_sup, 3) if n_sup else 0.0,
+            "tied_roots": rec.get("tied_roots", 1), "share_min": min(shares),
+            "share_max": max(shares)}  # fmt: skip
 
 
 def decision(rows: list[dict]) -> list[dict]:
@@ -239,6 +256,17 @@ def decision(rows: list[dict]) -> list[dict]:
         out.append({"family": family, "data": data,
                     "reason": f"{data} has fewer duplications per supported node than aa under "
                               f"every species tree"})  # fmt: skip
+    return out
+
+
+def robust(rows: list[dict]) -> dict[str, bool]:
+    """Per family: whether the decision stands at every tied root, i.e. when the chosen data
+    type takes its highest share over its tied roots and every other its lowest."""
+    out = {}
+    for d in decision(rows):
+        worst = [{**r, "share": r["share_max"] if r["data"] == d["data"] else r["share_min"]}
+                 for r in rows if r["family"] == d["family"]]  # fmt: skip
+        out[d["family"]] = decision(worst)[0]["data"] == d["data"]
     return out
 
 

@@ -8,7 +8,8 @@ One row per check: check, expected, observed, pass ("info" rows only report). Ex
 fails. Per family: the codon alignment holds the kept copies, is 3 x the Step 4 gappyout columns
 and translates back to them (gapped codons counted); both nucleotide trees hold its copies; every
 copy's species is a species-tree taxon. Then: the comparison has every family, data type and
-species tree, and the decision one row per family. Standard library only.
+species tree, and the decision one row per family; whether the decision stands at every tied
+root is reported. Standard library only.
 """
 
 import argparse
@@ -21,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "s03_homologs"))
 import codons  # noqa: E402
+import compare  # noqa: E402
 from tree import leaf_names, parse_newick  # noqa: E402
 
 FIELDS = ["check", "expected", "observed", "pass"]
@@ -89,8 +91,12 @@ def run_checks(out: Path, s04: Path, taxa_tsv: Path, run_dir: Path) -> list[dict
     decision = _tsv(out / "decision.tsv")
     rows.append(_row("decision: one row per family", len(families), len(decision),
                      sorted(r["family"] for r in decision) == families))  # fmt: skip
+    stands = compare.robust(comparison)
     for r in decision:
         rows.append(_row(f"{r['family']}: decision", "", f"{r['data']}: {r['reason']}", None))
+        # Equally parsimonious roots can count supported nodes differently: report, not fail.
+        rows.append(_row(f"{r['family']}: decision the same at every tied root", "yes",
+                         "yes" if stands.get(r["family"]) else "no", None))  # fmt: skip
     return rows
 
 

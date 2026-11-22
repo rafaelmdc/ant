@@ -36,9 +36,10 @@ def run(tmp_path):
             "safe\tname\n" + "".join(f"t{i}\t{n}\n" for i, n in enumerate(COPIES, 1))
         )
         (a / "gappyout.aln").write_text("".join(f">t{i}\nML\n" for i in range(1, 4)))
-    header = "family\tdata\tspecies_tree\tshare\n"
+    header = "family\tdata\tspecies_tree\tshare\tshare_min\tshare_max\n"
+    shares = {"aa": "0.3\t0.3\t0.3", "nt": "0.2\t0.2\t0.2", "nt12": "0.25\t0.2\t0.4"}
     (out / "comparison.tsv").write_text(header + "".join(
-        f"{f}\t{d}\t{t}\t0.1\n" for f in ("ag5", "pla1") for d in ("aa", "nt", "nt12")
+        f"{f}\t{d}\t{t}\t{shares[d]}\n" for f in ("ag5", "pla1") for d in ("aa", "nt", "nt12")
         for t in ("concat", "astral")))  # fmt: skip
     (out / "decision.tsv").write_text("family\tdata\treason\nag5\taa\tr\npla1\taa\tr\n")
     taxa = tmp_path / "taxa.tsv"
@@ -65,6 +66,7 @@ def test_a_consistent_family_passes_and_a_short_codon_alignment_fails(run):
     assert rows["ag5: every copy's species is in the species trees"]["pass"] == "yes"
     assert rows["comparison rows = families x 3 data types x 2 species trees"]["pass"] == "yes"
     assert rows["decision: one row per family"]["pass"] == "yes"
+    assert rows["ag5: decision the same at every tied root"]["observed"] == "yes"
 
 
 def test_a_copy_missing_from_a_nucleotide_tree_fails(run):

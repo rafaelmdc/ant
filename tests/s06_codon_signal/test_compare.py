@@ -76,3 +76,35 @@ def test_decision_keeps_amino_acids_unless_a_nucleotide_tree_wins_under_both_tre
     assert compare.decision(rows)[0]["data"] == "aa"
     rows[3] = r("nt", "astral", 0.15)
     assert compare.decision(rows)[0]["data"] == "nt"
+
+
+def test_tied_roots_are_counted_and_their_share_range_reported():
+    # Four copies of one species: every one of the 5 roots implies 3 duplications and no loss.
+    gene = "(A__g__1,A__g__2,(A__g__3,A__g__4)50/50);"
+    rec = compare.reconcile(gene, SP, G, 95, 80)
+    assert rec["tied_roots"] == 5
+    other = compare.reconcile("((A__g__4,A__g__3)50/50,A__g__2,A__g__1);", SP, G, 95, 80)
+    assert rec["root"] == other["root"]
+    row = compare.summary("ag5", "aa", "concat", rec)
+    assert (row["tied_roots"], row["share_min"], row["share_max"]) == (5, 1.0, 1.0)
+
+
+def test_a_root_on_a_terminal_branch_keeps_its_node_supported():
+    # The best root is on B's terminal branch, which carries no support label: its split is trivial.
+    rec = compare.reconcile("(A__g__1,A__g__2,(A__g__3,B__g__1)99/100);", SP, G, 95, 80)
+    assert rec["root"] == "B__g__1"
+    assert rec["nodes"][0]["supported"]
+
+
+def test_a_decision_that_depends_on_the_tied_root_is_flagged():
+    def row(data, tree, share, low, high):
+        return {"family": "ag5", "data": data, "species_tree": tree, "share": share,
+                "share_min": low, "share_max": high}  # fmt: skip
+
+    rows = [row("aa", t, 0.2, 0.19, 0.25) for t in ("concat", "astral")]
+    rows += [row("nt", t, 0.18, 0.17, 0.21) for t in ("concat", "astral")]
+    rows += [row("nt12", t, 0.3, 0.3, 0.3) for t in ("concat", "astral")]
+    assert compare.decision(rows)[0]["data"] == "nt"
+    assert compare.robust(rows) == {"ag5": False}  # nt at 0.21 is not below aa at 0.19
+    rows[2]["share_max"] = rows[3]["share_max"] = 0.185
+    assert compare.robust(rows) == {"ag5": True}

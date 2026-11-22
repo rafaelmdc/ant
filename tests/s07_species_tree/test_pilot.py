@@ -65,6 +65,17 @@ def test_per_gene_stages_divide_by_cores_and_concat_scales_by_thread_ratio():
     assert out[("concat", 200, 16)]["hours"] == pytest.approx(1000.0 / 3600)
 
 
+def test_thread_scaling_uses_the_pilot_thread_count_not_a_fixed_8():
+    # A 4-core pilot: main runs with 4 threads, the scaling run with 2 (1.5x slower).
+    rows = [row("concat", "iii", n, 4, 10.0 * n, 100.0) for n in (10, 25, 50)]
+    rows += [row("concat", "iii", 25, 2, 375.0, 100.0)]
+    assert pilot_tools.thread_ratio(rows) == pytest.approx(1.5)
+    out = {(r["n_genes"], r["cores"]): r
+           for r in pilot_tools.estimates(rows, 5776, [200], [4, 16])}  # fmt: skip
+    assert out[(200, 4)]["hours"] == pytest.approx(2000.0 / 3600)
+    assert out[(200, 16)]["hours"] == pytest.approx(2000.0 / 1.5**2 / 3600)
+
+
 def test_estimates_say_not_estimated_without_enough_points():
     out = pilot_tools.estimates([row("concat", "i", 25, 8, 50.0, 10.0)], 5776, [200], [8])
     assert out[0]["hours"] == "not estimated"

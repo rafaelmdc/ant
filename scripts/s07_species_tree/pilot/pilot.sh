@@ -4,27 +4,32 @@
 #
 #   pilot.sh OUT_DIR
 #
-# Selects the BUSCO genes into OUT_DIR/orth (orthologs.py, every gene: occupancy 0), samples genes
-# with global.seed, then times under /usr/bin/time -v:
-#   per gene (1 thread each, up to global.threads genes at once): MAFFT L-INS-i, trimAl -gappyout,
+# Selects the BUSCO genes into OUT_DIR/orth (orthologs.py, s07_species_tree.min_taxon_occupancy, as
+# the full run), samples genes with global.seed, then times under /usr/bin/time -v:
+#   per gene (1 thread each, up to PILOT_THREADS genes at once): MAFFT L-INS-i, trimAl -gappyout,
 #     gene tree with (a) full ModelFinder or (b) the four-model set, with and without UFBoot 1000;
-#   concatenation, one at a time with -T global.threads: (i) -m MFP+MERGE, (ii) with -rcluster 10,
-#     (iii) each gene's model fixed from its gene tree, (iv) LG+F+G4 for all; (iii) again with 4
-#     threads (thread scaling); ASTRAL on the gene trees; gCF/sCF on the concatenation tree.
-# Alignment, model and gene-tree preparation for genes outside the timed sample is timed too, as
-# prep_* stages, but is not part of any choice. Writes OUT_DIR/pilot.tsv and OUT_DIR/estimates.tsv.
+#   concatenation, one at a time with -T PILOT_THREADS: (i) -m MFP+MERGE, (ii) with -rcluster 10,
+#     (iii) each gene's model fixed from its gene tree, (iv) LG+F+G4 for all; (iii) again with half
+#     the threads at N = PILOT_SCALE_N (thread scaling); ASTRAL on the gene trees; gCF (on the timed
+#     gene trees) and sCF on the concatenation tree of the largest N up to 100.
+# Alignment and model preparation for genes outside the timed sample is timed too, as prep_*
+# stages, but is not part of any choice. Writes OUT_DIR/pilot.tsv and OUT_DIR/estimates.tsv.
 #
-# Environment overrides (for a quick smoke test): PILOT_GENE_SAMPLE (40) genes for the timed gene
-# stages; PILOT_CONCAT_N ("25 50 100 200") concatenation sizes, nested; PILOT_MERGE_CAP_SECONDS
-# (7200): (i) runs only while the previous N took less than this.
+# The defaults fit one night on a 4-core laptop (the 40 genes and N up to 200 first planned would
+# take 1-2 days there): PILOT_GENE_SAMPLE (8) genes for the timed gene stages; PILOT_CONCAT_N
+# ("10 25 50") concatenation sizes, nested; PILOT_MERGE_CAP_SECONDS (3600): (i) runs only while the
+# previous N took less than this; PILOT_SCALE_N (25); PILOT_THREADS (the physical cores: hardware
+# threads oversubscribe IQ-TREE, 10x slower in the smoke test).
 # shellcheck source=../../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../../lib/common.sh"
 out="$(realpath -m "$1")"
 here="$ANT_ROOT/scripts/s07_species_tree"
-seed="$(param global.seed)" threads="$(param global.threads)"
+seed="$(param global.seed)" occupancy="$(param s07_species_tree.min_taxon_occupancy)"
 min_sites="$(param s07_species_tree.min_gene_sites)" scfl="$(param s07_species_tree.scfl)"
-n_trees="${PILOT_GENE_SAMPLE:-40}" cap="${PILOT_MERGE_CAP_SECONDS:-7200}"
-read -r -a concat_n <<<"${PILOT_CONCAT_N:-25 50 100 200}"
+threads="${PILOT_THREADS:-$(lscpu -p=core,socket | grep -v '^#' | sort -u | wc -l)}"
+n_trees="${PILOT_GENE_SAMPLE:-8}" cap="${PILOT_MERGE_CAP_SECONDS:-3600}"
+scale_n="${PILOT_SCALE_N:-25}"
+read -r -a concat_n <<<"${PILOT_CONCAT_N:-10 25 50}"
 mset="LG,WAG,JTT,Q.insect"
 orth="$out/orth"
 mkdir -p "$out/times" "$out/aln" "$out/gt" "$out/models" "$out/concat"
@@ -64,7 +69,7 @@ best_model() { grep -m1 'Best-fit model' "$1" | awk '{print $NF}'; }
 
 [[ -s "$orth/selected.txt" ]] || ant_py "$here/orthologs.py" \
   --summary "$ANT_ROOT/results/s02_busco_qc/busco_summary.tsv" \
-  --busco-root "$ANT_ROOT/results/s02_busco_qc/busco" --min-occupancy 0 --out "$orth" \
+  --busco-root "$ANT_ROOT/results/s02_busco_qc/busco" --min-occupancy "$occupancy" --out "$orth" \
   --taxa-selection "$ANT_ROOT/config/taxa_selection.tsv"
 n_total="$(wc -l <"$orth/selected.txt")"
 n_concat_max=0
@@ -132,14 +137,14 @@ for g in "${concat_genes[@]}"; do
   printf '%s\t%s\n' "$g" "${model_of[$g]}" >>"$out/models.tsv"
 done
 
-# 4. Concatenations, one at a time with global.threads threads.
+# 4. Concatenations, one at a time with PILOT_THREADS threads.
 cc() { # N CHOICE THREADS IQTREE-ARGS...: one concatenation run; prefix concat/N/CHOICE_THREADS
   local n="$1" choice="$2" thr="$3" d="$out/concat/n$1"
   shift 3
   timed concat "$choice" "$n" "$thr" "n$n.t$thr" "${PHY[@]}" iqtree2 -s "$d/super.faa" "$@" \
     -T "$thr" -seed "$seed" --prefix "$d/${choice}_t$thr" -quiet -redo
 }
-last_merge=0 scale_n=0
+last_merge=0 cf_n=0
 for n in "${concat_n[@]}"; do
   ((n <= ${#concat_genes[@]})) || {
     echo "skipping N=$n: only ${#concat_genes[@]} usable genes" >&2
@@ -162,12 +167,12 @@ for n in "${concat_n[@]}"; do
   cc "$n" ii "$threads" -p "$d/super.parts.nex" -m MFP+MERGE -rcluster 10 -B 1000
   cc "$n" iii "$threads" -p "$d/super.models.nex" -B 1000
   cc "$n" iv "$threads" -m LG+F+G4 -B 1000
-  ((n > 100)) || scale_n="$n"
+  ((n > 100)) || cf_n="$n"
 done
 
-# 5. Thread scaling: (iii) at the largest N up to 100 with 4 threads.
-if ((scale_n > 0)); then
-  cc "$scale_n" iii 4 -p "$out/concat/n$scale_n/super.models.nex" -B 1000
+# 5. Thread scaling: (iii) at PILOT_SCALE_N with half the threads.
+if [[ -s "$out/concat/n$scale_n/iii_t$threads.treefile" ]] && ((threads >= 2)); then
+  cc "$scale_n" iii $((threads / 2)) -p "$out/concat/n$scale_n/super.models.nex" -B 1000
 fi
 
 # 6. ASTRAL on the (b, no UFBoot) gene trees: all of them, and four copies for timing only.
@@ -186,37 +191,21 @@ if ((${#tree_genes[@]} > 0)); then
   done
 fi
 
-# 7. gCF and sCF on the concatenation tree of the largest N up to 100: needs those genes' trees,
-# prepared (fixed model, no support) when they are not in the timed sample.
-if ((scale_n > 0)) && [[ -s "$out/concat/n$scale_n/iii_t$threads.treefile" ]]; then
+# 7. gCF (with the timed gene trees: its cost is per tree) and sCF on the concatenation tree of
+# the largest N up to 100.
+if ((cf_n > 0)) && [[ -s "$out/concat/n$cf_n/iii_t$threads.treefile" ]]; then
   : >"$out/gcf_genetrees.trees"
-  for g in "${concat_genes[@]:0:$scale_n}"; do
-    if [[ -s "$out/gt/$g.b_noboot.treefile" ]]; then
-      tree="$out/gt/$g.b_noboot.treefile"
-    else
-      tree="$out/models/$g.fixed.treefile"
-      if [[ ! -s "$tree" ]]; then
-        slot
-        timed prep_genetrees fixed 1 1 "$g" "${PHY[@]}" iqtree2 -s "$out/aln/$g.aln" \
-          -m "${model_of[$g]}" -T 1 -seed "$seed" --prefix "$out/models/$g.fixed" -quiet -redo &
-      fi
-    fi
+  for g in "${tree_genes[@]}"; do
+    [[ -s "$out/gt/$g.b_noboot.treefile" ]] && cat "$out/gt/$g.b_noboot.treefile" >>"$out/gcf_genetrees.trees"
   done
-  wait
-  for g in "${concat_genes[@]:0:$scale_n}"; do
-    if [[ -s "$out/gt/$g.b_noboot.treefile" ]]; then
-      cat "$out/gt/$g.b_noboot.treefile" >>"$out/gcf_genetrees.trees"
-    elif [[ -s "$out/models/$g.fixed.treefile" ]]; then
-      cat "$out/models/$g.fixed.treefile" >>"$out/gcf_genetrees.trees"
-    fi
-  done
-  d="$out/concat/n$scale_n"
+  n_gcf=$(($(wc -l <"$out/gcf_genetrees.trees")))
+  d="$out/concat/n$cf_n"
   # IQ-TREE refuses --gcf with --scfl in one run, and -t would start a tree search: two runs on
   # the fixed tree (-te); sCFL uses the fixed per-gene models, gCF needs no likelihood.
-  timed gcf gcf "$scale_n" "$threads" "n$scale_n" "${PHY[@]}" iqtree2 \
+  timed gcf gcf "$n_gcf" "$threads" "n$cf_n" "${PHY[@]}" iqtree2 \
     -te "$d/iii_t$threads.treefile" --gcf "$out/gcf_genetrees.trees" -s "$d/super.faa" \
     -p "$d/super.parts.nex" -T "$threads" -seed "$seed" --prefix "$d/gcf" -quiet -redo
-  timed gcf scfl "$scale_n" "$threads" "n$scale_n" "${PHY[@]}" iqtree2 \
+  timed gcf scfl "$cf_n" "$threads" "n$cf_n" "${PHY[@]}" iqtree2 \
     -te "$d/iii_t$threads.treefile" --scfl "$scfl" -s "$d/super.faa" \
     -p "$d/super.models.nex" -T "$threads" -seed "$seed" --prefix "$d/scfl" -quiet -redo
 fi

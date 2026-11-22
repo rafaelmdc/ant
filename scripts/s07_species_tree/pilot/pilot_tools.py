@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 CANDIDATE_N = [200, 500, 1202, 5776]  # 1,202 = genes in all 60 taxa; 5,776 = every gene
-CORES = [8, 16]
+CORES = [4, 16]  # this laptop's physical cores; the group's 16-core PCs
 MAX_GB = 8.0
 PER_GENE = {
     "align",
@@ -29,7 +29,10 @@ PER_GENE = {
     "prep_genetrees",
 }  # one job per gene: time scales with N, divided by cores
 SINGLE_THREAD = {"astral"}  # one process however many cores there are
-THREAD_SCALED = {"concat", "gcf"}  # IQ-TREE -T 8 jobs: scaled to other cores by the 4 -> 8 ratio
+THREAD_SCALED = {
+    "concat",
+    "gcf",
+}  # IQ-TREE -T jobs: scaled to other cores by the half-threads ratio
 
 
 def parse_time_v(text: str) -> tuple[float, float]:
@@ -66,15 +69,21 @@ def _linear_through_origin(points: list[tuple[float, float]]) -> float:
     return sum(x * y for x, y in points) / sum(x * x for x, _ in points)
 
 
+def main_threads(rows: list[dict]) -> float:
+    """The thread count of the pilot's concatenation runs (the most threads used)."""
+    return max((_num(r, "threads") for r in rows if r["stage"] == "concat"), default=1.0)
+
+
 def thread_ratio(rows: list[dict]) -> float | None:
-    """Seconds with 4 threads / seconds with 8 threads, for the choice timed at both."""
-    four = [r for r in rows if r["stage"] == "concat" and _num(r, "threads") == 4]
-    for r4 in four:
-        for r8 in rows:
-            same = (r8["stage"], r8["choice"], _num(r8, "n_genes")) == (
-                r4["stage"], r4["choice"], _num(r4, "n_genes"))  # fmt: skip
-            if same and _num(r8, "threads") == 8 and _num(r8, "seconds") > 0:
-                return _num(r4, "seconds") / _num(r8, "seconds")
+    """Seconds with half the threads / seconds with the main thread count, same run otherwise."""
+    main = main_threads(rows)
+    half = [r for r in rows if r["stage"] == "concat" and _num(r, "threads") == main / 2]
+    for rh in half:
+        for rm in rows:
+            same = (rm["stage"], rm["choice"], _num(rm, "n_genes")) == (
+                rh["stage"], rh["choice"], _num(rh, "n_genes"))  # fmt: skip
+            if same and _num(rm, "threads") == main and _num(rm, "seconds") > 0:
+                return _num(rh, "seconds") / _num(rm, "seconds")
     return None
 
 
@@ -83,16 +92,17 @@ def estimates(pilot_rows: list[dict], n_genes_total: int, candidate_n: list[int]
     """One row per (stage, choice, N, cores): hours and peak_gb, or "not estimated".
 
     Per-gene stages: mean per-gene seconds * N / cores; memory is one job's peak per core.
-    Concatenation, gCF: power-law fit of the 8-thread times over N (gCF, timed once, scales
-    linearly), then 8 -> 16 cores by the measured 4 -> 8 thread ratio; memory linear in N through
-    the origin. ASTRAL: power-law fit over the number of gene trees, one thread. `feasible_here`
-    is peak_gb <= 8 (this PC's memory).
+    Concatenation, gCF: power-law fit of the main-thread-count times over N (gCF, timed once,
+    scales linearly), then to other core counts by the measured half -> main thread ratio per
+    doubling; memory linear in N through the origin. ASTRAL: power-law fit over the number of
+    gene trees, one thread. `feasible_here` is peak_gb <= 8 (this PC's memory).
     """
     ratio = thread_ratio(pilot_rows)
+    main = main_threads(pilot_rows)
     groups: dict[tuple[str, str], list[dict]] = {}
     for r in pilot_rows:
-        if r["stage"] == "concat" and _num(r, "threads") != 8:
-            continue  # the 4-thread scaling run only gives the ratio
+        if r["stage"] == "concat" and _num(r, "threads") != main:
+            continue  # the half-threads scaling run only gives the ratio
         groups.setdefault((r["stage"], r["choice"]), []).append(r)
     out = []
     for (stage, choice), rows in groups.items():
@@ -113,8 +123,8 @@ def estimates(pilot_rows: list[dict], n_genes_total: int, candidate_n: list[int]
                     elif stage == "gcf" and len(times) == 1 and times[0][1] > 0:
                         seconds = times[0][1] / times[0][0] * n
                     peak_mb = n * _linear_through_origin(mem)
-                    if seconds is not None and stage in THREAD_SCALED and c != 8:
-                        seconds = seconds / ratio ** math.log2(c / 8) if ratio else None
+                    if seconds is not None and stage in THREAD_SCALED and c != main:
+                        seconds = seconds / ratio ** math.log2(c / main) if ratio else None
                 hours = "not estimated" if seconds is None else seconds / 3600
                 peak = peak_mb / 1024
                 out.append({"stage": stage, "choice": choice, "n_genes": n, "cores": c,

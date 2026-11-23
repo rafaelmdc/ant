@@ -1,0 +1,68 @@
+family	event	branch	label	robust	max	rerun_robust	rerun_max
+ag5	duplications	B010	Monomorium pharaonis	0	1	0	0
+ag5	duplications	B011	Stictoponera bicolor	3	4	3	3
+ag5	duplications	B023	Leptanilla sp.	12	12	13	13
+ag5	duplications	B045	Solenopsis invicta	0	1	0	0
+ag5	duplications	B057	Wasmannia auropunctata	4	5	4	4
+ag5	duplications	B065	Ectatomminae	0	1	1	1
+ag5	duplications	B066	MRCA of Monomorium pharaonis + Solenopsis invicta	0	0	0	1
+ag5	duplications	B091	MRCA of Megaponera analis + Harpegnathos saltator	0	0	0	1
+ag5	duplications	B103	MRCA of Megaponera analis + Paraponera clavata	0	0	0	1
+ag5	duplications	B114	MRCA of Temnothorax longispinosus + Acromyrmex echinatior	0	2	0	1
+ag5	duplications	B115	MRCA of Myrmica rubra + Acromyrmex echinatior	0	1	0	3
+ag5	duplications	B116	Myrmicinae	0	1	0	3
+ag5	duplications	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	1	1	0	1
+ag5	duplications	B120	MRCA of Cerapachys sulcinodis + Acromyrmex echinatior	0	2	0	1
+ag5	duplications	B121	MRCA of Megaponera analis + Acromyrmex echinatior	1	2	0	1
+ag5	duplications	B122	Formicidae	0	1	0	2
+ag5	losses	B005	Pheidole pallidula	1	2	1	1
+ag5	losses	B009	Typhlomyrmex rogenhoferi	0	1	1	1
+ag5	losses	B023	Leptanilla sp.	0	1	0	2
+ag5	losses	B032	Paraponera clavata	0	0	0	1
+ag5	losses	B050	Dinoponera quadriceps	0	0	0	1
+ag5	losses	B052	Harpegnathos saltator	0	0	0	1
+ag5	losses	B054	Odontomachus brunneus	0	0	0	1
+ag5	losses	B055	Pogonomyrmex barbatus	1	2	0	2
+ag5	losses	B057	Wasmannia auropunctata	0	1	0	0
+ag5	losses	B061	MRCA of Megaponera analis + Leptogenys diminuta	0	0	0	1
+ag5	losses	B062	MRCA of Myrmica rubra + Pogonomyrmex barbatus	0	0	0	1
+ag5	losses	B065	Ectatomminae	1	2	0	1
+ag5	losses	B066	MRCA of Monomorium pharaonis + Solenopsis invicta	0	2	1	1
+ag5	losses	B074	Amblyoponinae	0	1	0	2
+ag5	losses	B075	Myrmeciinae	0	2	0	1
+ag5	losses	B076	Proceratiinae	0	1	0	2
+ag5	losses	B087	Dorylinae	0	3	0	1
+ag5	losses	B093	Dolichoderinae	1	3	0	1
+ag5	losses	B098	Ponerinae	0	1	0	2
+ag5	losses	B100	MRCA of Pseudomyrmex spinicola + Myrmecia pilosula	1	1	0	0
+ag5	losses	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	1	3	1	2
+ag5	losses	B109	MRCA of Pheidole pallidula + Acromyrmex echinatior	0	0	0	1
+ag5	losses	B111	MRCA of Megaponera analis + Stigmatomma sp.	0	1	0	0
+ag5	losses	B113	Formicinae	3	4	2	3
+ag5	losses	B114	MRCA of Temnothorax longispinosus + Acromyrmex echinatior	0	1	0	0
+ag5	losses	B116	Myrmicinae	1	2	1	1
+ag5	losses	B118	MRCA of Lasius flavus s1 + Acromyrmex echinatior	0	3	0	1
+pla1	duplications	B011	Stictoponera bicolor	0	0	1	1
+pla1	duplications	B043	Vespula vulgaris	0	1	0	0
+pla1	duplications	B056	Vollenhovia emeryi	4	4	5	5
+pla1	duplications	B057	Wasmannia auropunctata	1	2	2	2
+pla1	duplications	B077	MRCA of Polistes canadensis + Vespula vulgaris	0	1	1	1
+pla1	duplications	B087	Dorylinae	0	1	0	2
+pla1	duplications	B107	MRCA of Oecophylla smaragdina + Cataglyphis aenescens	0	0	0	1
+pla1	duplications	B109	MRCA of Pheidole pallidula + Acromyrmex echinatior	0	1	0	0
+pla1	duplications	B111	MRCA of Megaponera analis + Stigmatomma sp.	0	1	1	1
+pla1	duplications	B114	MRCA of Temnothorax longispinosus + Acromyrmex echinatior	0	1	1	1
+pla1	duplications	B116	Myrmicinae	0	1	0	2
+pla1	duplications	B121	MRCA of Megaponera analis + Acromyrmex echinatior	0	1	0	0
+pla1	losses	B004	Myrmica rubra	0	0	0	1
+pla1	losses	B005	Pheidole pallidula	0	1	0	0
+pla1	losses	B013	Oecophylla smaragdina	0	0	0	1
+pla1	losses	B034	Polistes canadensis	0	0	0	1
+pla1	losses	B055	Pogonomyrmex barbatus	1	1	1	2
+pla1	losses	B063	MRCA of Pheidole pallidula + Wasmannia auropunctata	0	1	1	1
+pla1	losses	B066	MRCA of Monomorium pharaonis + Solenopsis invicta	0	1	1	1
+pla1	losses	B078	MRCA of Camponotus vicinus + Camponotus floridanus	0	0	0	1
+pla1	losses	B094	MRCA of Cataglyphis aenescens + Polyergus mexicanus	0	0	0	1
+pla1	losses	B106	MRCA of Temnothorax longispinosus + Tetramorium bicarinatum	0	1	1	1
+pla1	losses	B114	MRCA of Temnothorax longispinosus + Acromyrmex echinatior	0	0	0	1
+pla1	losses	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	1	1	0	1

@@ -33,7 +33,7 @@ def repo(tmp_path):
     table.parent.mkdir(parents=True)
     table.write_text("dataset_id\tfamily\tshared_assembly\nGAGA-0001\tag5\tyes\n"
                      "NCBI-0002\tag5\tno\n")  # fmt: skip
-    for d, role, source, acc in ROWS:
+    for d, _role, source, acc in ROWS:
         if source.startswith("GAGA"):
             folder = tmp_path / f"data/raw/gaga/{d}/{d}"
             names = [f"{d}_x.softMasked.fasta.gz", f"{d}_x_addreannot_v3fixed.gff3.gz",

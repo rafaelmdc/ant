@@ -1,10 +1,10 @@
 # Entry points for the analysis. See docs/design_system.md.
 SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
-# The steps written so far: one per scripts/sNN_<name>/ folder (s06 … s09 and s11 are still to come).
+# The steps written so far: one per scripts/sNN_<name>/ folder (s09 and s11 are still to come).
 STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_*),$(firstword $(subst _, ,$(notdir $(d))))))
 # Steps with checks.py: make checks-sNN checks the run whose results are in results/ (.done).
-CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07
+CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08
 ENVS := ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp
 
 .PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 \
@@ -36,7 +36,7 @@ check-signalp: ## Check an installed SignalP 6.0 against UniProt's signal peptid
 $(STEPS):
 	@bash scripts/lib/run_step.sh $@
 
-checks-s03 checks-s04 checks-s05 checks-s06 checks-s07: ## Check a step's last run into its report's checks/run_checks.tsv
+checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08: ## Check a step's last run into its report's checks/run_checks.tsv
 	@step="$$(basename scripts/$(@:checks-%=%)_*)" && run="$$(cat "results/$$step/.done")" && \
 	  source scripts/lib/common.sh && ant_py "scripts/$$step/checks.py" --root . \
 	  --run "logs/$$step/$$run" --out "docs/reports/$$step/checks/run_checks.tsv"

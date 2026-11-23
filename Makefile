@@ -7,7 +7,7 @@ STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_*),$(firstword $(subs
 CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08
 ENVS := ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp
 
-.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 \
+.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 fig-s3 \
   pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 generax-build-s08 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
@@ -55,7 +55,10 @@ fig-1: ## Draw Fig. 1 (species tree, sting states) from the last s07 run into it
 fig-4: ## Draw Fig. 4 (saturation, protein vs nucleotide trees) from the last s06 run
 	@bash scripts/s06_codon_signal/figure.sh docs/reports/s06_codon_signal/figures/fig_4
 
-figures: fig-s1 fig-1 fig-2 fig-4 ## Draw every report figure
+fig-s3: ## Draw Fig. S3 (unverified duplications and losses) from the last s08 run
+	@bash scripts/s08_reconciliation/figure.sh docs/reports/s08_reconciliation/figures/fig_s3
+
+figures: fig-s1 fig-1 fig-2 fig-4 fig-s3 ## Draw every report figure
 
 pilot-s05: ## Time MAFFT, IQ-TREE and a short MrBayes run per family (sets mrbayes_ngen)
 	@bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot

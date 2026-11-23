@@ -8,7 +8,7 @@ CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08 chec
 ENVS := ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp
 
 .PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 fig-s3 fig-s4 \
-  pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 summary-s08 summary-s09 duplication-identity-s08 splice-stops-s09 generax-build-s08 sources refresh check-urls $(FETCH_TARGETS)
+  pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 summary-s08 summary-s09 duplication-identity-s08 splice-stops-s09 rerun-s09 generax-build-s08 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -93,6 +93,9 @@ summary-s09: ## The numbers of the Step 9 report, from the last s09 run
 duplication-identity-s08: ## Post hoc: do the analyses duplicate the same copies? (duplication_identity.md)
 	@source scripts/lib/common.sh && ant_py scripts/s08_reconciliation/identity.py --root . \
 	  --out docs/reports/s08_reconciliation/checks/duplication_identity
+
+rerun-s09: ## The one rerun of the trees and Step 8 with the intact missed copies (FORCE=1 repeats it)
+	@bash scripts/s09_loss_verification/rerun.sh
 
 splice-stops-s09: ## Post hoc: broken loci whose stops sit at splice boundaries (splice_stops.md)
 	@source scripts/lib/common.sh && ant_py scripts/s09_loss_verification/splice_stops.py --root . \

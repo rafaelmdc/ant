@@ -128,3 +128,32 @@ def test_pal2nal_with_x_over_a_mismatch_keeps_the_codon_columns(tmp_path):
     masked = codons.mask_mismatches(protein, codons.parse_fasta(run.stdout))
     out = "".join(f">{n}\n{s}\n" for n, s in masked)
     assert codons.masked_codons(">t1\nMK-L\n>t2\nMKAL\n", out) == 1
+
+
+def _prepared(tmp_path, extra=None):
+    d = tmp_path / "raw/gaga/A/A"
+    d.mkdir(parents=True)
+    with gzip.open(d / "A_final_annotation_repfilt_addreannot.cds.fasta.gz", "wt") as h:
+        h.write(">g1\nATGAAATAA\n")
+    proteins = [("A__gaga__g1", "MK")] + ([("A__genome__s_5", "MR")] if extra else [])
+    (tmp_path / "f.faa").write_text("".join(f">{n}\n{s}\n" for n, s in proteins))
+    (tmp_path / "names.tsv").write_text("safe\tname\n" + "".join(
+        f"t{i}\t{n}\n" for i, (n, _) in enumerate(proteins, 1)))  # fmt: skip
+    (tmp_path / "a.aln").write_text("".join(f">t{i}\n{s}\n" for i, (_, s) in
+                                            enumerate(proteins, 1)))  # fmt: skip
+    if extra:
+        (tmp_path / "extra.fna").write_text(extra)
+    return codons.prepare(tmp_path / "f.faa", tmp_path / "a.aln", tmp_path / "names.tsv",
+                          tmp_path / "raw", tmp_path / "out",
+                          *([tmp_path / "extra.fna"] if extra else []))  # fmt: skip
+
+
+def test_prepare_without_extra_sequences_reads_the_annotation(tmp_path):
+    [row] = _prepared(tmp_path)
+    assert (row["name"], row["status"]) == ("A__gaga__g1", "exact")
+
+
+def test_prepare_takes_the_cds_of_extra_copies_from_their_own_file(tmp_path):
+    rows = {r["name"]: r["status"] for r in _prepared(tmp_path, ">A__genome__s_5\nATGCGTTAA\n")}
+    assert rows == {"A__gaga__g1": "exact", "A__genome__s_5": "exact"}
+    assert ">t2\nATGCGT\n" in (tmp_path / "out/cds.fna").read_text()

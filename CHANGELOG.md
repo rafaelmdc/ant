@@ -2,7 +2,14 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
-## 2026-11-22
+## 2026-11-23
+
+### Post hoc decisions labelled
+- **Rule** (decided by the user, 23 November 2026): a decision rule agreed before a run is applied as written; a close result is reported as close; robustness checks are planned before the run, never added after seeing the result. Step 8 therefore reconciles the nucleotide trees only, as Step 6's rule chose.
+- **Earlier decisions taken after seeing results are now labelled post hoc**, with what that means for their reading; none is reversed:
+  - Step 5: both venom AU hypotheses were chosen from the trees and tested on the same data, so their p-values are descriptive (the Ag5 non-rejection is weak evidence; the PLA1 rejection stands). Ag5's constrained root, and the MrBayes run-agreement check, were added after the results that prompted them ([report](docs/reports/s05_gene_trees/README.md)).
+  - Step 10: keeping the 20 genus-level states without a uniformity statement, and the dolichoderine subfamily exception. A reduced dolichoderine ancestor inferred with the full matrix restates the subfamily statement; the species-only matrices show what species-level evidence supports ([report](docs/reports/s10_trait_evolution/README.md)).
+- **PDR** (Steps 4–5 and Step 10 rules) says the same.
 
 ### Step 6: protein vs nucleotide signal (`s06_codon_signal/20261122T234812Z`)
 - **[Step 6 rules](PDR.md#step-6-rules)** (decided by the user, 22 November 2026): PAL2NAL codon alignments of the `gappyout` columns, so the protein tree compared is Step 5's; codons that encode another residue gapped and the one frameshifted CDS left out; nucleotide trees with Step 5's settings, partitioned by codon position; agreement with the species tree as LCA duplications at supported nodes, deep and shallow; amino acids stay unless a nucleotide tree has a lower share of duplications under both species trees.

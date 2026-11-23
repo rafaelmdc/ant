@@ -1,0 +1,17 @@
+environment	build	test	exit	observed
+ant-phylo	generax-2.1.3-hf316886_3	full:SPR	134	no result
+ant-phylo	generax-2.1.3-hf316886_3	full:EVAL	139	no result
+ant-phylo	generax-2.1.3-hf316886_3	missing:SPR	134	no result
+ant-phylo	generax-2.1.3-hf316886_3	jc:SPR	134	no result
+ant-phylo	generax-2.1.3-hf316886_3	jc_first:SPR	134	no result
+ant-phylo	generax-2.1.3-hf316886_3	gtr_first:SPR	134	no result
+ant-phylo	generax-2.1.3-hf316886_3	rooted_dup:EVAL	139	no result
+ant-phylo	generax-2.1.3-hf316886_3	rooted_tip:EVAL	139	no result
+ant-generax	generax-2.1.3-h103dbdd_1	full:SPR	0	S:14 SL:0 D:1 T:0 TL:0 L:0 Leaf:16 | log-likelihoods -7053.61 -4.42827
+ant-generax	generax-2.1.3-h103dbdd_1	full:EVAL	0	S:14 SL:0 D:1 T:0 TL:0 L:0 Leaf:16 | log-likelihoods -7053.59 -4.42827
+ant-generax	generax-2.1.3-h103dbdd_1	missing:SPR	0	S:11 SL:2 D:1 T:0 TL:0 L:0 Leaf:13 | log-likelihoods -6179.96 -11.4086
+ant-generax	generax-2.1.3-h103dbdd_1	jc:SPR	0	S:14 SL:0 D:1 T:0 TL:0 L:0 Leaf:16 | log-likelihoods -7056.39 -4.42827
+ant-generax	generax-2.1.3-h103dbdd_1	jc_first:SPR	0	S:14 SL:0 D:1 T:0 TL:0 L:0 Leaf:16 | log-likelihoods -7056.39 -4.42827
+ant-generax	generax-2.1.3-h103dbdd_1	gtr_first:SPR	0	S:14 SL:0 D:1 T:0 TL:0 L:0 Leaf:16 | log-likelihoods -7053.61 -4.42827
+ant-generax	generax-2.1.3-h103dbdd_1	rooted_dup:EVAL	0	S:14 SL:0 D:1 T:0 TL:0 L:0 Leaf:16 | log-likelihoods -7053.57 -4.42827
+ant-generax	generax-2.1.3-h103dbdd_1	rooted_tip:EVAL	0	S:14 SL:0 D:1 T:0 TL:0 L:0 Leaf:16 | log-likelihoods -7053.59 -4.42827

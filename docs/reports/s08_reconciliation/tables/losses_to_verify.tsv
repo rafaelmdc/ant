@@ -1,0 +1,366 @@
+family	branch	dataset_id	species	robust_losses	max_losses	depends_on	in_step3_queue
+ag5	B004	GAGA-0028	Myrmica rubra	0	1	method,species_tree	no
+ag5	B005	GAGA-0080	Pheidole pallidula	1	2	method,species_tree	no
+ag5	B008	GAGA-0224	Temnothorax americanus	2	2		no
+ag5	B009	GAGA-0234	Typhlomyrmex rogenhoferi	0	1	method	no
+ag5	B010	GAGA-0245	Monomorium pharaonis	1	1		yes
+ag5	B011	GAGA-0306	Stictoponera bicolor	1	1		no
+ag5	B012	GAGA-0333	Tetramorium bicarinatum	0	2	method,species_tree	no
+ag5	B014	GAGA-0337	Tapinoma melanocephalum	1	1		no
+ag5	B016	GAGA-0343	Pseudomyrmex spinicola	1	1		no
+ag5	B017	GAGA-0352	Leptogenys diminuta	1	1		yes
+ag5	B020	GAGA-0365	Tetraponera rufonigra	1	1		yes
+ag5	B021	GAGA-0379	Cerapachys sulcinodis	0	1	root	no
+ag5	B023	GAGA-0392	Leptanilla sp.	0	1	root,species_tree	no
+ag5	B025	GAGA-0510	Temnothorax nylanderi	1	1		yes
+ag5	B026	GAGA-0515	Cardiocondyla obscurior	1	3	method,species_tree	no
+ag5	B027	GAGA-0517	Myrmecia pilosula	1	1		no
+ag5	B030	GAGA-0534	Dorylus orientalis	0	1	root	no
+ag5	B033	GAGA-0580	Probolomyrmex sp.	0	1	method	no
+ag5	B034	GCF_001313835.1	Polistes canadensis	1	1		yes
+ag5	B037	GCF_003254395.2	Apis mellifera	1	1		yes
+ag5	B044	NCBI-0001	Ooceraea biroi	0	1	root	no
+ag5	B049	NCBI-0006	Cyphomyrmex costatus	2	2		no
+ag5	B055	NCBI-0012	Pogonomyrmex barbatus	1	2	method,species_tree	no
+ag5	B057	NCBI-0014	Wasmannia auropunctata	0	1	root,species_tree	yes
+ag5	B058	NCBI-0015	Trachymyrmex zeteki	1	1		no
+ag5	B060	NCBI-0017	Trachymyrmex cornetzi	1	1		no
+ag5	B065	GAGA-0234	Typhlomyrmex rogenhoferi	1	2	root	no
+ag5	B065	GAGA-0306	Stictoponera bicolor	1	2	root	no
+ag5	B066	GAGA-0245	Monomorium pharaonis	0	2	method,species_tree	yes
+ag5	B066	NCBI-0002	Solenopsis invicta	0	2	method,species_tree	no
+ag5	B067	GAGA-0333	Tetramorium bicarinatum	0	2	species_tree	no
+ag5	B067	GAGA-0515	Cardiocondyla obscurior	0	2	species_tree	no
+ag5	B074	GAGA-0391	Stigmatomma sp.	0	1	method,species_tree	no
+ag5	B074	GAGA-0404	Mystrium camillae	0	1	method,species_tree	no
+ag5	B075	GAGA-0517	Myrmecia pilosula	0	2	method,root,species_tree	no
+ag5	B075	GAGA-0522	Myrmecia croslandi 2n=4	0	2	method,root,species_tree	no
+ag5	B076	GAGA-0537	Proceratium cf. bruelheidei	0	1	method,species_tree	no
+ag5	B076	GAGA-0580	Probolomyrmex sp.	0	1	method,species_tree	no
+ag5	B081	GAGA-0014	Acromyrmex echinatior	1	1		no
+ag5	B081	NCBI-0003	Atta cephalotes	1	1		no
+ag5	B081	NCBI-0004	Atta colombica	1	1		no
+ag5	B086	GAGA-0343	Pseudomyrmex spinicola	0	1	root	no
+ag5	B086	GAGA-0365	Tetraponera rufonigra	0	1	root	yes
+ag5	B086	GCF_002006095.1	Pseudomyrmex gracilis	0	1	root	no
+ag5	B087	GAGA-0379	Cerapachys sulcinodis	0	3	method,root,species_tree	no
+ag5	B087	GAGA-0534	Dorylus orientalis	0	3	method,root,species_tree	no
+ag5	B087	NCBI-0001	Ooceraea biroi	0	3	method,root,species_tree	no
+ag5	B088	GAGA-0391	Stigmatomma sp.	0	1	method,species_tree	no
+ag5	B088	GAGA-0404	Mystrium camillae	0	1	method,species_tree	no
+ag5	B088	GAGA-0552	Paraponera clavata	0	1	method,species_tree	no
+ag5	B092	GAGA-0223	Temnothorax longispinosus	1	2	method	no
+ag5	B092	GAGA-0224	Temnothorax americanus	1	2	method	no
+ag5	B092	GAGA-0510	Temnothorax nylanderi	1	2	method	yes
+ag5	B092	GCF_003070985.1	Temnothorax curvispinosus	1	2	method	no
+ag5	B093	GAGA-0337	Tapinoma melanocephalum	1	3	method,root,species_tree	no
+ag5	B093	GAGA-0363	Iridomyrmex anceps	1	3	method,root,species_tree	no
+ag5	B093	GAGA-0528	Liometopum microcephalum	1	3	method,root,species_tree	no
+ag5	B093	NCBI-0010	Linepithema humile	1	3	method,root,species_tree	no
+ag5	B095	GAGA-0391	Stigmatomma sp.	0	2	method,species_tree	no
+ag5	B095	GAGA-0404	Mystrium camillae	0	2	method,species_tree	no
+ag5	B095	GAGA-0537	Proceratium cf. bruelheidei	0	2	method,species_tree	no
+ag5	B095	GAGA-0580	Probolomyrmex sp.	0	2	method,species_tree	no
+ag5	B096	GCF_001313835.1	Polistes canadensis	0	1	root	yes
+ag5	B096	GCF_003254395.2	Apis mellifera	0	1	root	yes
+ag5	B096	GCF_009193385.2	Nasonia vitripennis	0	1	root	yes
+ag5	B096	GCF_905475345.1	Vespula vulgaris	0	1	root	no
+ag5	B097	GAGA-0014	Acromyrmex echinatior	1	1		no
+ag5	B097	NCBI-0003	Atta cephalotes	1	1		no
+ag5	B097	NCBI-0004	Atta colombica	1	1		no
+ag5	B097	NCBI-0016	Trachymyrmex septentrionalis	1	1		no
+ag5	B097	NCBI-0017	Trachymyrmex cornetzi	1	1		no
+ag5	B098	GAGA-0025	Megaponera analis	0	1	method,species_tree	no
+ag5	B098	GAGA-0352	Leptogenys diminuta	0	1	method,species_tree	yes
+ag5	B098	NCBI-0007	Dinoponera quadriceps	0	1	method,species_tree	no
+ag5	B098	NCBI-0009	Harpegnathos saltator	0	1	method,species_tree	yes
+ag5	B098	NCBI-0011	Odontomachus brunneus	0	1	method,species_tree	no
+ag5	B100	GAGA-0343	Pseudomyrmex spinicola	1	1		no
+ag5	B100	GAGA-0365	Tetraponera rufonigra	1	1		yes
+ag5	B100	GAGA-0517	Myrmecia pilosula	1	1		no
+ag5	B100	GAGA-0522	Myrmecia croslandi 2n=4	1	1		no
+ag5	B100	GCF_002006095.1	Pseudomyrmex gracilis	1	1		no
+ag5	B103	GAGA-0025	Megaponera analis	0	1	species_tree	no
+ag5	B103	GAGA-0352	Leptogenys diminuta	0	1	species_tree	yes
+ag5	B103	GAGA-0552	Paraponera clavata	0	1	species_tree	no
+ag5	B103	NCBI-0007	Dinoponera quadriceps	0	1	species_tree	no
+ag5	B103	NCBI-0009	Harpegnathos saltator	0	1	species_tree	yes
+ag5	B103	NCBI-0011	Odontomachus brunneus	0	1	species_tree	no
+ag5	B105	GAGA-0014	Acromyrmex echinatior	1	3	method,root,species_tree	no
+ag5	B105	NCBI-0003	Atta cephalotes	1	3	method,root,species_tree	no
+ag5	B105	NCBI-0004	Atta colombica	1	3	method,root,species_tree	no
+ag5	B105	NCBI-0006	Cyphomyrmex costatus	1	3	method,root,species_tree	no
+ag5	B105	NCBI-0015	Trachymyrmex zeteki	1	3	method,root,species_tree	no
+ag5	B105	NCBI-0016	Trachymyrmex septentrionalis	1	3	method,root,species_tree	no
+ag5	B105	NCBI-0017	Trachymyrmex cornetzi	1	3	method,root,species_tree	no
+ag5	B106	GAGA-0223	Temnothorax longispinosus	0	1	method,species_tree	no
+ag5	B106	GAGA-0224	Temnothorax americanus	0	1	method,species_tree	no
+ag5	B106	GAGA-0333	Tetramorium bicarinatum	0	1	method,species_tree	no
+ag5	B106	GAGA-0510	Temnothorax nylanderi	0	1	method,species_tree	yes
+ag5	B106	GAGA-0515	Cardiocondyla obscurior	0	1	method,species_tree	no
+ag5	B106	GCF_003070985.1	Temnothorax curvispinosus	0	1	method,species_tree	no
+ag5	B106	NCBI-0013	Vollenhovia emeryi	0	1	method,species_tree	no
+ag5	B110	GAGA-0337	Tapinoma melanocephalum	0	1	method	no
+ag5	B110	GAGA-0343	Pseudomyrmex spinicola	0	1	method	no
+ag5	B110	GAGA-0363	Iridomyrmex anceps	0	1	method	no
+ag5	B110	GAGA-0365	Tetraponera rufonigra	0	1	method	yes
+ag5	B110	GAGA-0517	Myrmecia pilosula	0	1	method	no
+ag5	B110	GAGA-0522	Myrmecia croslandi 2n=4	0	1	method	no
+ag5	B110	GAGA-0528	Liometopum microcephalum	0	1	method	no
+ag5	B110	GCF_002006095.1	Pseudomyrmex gracilis	0	1	method	no
+ag5	B110	NCBI-0010	Linepithema humile	0	1	method	no
+ag5	B111	GAGA-0025	Megaponera analis	0	1	root	no
+ag5	B111	GAGA-0352	Leptogenys diminuta	0	1	root	yes
+ag5	B111	GAGA-0391	Stigmatomma sp.	0	1	root	no
+ag5	B111	GAGA-0404	Mystrium camillae	0	1	root	no
+ag5	B111	GAGA-0537	Proceratium cf. bruelheidei	0	1	root	no
+ag5	B111	GAGA-0552	Paraponera clavata	0	1	root	no
+ag5	B111	GAGA-0580	Probolomyrmex sp.	0	1	root	no
+ag5	B111	NCBI-0007	Dinoponera quadriceps	0	1	root	no
+ag5	B111	NCBI-0009	Harpegnathos saltator	0	1	root	yes
+ag5	B111	NCBI-0011	Odontomachus brunneus	0	1	root	no
+ag5	B112	GAGA-0014	Acromyrmex echinatior	1	1		no
+ag5	B112	GAGA-0080	Pheidole pallidula	1	1		no
+ag5	B112	GAGA-0245	Monomorium pharaonis	1	1		yes
+ag5	B112	NCBI-0002	Solenopsis invicta	1	1		no
+ag5	B112	NCBI-0003	Atta cephalotes	1	1		no
+ag5	B112	NCBI-0004	Atta colombica	1	1		no
+ag5	B112	NCBI-0006	Cyphomyrmex costatus	1	1		no
+ag5	B112	NCBI-0014	Wasmannia auropunctata	1	1		yes
+ag5	B112	NCBI-0015	Trachymyrmex zeteki	1	1		no
+ag5	B112	NCBI-0016	Trachymyrmex septentrionalis	1	1		no
+ag5	B112	NCBI-0017	Trachymyrmex cornetzi	1	1		no
+ag5	B113	GAGA-0024	Lasius flavus s1	3	4	root	yes
+ag5	B113	GAGA-0199	Anoplolepis gracilipes	3	4	root	yes
+ag5	B113	GAGA-0336	Oecophylla smaragdina	3	4	root	yes
+ag5	B113	GAGA-0341	Nylanderia fulva	3	4	root	yes
+ag5	B113	GAGA-0354	Cataglyphis aenescens	3	4	root	yes
+ag5	B113	GCF_021464435.1	Cataglyphis hispanica	3	4	root	yes
+ag5	B113	GCF_025532165.1	Camponotus vicinus	3	4	root	yes
+ag5	B113	GCF_030444845.1	Prenolepis imparis	3	4	root	yes
+ag5	B113	GCF_030449975.1	Polyergus mexicanus	3	4	root	yes
+ag5	B113	NCBI-0005	Camponotus floridanus	3	4	root	yes
+ag5	B113	NCBI-0008	Formica exsecta	3	4	root	yes
+ag5	B114	GAGA-0014	Acromyrmex echinatior	0	1	method,species_tree	no
+ag5	B114	GAGA-0080	Pheidole pallidula	0	1	method,species_tree	no
+ag5	B114	GAGA-0223	Temnothorax longispinosus	0	1	method,species_tree	no
+ag5	B114	GAGA-0224	Temnothorax americanus	0	1	method,species_tree	no
+ag5	B114	GAGA-0245	Monomorium pharaonis	0	1	method,species_tree	yes
+ag5	B114	GAGA-0333	Tetramorium bicarinatum	0	1	method,species_tree	no
+ag5	B114	GAGA-0510	Temnothorax nylanderi	0	1	method,species_tree	yes
+ag5	B114	GAGA-0515	Cardiocondyla obscurior	0	1	method,species_tree	no
+ag5	B114	GCF_003070985.1	Temnothorax curvispinosus	0	1	method,species_tree	no
+ag5	B114	NCBI-0002	Solenopsis invicta	0	1	method,species_tree	no
+ag5	B114	NCBI-0003	Atta cephalotes	0	1	method,species_tree	no
+ag5	B114	NCBI-0004	Atta colombica	0	1	method,species_tree	no
+ag5	B114	NCBI-0006	Cyphomyrmex costatus	0	1	method,species_tree	no
+ag5	B114	NCBI-0013	Vollenhovia emeryi	0	1	method,species_tree	no
+ag5	B114	NCBI-0014	Wasmannia auropunctata	0	1	method,species_tree	yes
+ag5	B114	NCBI-0015	Trachymyrmex zeteki	0	1	method,species_tree	no
+ag5	B114	NCBI-0016	Trachymyrmex septentrionalis	0	1	method,species_tree	no
+ag5	B114	NCBI-0017	Trachymyrmex cornetzi	0	1	method,species_tree	no
+ag5	B116	GAGA-0014	Acromyrmex echinatior	1	2	root	no
+ag5	B116	GAGA-0028	Myrmica rubra	1	2	root	no
+ag5	B116	GAGA-0080	Pheidole pallidula	1	2	root	no
+ag5	B116	GAGA-0223	Temnothorax longispinosus	1	2	root	no
+ag5	B116	GAGA-0224	Temnothorax americanus	1	2	root	no
+ag5	B116	GAGA-0245	Monomorium pharaonis	1	2	root	yes
+ag5	B116	GAGA-0333	Tetramorium bicarinatum	1	2	root	no
+ag5	B116	GAGA-0510	Temnothorax nylanderi	1	2	root	yes
+ag5	B116	GAGA-0515	Cardiocondyla obscurior	1	2	root	no
+ag5	B116	GCF_003070985.1	Temnothorax curvispinosus	1	2	root	no
+ag5	B116	NCBI-0002	Solenopsis invicta	1	2	root	no
+ag5	B116	NCBI-0003	Atta cephalotes	1	2	root	no
+ag5	B116	NCBI-0004	Atta colombica	1	2	root	no
+ag5	B116	NCBI-0006	Cyphomyrmex costatus	1	2	root	no
+ag5	B116	NCBI-0012	Pogonomyrmex barbatus	1	2	root	no
+ag5	B116	NCBI-0013	Vollenhovia emeryi	1	2	root	no
+ag5	B116	NCBI-0014	Wasmannia auropunctata	1	2	root	yes
+ag5	B116	NCBI-0015	Trachymyrmex zeteki	1	2	root	no
+ag5	B116	NCBI-0016	Trachymyrmex septentrionalis	1	2	root	no
+ag5	B116	NCBI-0017	Trachymyrmex cornetzi	1	2	root	no
+ag5	B118	GAGA-0014	Acromyrmex echinatior	0	3	method,species_tree	no
+ag5	B118	GAGA-0024	Lasius flavus s1	0	3	method,species_tree	yes
+ag5	B118	GAGA-0028	Myrmica rubra	0	3	method,species_tree	no
+ag5	B118	GAGA-0080	Pheidole pallidula	0	3	method,species_tree	no
+ag5	B118	GAGA-0199	Anoplolepis gracilipes	0	3	method,species_tree	yes
+ag5	B118	GAGA-0223	Temnothorax longispinosus	0	3	method,species_tree	no
+ag5	B118	GAGA-0224	Temnothorax americanus	0	3	method,species_tree	no
+ag5	B118	GAGA-0234	Typhlomyrmex rogenhoferi	0	3	method,species_tree	no
+ag5	B118	GAGA-0245	Monomorium pharaonis	0	3	method,species_tree	yes
+ag5	B118	GAGA-0306	Stictoponera bicolor	0	3	method,species_tree	no
+ag5	B118	GAGA-0333	Tetramorium bicarinatum	0	3	method,species_tree	no
+ag5	B118	GAGA-0336	Oecophylla smaragdina	0	3	method,species_tree	yes
+ag5	B118	GAGA-0341	Nylanderia fulva	0	3	method,species_tree	yes
+ag5	B118	GAGA-0354	Cataglyphis aenescens	0	3	method,species_tree	yes
+ag5	B118	GAGA-0510	Temnothorax nylanderi	0	3	method,species_tree	yes
+ag5	B118	GAGA-0515	Cardiocondyla obscurior	0	3	method,species_tree	no
+ag5	B118	GCF_003070985.1	Temnothorax curvispinosus	0	3	method,species_tree	no
+ag5	B118	GCF_021464435.1	Cataglyphis hispanica	0	3	method,species_tree	yes
+ag5	B118	GCF_025532165.1	Camponotus vicinus	0	3	method,species_tree	yes
+ag5	B118	GCF_030444845.1	Prenolepis imparis	0	3	method,species_tree	yes
+ag5	B118	GCF_030449975.1	Polyergus mexicanus	0	3	method,species_tree	yes
+ag5	B118	NCBI-0002	Solenopsis invicta	0	3	method,species_tree	no
+ag5	B118	NCBI-0003	Atta cephalotes	0	3	method,species_tree	no
+ag5	B118	NCBI-0004	Atta colombica	0	3	method,species_tree	no
+ag5	B118	NCBI-0005	Camponotus floridanus	0	3	method,species_tree	yes
+ag5	B118	NCBI-0006	Cyphomyrmex costatus	0	3	method,species_tree	no
+ag5	B118	NCBI-0008	Formica exsecta	0	3	method,species_tree	yes
+ag5	B118	NCBI-0012	Pogonomyrmex barbatus	0	3	method,species_tree	no
+ag5	B118	NCBI-0013	Vollenhovia emeryi	0	3	method,species_tree	no
+ag5	B118	NCBI-0014	Wasmannia auropunctata	0	3	method,species_tree	yes
+ag5	B118	NCBI-0015	Trachymyrmex zeteki	0	3	method,species_tree	no
+ag5	B118	NCBI-0016	Trachymyrmex septentrionalis	0	3	method,species_tree	no
+ag5	B118	NCBI-0017	Trachymyrmex cornetzi	0	3	method,species_tree	no
+ag5	B120	GAGA-0014	Acromyrmex echinatior	0	1	method,species_tree	no
+ag5	B120	GAGA-0024	Lasius flavus s1	0	1	method,species_tree	yes
+ag5	B120	GAGA-0028	Myrmica rubra	0	1	method,species_tree	no
+ag5	B120	GAGA-0080	Pheidole pallidula	0	1	method,species_tree	no
+ag5	B120	GAGA-0199	Anoplolepis gracilipes	0	1	method,species_tree	yes
+ag5	B120	GAGA-0223	Temnothorax longispinosus	0	1	method,species_tree	no
+ag5	B120	GAGA-0224	Temnothorax americanus	0	1	method,species_tree	no
+ag5	B120	GAGA-0234	Typhlomyrmex rogenhoferi	0	1	method,species_tree	no
+ag5	B120	GAGA-0245	Monomorium pharaonis	0	1	method,species_tree	yes
+ag5	B120	GAGA-0306	Stictoponera bicolor	0	1	method,species_tree	no
+ag5	B120	GAGA-0333	Tetramorium bicarinatum	0	1	method,species_tree	no
+ag5	B120	GAGA-0336	Oecophylla smaragdina	0	1	method,species_tree	yes
+ag5	B120	GAGA-0337	Tapinoma melanocephalum	0	1	method,species_tree	no
+ag5	B120	GAGA-0341	Nylanderia fulva	0	1	method,species_tree	yes
+ag5	B120	GAGA-0343	Pseudomyrmex spinicola	0	1	method,species_tree	no
+ag5	B120	GAGA-0354	Cataglyphis aenescens	0	1	method,species_tree	yes
+ag5	B120	GAGA-0363	Iridomyrmex anceps	0	1	method,species_tree	no
+ag5	B120	GAGA-0365	Tetraponera rufonigra	0	1	method,species_tree	yes
+ag5	B120	GAGA-0379	Cerapachys sulcinodis	0	1	method,species_tree	no
+ag5	B120	GAGA-0510	Temnothorax nylanderi	0	1	method,species_tree	yes
+ag5	B120	GAGA-0515	Cardiocondyla obscurior	0	1	method,species_tree	no
+ag5	B120	GAGA-0517	Myrmecia pilosula	0	1	method,species_tree	no
+ag5	B120	GAGA-0522	Myrmecia croslandi 2n=4	0	1	method,species_tree	no
+ag5	B120	GAGA-0528	Liometopum microcephalum	0	1	method,species_tree	no
+ag5	B120	GAGA-0534	Dorylus orientalis	0	1	method,species_tree	no
+ag5	B120	GCF_002006095.1	Pseudomyrmex gracilis	0	1	method,species_tree	no
+ag5	B120	GCF_003070985.1	Temnothorax curvispinosus	0	1	method,species_tree	no
+ag5	B120	GCF_021464435.1	Cataglyphis hispanica	0	1	method,species_tree	yes
+ag5	B120	GCF_025532165.1	Camponotus vicinus	0	1	method,species_tree	yes
+ag5	B120	GCF_030444845.1	Prenolepis imparis	0	1	method,species_tree	yes
+ag5	B120	GCF_030449975.1	Polyergus mexicanus	0	1	method,species_tree	yes
+ag5	B120	NCBI-0001	Ooceraea biroi	0	1	method,species_tree	no
+ag5	B120	NCBI-0002	Solenopsis invicta	0	1	method,species_tree	no
+ag5	B120	NCBI-0003	Atta cephalotes	0	1	method,species_tree	no
+ag5	B120	NCBI-0004	Atta colombica	0	1	method,species_tree	no
+ag5	B120	NCBI-0005	Camponotus floridanus	0	1	method,species_tree	yes
+ag5	B120	NCBI-0006	Cyphomyrmex costatus	0	1	method,species_tree	no
+ag5	B120	NCBI-0008	Formica exsecta	0	1	method,species_tree	yes
+ag5	B120	NCBI-0010	Linepithema humile	0	1	method,species_tree	no
+ag5	B120	NCBI-0012	Pogonomyrmex barbatus	0	1	method,species_tree	no
+ag5	B120	NCBI-0013	Vollenhovia emeryi	0	1	method,species_tree	no
+ag5	B120	NCBI-0014	Wasmannia auropunctata	0	1	method,species_tree	yes
+ag5	B120	NCBI-0015	Trachymyrmex zeteki	0	1	method,species_tree	no
+ag5	B120	NCBI-0016	Trachymyrmex septentrionalis	0	1	method,species_tree	no
+ag5	B120	NCBI-0017	Trachymyrmex cornetzi	0	1	method,species_tree	no
+pla1	B005	GAGA-0080	Pheidole pallidula	0	1	method	no
+pla1	B008	GAGA-0224	Temnothorax americanus	1	1		no
+pla1	B012	GAGA-0333	Tetramorium bicarinatum	0	1	method,species_tree	no
+pla1	B017	GAGA-0352	Leptogenys diminuta	0	1	method	no
+pla1	B021	GAGA-0379	Cerapachys sulcinodis	0	1	method	no
+pla1	B026	GAGA-0515	Cardiocondyla obscurior	1	1		no
+pla1	B030	GAGA-0534	Dorylus orientalis	1	2	method	yes
+pla1	B032	GAGA-0552	Paraponera clavata	1	1		yes
+pla1	B037	GCF_003254395.2	Apis mellifera	1	1		yes
+pla1	B038	GCF_009193385.2	Nasonia vitripennis	1	1		yes
+pla1	B044	NCBI-0001	Ooceraea biroi	1	2	method	yes
+pla1	B049	NCBI-0006	Cyphomyrmex costatus	2	2		no
+pla1	B052	NCBI-0009	Harpegnathos saltator	1	1		yes
+pla1	B055	NCBI-0012	Pogonomyrmex barbatus	1	1		yes
+pla1	B056	NCBI-0013	Vollenhovia emeryi	0	1	method	no
+pla1	B058	NCBI-0015	Trachymyrmex zeteki	2	2		no
+pla1	B059	NCBI-0016	Trachymyrmex septentrionalis	0	1	method	no
+pla1	B060	NCBI-0017	Trachymyrmex cornetzi	0	1	method	no
+pla1	B063	GAGA-0080	Pheidole pallidula	0	1	method	no
+pla1	B063	NCBI-0014	Wasmannia auropunctata	0	1	method	yes
+pla1	B065	GAGA-0234	Typhlomyrmex rogenhoferi	0	1	method	no
+pla1	B065	GAGA-0306	Stictoponera bicolor	0	1	method	no
+pla1	B066	GAGA-0245	Monomorium pharaonis	0	1	method	no
+pla1	B066	NCBI-0002	Solenopsis invicta	0	1	method	yes
+pla1	B067	GAGA-0333	Tetramorium bicarinatum	0	1	method,species_tree	no
+pla1	B067	GAGA-0515	Cardiocondyla obscurior	0	1	method,species_tree	no
+pla1	B074	GAGA-0391	Stigmatomma sp.	0	1	species_tree	no
+pla1	B074	GAGA-0404	Mystrium camillae	0	1	species_tree	no
+pla1	B076	GAGA-0537	Proceratium cf. bruelheidei	1	1		no
+pla1	B076	GAGA-0580	Probolomyrmex sp.	1	1		no
+pla1	B080	NCBI-0003	Atta cephalotes	2	2		no
+pla1	B080	NCBI-0004	Atta colombica	2	2		no
+pla1	B081	GAGA-0014	Acromyrmex echinatior	0	1	method	yes
+pla1	B081	NCBI-0003	Atta cephalotes	0	1	method	no
+pla1	B081	NCBI-0004	Atta colombica	0	1	method	no
+pla1	B088	GAGA-0391	Stigmatomma sp.	0	1	species_tree	no
+pla1	B088	GAGA-0404	Mystrium camillae	0	1	species_tree	no
+pla1	B088	GAGA-0552	Paraponera clavata	0	1	species_tree	yes
+pla1	B092	GAGA-0223	Temnothorax longispinosus	0	1	method	no
+pla1	B092	GAGA-0224	Temnothorax americanus	0	1	method	no
+pla1	B092	GAGA-0510	Temnothorax nylanderi	0	1	method	no
+pla1	B092	GCF_003070985.1	Temnothorax curvispinosus	0	1	method	no
+pla1	B097	GAGA-0014	Acromyrmex echinatior	2	2		yes
+pla1	B097	NCBI-0003	Atta cephalotes	2	2		no
+pla1	B097	NCBI-0004	Atta colombica	2	2		no
+pla1	B097	NCBI-0016	Trachymyrmex septentrionalis	2	2		no
+pla1	B097	NCBI-0017	Trachymyrmex cornetzi	2	2		no
+pla1	B098	GAGA-0025	Megaponera analis	0	1	species_tree	no
+pla1	B098	GAGA-0352	Leptogenys diminuta	0	1	species_tree	no
+pla1	B098	NCBI-0007	Dinoponera quadriceps	0	1	species_tree	no
+pla1	B098	NCBI-0009	Harpegnathos saltator	0	1	species_tree	yes
+pla1	B098	NCBI-0011	Odontomachus brunneus	0	1	species_tree	no
+pla1	B103	GAGA-0025	Megaponera analis	0	1	species_tree	no
+pla1	B103	GAGA-0352	Leptogenys diminuta	0	1	species_tree	no
+pla1	B103	GAGA-0552	Paraponera clavata	0	1	species_tree	yes
+pla1	B103	NCBI-0007	Dinoponera quadriceps	0	1	species_tree	no
+pla1	B103	NCBI-0009	Harpegnathos saltator	0	1	species_tree	yes
+pla1	B103	NCBI-0011	Odontomachus brunneus	0	1	species_tree	no
+pla1	B106	GAGA-0223	Temnothorax longispinosus	0	1	method	no
+pla1	B106	GAGA-0224	Temnothorax americanus	0	1	method	no
+pla1	B106	GAGA-0333	Tetramorium bicarinatum	0	1	method	no
+pla1	B106	GAGA-0510	Temnothorax nylanderi	0	1	method	no
+pla1	B106	GAGA-0515	Cardiocondyla obscurior	0	1	method	no
+pla1	B106	GCF_003070985.1	Temnothorax curvispinosus	0	1	method	no
+pla1	B106	NCBI-0013	Vollenhovia emeryi	0	1	method	no
+pla1	B119	GAGA-0014	Acromyrmex echinatior	1	1		yes
+pla1	B119	GAGA-0024	Lasius flavus s1	1	1		yes
+pla1	B119	GAGA-0028	Myrmica rubra	1	1		no
+pla1	B119	GAGA-0080	Pheidole pallidula	1	1		no
+pla1	B119	GAGA-0199	Anoplolepis gracilipes	1	1		no
+pla1	B119	GAGA-0223	Temnothorax longispinosus	1	1		no
+pla1	B119	GAGA-0224	Temnothorax americanus	1	1		no
+pla1	B119	GAGA-0234	Typhlomyrmex rogenhoferi	1	1		no
+pla1	B119	GAGA-0245	Monomorium pharaonis	1	1		no
+pla1	B119	GAGA-0306	Stictoponera bicolor	1	1		no
+pla1	B119	GAGA-0333	Tetramorium bicarinatum	1	1		no
+pla1	B119	GAGA-0336	Oecophylla smaragdina	1	1		no
+pla1	B119	GAGA-0337	Tapinoma melanocephalum	1	1		no
+pla1	B119	GAGA-0341	Nylanderia fulva	1	1		no
+pla1	B119	GAGA-0343	Pseudomyrmex spinicola	1	1		no
+pla1	B119	GAGA-0354	Cataglyphis aenescens	1	1		no
+pla1	B119	GAGA-0363	Iridomyrmex anceps	1	1		no
+pla1	B119	GAGA-0365	Tetraponera rufonigra	1	1		no
+pla1	B119	GAGA-0510	Temnothorax nylanderi	1	1		no
+pla1	B119	GAGA-0515	Cardiocondyla obscurior	1	1		no
+pla1	B119	GAGA-0517	Myrmecia pilosula	1	1		yes
+pla1	B119	GAGA-0522	Myrmecia croslandi 2n=4	1	1		no
+pla1	B119	GAGA-0528	Liometopum microcephalum	1	1		no
+pla1	B119	GCF_002006095.1	Pseudomyrmex gracilis	1	1		no
+pla1	B119	GCF_003070985.1	Temnothorax curvispinosus	1	1		no
+pla1	B119	GCF_021464435.1	Cataglyphis hispanica	1	1		no
+pla1	B119	GCF_025532165.1	Camponotus vicinus	1	1		no
+pla1	B119	GCF_030444845.1	Prenolepis imparis	1	1		no
+pla1	B119	GCF_030449975.1	Polyergus mexicanus	1	1		no
+pla1	B119	NCBI-0002	Solenopsis invicta	1	1		yes
+pla1	B119	NCBI-0003	Atta cephalotes	1	1		no
+pla1	B119	NCBI-0004	Atta colombica	1	1		no
+pla1	B119	NCBI-0005	Camponotus floridanus	1	1		no
+pla1	B119	NCBI-0006	Cyphomyrmex costatus	1	1		no
+pla1	B119	NCBI-0008	Formica exsecta	1	1		yes
+pla1	B119	NCBI-0010	Linepithema humile	1	1		no
+pla1	B119	NCBI-0012	Pogonomyrmex barbatus	1	1		yes
+pla1	B119	NCBI-0013	Vollenhovia emeryi	1	1		no
+pla1	B119	NCBI-0014	Wasmannia auropunctata	1	1		yes
+pla1	B119	NCBI-0015	Trachymyrmex zeteki	1	1		no
+pla1	B119	NCBI-0016	Trachymyrmex septentrionalis	1	1		no
+pla1	B119	NCBI-0017	Trachymyrmex cornetzi	1	1		no

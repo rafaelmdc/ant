@@ -100,5 +100,18 @@ concat_model = "LG+F+G4"    # one model for the unpartitioned concatenation (-fa
 alrt = 1000                 # SH-aLRT replicates on the concatenated tree
 scf_quartets = 100          # quartets for the parsimony site concordance factors
 
+[s08_reconciliation]     # proposal Step 8; decisions of 2026-11-23 (PDR, Step 8 rules)
+# Families: s03_homologs.families. Support thresholds: s05_gene_trees.min_ufboot and min_alrt.
+# Constrained tree: s06_codon_signal.ufboot and alrt. AU test: s05_gene_trees.au_alpha, au_replicates.
+notung_threshold = 50    # weak gene-tree branches get weight 0, strong ones 100 (PDR)
+notung_costdup = 1.5     # Notung's default costs
+notung_costloss = 1.0
+notung_maxtrees = 1000   # optimal rearrangements kept; the run stops if Notung reports more
+generax_model = "GTR+G"  # one model for all sites: of a partition file GeneRax uses only the first model
+generax_rec_model = "UndatedDL"
+generax_spr_radius = 5
+rooting_constraint = "ant_copies_monophyletic"  # its tree is rooted on the outgroup when the ML tree splits it
+parallel = 4             # GeneRax runs at once, one process each (4 cores)
+
 [s10_trait_evolution]    # proposal Step 10; the ancestral-state parameters come with the reconstruction
 stochastic_maps = 500

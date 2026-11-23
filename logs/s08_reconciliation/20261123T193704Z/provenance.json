@@ -1,0 +1,235 @@
+{
+  "step": "s08_reconciliation",
+  "run_id": "20261123T193704Z",
+  "started_utc": "2026-11-23T19:37:04.049489+00:00",
+  "command": [
+    "bash",
+    "scripts/s08_reconciliation/run.sh"
+  ],
+  "git_commit": "a164249b3596b7b25ea9a5bacf052d46067c71fd",
+  "git_dirty": false,
+  "params_sha256": "5fc830762f94fac379e7a3a3fcbce3c71b6fab5b6264caf1d0043b5520ae6fa8",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s08_reconciliation": {
+      "notung_threshold": 50,
+      "notung_costdup": 1.5,
+      "notung_costloss": 1.0,
+      "notung_maxtrees": 1000,
+      "generax_model": "GTR+G",
+      "generax_rec_model": "UndatedDL",
+      "generax_spr_radius": 5,
+      "rooting_constraint": "ant_copies_monophyletic",
+      "parallel": 4
+    }
+  },
+  "finished_utc": "2026-11-23T19:44:18.173384+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "config/params.toml",
+      "sha256": "5fc830762f94fac379e7a3a3fcbce3c71b6fab5b6264caf1d0043b5520ae6fa8"
+    },
+    {
+      "path": "config/au_hypotheses.tsv",
+      "sha256": "6fdf8eb251516f15595b88f0e853e272b938e518ba4f01702eba9d9b51ca0839"
+    },
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "docs/reports/s03_homologs/tables/step9_queue.tsv",
+      "sha256": "aa7b9e6b4239ca28eefe208e364b8965c722eb4fb41aa2153cf87739b2e68a96"
+    },
+    {
+      "path": "results/s07_species_tree/rooted/astral.tre",
+      "sha256": "77e8ad9fd8bf4505a69ab17d979271c1c69718404eb86ccf79935616e633ad08"
+    },
+    {
+      "path": "results/s07_species_tree/rooted/concat.tre",
+      "sha256": "b2a17f14123ea894abd9ba8b0ff442861419e88ad66935c5ba74b2ea45d77698"
+    },
+    {
+      "path": "results/s07_species_tree/taxa.tsv",
+      "sha256": "87cc901ca931624c2218a3b9e9a7e52b690ca55f0235357672a75d8947d9f3a3"
+    },
+    {
+      "path": "envs/ant-phylo.linux-64.lock.txt",
+      "sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e"
+    },
+    {
+      "path": "envs/ant-generax.linux-64.lock.txt",
+      "sha256": "13e6820ca10b07f5135e25e28c069c6f299c91e7231cfdc6371ade85f0e9f946"
+    },
+    {
+      "path": "tools/notung/Notung-2.9.1.5/Notung-2.9.1.5.jar",
+      "sha256": "95523cd026d9116ef84c4ceea3e6bbaf1cf37d87a0b6f77089386008c2260eb7"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt.treefile",
+      "sha256": "327806e154cbf98449384c530f382b15b5ab9b8fb8f8692941ecc99293861f4d"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt.iqtree",
+      "sha256": "faa9d751ac6d7397cf6cd236fb3102c9241d882be9b81c7c37cf50980d5807ca"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/codon_gappyout.fna",
+      "sha256": "260e43d29dcd90114c501973e3957eaf75ac7f1046bd81485c84e46e26d95b07"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt.treefile",
+      "sha256": "060068046c0f3f6d680c74461fd52439b3ca57dc3c2ca6d4db6e7fa68db22bae"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt.iqtree",
+      "sha256": "3832bab597381a94d1ff5607a7f272236025fd7c74d0d7a9a8974eb3140321ba"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/codon_gappyout.fna",
+      "sha256": "c95c104dae2180a3a806f88467cb03313ffe4957285021fcb19d3f92311ac7a8"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/s08_reconciliation/ag5/au.tsv",
+      "sha256": "03b196d79cee9b83198a6de52fac3f49e2a095db8e6ccbf44820789b5efc3158"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/constrained.treefile",
+      "sha256": "3212f68e345ad108009d70460874031a3e02a5c1c05275955a25321b4f0310f4"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/generax_astral.nwk",
+      "sha256": "14e62667747cd46b64dc75c445be43df4493272fae02ff7c114221aa30700d53"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/generax_concat.nwk",
+      "sha256": "9bc8c6cd264b55aae0680de1deddce576dc430e38175c434184fcd10a10fe92e"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_raw_astral_midpoint.nwk",
+      "sha256": "eab06e14b9594d42463451850af9f936c8832d68fc25386066d1dbb25af450fb"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_raw_astral_outgroup_constrained.nwk",
+      "sha256": "64404b084ad78e7d3b67d6a9c942516243d5a4cffac70f2fbd1a2801303e2321"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_raw_concat_midpoint.nwk",
+      "sha256": "eab06e14b9594d42463451850af9f936c8832d68fc25386066d1dbb25af450fb"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_raw_concat_outgroup_constrained.nwk",
+      "sha256": "64404b084ad78e7d3b67d6a9c942516243d5a4cffac70f2fbd1a2801303e2321"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_rearranged_astral_midpoint.nwk",
+      "sha256": "814fc2080fbfcf086150a81899ba7bb84a80edcd8f3b5ce1e83fa1ff48d69ade"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_rearranged_astral_outgroup_constrained.nwk",
+      "sha256": "d6bad020f67044efb717f75a62d08a791f2855561e32a803eca2085d52d3ff21"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_rearranged_concat_midpoint.nwk",
+      "sha256": "f5840167d831086b7a5854322a2a0a2a7f2965135cf2caec6e5867351fb83ddc"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/notung_rearranged_concat_outgroup_constrained.nwk",
+      "sha256": "f068e117d03578090f65aec7ae2ef711d478c20ad39ab169ed2816328fbb76e9"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/rooted_midpoint.nwk",
+      "sha256": "df3a99cb5269a5dde7ff651ee19c7d9f7cd10dd863ecfcf59324d4c2e8a244af"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/rooted_outgroup_constrained.nwk",
+      "sha256": "1ed91e65138fb20132a7b9eb48bf22e311bd1f50d6816ed1ea632b8c6bc64740"
+    },
+    {
+      "path": "results/s08_reconciliation/ag5/roots.tsv",
+      "sha256": "752736438cf70a3bc4c87b92e9fb61accfde11570687c9d5218bac764b6a68fa"
+    },
+    {
+      "path": "results/s08_reconciliation/branches.tsv",
+      "sha256": "51d582b805ac68c7770210d3c909a60a31f8a4fce19733a5f84ddf348509d664"
+    },
+    {
+      "path": "results/s08_reconciliation/copy_numbers.tsv",
+      "sha256": "98ac88f28e627d952f0b0c0caf1cae8c2c8b97eb4b59b6875bacab571e0fe384"
+    },
+    {
+      "path": "results/s08_reconciliation/events.tsv",
+      "sha256": "7d31b7a5fd1050131308cf10a2e795e41eb79097d487d58e8628729be1607dd0"
+    },
+    {
+      "path": "results/s08_reconciliation/losses_to_verify.tsv",
+      "sha256": "0a19a9fb783d35813ec0b23fe6b0f0a118c0caf4c90094d34dcd52c9b08d6059"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/generax_astral.nwk",
+      "sha256": "b39a3def82114a4d7990f61ba9b72c60af4f38375dc28d879e93a80740abf5ef"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/generax_concat.nwk",
+      "sha256": "6a8c7f4581cad67f025416f8c614247096fce0786b34005dc831804712b72f9f"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/notung_raw_astral_outgroup.nwk",
+      "sha256": "ac6784e0b9c1555cf6a902fe635bd7d67bd2cfc0741e863236e31375ff697d3e"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/notung_raw_concat_outgroup.nwk",
+      "sha256": "ac6784e0b9c1555cf6a902fe635bd7d67bd2cfc0741e863236e31375ff697d3e"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/notung_rearranged_astral_outgroup.nwk",
+      "sha256": "34994c64f9a9c2c378bcc49e44eaa6894a4e96beb0f1aa0b9f2cbd3f81cedfda"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/notung_rearranged_concat_outgroup.nwk",
+      "sha256": "1be8cd18f0fd2f1bfabc67a0348cc1aa4a02d004856aff68f23041bebec07eec"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/rooted_outgroup.nwk",
+      "sha256": "54d3d7d54ac2fa19aa59bf8286f46a7abd953b5b4b6a1ff33a9270cb19be547a"
+    },
+    {
+      "path": "results/s08_reconciliation/pla1/roots.tsv",
+      "sha256": "e0e9b8d13dc329f48141f99e002f25505a1eac57b6cc3fc797ded79faa955143"
+    },
+    {
+      "path": "results/s08_reconciliation/robust.tsv",
+      "sha256": "95d3e3c6eb09334630b4bf82a61a19bc26d8c7026a110ae7cb652354dd248893"
+    },
+    {
+      "path": "results/s08_reconciliation/totals.tsv",
+      "sha256": "82b4fe1f6dd2e9e7e56516c63bdc200f9ca8b85eeba6349fdfa25ec9ee0b9629"
+    }
+  ],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-phylo",
+      "lock_sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-generax",
+      "lock_sha256": "13e6820ca10b07f5135e25e28c069c6f299c91e7231cfdc6371ade85f0e9f946",
+      "matches_lock": true
+    }
+  ]
+}

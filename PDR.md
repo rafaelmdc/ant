@@ -188,6 +188,19 @@ Decided 22 November 2026. The only machine is a 4-core laptop (Ryzen 7 3700U, 8 
 - **Threads.** 4: IQ-TREE on the 8 hardware threads was 10× slower than on the 4 cores.
 - **Not done**, each a stated limitation: the genes present in 90–99% of taxa, partitioned or mixture models, UFBoot, gene-tree support and collapsing weak gene-tree branches, dating.
 
+## Step 8 rules
+
+Decided 23 November 2026, before any run on the real families. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) reconciles the gene trees with the species trees.
+
+- **Gene trees** (decided by the user, 23 November 2026). Step 6's all-nucleotide trees only, as its rule chose; not the protein trees.
+- **Species trees.** Both Step 7 trees, concatenated and ASTRAL (#18).
+- **Notung** (parsimony, duplication 1.5 and loss 1, its default costs), on the tree as it is and with rearrangement. A branch is weak, and may be rearranged, when it fails UFBoot ≥ 95 or SH-aLRT ≥ 80. Notung reads one value per branch, so strong branches get weight 100 and weak ones 0, with threshold 50. The run stops if Notung reports more optimal rearrangements than are kept (1,000). The root's own branch always gets weight 100: on a toy tree, Notung moved a weakly supported root to reduce events, and the roots are chosen independently of events (found and decided while the code was written, before any run on the real families).
+- **Roots for Notung** (decided by the user, 23 November 2026). Step 5's rule, applied to the nucleotide trees: the outgroup root when the outgroup copies form one side of a split; the midpoint root when it differs or the outgroup copies are split; and, when they are split and the AU test does not reject "all ant copies form one clade", that constrained tree rooted on the outgroup copies. The constrained tree and the AU test use the partitioned models Step 6 chose. A root that minimises events was not used, since the events counted would have chosen it.
+- **GeneRax** (likelihood, UndatedDL), one run per family and species tree, starting from the Step 6 tree, without reconciliation sampling. One GTR+G model for all sites (decided by the user, 23 November 2026), because GeneRax does not honour partitions: of a partition file it uses only the first model ([check](docs/reports/s08_reconciliation/checks/generax_build.md)). The saturated third positions therefore have no model of their own. GeneRax chooses its own root, so the root comparison is Notung's alone.
+- **Robust events** (decided by the user, 23 November 2026). Duplications and losses are counted per species-tree branch, and a branch is identified by the species below it. The robust count is the lowest over Notung with rearrangement (every root, every optimal rearrangement) and GeneRax, under both species trees. A branch found in only one species tree is never robust. What exceeds the robust count is labelled by what it depends on: the method, the species tree, the root, or only the choice among tied rearrangements. Equal counts on a branch do not prove that both methods mean the same event.
+- **Losses for Step 9.** Every loss inferred by Notung with rearrangement or by GeneRax, robust or not, goes to Step 9 with the species below its branch. Losses seen only on the trees before rearrangement do not.
+- **Figure** (decided by the user, 23 November 2026). The events are drawn as a supplementary figure marked unverified. Fig. 3 waits for Step 9.
+
 ## Step 10 rules
 
 Decided 21 November 2026. Step 10 reconstructs the evolution of the sting and of venom chemistry on the species tree. The tip states come from the literature, in `config/sting_traits.tsv`, and are never inferred from our own data.
@@ -258,9 +271,9 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Fig. 2 (Ag5) and Fig. S2 (PLA1) are drawn, with tips labelled by species and copy number ([figures](docs/reports/s05_gene_trees/figures/fig_2/)).
 6. SignalP 6.0h is installed into `ant-signalp` and checked against UniProt (`make check-signalp`; [environments](docs/environments.md)). Each user must install it under the DTU licence before running Step 3.
 7. Sting and venom coding ([#29](https://github.com/rafaelmdc/ant/issues/29)): the user's review decisions of 21 November 2026 are applied (genus-level states stay; the dolichoderine sting may come from the subfamily statement; the state definitions are confirmed). The rows remain `draft`, pending a row-by-row review (`s10_trait_evolution/20261121T201742Z`; [report](docs/reports/s10_trait_evolution/README.md)). All 56 rows of `config/sting_traits.tsv` are coded from 60 sources.
-   - Sting: 22 species-level, 15 genus-level and 19 `unknown`; one two-state tip (*Linepithema humile*, `reduced|lost`). Chemistry: 17 species-level, 8 genus-level and 31 `unknown`.
-   - Formicinae are well coded (10 of 11 `lost` and `formic_acid`). No source calls a dolichoderine sting vestigial, and `reduced` is coded only at genus level, in *Dorylus*, *Atta* and *Cyphomyrmex*.
-   - Review first: the two-state row, the 23 genus-level states and the `unknown` rows. The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) follows the review.
+   - Sting: 21 species-level, 15 genus-level, 3 subfamily-level and 17 `unknown`; two two-state tips (*Linepithema humile* and *Tapinoma melanocephalum*, `reduced|lost`). Chemistry: 17 species-level, 8 genus-level and 31 `unknown`.
+   - Formicinae are well coded (10 of 11 `lost` and `formic_acid`). No species- or genus-level source calls a dolichoderine sting vestigial, so three dolichoderine stings are coded from the subfamily-wide statement; `reduced` is also coded at genus level, in *Dorylus*, *Atta* and *Cyphomyrmex*.
+   - Review first: the two-state rows, the 23 genus-level states and the `unknown` rows. The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) follows the review.
 8. Step 7 ([#16](https://github.com/rafaelmdc/ant/issues/16)–[#18](https://github.com/rafaelmdc/ant/issues/18)) is done (`s07_species_tree/20261122T172112Z`; [report](docs/reports/s07_species_tree/README.md)). It used 1,202 BUSCO genes single-copy in all 60 taxa and took 3 h 17 min on the laptop.
    - The concatenated tree (200 genes) and the ASTRAL tree (1,202 gene trees) differ by 4 of 57 branches (RF 8), in the poneroids and at the base of Myrmicinae. Each differs from the GAGA tree by 2 branches on the 50 shared ants.
    - The disputed branches have gCF 12–27%. Their sites split about equally in the poneroids; at the base of Myrmicinae, genes and sites prefer different arrangements. These data do not resolve them.
@@ -269,7 +282,13 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 9. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)) is done (`s06_codon_signal/20261122T234812Z`; [report](docs/reports/s06_codon_signal/README.md)). It took 7 minutes on the laptop.
    - Third codon positions are saturated between subfamilies, not within them; positions 1+2 are not saturated.
    - By the Step 6 rule, both families use the all-nucleotide trees downstream: PLA1 clearly, Ag5 by a margin of less than one duplication.
-   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Whether Step 8 also reconciles the protein trees, at least for Ag5, is to be decided before Step 8.
+   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Step 8 reconciles the nucleotide trees only (user decision, 23 November 2026; [Step 8 rules](#step-8-rules)).
+10. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) is done (`s08_reconciliation/20261123T193704Z`; [report](docs/reports/s08_reconciliation/README.md)). It took 7 minutes on the laptop. Every loss is unverified.
+   - Robust counts (reached by both methods, under both species trees and every root; not necessarily the same events): 48 duplications and 31 losses in Ag5, 24 and 19 in PLA1. Most robust duplications are on terminal branches.
+   - Post hoc, 38 of Ag5's 48 and all 24 of PLA1's robust duplications have the same copies in every analysis. Ag5's two deepest do not, so they are not established ([check](docs/reports/s08_reconciliation/checks/duplication_identity.md)).
+   - No formicine has an Ag5 copy; three copies are lost on the branch leading to them after rearrangement and in GeneRax (four at the midpoint root). PLA1 keeps one copy there.
+   - Ag5's root stays unresolved: the ant-clade tree is not rejected (AU p = 0.498).
+   - 87 branches with a loss go to Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)), in `losses_to_verify.tsv`.
 
 ## Sources
 

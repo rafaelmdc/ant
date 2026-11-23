@@ -1,0 +1,11 @@
+# Likelihood reconciliation (proposal Step 8). Separate from ant-phylo, whose GeneRax build
+# (2.1.3 hf316886_3) crashes on every input; changing ant-phylo's lock would invalidate the cached
+# trees of Steps 3 and 5. The build is pinned: see docs/reports/s08_reconciliation/checks/.
+# Create: CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/ant-generax.yml
+# Exact rebuild (Linux): conda create -n ant-generax --file envs/ant-generax.linux-64.lock.txt
+name: ant-generax
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - generax=2.1.3=h103dbdd_1

@@ -6,14 +6,14 @@ Course project on the duplication and loss of venom allergen genes across ants, 
 - **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–3 have been run; their reports are in [docs/reports/](docs/reports/README.md).
+Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–8 and the tip states of Step 10 have been run; their reports are in [docs/reports/](docs/reports/README.md).
 
 ## Start here
 
 1. Read the [project decision record](PDR.md).
 2. The 56-ant sample is listed in the [decision record](PDR.md#sampling). The inventory tables still hold Rafael's [38-ant GAGA sample](data/inventory/proposed_taxa.tsv); the [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 GAGA datasets.
 3. Use the [default reference queries](data/references/queries/all_queries.faa): Ag5 and PLA1 are core; hyaluronidase and DPP-IV are the extension ([config/families.tsv](config/families.tsv)). Four [supporting references](data/references/supporting/all_supporting_queries.faa) are optional; see the [validation findings](data/references/README.md).
-4. Install the software with `make envs`: five conda environments (in [envs/](envs/)) and Notung ([setup guide](docs/environments.md)). SignalP 6.0 needs a personal academic licence.
+4. Install the software with `make envs`: six conda environments (in [envs/](envs/)) and Notung ([setup guide](docs/environments.md)). SignalP 6.0 needs a personal academic licence.
 5. Read the [design system](docs/design_system.md) (how steps are written, run and recorded) and [CONTRIBUTING.md](CONTRIBUTING.md) (branches and PRs).
 
 ## Repository layout
@@ -57,12 +57,17 @@ Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a metho
 - **Done:** inventory and reference preparation.
 - **Agreed 16 November 2026:** the scope (see the [changelog](CHANGELOG.md)).
 - **Archive access:** the GAGA archive on ERDA is reachable again ([#19](https://github.com/rafaelmdc/ant/issues/19)), with per-species protein/CDS/GFF3/genome bundles.
-- **Software:** five conda environments in `envs/` (`ant-py`, `ant-phylo`, `ant-busco`, `ant-r`, `ant-signalp`), pinned and tested on Linux, with lock files; see [docs/environments.md](docs/environments.md).
+- **Software:** six conda environments in `envs/` (`ant-py`, `ant-phylo`, `ant-generax`, `ant-busco`, `ant-r`, `ant-signalp`), pinned and tested on Linux, with lock files; see [docs/environments.md](docs/environments.md).
 - **Steps done** (reports in [docs/reports/](docs/reports/README.md)):
   - Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)): downloads and checksums.
   - Step 2 ([#31](https://github.com/rafaelmdc/ant/issues/31)): BUSCO.
   - Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)): the Ag5 and PLA1 gene sets.
-- **Next:** Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)), alignments and gene trees.
+  - Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)): alignments and gene trees.
+  - Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)): protein against nucleotide signal.
+  - Step 7 ([#16](https://github.com/rafaelmdc/ant/issues/16)–[#18](https://github.com/rafaelmdc/ant/issues/18)): the BUSCO species trees.
+  - Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)): reconciliation of the Ag5 and PLA1 gene trees (losses unverified).
+  - Step 10, tip states only ([#29](https://github.com/rafaelmdc/ant/issues/29)): sting and venom coding, draft.
+- **Next:** Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)), checking the inferred losses in the genomes.
 - **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 
 Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link step READMEs, provenance records and reviewed outputs to the relevant issues.

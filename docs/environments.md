@@ -1,11 +1,12 @@
 # Software environments
 
-The analysis tools are installed as five conda environments, split by purpose so that each solves and updates independently. The four analysis environments were installed and tested on Linux (linux-64) on 16 November 2026; `ant-py` was added and tested on 17 November 2026. Other platforms are not supported: the group works on Linux.
+The analysis tools are installed as six conda environments, split by purpose so that each solves and updates independently. The four analysis environments were installed and tested on Linux (linux-64) on 16 November 2026; `ant-py` was added and tested on 17 November 2026, and `ant-generax` on 23 November 2026. Other platforms are not supported: the group works on Linux.
 
 | Environment | Used in proposal steps | Tools (pinned versions) |
 | --- | --- | --- |
 | [ant-py](../envs/ant-py.yml) | all (step driver, Python logic, `make check`) | Python 3.13, pandas 3.1.1, Biopython 1.88, pytest 9.2.0, ruff 0.17.5, ShellCheck 0.11.0, pre-commit 4.7.0 |
-| [ant-phylo](../envs/ant-phylo.yml) | 1, 3–9 | NCBI Datasets CLI 18.41.1, SeqKit 2.14.0, BLAST+ 2.17.0, HMMER 3.4, MAFFT 7.525, trimAl 1.5.1, IQ-TREE 2.4.0 (`iqtree2`), MrBayes 3.2.9 (`mb`), ASTRAL-III 5.7.8 (`astral`), PAL2NAL 14 (`pal2nal.pl`), GeneRax 2.1.3, miniprot 0.18, OpenJDK (for Notung) |
+| [ant-phylo](../envs/ant-phylo.yml) | 1, 3–9 | NCBI Datasets CLI 18.41.1, SeqKit 2.14.0, BLAST+ 2.17.0, HMMER 3.4, MAFFT 7.525, trimAl 1.5.1, IQ-TREE 2.4.0 (`iqtree2`), MrBayes 3.2.9 (`mb`), ASTRAL-III 5.7.8 (`astral`), PAL2NAL 14 (`pal2nal.pl`), GeneRax 2.1.3 (a build that crashes; use `ant-generax`), miniprot 0.18, OpenJDK (for Notung) |
+| [ant-generax](../envs/ant-generax.yml) | 8 | GeneRax 2.1.3, build `h103dbdd_1` |
 | [ant-busco](../envs/ant-busco.yml) | 2, 3, 7 | BUSCO 6.1.0; FastTree 2.2.0 (a BUSCO dependency, pinned in the lock; Step 3's PLA1 exploratory tree) |
 | [ant-r](../envs/ant-r.yml) | 3 (Fig. S1), 4, 6, 10 | R 4.5.3, ape 5.8.1, phangorn 2.12.1, phytools 2.5.2 |
 | [ant-signalp](../envs/ant-signalp.yml) | 3 | Python 3.10 and pip; SignalP 6.0 is installed by hand (below) |
@@ -21,7 +22,7 @@ Use conda with the libmamba solver, which is the default in recent conda. Instal
 **Exact rebuild (recommended).** These are the package builds that were tested, so everyone gets identical versions:
 
 ```sh
-for e in ant-py ant-phylo ant-busco ant-r ant-signalp; do
+for e in ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp; do
   conda create -n "$e" --file "envs/$e.linux-64.lock.txt"
 done
 bash envs/fetch_notung.sh
@@ -30,7 +31,7 @@ bash envs/fetch_notung.sh
 **From the specification files.** The `.yml` files pin each tool's version. Dependencies may resolve differently over time.
 
 ```sh
-for e in ant-py ant-phylo ant-busco ant-r ant-signalp; do
+for e in ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp; do
   CONDA_CHANNEL_PRIORITY=strict conda env create -f "envs/$e.yml"
 done
 ```
@@ -95,6 +96,8 @@ On 16 November 2026, on Linux (8 cores, 9 GB RAM):
 - **Lock files:** all four analysis environments were rebuilt from their lock files, BUSCO and IQ-TREE were run from the rebuilt copies, and the test copies were removed. All packages come from conda-forge and bioconda.
 
 - **SignalP 6.0 (19 November 2026):** version 6.0h (fast model, `signalp6` 6.0+h) installed into `ant-signalp` with PyTorch 1.13.1 (CPU build) and numpy 1.26.4. `make check-signalp` agreed with UniProt for all eight anchor proteins: a signal peptide for the seven UniProt annotates with one, none for GAPR-1, which UniProt annotates without one. The predicted cleavage site matched UniProt's exactly for four and was within two residues for the rest. Prediction took about 1 second per sequence on 4 cores.
+
+- **GeneRax (23 November 2026):** the build in `ant-phylo` crashes on every input, so `ant-generax` pins one that works ([check](reports/s08_reconciliation/checks/generax_build.md), `make generax-build-s08`).
 
 Smaller analyses run on this machine. The concatenated species tree (Step 7b) and MrBayes (Step 5) will probably need the group's 16-core PCs.
 

@@ -1,0 +1,37 @@
+family	branch	label	place	robust	same_copies	same_split
+ag5	B004	Myrmica rubra	terminal	3	3	3
+ag5	B005	Pheidole pallidula	terminal	2	2	2
+ag5	B009	Typhlomyrmex rogenhoferi	terminal	2	2	2
+ag5	B011	Stictoponera bicolor	terminal	3	3	3
+ag5	B012	Tetramorium bicarinatum	terminal	3	3	3
+ag5	B014	Tapinoma melanocephalum	terminal	1	1	1
+ag5	B021	Cerapachys sulcinodis	terminal	1	1	1
+ag5	B022	Stigmatomma sp.	terminal	1	1	1
+ag5	B023	Leptanilla sp.	terminal	12	9	8
+ag5	B024	Mystrium camillae	terminal	1	1	1
+ag5	B033	Probolomyrmex sp.	terminal	1	1	1
+ag5	B038	Nasonia vitripennis	terminal	5	3	1
+ag5	B044	Ooceraea biroi	terminal	1	1	1
+ag5	B056	Vollenhovia emeryi	terminal	2	1	1
+ag5	B057	Wasmannia auropunctata	terminal	4	2	2
+ag5	B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	internal	1	1	1
+ag5	B075	Myrmeciinae	internal	2	2	2
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	internal	1	1	1
+ag5	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	internal	1	0	0
+ag5	B121	MRCA of Megaponera analis + Acromyrmex echinatior	internal	1	0	0
+pla1	B001	Acromyrmex echinatior	terminal	1	1	1
+pla1	B002	Lasius flavus s1	terminal	2	2	2
+pla1	B003	Megaponera analis	terminal	1	1	1
+pla1	B005	Pheidole pallidula	terminal	2	2	2
+pla1	B012	Tetramorium bicarinatum	terminal	2	2	2
+pla1	B034	Polistes canadensis	terminal	2	2	2
+pla1	B035	Pseudomyrmex gracilis	terminal	1	1	1
+pla1	B045	Solenopsis invicta	terminal	1	1	1
+pla1	B048	Camponotus floridanus	terminal	1	1	1
+pla1	B056	Vollenhovia emeryi	terminal	4	4	4
+pla1	B057	Wasmannia auropunctata	terminal	1	1	1
+pla1	B060	Trachymyrmex cornetzi	terminal	1	1	1
+pla1	B071	MRCA of Cataglyphis aenescens + Cataglyphis hispanica	internal	1	1	1
+pla1	B075	Myrmeciinae	internal	1	1	1
+pla1	B086	Pseudomyrmecinae	internal	1	1	1
+pla1	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	internal	2	2	2

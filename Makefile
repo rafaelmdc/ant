@@ -1,14 +1,14 @@
 # Entry points for the analysis. See docs/design_system.md.
 SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
-# The steps written so far: one per scripts/sNN_<name>/ folder (s06 … s09 and s11 are still to come).
+# The steps written so far: one per scripts/sNN_<name>/ folder (s09 and s11 are still to come).
 STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_*),$(firstword $(subst _, ,$(notdir $(d))))))
 # Steps with checks.py: make checks-sNN checks the run whose results are in results/ (.done).
-CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07
-ENVS := ant-py ant-phylo ant-busco ant-r ant-signalp
+CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08
+ENVS := ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp
 
-.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 \
-  pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 sources refresh check-urls $(FETCH_TARGETS)
+.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 fig-s3 \
+  pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 summary-s08 duplication-identity-s08 generax-build-s08 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -36,7 +36,7 @@ check-signalp: ## Check an installed SignalP 6.0 against UniProt's signal peptid
 $(STEPS):
 	@bash scripts/lib/run_step.sh $@
 
-checks-s03 checks-s04 checks-s05 checks-s06 checks-s07: ## Check a step's last run into its report's checks/run_checks.tsv
+checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08: ## Check a step's last run into its report's checks/run_checks.tsv
 	@step="$$(basename scripts/$(@:checks-%=%)_*)" && run="$$(cat "results/$$step/.done")" && \
 	  source scripts/lib/common.sh && ant_py "scripts/$$step/checks.py" --root . \
 	  --run "logs/$$step/$$run" --out "docs/reports/$$step/checks/run_checks.tsv"
@@ -55,7 +55,10 @@ fig-1: ## Draw Fig. 1 (species tree, sting states) from the last s07 run into it
 fig-4: ## Draw Fig. 4 (saturation, protein vs nucleotide trees) from the last s06 run
 	@bash scripts/s06_codon_signal/figure.sh docs/reports/s06_codon_signal/figures/fig_4
 
-figures: fig-s1 fig-1 fig-2 fig-4 ## Draw every report figure
+fig-s3: ## Draw Fig. S3 (unverified duplications and losses) from the last s08 run
+	@bash scripts/s08_reconciliation/figure.sh docs/reports/s08_reconciliation/figures/fig_s3
+
+figures: fig-s1 fig-1 fig-2 fig-4 fig-s3 ## Draw every report figure
 
 pilot-s05: ## Time MAFFT, IQ-TREE and a short MrBayes run per family (sets mrbayes_ngen)
 	@bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot
@@ -75,6 +78,17 @@ tree-variants-s03: ## Score exploratory-tree variants: FAMILY= ALIGNMENTS= REFER
 summary-s06: ## Tables for the Step 6 report: saturation by pair class, protein vs nucleotide trees
 	@source scripts/lib/common.sh && ant_py scripts/s06_codon_signal/summary.py --root . \
 	  --out docs/reports/s06_codon_signal/tables
+
+summary-s08: ## Summary tables for the Step 8 report, from the last s08 run
+	@source scripts/lib/common.sh && ant_py scripts/s08_reconciliation/summary.py --root . \
+	  --out docs/reports/s08_reconciliation/tables
+
+duplication-identity-s08: ## Post hoc: do the analyses duplicate the same copies? (duplication_identity.md)
+	@source scripts/lib/common.sh && ant_py scripts/s08_reconciliation/identity.py --root . \
+	  --out docs/reports/s08_reconciliation/checks/duplication_identity
+
+generax-build-s08: ## Check the GeneRax builds on a simulated family (generax_build.md)
+	@bash scripts/s08_reconciliation/generax_build.sh docs/reports/s08_reconciliation/checks/generax_build
 
 differences-s07: ## List where the concatenated, ASTRAL and GAGA trees differ (tree_differences.md)
 	@source scripts/lib/common.sh && ant_py scripts/s07_species_tree/differences.py \

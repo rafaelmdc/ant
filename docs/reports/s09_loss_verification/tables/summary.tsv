@@ -13,12 +13,22 @@ pla1 branches ambiguous between analyses	0
 pla1 losses verified per analysis (lowest-highest)	22-27
 pla1 losses refuted per analysis (lowest-highest)	0-0
 pla1 losses unresolved per analysis (lowest-highest)	4-4
+ag5 unannotated family loci in the sample	181
+ag5 unannotated family loci, incomplete without a verdict	138
 ag5 broken loci, one defect	34
 ag5 broken loci, several defects	8
 ag5 intact missed copies in the sample	1
+pla1 unannotated family loci in the sample	35
+pla1 unannotated family loci, incomplete without a verdict	22
 pla1 broken loci, one defect	4
 pla1 broken loci, several defects	7
 pla1 intact missed copies in the sample	2
+ag5 tandem clusters	28
+ag5 copies in tandem clusters	82 of 128
+ag5 neighbours in clusters that are sister copies	14 of 54
+pla1 tandem clusters	13
+pla1 copies in tandem clusters	33 of 108
+pla1 neighbours in clusters that are sister copies	5 of 20
 ag5 absences deleted	14
 pla1 absences deleted	3
 pla1 absences pseudogene	1

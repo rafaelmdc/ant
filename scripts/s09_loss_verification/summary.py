@@ -21,7 +21,7 @@ def _tsv(path: Path) -> list[dict]:
 def rows(out: Path) -> list[dict]:
     t = {n: _tsv(out / f"{n}.tsv") for n in (
         "loci", "branch_verdicts", "surviving", "missed_copies", "absences", "queue",
-        "comparison", "sensitivity_rates")}  # fmt: skip
+        "comparison", "sensitivity_rates", "positions", "clusters")}  # fmt: skip
     found: list[tuple[str, object]] = []
     for r in t["sensitivity_rates"]:
         found.append((f"{r['family']} sensitivity", r["rate"]))
@@ -40,6 +40,9 @@ def rows(out: Path) -> list[dict]:
     for family in sorted({r["family"] for r in t["loci"]}):
         mine = [r for r in t["loci"] if r["family"] == family and r["sample"] == "yes"
                 and r["annotation"] == "none" and r["call"] == "family"]  # fmt: skip
+        found.append((f"{family} unannotated family loci in the sample", len(mine)))
+        found.append((f"{family} unannotated family loci, incomplete without a verdict",
+                      sum(r["status"] == "unresolved" for r in mine)))  # fmt: skip
         broken = [int(r["defects"]) for r in mine if r["status"] == "broken"]
         found.append((f"{family} broken loci, one defect", sum(d == 1 for d in broken)))
         found.append((f"{family} broken loci, several defects", sum(d > 1 for d in broken)))
@@ -49,6 +52,16 @@ def rows(out: Path) -> list[dict]:
                 sum(r["family"] == family and r["sample"] == "yes" for r in t["missed_copies"]),
             )
         )
+    for family in sorted({r["family"] for r in t["positions"]}):
+        mine = [r for r in t["positions"] if r["family"] == family]
+        clusters = [r for r in t["clusters"] if r["family"] == family]
+        pairs, sisters = (sum(int(r[k]) for r in clusters)
+                          for k in ("neighbour_pairs", "sister_pairs"))  # fmt: skip
+        found.append((f"{family} tandem clusters", len(clusters)))
+        found.append((f"{family} copies in tandem clusters",
+                      f"{sum(bool(r['cluster']) for r in mine)} of {len(mine)}"))  # fmt: skip
+        found.append((f"{family} neighbours in clusters that are sister copies",
+                      f"{sisters} of {pairs}"))  # fmt: skip
     for family, n in sorted(Counter((r["family"], r["class"]) for r in t["absences"]).items()):
         found.append((f"{family[0]} absences {family[1]}", n))
     for k, n in sorted(Counter(r["verdict"] for r in t["comparison"]).items()):

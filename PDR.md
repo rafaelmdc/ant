@@ -297,12 +297,19 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Third codon positions are saturated between subfamilies, not within them; positions 1+2 are not saturated.
    - By the Step 6 rule, both families use the all-nucleotide trees downstream: PLA1 clearly, Ag5 by a margin of less than one duplication.
    - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Step 8 reconciles the nucleotide trees only (user decision, 23 November 2026; [Step 8 rules](#step-8-rules)).
-10. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) is done (`s08_reconciliation/20261123T193704Z`; [report](docs/reports/s08_reconciliation/README.md)). It took 7 minutes on the laptop. Every loss is unverified.
+10. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) is done (`s08_reconciliation/20261123T193704Z`; [report](docs/reports/s08_reconciliation/README.md)). It took 7 minutes on the laptop. Its losses are checked by Step 9 (item 11).
    - Robust counts (reached by both methods, under both species trees and every root; not necessarily the same events): 48 duplications and 31 losses in Ag5, 24 and 19 in PLA1. Most robust duplications are on terminal branches.
    - Post hoc, 38 of Ag5's 48 and all 24 of PLA1's robust duplications have the same copies in every analysis. Ag5's two deepest do not, so they are not established ([check](docs/reports/s08_reconciliation/checks/duplication_identity.md)).
    - No formicine has an Ag5 copy; three copies are lost on the branch leading to them after rearrangement and in GeneRax (four at the midpoint root). PLA1 keeps one copy there.
    - Ag5's root stays unresolved: the ant-clade tree is not rejected (AU p = 0.498).
    - 87 branches with a loss go to Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)), in `losses_to_verify.tsv`.
+11. Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)) is done (`s09_loss_verification/20261123T224633Z`; [report](docs/reports/s09_loss_verification/README.md)).
+   - Of Step 8's 50 robust losses, the genomes support 44 (29 of 31 in Ag5, 15 of 19 in PLA1), leave 6 unresolved and refute none. Queries of other species find 127 of 128 annotated Ag5 copies and all 108 of PLA1.
+   - No formicine genome holds an identifiable Ag5 copy; the three robust losses on their branch are supported.
+   - Three intact missed copies triggered the one rerun (`s09_loss_verification_rerun/20261123T231623Z`): robust Ag5 losses 31 → 28 (formicine branch 3 → 2), PLA1 duplications 24 → 30 and losses 19 → 21. Most changes are not on the branches of the new copies, so the event counts depend on the gene trees. The rerun replaces nothing.
+   - The sensitivity control was corrected after the first run was read, to do what its rule says; the rule is unchanged.
+   - Post hoc (user decision, 23 November 2026): 2 of 53 unannotated broken loci owe their stop to a misplaced intron boundary; the rule "broken = any in-frame stop" is kept as written ([check](docs/reports/s09_loss_verification/checks/splice_stops.md)).
+   - Still to do: Fig. 3, and a later pass over all figures.
 
 ## Sources
 

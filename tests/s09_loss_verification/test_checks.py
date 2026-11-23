@@ -33,6 +33,9 @@ def root(tmp_path):
     write(out / "branch_verdicts.tsv", ["family", "branch", "robust", "verified", "ambiguous",
                                         "unresolved_max", "refuted_max"],
           [["ag5", "B1", 1, 1, "no", 0, 0]])  # fmt: skip
+    write(out / "positions.tsv", ["family", "cluster"], [["ag5", "c1"], ["ag5", "c1"], ["ag5", ""]])
+    write(out / "clusters.tsv", ["family", "size", "neighbour_pairs", "sister_pairs"],
+          [["ag5", 2, 1, 1]])  # fmt: skip
     write(out / "sensitivity.tsv", ["dataset_id", "family", "copies", "recovered"],
           [["A", "ag5", 2, 2]])  # fmt: skip
     write(out / "sensitivity_rates.tsv", ["family", "rate", "passes"], [["ag5", 1.0, "yes"]])
@@ -101,3 +104,12 @@ def test_the_summary_counts_one_defect_pseudogenes_apart(root):
     assert rows["ag5 intact missed copies in the sample"] == 1
     assert rows["ag5 robust losses verified"] == "1 of 1"
     assert rows["GAGA/RefSeq disagreements: gaga_right"] == 1
+
+
+def test_the_summary_counts_clusters_and_unannotated_loci(root):
+    rows = {r["item"]: r["value"] for r in summary.rows(root / "results/s09_loss_verification")}
+    assert rows["ag5 tandem clusters"] == 1
+    assert rows["ag5 copies in tandem clusters"] == "2 of 3"
+    assert rows["ag5 neighbours in clusters that are sister copies"] == "1 of 1"
+    assert rows["ag5 unannotated family loci in the sample"] == 2
+    assert rows["ag5 unannotated family loci, incomplete without a verdict"] == 0

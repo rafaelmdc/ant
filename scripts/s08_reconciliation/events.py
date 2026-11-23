@@ -177,11 +177,18 @@ def _read_notung(text: str, b, tree: str) -> dict[str, dict]:
 
 
 def _read_generax(text: str, b, tree: str) -> dict[str, dict]:
+    """GeneRax leaves out the branches below a branch that lost every copy: they have none."""
     found = {b.branch(k): v for k, v in generax.parse(text).items()}
-    missing = set(b.parent[tree]) - set(found)
-    if missing:
-        raise ValueError(f"GeneRax's table lacks branches {sorted(missing)[:3]}")
-    return found
+    parent = b.parent[tree]
+    out = dict(found)
+    for branch in sorted(set(parent) - set(found)):
+        above = parent[branch]
+        while above and above not in found:
+            above = parent[above]
+        if not above or found[above]["copies"]:
+            raise ValueError(f"GeneRax's table lacks branch {branch}")
+        out[branch] = {"duplications": 0, "losses": 0, "copies": 0}
+    return out
 
 
 def _collect_family(family: str, work: Path, out: Path, b) -> list[dict]:

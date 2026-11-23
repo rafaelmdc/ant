@@ -112,3 +112,33 @@ def test_totals_sum_branches_and_count_optima():
 def test_totals_that_differ_between_optima_show_the_range():
     rows = [ev("notung", "concat", "midpoint", n, optimum=n) for n in (1, 2)]
     assert events.totals(rows)[0]["duplications"] == "1-2"
+
+
+HEAD = "species_label, speciations, duplications, losses, transfers, presence, origination\n"
+
+
+def _tables():
+    b = events.branches.Branches({"concat": "((A,B),(C,D));"})
+    by = {"".join(sorted(c)): i for c, i in b.id.items()}
+
+    def text(rows):
+        return HEAD + "".join(f"{n}, {c}, 0, {lost}, 0, 1, 0\n" for n, c, lost in rows)
+
+    return b, by, text
+
+
+def test_generax_leaves_out_branches_below_a_loss_and_they_have_no_copies():
+    b, by, text = _tables()
+    rows = [(by["ABCD"], 1, 0), (by["AB"], 0, 1), (by["CD"], 1, 0), (by["C"], 1, 0),
+            (by["D"], 1, 0)]  # fmt: skip
+    found = events._read_generax(text(rows), b, "concat")
+    assert set(found) == set(b.parent["concat"])
+    assert found[by["A"]] == {"duplications": 0, "losses": 0, "copies": 0}
+
+
+def test_a_branch_left_out_below_a_branch_with_copies_is_an_error():
+    b, by, text = _tables()
+    rows = [(by["ABCD"], 1, 0), (by["AB"], 1, 0), (by["CD"], 1, 0), (by["C"], 1, 0),
+            (by["D"], 1, 0), (by["A"], 1, 0)]  # fmt: skip
+    with pytest.raises(ValueError, match=by["B"]):
+        events._read_generax(text(rows), b, "concat")

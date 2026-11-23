@@ -1,0 +1,7 @@
+family	root	species_tree	duplications_raw	duplications_rearranged	duplications_removed_pct	losses_raw	losses_rearranged	losses_removed_pct
+ag5	midpoint	astral	81	57	29.6	185	49	73.5
+ag5	midpoint	concat	80	56	30.0	175	50	71.4
+ag5	outgroup_constrained	astral	79	57	27.8	172	38	77.9
+ag5	outgroup_constrained	concat	79	56	29.1	166	39	76.5
+pla1	outgroup	astral	47	32	31.9	91	31	65.9
+pla1	outgroup	concat	48	32	33.3	94	31	67.0

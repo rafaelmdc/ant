@@ -16,7 +16,8 @@ if [[ "${1:-}" == generax ]]; then
   d="$INTERIM_DIR/$2/generax_$3"
   in_env ant-generax generax -f "$d/families.txt" -s "$d/species.nwk" -r "$(p generax_rec_model)" \
     --geneSearchStrategy SPR --max-spr-radius "$(p generax_spr_radius)" --seed "$seed" \
-    -p "$d/run" >"$d/generax.log" 2>&1 || { tail -20 "$d/generax.log" >&2 && exit 1; }
+    -p "$d/run" >"$d/generax.log" 2>&1 ||
+    { tail -20 "$d/generax.log" >&2 && echo "GeneRax failed on $2 ($3)" >&2 && exit 1; }
   ant_py "$here/events.py" generax-log "$d/generax.log" "$2"
   exit 0
 fi

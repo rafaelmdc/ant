@@ -1,0 +1,5 @@
+family	event	robust	terminal	internal	branches	all_agree	sum_highest	method	root	species_tree	optimum
+ag5	duplications	48	42	6	37	16	71	16	4	8	0
+ag5	losses	31	19	12	54	18	79	23	15	23	0
+pla1	duplications	24	19	5	30	13	41	17	0	2	0
+pla1	losses	19	13	6	33	13	39	16	0	6	0

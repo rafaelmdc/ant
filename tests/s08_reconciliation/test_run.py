@@ -233,3 +233,10 @@ def test_a_discarded_generax_family_stops_the_step(repo, tmp_path):
     (tmp_path / "fake/generax.py").write_text(text)
     result = run(repo, tmp_path)
     assert result.returncode != 0 and "GeneRax discarded" in result.stderr
+
+
+def test_a_crash_of_generax_names_the_family_and_the_tree(repo, tmp_path):
+    (tmp_path / "fake/generax.py").write_text("import sys; print('segfault'); sys.exit(134)\n")
+    result = run(repo, tmp_path)
+    assert result.returncode != 0
+    assert "GeneRax failed on ag5 (concat)" in result.stderr

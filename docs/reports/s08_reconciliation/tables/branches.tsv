@@ -1,0 +1,124 @@
+branch	label	trees	n_taxa	members
+B001	Acromyrmex echinatior	concat,astral	1	GAGA-0014
+B002	Lasius flavus s1	concat,astral	1	GAGA-0024
+B003	Megaponera analis	concat,astral	1	GAGA-0025
+B004	Myrmica rubra	concat,astral	1	GAGA-0028
+B005	Pheidole pallidula	concat,astral	1	GAGA-0080
+B006	Anoplolepis gracilipes	concat,astral	1	GAGA-0199
+B007	Temnothorax longispinosus	concat,astral	1	GAGA-0223
+B008	Temnothorax americanus	concat,astral	1	GAGA-0224
+B009	Typhlomyrmex rogenhoferi	concat,astral	1	GAGA-0234
+B010	Monomorium pharaonis	concat,astral	1	GAGA-0245
+B011	Stictoponera bicolor	concat,astral	1	GAGA-0306
+B012	Tetramorium bicarinatum	concat,astral	1	GAGA-0333
+B013	Oecophylla smaragdina	concat,astral	1	GAGA-0336
+B014	Tapinoma melanocephalum	concat,astral	1	GAGA-0337
+B015	Nylanderia fulva	concat,astral	1	GAGA-0341
+B016	Pseudomyrmex spinicola	concat,astral	1	GAGA-0343
+B017	Leptogenys diminuta	concat,astral	1	GAGA-0352
+B018	Cataglyphis aenescens	concat,astral	1	GAGA-0354
+B019	Iridomyrmex anceps	concat,astral	1	GAGA-0363
+B020	Tetraponera rufonigra	concat,astral	1	GAGA-0365
+B021	Cerapachys sulcinodis	concat,astral	1	GAGA-0379
+B022	Stigmatomma sp.	concat,astral	1	GAGA-0391
+B023	Leptanilla sp.	concat,astral	1	GAGA-0392
+B024	Mystrium camillae	concat,astral	1	GAGA-0404
+B025	Temnothorax nylanderi	concat,astral	1	GAGA-0510
+B026	Cardiocondyla obscurior	concat,astral	1	GAGA-0515
+B027	Myrmecia pilosula	concat,astral	1	GAGA-0517
+B028	Myrmecia croslandi 2n=4	concat,astral	1	GAGA-0522
+B029	Liometopum microcephalum	concat,astral	1	GAGA-0528
+B030	Dorylus orientalis	concat,astral	1	GAGA-0534
+B031	Proceratium cf. bruelheidei	concat,astral	1	GAGA-0537
+B032	Paraponera clavata	concat,astral	1	GAGA-0552
+B033	Probolomyrmex sp.	concat,astral	1	GAGA-0580
+B034	Polistes canadensis	concat,astral	1	GCF_001313835.1
+B035	Pseudomyrmex gracilis	concat,astral	1	GCF_002006095.1
+B036	Temnothorax curvispinosus	concat,astral	1	GCF_003070985.1
+B037	Apis mellifera	concat,astral	1	GCF_003254395.2
+B038	Nasonia vitripennis	concat,astral	1	GCF_009193385.2
+B039	Cataglyphis hispanica	concat,astral	1	GCF_021464435.1
+B040	Camponotus vicinus	concat,astral	1	GCF_025532165.1
+B041	Prenolepis imparis	concat,astral	1	GCF_030444845.1
+B042	Polyergus mexicanus	concat,astral	1	GCF_030449975.1
+B043	Vespula vulgaris	concat,astral	1	GCF_905475345.1
+B044	Ooceraea biroi	concat,astral	1	NCBI-0001
+B045	Solenopsis invicta	concat,astral	1	NCBI-0002
+B046	Atta cephalotes	concat,astral	1	NCBI-0003
+B047	Atta colombica	concat,astral	1	NCBI-0004
+B048	Camponotus floridanus	concat,astral	1	NCBI-0005
+B049	Cyphomyrmex costatus	concat,astral	1	NCBI-0006
+B050	Dinoponera quadriceps	concat,astral	1	NCBI-0007
+B051	Formica exsecta	concat,astral	1	NCBI-0008
+B052	Harpegnathos saltator	concat,astral	1	NCBI-0009
+B053	Linepithema humile	concat,astral	1	NCBI-0010
+B054	Odontomachus brunneus	concat,astral	1	NCBI-0011
+B055	Pogonomyrmex barbatus	concat,astral	1	NCBI-0012
+B056	Vollenhovia emeryi	concat,astral	1	NCBI-0013
+B057	Wasmannia auropunctata	concat,astral	1	NCBI-0014
+B058	Trachymyrmex zeteki	concat,astral	1	NCBI-0015
+B059	Trachymyrmex septentrionalis	concat,astral	1	NCBI-0016
+B060	Trachymyrmex cornetzi	concat,astral	1	NCBI-0017
+B061	MRCA of Megaponera analis + Leptogenys diminuta	concat,astral	2	GAGA-0025,GAGA-0352
+B062	MRCA of Myrmica rubra + Pogonomyrmex barbatus	concat	2	GAGA-0028,NCBI-0012
+B063	MRCA of Pheidole pallidula + Wasmannia auropunctata	concat,astral	2	GAGA-0080,NCBI-0014
+B064	MRCA of Temnothorax longispinosus + Temnothorax curvispinosus	concat,astral	2	GAGA-0223,GCF_003070985.1
+B065	Ectatomminae	concat,astral	2	GAGA-0234,GAGA-0306
+B066	MRCA of Monomorium pharaonis + Solenopsis invicta	concat,astral	2	GAGA-0245,NCBI-0002
+B067	MRCA of Tetramorium bicarinatum + Cardiocondyla obscurior	concat	2	GAGA-0333,GAGA-0515
+B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	concat,astral	2	GAGA-0337,GAGA-0528
+B069	MRCA of Nylanderia fulva + Prenolepis imparis	concat,astral	2	GAGA-0341,GCF_030444845.1
+B070	MRCA of Pseudomyrmex spinicola + Pseudomyrmex gracilis	concat,astral	2	GAGA-0343,GCF_002006095.1
+B071	MRCA of Cataglyphis aenescens + Cataglyphis hispanica	concat,astral	2	GAGA-0354,GCF_021464435.1
+B072	MRCA of Iridomyrmex anceps + Linepithema humile	concat,astral	2	GAGA-0363,NCBI-0010
+B073	MRCA of Cerapachys sulcinodis + Ooceraea biroi	concat,astral	2	GAGA-0379,NCBI-0001
+B074	Amblyoponinae	concat,astral	2	GAGA-0391,GAGA-0404
+B075	Myrmeciinae	concat,astral	2	GAGA-0517,GAGA-0522
+B076	Proceratiinae	concat,astral	2	GAGA-0537,GAGA-0580
+B077	MRCA of Polistes canadensis + Vespula vulgaris	concat,astral	2	GCF_001313835.1,GCF_905475345.1
+B078	MRCA of Camponotus vicinus + Camponotus floridanus	concat,astral	2	GCF_025532165.1,NCBI-0005
+B079	MRCA of Polyergus mexicanus + Formica exsecta	concat,astral	2	GCF_030449975.1,NCBI-0008
+B080	MRCA of Atta cephalotes + Atta colombica	concat,astral	2	NCBI-0003,NCBI-0004
+B081	MRCA of Acromyrmex echinatior + Atta cephalotes	concat,astral	3	GAGA-0014,NCBI-0003,NCBI-0004
+B082	MRCA of Lasius flavus s1 + Nylanderia fulva	concat,astral	3	GAGA-0024,GAGA-0341,GCF_030444845.1
+B083	MRCA of Megaponera analis + Odontomachus brunneus	concat,astral	3	GAGA-0025,GAGA-0352,NCBI-0011
+B084	MRCA of Temnothorax longispinosus + Temnothorax americanus	concat,astral	3	GAGA-0223,GAGA-0224,GCF_003070985.1
+B085	MRCA of Oecophylla smaragdina + Camponotus vicinus	concat,astral	3	GAGA-0336,GCF_025532165.1,NCBI-0005
+B086	Pseudomyrmecinae	concat,astral	3	GAGA-0343,GAGA-0365,GCF_002006095.1
+B087	Dorylinae	concat,astral	3	GAGA-0379,GAGA-0534,NCBI-0001
+B088	MRCA of Paraponera clavata + Stigmatomma sp.	astral	3	GAGA-0391,GAGA-0404,GAGA-0552
+B089	MRCA of Polistes canadensis + Apis mellifera	concat,astral	3	GCF_001313835.1,GCF_003254395.2,GCF_905475345.1
+B090	MRCA of Trachymyrmex septentrionalis + Acromyrmex echinatior	concat,astral	4	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016
+B091	MRCA of Megaponera analis + Harpegnathos saltator	concat,astral	4	GAGA-0025,GAGA-0352,NCBI-0009,NCBI-0011
+B092	MRCA of Temnothorax longispinosus + Temnothorax nylanderi	concat,astral	4	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1
+B093	Dolichoderinae	concat,astral	4	GAGA-0337,GAGA-0363,GAGA-0528,NCBI-0010
+B094	MRCA of Cataglyphis aenescens + Polyergus mexicanus	concat,astral	4	GAGA-0354,GCF_021464435.1,GCF_030449975.1,NCBI-0008
+B095	MRCA of Stigmatomma sp. + Proceratium cf. bruelheidei	concat	4	GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0580
+B096	MRCA of Polistes canadensis + Nasonia vitripennis	concat,astral	4	GCF_001313835.1,GCF_003254395.2,GCF_009193385.2,GCF_905475345.1
+B097	MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior	concat,astral	5	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016,NCBI-0017
+B098	Ponerinae	concat,astral	5	GAGA-0025,GAGA-0352,NCBI-0007,NCBI-0009,NCBI-0011
+B099	MRCA of Temnothorax longispinosus + Vollenhovia emeryi	concat,astral	5	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1,NCBI-0013
+B100	MRCA of Pseudomyrmex spinicola + Myrmecia pilosula	concat,astral	5	GAGA-0343,GAGA-0365,GAGA-0517,GAGA-0522,GCF_002006095.1
+B101	MRCA of Proceratium cf. bruelheidei + Stigmatomma sp.	astral	5	GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0552,GAGA-0580
+B102	MRCA of Trachymyrmex zeteki + Acromyrmex echinatior	concat,astral	6	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0015,NCBI-0016,NCBI-0017
+B103	MRCA of Megaponera analis + Paraponera clavata	concat	6	GAGA-0025,GAGA-0352,GAGA-0552,NCBI-0007,NCBI-0009,NCBI-0011
+B104	MRCA of Tetramorium bicarinatum + Temnothorax longispinosus	astral	6	GAGA-0223,GAGA-0224,GAGA-0333,GAGA-0510,GCF_003070985.1,NCBI-0013
+B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	concat,astral	7	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0015,NCBI-0016,NCBI-0017
+B106	MRCA of Temnothorax longispinosus + Tetramorium bicarinatum	concat,astral	7	GAGA-0223,GAGA-0224,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0013
+B107	MRCA of Oecophylla smaragdina + Cataglyphis aenescens	concat,astral	7	GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008
+B108	MRCA of Anoplolepis gracilipes + Oecophylla smaragdina	concat,astral	8	GAGA-0199,GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008
+B109	MRCA of Pheidole pallidula + Acromyrmex echinatior	concat,astral	9	GAGA-0014,GAGA-0080,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B110	MRCA of Tapinoma melanocephalum + Pseudomyrmex spinicola	concat,astral	9	GAGA-0337,GAGA-0343,GAGA-0363,GAGA-0365,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,NCBI-0010
+B111	MRCA of Megaponera analis + Stigmatomma sp.	concat,astral	10	GAGA-0025,GAGA-0352,GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0552,GAGA-0580,NCBI-0007,NCBI-0009,NCBI-0011
+B112	MRCA of Monomorium pharaonis + Acromyrmex echinatior	concat,astral	11	GAGA-0014,GAGA-0080,GAGA-0245,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B113	Formicinae	concat,astral	11	GAGA-0024,GAGA-0199,GAGA-0336,GAGA-0341,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0005,NCBI-0008
+B114	MRCA of Temnothorax longispinosus + Acromyrmex echinatior	concat,astral	18	GAGA-0014,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B115	MRCA of Myrmica rubra + Acromyrmex echinatior	astral	19	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B116	Myrmicinae	concat,astral	20	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B117	MRCA of Typhlomyrmex rogenhoferi + Acromyrmex echinatior	concat,astral	22	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B118	MRCA of Lasius flavus s1 + Acromyrmex echinatior	concat,astral	33	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0341,GAGA-0354,GAGA-0510,GAGA-0515,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	concat,astral	42	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B120	MRCA of Cerapachys sulcinodis + Acromyrmex echinatior	concat,astral	45	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B121	MRCA of Megaponera analis + Acromyrmex echinatior	concat,astral	55	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B122	Formicidae	concat,astral	56	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0392,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017
+B123	MRCA of Polistes canadensis + Acromyrmex echinatior	concat,astral	60	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0392,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_001313835.1,GCF_002006095.1,GCF_003070985.1,GCF_003254395.2,GCF_009193385.2,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,GCF_905475345.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017

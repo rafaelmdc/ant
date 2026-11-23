@@ -4,6 +4,20 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-23
 
+### Step 8: reconciliation (`s08_reconciliation/20261123T193704Z`)
+- **[Step 8 rules](PDR.md#step-8-rules)** (decided by the user, 23 November 2026, before any run on the real families): nucleotide gene trees, both species trees; Notung with rearrangement, on the roots Step 5's rule gives; GeneRax with one GTR+G model; robust events = the lowest count per branch over both methods, both species trees and every root; Fig. S3 is marked unverified and Fig. 3 waits for Step 9.
+- **Found while writing the code, before the run:** Notung moves a weakly supported root to reduce events, so the root's branch is never rearranged.
+- **[Report](docs/reports/s08_reconciliation/README.md):**
+  - Robust: 48 duplications and 31 losses in Ag5, 24 and 19 in PLA1. Most duplications are on terminal branches (*Leptanilla* 12).
+  - Every analysis puts the loss of all Ag5 copies on the branch leading to Formicinae (3 copies, 4 at the midpoint root); PLA1 keeps one copy there.
+  - Rearranging weak branches removes about a third of the duplications and two thirds to three quarters of the losses.
+  - Ag5's ant-clade tree is not rejected by the AU test (p = 0.498), so both of its roots were used.
+  - 87 branches with a loss go to Step 9.
+- **GeneRax environment:** the build in `ant-phylo` crashes; `ant-generax` pins one that works. Of a partition file GeneRax uses only the first model ([check](docs/reports/s08_reconciliation/checks/generax_build.md)).
+- **First attempt** (`20261123T192753Z`, not used): GeneRax leaves out the branches that no copy reaches; they are now read as without events only below a branch with no copies, and any other gap stops the run.
+- **Docs corrected:** PDR Next steps items 7 and 9 and the README's status were out of date.
+- **Make:** `make s08`, `make checks-s08`, `make fig-s3`, `make generax-build-s08`. The node-label code of Fig. 1 is shared (`scripts/lib/figure_layout.R`).
+
 ### Post hoc decisions labelled
 - **Rule** (decided by the user, 23 November 2026): a decision rule agreed before a run is applied as written; a close result is reported as close; robustness checks are planned before the run, never added after seeing the result. Step 8 therefore reconciles the nucleotide trees only, as Step 6's rule chose.
 - **Earlier decisions taken after seeing results are now labelled post hoc**, with what that means for their reading; none is reversed:

@@ -6,7 +6,7 @@ Course project on the duplication and loss of venom allergen genes across ants, 
 - **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–7 and the tip states of Step 10 have been run; their reports are in [docs/reports/](docs/reports/README.md).
+Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–8 and the tip states of Step 10 have been run; their reports are in [docs/reports/](docs/reports/README.md).
 
 ## Start here
 
@@ -65,8 +65,9 @@ Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a metho
   - Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)): alignments and gene trees.
   - Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)): protein against nucleotide signal.
   - Step 7 ([#16](https://github.com/rafaelmdc/ant/issues/16)–[#18](https://github.com/rafaelmdc/ant/issues/18)): the BUSCO species trees.
+  - Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)): reconciliation of the Ag5 and PLA1 gene trees (losses unverified).
   - Step 10, tip states only ([#29](https://github.com/rafaelmdc/ant/issues/29)): sting and venom coding, draft.
-- **Next:** Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)), reconciliation.
+- **Next:** Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)), checking the inferred losses in the genomes.
 - **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 
 Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link step READMEs, provenance records and reviewed outputs to the relevant issues.

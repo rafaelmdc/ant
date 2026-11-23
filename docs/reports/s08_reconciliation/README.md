@@ -1,23 +1,110 @@
-# Step 8: reconciliation
+# Step 8: duplications and losses of Ag5 and PLA1 on the species trees
 
-No run yet. The rules are in the [decision record](../../../PDR.md#step-8-rules).
+**Run.** Produced by run `s08_reconciliation/20261123T193704Z` (commit `a164249`, clean working tree, status success), from the Step 6 gene trees and the Step 7 species trees. It took 7 minutes on the laptop. An earlier attempt (`20261123T192753Z`) stopped while reading GeneRax's tables, which leave out branches that no gene copy reaches. Only the reading was corrected; no rule changed.
+
+**Method and decisions:** [PDR, Step 8 rules](../../../PDR.md#step-8-rules), set before any run on the real families, and the [s08 README](../../../scripts/s08_reconciliation/README.md).
+
+**Every loss below is inferred, not verified.** None has been checked in a genome; that is Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)).
 
 ## Summary
 
-No run yet.
+- **Robust events** are those found by both methods, under both species trees and every root. Ag5 has 48 robust duplications and 31 robust losses; PLA1 has 24 and 19.
+- **Most robust duplications are on terminal branches:** 42 of the 48 in Ag5 and 19 of the 24 in PLA1. *Leptanilla* alone has 12 of Ag5's, and *Nasonia* 5.
+- **Formicinae.** Every analysis places the loss of all Ag5 copies on the branch leading to Formicinae: three copies, or four with the midpoint root. PLA1 keeps one copy there, and no loss is inferred.
+- **Deep events.** Ag5 has one robust duplication in the ancestor of all ants except *Leptanilla*, and one in the ancestor of the formicoids except Dorylinae. PLA1 has one robust loss on that second branch.
+- **Rearranging weak gene-tree branches** removes about a third of the duplications and two thirds to three quarters of the losses.
+- **Ag5's root is unresolved.** The tree in which the ant copies form one clade is not rejected (AU p = 0.498) and is 0.6 log-likelihood units worse than the ML tree.
+- **For Step 9:** 87 branches with a loss, which concern 117 pairs of species and family.
 
 ## Methods
 
-See the [step README](../../../scripts/s08_reconciliation/README.md).
+**Gene trees and species trees.** The all-nucleotide maximum-likelihood tree of each family (128 Ag5 and 107 PLA1 copies; Step 6) was reconciled with the concatenated and the ASTRAL species tree (Step 7).
+
+**Roots.** Each gene tree was rooted on the copies of the outgroup species (*Vespula*, *Polistes*, *Nasonia*) when they formed one side of a split, and at the midpoint when that differed or the outgroup copies were split. For a split outgroup, the best tree in which all ant copies form one clade was inferred with IQ-TREE 2.4.0 (Minh et al. 2020) and compared with the ML tree by the approximately unbiased test (Shimodaira 2002). If it was not rejected at p < 0.05, it was rooted on the outgroup copies and used as well.
+
+**Parsimony.** Notung 2.9.1.5 (Chen et al. 2000; Stolzer et al. 2012) reconciled each rooted tree as it was, and after rearranging the branches below UFBoot 95 or SH-aLRT 80 to the arrangement that costs least (duplication 1.5, loss 1). The root's own branch was never rearranged, so that the root did not depend on the events counted.
+
+**Likelihood.** GeneRax 2.1.3 (Morel et al. 2020) corrected and reconciled each family under the UndatedDL model, with one GTR+G model for all sites. It chose its own root.
+
+**Counting.** Duplications and losses were counted on each branch of the species tree. A branch is the same in both species trees when the same species descend from it. Its robust count is the lowest over Notung with rearrangement and GeneRax, under both species trees and every root. A branch found in only one species tree has a robust count of 0. Where the highest count is above the robust one, the difference is labelled by what it depends on: the method, the species tree or the root.
 
 ## Results
 
-No run yet.
+**Roots** ([roots](tables/roots_ag5.tsv), [AU test](tables/au_ag5.tsv)). The Ag5 outgroup copies are not one side of any split. The ML tree was therefore rooted at its midpoint, and the tree with an ant clade, which the AU test does not reject (p = 0.498; log-likelihood −25,290.1 against −25,289.5), was rooted on the outgroup copies. In PLA1 the outgroup copies form one side of a split and the outgroup and midpoint roots agree, so there is one root.
+
+**(i) Raw against rearranged gene trees** ([totals](tables/totals.tsv)). Weak branches account for about 30% of Ag5's duplications and a third of PLA1's, and for two thirds to three quarters of the losses.
+
+| Family | Root | Species tree | Duplications, raw → rearranged | Losses, raw → rearranged |
+| --- | --- | --- | --- | --- |
+| Ag5 | midpoint | concatenated | 80 → 56 | 175 → 50 |
+| Ag5 | midpoint | ASTRAL | 81 → 57 | 185 → 49 |
+| Ag5 | ant clade | concatenated | 79 → 56 | 166 → 39 |
+| Ag5 | ant clade | ASTRAL | 79 → 57 | 172 → 38 |
+| PLA1 | outgroup | concatenated | 48 → 32 | 94 → 31 |
+| PLA1 | outgroup | ASTRAL | 47 → 32 | 91 → 31 |
+
+**(ii) Notung against GeneRax.** GeneRax infers 60–61 duplications and 58–60 losses in Ag5, and 32 and 26 in PLA1. Duplications are close to Notung's (56–57 and 32). Losses are above Notung's in Ag5 (38–50) and below them in PLA1 (31). The method is the most frequent reason for a count that is not robust; for Ag5 losses, the species tree is as frequent.
+
+| | Robust events | Branches with any event | Branches where all analyses agree | Sum of each branch's highest count |
+| --- | --- | --- | --- | --- |
+| Ag5 duplications | 48 | 37 | 16 | 71 |
+| Ag5 losses | 31 | 54 | 18 | 79 |
+| PLA1 duplications | 24 | 30 | 13 | 41 |
+| PLA1 losses | 19 | 33 | 13 | 39 |
+
+No single analysis infers as many events as the last column, which adds the highest counts of different analyses.
+
+**(iii) Concatenated against ASTRAL.** Each species tree has four branches that the other lacks, all among the poneroids and at the base of Myrmicinae (Step 7); their events are never robust. Between the two trees, totals differ by at most one duplication, and by up to ten losses on the raw gene trees and two otherwise.
+
+**(iv) Roots (Ag5, Notung only).** Both roots give the same number of duplications after rearrangement. The ant-clade root gives 11 fewer losses. The midpoint root puts four copies lost on the formicine branch, the ant-clade root three, as GeneRax does. The ancestor of all ants has one copy with the ant-clade root and by GeneRax on the ASTRAL tree, and two with the midpoint root and by GeneRax on the concatenated tree.
+
+**Where the robust events are** ([Fig. S3](figures/fig_s3/fig_s3_events.pdf); [robust.tsv](tables/robust.tsv)).
+- **Ag5 duplications.** On terminal branches: *Leptanilla* 12, *Nasonia* 5, *Wasmannia* 4, *Myrmica*, *Tetramorium* and *Stictoponera* 3 each, and one or two in nine other species. On internal branches: Myrmeciinae 2, and one each in the fungus-growing ants (*Cyphomyrmex* to *Acromyrmex*), *Tapinoma* with *Liometopum*, the formicoids except Dorylinae, and all ants except *Leptanilla*.
+- **Ag5 losses.** On internal branches: Formicinae 3, and one each on the branches to Myrmicinae, Dolichoderinae, Ectatomminae, Pseudomyrmecinae with Myrmeciinae, *Temnothorax*, the myrmicine clade from *Monomorium* to *Acromyrmex*, and three nested groups of fungus-growing ants. The other 19 are on terminal branches.
+- **PLA1 duplications.** On terminal branches: *Vollenhovia* 4, *Polistes*, *Lasius*, *Pheidole* and *Tetramorium* 2 each, and one in seven other species. On internal branches: 2 in the fungus-growing ants, and one each in Myrmeciinae, Pseudomyrmecinae and *Cataglyphis*.
+- **PLA1 losses.** On internal branches: 2 in five of the fungus-growing ants (*Trachymyrmex cornetzi* to *Acromyrmex*) and 2 in *Atta*; one in the formicoids except Dorylinae, and one in Proceratiinae. The other 13 are on terminal branches, among them *Paraponera*, *Harpegnathos*, *Apis* and *Nasonia*, which have no copy.
+
+**Losses sent to Step 9** ([losses_to_verify.tsv](tables/losses_to_verify.tsv)). The list has 365 rows, one per species below a branch with a loss; 151 of them rest on a robust loss. In 92, Step 3 had already queued the species for that family. A loss on an internal branch sends every species below it, so all 60 species are listed for Ag5 and 57 for PLA1.
 
 ## Interpretation
 
-No run yet.
+- **Where Ag5 was lost.** The absence of Ag5 in all 11 formicines is explained by losses on the single branch leading to them, in every analysis, not by separate losses in each species. Ten of the 11 are coded as having lost the sting (Step 10, draft); whether the two changes fall on the same branch depends on the reconstruction of the sting, which is not done. The same branch would not show that one caused the other. The absence itself is unverified.
+- **The two families differ in Formicinae.** PLA1 is kept there as one copy, with no loss inferred.
+- **Most duplications are recent.** The 12 robust duplications of *Leptanilla* are on its own branch, so its 13 Ag5 copies arose within that lineage, if they are 13 genes. Tandem copies, unmerged haplotypes and split gene models cannot be told apart here; Step 9's gene positions can help.
+- **Ag5 in the ancestor of ants.** One or two copies, depending on the root, which these data do not resolve.
+- **Losses are the weaker evidence.** Most of those on the raw trees disappear once weak branches may move. Of the branches with a loss, all analyses agree on 18 of 54 in Ag5 and 13 of 33 in PLA1 (duplications: 16 of 37 and 13 of 30). They are candidates until checked.
+
+### Limitations
+
+- **Unpartitioned likelihood model.** GeneRax used one GTR+G model for all sites, so the saturated third positions are not modelled separately, as they are in the starting trees.
+- **GeneRax's own root.** It cannot be given a root, so the comparison of roots is Notung's alone.
+- **Equal counts do not prove the same event.** Two methods can agree on the number of duplications on a branch and differ on which copies were duplicated.
+- **Wrong but well-supported branches stay.** Rearrangement moves weak branches only, and the root's branch not at all. Ag5's signal comes from 120 codons.
+- **Tied rearrangements.** Notung reported one optimum in every run. Its count may merge arrangements that differ only in which copies of one species are paired.
+- **One starting tree.** GeneRax searched from the Step 6 ML tree only, and its uncertainty was not sampled.
+- **No incomplete lineage sorting.** Neither method models it, so gene-tree discordance becomes duplications and losses.
+- **Annotations.** A copy missing from an annotation counts as a loss. GAGA and RefSeq disagree on 15 of 41 loci in the shared assemblies (Step 3), which bounds how far copy numbers can be read.
 
 ## Files
 
-- [checks/generax_build.md](checks/generax_build.md): the GeneRax build, its models and its root.
+| File | Content |
+| --- | --- |
+| [tables/totals.tsv](tables/totals.tsv) | Duplications and losses per analysis. |
+| [tables/robust.tsv](tables/robust.tsv) | Per branch, the robust and highest counts and what they depend on. |
+| [tables/copy_numbers.tsv](tables/copy_numbers.tsv) | Copy number at the end of each branch, lowest and highest. |
+| [tables/events.tsv](tables/events.tsv) | Every analysis, branch by branch. |
+| [tables/branches.tsv](tables/branches.tsv) | The branches: label, trees and species below. |
+| [tables/losses_to_verify.tsv](tables/losses_to_verify.tsv) | The losses for Step 9. |
+| [tables/roots_ag5.tsv](tables/roots_ag5.tsv), [tables/roots_pla1.tsv](tables/roots_pla1.tsv), [tables/au_ag5.tsv](tables/au_ag5.tsv) | Roots and the AU test. |
+| [trees/](trees/) | Rooted, rearranged and GeneRax gene trees, and the constrained Ag5 tree. |
+| [figures/fig_s3/](figures/fig_s3/) | Fig. S3, unverified events on the species trees, and the tables it was drawn from. |
+| [checks/generax_build.md](checks/generax_build.md) | The GeneRax build, its models and its root. |
+| [checks/run_checks.tsv](checks/run_checks.tsv) | Checks on the run. |
+
+## Sources
+
+- Chen K, Durand D, Farach-Colton M (2000). NOTUNG: a program for dating gene duplications and optimizing gene family trees. *J Comput Biol* 7:429–447. [doi:10.1089/106652700750050871](https://doi.org/10.1089/106652700750050871)
+- Minh BQ et al. (2020). IQ-TREE 2. *Mol Biol Evol* 37:1530–1534. [doi:10.1093/molbev/msaa015](https://doi.org/10.1093/molbev/msaa015)
+- Morel B, Kozlov AM, Stamatakis A, Szöllősi GJ (2020). GeneRax. *Mol Biol Evol* 37:2763–2774. [doi:10.1093/molbev/msaa141](https://doi.org/10.1093/molbev/msaa141)
+- Shimodaira H (2002). An approximately unbiased test of phylogenetic tree selection. *Syst Biol* 51:492–508. [doi:10.1080/10635150290069913](https://doi.org/10.1080/10635150290069913)
+- Stolzer M et al. (2012). Inferring duplications, losses, transfers and incomplete lineage sorting with nonbinary species trees. *Bioinformatics* 28:i409–i415. [doi:10.1093/bioinformatics/bts386](https://doi.org/10.1093/bioinformatics/bts386)

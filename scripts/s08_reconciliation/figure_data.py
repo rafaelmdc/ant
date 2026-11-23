@@ -24,7 +24,7 @@ branches_py = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(branches_py)
 
 NAMES = {"ag5": "Ag5", "pla1": "PLA1"}
-TREES = {"concat": "concatenated", "astral": "ASTRAL"}
+TREES = {"concat": "Concatenated", "astral": "ASTRAL"}
 SUBTITLE = ("{tree} species tree; topology only. Reconciliation events, unverified: losses have "
             "not been checked in the genomes")  # fmt: skip
 EVENTS = (("duplications", "+"), ("losses", "-"))

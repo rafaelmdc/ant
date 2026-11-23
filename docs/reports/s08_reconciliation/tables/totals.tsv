@@ -1,0 +1,17 @@
+family	method	mode	species_tree	root	duplications	losses	optima
+ag5	generax	joint	astral	own	61	60	1
+ag5	generax	joint	concat	own	60	58	1
+ag5	notung	raw	astral	midpoint	81	185	1
+ag5	notung	raw	astral	outgroup_constrained	79	172	1
+ag5	notung	raw	concat	midpoint	80	175	1
+ag5	notung	raw	concat	outgroup_constrained	79	166	1
+ag5	notung	rearranged	astral	midpoint	57	49	1
+ag5	notung	rearranged	astral	outgroup_constrained	57	38	1
+ag5	notung	rearranged	concat	midpoint	56	50	1
+ag5	notung	rearranged	concat	outgroup_constrained	56	39	1
+pla1	generax	joint	astral	own	32	26	1
+pla1	generax	joint	concat	own	32	26	1
+pla1	notung	raw	astral	outgroup	47	91	1
+pla1	notung	raw	concat	outgroup	48	94	1
+pla1	notung	rearranged	astral	outgroup	32	31	1
+pla1	notung	rearranged	concat	outgroup	32	31	1

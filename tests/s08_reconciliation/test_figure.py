@@ -70,3 +70,25 @@ def test_panels_are_drawn_unverified_and_without_overlaps(tmp_path):
     for i, a in enumerate(labels):
         for b in labels[i + 1 :] + [r for r in rows if r["kind"] != "label"]:
             assert not _overlap(_box(a), _box(b)), (a, b)
+
+
+FIG = ROOT / "docs/reports/s08_reconciliation/figures/fig_s3"
+
+
+@pytest.mark.skipif(not has_env("ant-r"), reason="needs the ant-r environment")
+def test_legends_touch_no_branch_in_the_reported_panels(tmp_path):
+    panels = ["file\ttitle\tsubtitle\ttree\ttips"]
+    for name in ("ag5_concat", "pla1_astral"):
+        panels.append(f"{name}\tT\tS\t{FIG}/{name}.tre\t{FIG}/{name}_tips.tsv")
+    (tmp_path / "panels.tsv").write_text("\n".join(panels) + "\n")
+    subprocess.run(
+        ["bash", "-c", 'source scripts/lib/common.sh && in_env ant-r Rscript "$@"', "_",
+         "scripts/s08_reconciliation/figure.R", str(tmp_path), str(tmp_path / "panels.tsv")],
+        cwd=ROOT, check=True, capture_output=True)  # fmt: skip
+    for name in ("ag5_concat", "pla1_astral"):
+        with (tmp_path / f"{name}_layout.tsv").open(newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        clear = [r for r in rows if r["kind"] in ("branch", "label")]
+        for legend in (r for r in rows if r["kind"] == "legend"):
+            for r in clear:
+                assert not _overlap(_box(legend), _box(r)), (name, legend["text"], r)

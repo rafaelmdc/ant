@@ -21,13 +21,13 @@ draw <- function(p, layout_file = NULL) {
   stopifnot(!anyNA(tips$dataset_id))
   group <- group_of(tips$subfamily, tips$role)
   n <- Ntip(tree)
-  tree$tip.label <- paste0(tips$species, "   ", tips$events)
+  tree$tip.label <- paste0(tips$species, "   [", tips$events, "]")
   tree$edge.length <- rep(1, Nedge(tree))
   span <- max(node.depth.edgelength(tree))
 
   par(mar = c(1, 0.5, 4, 0.5), xpd = NA)
   plot(tree, type = "phylogram", cex = 0.6, align.tip.label = TRUE, label.offset = 0.02 * span,
-       x.lim = c(0, 1.45 * span), tip.color = sub_cols[group], edge.width = 0.8,
+       x.lim = c(0, 1.45 * span), y.lim = c(-5, n + 1), tip.color = sub_cols[group], edge.width = 0.8,
        no.margin = FALSE, show.node.label = FALSE)
   pp <- get("last_plot.phylo", envir = .PlotPhyloEnv)
   depth <- max(pp$xx[1:n])

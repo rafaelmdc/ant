@@ -52,7 +52,8 @@ def parse(text: str) -> dict:
     table = [r for r in lines if r[0] == "#S" and r[1] != "Species"]
     roots = [r[1] for r in lines if r[0] == "#R" and r[1] != "SpeciesAtRoot"]
     found = {"cost": cost, "duplications": int(dups), "losses": int(losses), "root": roots[0],
-             "dup": {r[1]: int(r[2]) for r in table}, "loss": {r[1]: int(r[6]) for r in table}}  # fmt: skip
+             "dup": {r[1]: int(r[2]) for r in table},
+             "loss": {r[1]: int(r[6]) for r in table}}  # fmt: skip
     for total, part in (("duplications", "dup"), ("losses", "loss")):
         if sum(found[part].values()) != found[total]:
             raise ValueError(f"Notung's {total} per species do not add up to its total")

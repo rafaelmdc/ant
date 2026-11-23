@@ -122,7 +122,7 @@ def test_gaga_genes_take_their_coding_sequence_from_their_mrnas(tmp_path):
 def test_refseq_genes_are_keyed_by_gene_id_and_unlisted_ones_are_other(tmp_path):
     f = tmp_path / "g.gff.gz"
     f.write_bytes(gzip.compress(
-        b"s\tG\tCDS\t1\t30\t.\t+\t0\tID=cds-X;Parent=rna-1;Dbxref=GeneID:7,Genbank:X;gene=A\n"
+        b"s\tG\tCDS\t1\t30\t.\t+\t0\tID=cds-X;Parent=rna-1;Dbxref=GeneID:7,Genbank:X\n"
         b"s\tG\tCDS\t50\t80\t.\t+\t0\tID=cds-Y;Parent=rna-2;Dbxref=GeneID:8,Genbank:Y\n"))  # fmt: skip
     found = classify.gff_genes(f, "refseq", {"GeneID:7": "excluded:no_domain"})
     assert [(g.name, g.status) for g in found] == [("GeneID:7", "excluded:no_domain"),

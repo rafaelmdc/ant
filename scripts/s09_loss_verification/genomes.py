@@ -59,6 +59,25 @@ def targets(root: Path) -> list[Target]:
     return out
 
 
+def proteomes(root: Path) -> list[tuple[str, str, Path]]:
+    """(dataset_id, source, protein file) of the 73 annotations, comparison ones included."""
+    out = []
+    for r in _tsv(Path(root) / "data/inventory/download_manifest.tsv"):
+        if r["role"] not in (*SAMPLE, "refseq_comparison"):
+            continue
+        if r["source"].startswith("GAGA"):
+            folder = Path(root) / f"data/raw/gaga/{r['dataset_id']}"
+            out.append((r["dataset_id"], "gaga", _one(folder, "*addreannot.pep.fasta.gz")))
+        else:
+            folder = Path(root) / f"data/raw/refseq/{r['assembly_accession']}"
+            out.append((r["dataset_id"], "refseq", _one(folder, "*_protein.faa.gz")))
+    return out
+
+
+def refseq_gff(root: Path, accession: str) -> Path:
+    return _one(Path(root) / f"data/raw/refseq/{accession}", "*_genomic.gff.gz")
+
+
 def sequences(fasta: Path):
     """(name, sequence) of each record, one at a time; plain or gzipped."""
     opener = gzip.open if str(fasta).endswith(".gz") else open

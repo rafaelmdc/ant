@@ -1,7 +1,7 @@
 """Sensitivity control and gene positions (s09 controls.py, positions.py)."""
 
 from tests.s09_loss_verification.test_classify import gene
-from tests.s09_loss_verification.test_loci9 import Model, load
+from tests.s09_loss_verification.test_loci9 import Hit, Model, Region, load
 
 controls, positions = load("controls"), load("positions")
 
@@ -13,13 +13,31 @@ def model(start, end, query, strand="+", scaffold="s"):
 def test_a_copy_found_only_by_its_own_species_is_not_recovered():
     members = [gene("g1", "member", (100, 200)), gene("g2", "member", (500, 600))]
     models = [model(100, 200, "A__gaga__1"), model(520, 600, "B__gaga__1")]
-    assert controls.recovered(models, members, "A") == {"g2"}
-    assert controls.recovered(models, members, "C") == {"g1", "g2"}
+    everywhere = [Region("R1", "s", 1, 1000)]
+    assert controls.recovered(models, members, "A", everywhere) == {"g2"}
+    assert controls.recovered(models, members, "C", everywhere) == {"g1", "g2"}
+
+
+def test_a_model_outside_the_held_out_regions_recovers_nothing():
+    members = [gene("g1", "member", (100, 200)), gene("g2", "member", (500, 600))]
+    models = [model(100, 200, "B__gaga__1"), model(520, 600, "B__gaga__1")]
+    assert controls.recovered(models, members, "A", [Region("R1", "s", 1, 300)]) == {"g1"}
+    assert controls.recovered(models, members, "A", [Region("R1", "t", 1, 900)]) == set()
+    assert controls.recovered(models, members, "A", [Region("R1", "s", 150, 900)]) == {"g2"}
+
+
+def test_held_out_regions_are_opened_by_the_familys_other_species_only():
+    family = {"A__gaga__1": "ag5", "B__gaga__1": "ag5", "B__gaga__2": "pla1"}
+    hits = [Hit("A__gaga__1", "s", 100, 200), Hit("B__gaga__1", "s", 500000, 500100),
+            Hit("B__gaga__2", "s", 900000, 900100)]  # fmt: skip
+    found = controls.held_out_regions(hits, "A", "ag5", family, {"s": 1000000}, 20000, 5000)
+    assert [(r.start, r.end) for r in found] == [(495000, 505100)]
 
 
 def test_the_other_strand_does_not_recover_a_copy():
     assert controls.recovered([model(100, 200, "B__gaga__1", "-")],
-                              [gene("g1", "member", (100, 200))], "A") == set()  # fmt: skip
+                              [gene("g1", "member", (100, 200))], "A",
+                              [Region("R1", "s", 1, 1000)]) == set()  # fmt: skip
 
 
 def test_the_family_rate_is_compared_with_the_minimum():

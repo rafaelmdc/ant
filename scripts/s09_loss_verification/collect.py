@@ -134,6 +134,7 @@ class Genome:
         self.gaps = defaultdict(list)
         for r in _tsv(entry / "gaps.tsv"):
             self.gaps[r["scaffold"]].append((int(r["start"]), int(r["end"])))
+        self.entry = entry
         regions = loci9.read_regions(entry / "regions.tsv")
         self.models = loci9.parse_miniprot((entry / "miniprot.gff").read_text(), regions)
         self.loci = loci9.merge(self.models, params["locus_overlap"])
@@ -391,12 +392,17 @@ class Tables:
             if not g.target.sample:
                 continue
             status = self.statuses(g.target)
+            hits = loci9.parse_tblastn((g.entry / "tblastn.tsv").read_text())
+            regions = {f: controls.held_out_regions(
+                hits, g.target.dataset_id, f, self.query_family, g.lengths,
+                self.params["region_gap"], self.params["region_flank"])
+                for f in self.families}  # fmt: skip
             for family in self.families:
                 members = [x for x in g.genes if status[family].get(x.name) == "member"]
                 if not members:
                     continue
                 models = [m for m in g.models if self.query_family[m.query] == family]
-                found = controls.recovered(models, members, g.target.dataset_id)
+                found = controls.recovered(models, members, g.target.dataset_id, regions[family])
                 out.append(
                     {
                         "dataset_id": g.target.dataset_id,

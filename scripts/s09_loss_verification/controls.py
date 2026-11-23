@@ -21,9 +21,22 @@ def _load(name: str):
 loci9 = _load("loci9")
 
 
-def recovered(models: list, members: list, dataset_id: str) -> set[str]:
-    """Member genes sharing coding sequence with a model of another species' query."""
-    others = loci9.without_queries(models, dataset_id)
+def held_out_regions(hits: list, dataset_id: str, family: str, query_family: dict[str, str],
+                     lengths: dict[str, int], gap: int, flank: int) -> list:  # fmt: skip
+    """The regions of a genome that the family's queries from other species open."""
+    others = [h for h in hits if query_family[h.query] == family
+              and h.query.split("__")[0] != dataset_id]  # fmt: skip
+    return loci9.regions(others, lengths, gap, flank)
+
+
+def recovered(models: list, members: list, dataset_id: str, regions: list) -> set[str]:
+    """Member genes sharing coding sequence with a model of another species' query.
+
+    The model must lie in a region that other species' queries open (`held_out_regions`).
+    """
+    others = [m for m in loci9.without_queries(models, dataset_id)
+              if any(r.scaffold == m.scaffold and r.start <= m.start and m.end <= r.end
+                     for r in regions)]  # fmt: skip
     return {g.name for g in members if any(
         (m.scaffold, m.strand) == (g.scaffold, g.strand) and loci9.overlap(m.cds, g.cds)
         for m in others)}  # fmt: skip

@@ -15,7 +15,7 @@ Checks every loss inferred in Step 8 against the genomes, settles the disagreeme
 
 **Losses.** Step 8's losses were placed again on each gene tree (`lineages.py`), with the copies sister to each lost one; their numbers had to match Step 8's on every branch. The genomes' loci then gave each loss a verdict (`verdicts.py`).
 
-**Other evidence.** Each GAGA/RefSeq disagreement and each item of Step 3's queue got a verdict from the loci at it (`comparison.py`). In the sensitivity control, every annotated copy had to be found by queries of other species (`controls.py`, `min_sensitivity`). Copies with at most `cluster_max_genes` annotated genes between neighbours on a scaffold were a cluster (`positions.py`).
+**Other evidence.** Each GAGA/RefSeq disagreement and each item of Step 3's queue got a verdict from the loci at it (`comparison.py`). In the sensitivity control, every annotated copy had to be found by queries of other species, in both searches: a model counted only if its query and the hits that opened its region were another species' (`controls.py`, `min_sensitivity`). Copies with at most `cluster_max_genes` annotated genes between neighbours on a scaffold were a cluster (`positions.py`).
 
 ## Decisions
 The rules and their reasons are in the [decision record](../../PDR.md#step-9-rules). Also:

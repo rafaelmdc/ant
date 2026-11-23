@@ -1,0 +1,316 @@
+{
+  "step": "s06_codon_signal",
+  "run_id": "20261122T234812Z",
+  "started_utc": "2026-11-22T23:48:12.469634+00:00",
+  "command": [
+    "bash",
+    "scripts/s06_codon_signal/run.sh"
+  ],
+  "git_commit": "28c85bf151b0473cf3e83411c5ecc3d2147a1b23",
+  "git_dirty": false,
+  "params_sha256": "0bf2012ca1deb7df6685b6ad6960ee3c57045b62e43f946a76d055e745581efc",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s06_codon_signal": {
+      "pal2nal_options": "-output fasta -codontable 1",
+      "model": "MFP",
+      "ufboot": 1000,
+      "alrt": 1000,
+      "parallel": 4,
+      "saturation_model": "TN93"
+    }
+  },
+  "finished_utc": "2026-11-22T23:55:03.397778+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "config/params.toml",
+      "sha256": "0bf2012ca1deb7df6685b6ad6960ee3c57045b62e43f946a76d055e745581efc"
+    },
+    {
+      "path": "data/checksums/raw.sha256",
+      "sha256": "24d9eca2f9961960eeaa3104f7f90e4b512caa2d5c42e5b0d1c04617ef2ef40b"
+    },
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "results/s03_homologs/.done",
+      "sha256": "71210b595dd51dbba1bca8607b244d88c90f6ec948dbc992bb867145f6d5dec8"
+    },
+    {
+      "path": "results/s03_homologs/ag5/ag5.faa",
+      "sha256": "04e025a7d9d4624a3f08e1dd72d01dd19481cdfbadf612c8ce36e2bc06ae217f"
+    },
+    {
+      "path": "results/s03_homologs/ag5/candidates.tsv",
+      "sha256": "3dc5f831a7eef78e8770f82d15ee3f62b8ecc5760e70d98d1bc18d64762144e9"
+    },
+    {
+      "path": "results/s03_homologs/ag5/exploratory.iqtree",
+      "sha256": "5abcac4dddb3169bbd7a5d922e09358f0b85932e96aef0b84fdd866afe41c9dd"
+    },
+    {
+      "path": "results/s03_homologs/ag5/exploratory.log",
+      "sha256": "1541cb5cf986641d897927375548140b0acd2c48647feb3d9bfb578410b293db"
+    },
+    {
+      "path": "results/s03_homologs/ag5/exploratory.treefile",
+      "sha256": "cea42f0225e3bff3913e09c095ac1ebed7ef710277c5bf14961b98928228917f"
+    },
+    {
+      "path": "results/s03_homologs/ag5/family.tsv",
+      "sha256": "99f039030bb507fb59c50bfb0bb1ac9a6f71ba44b9163fe9374d8a64fb822e1c"
+    },
+    {
+      "path": "results/s03_homologs/ag5/tree_input.aln",
+      "sha256": "45367b35ac5e42608bb3a4f89a2fca2906ee2e6a7219bb9b08e935aaa690bf1c"
+    },
+    {
+      "path": "results/s03_homologs/annotation_comparison.tsv",
+      "sha256": "a8d88a603ae39a11fc5afd2d1daa981beb0793fa41fc2af9a51f6739ab0bf72a"
+    },
+    {
+      "path": "results/s03_homologs/copy_number.tsv",
+      "sha256": "7fe7f73679dd5cc290082bf65c475c09d68081f128317e9166f4eccb483abec9"
+    },
+    {
+      "path": "results/s03_homologs/locus_comparison.tsv",
+      "sha256": "8356e5d1d87bb2b0ccd426209a6a7c47380e336005597563e144a15398ce9032"
+    },
+    {
+      "path": "results/s03_homologs/names_vs_homology.tsv",
+      "sha256": "91185bb6bc502b9fcd796a3b88044e14702c02a3238bc20d0ad937258078eb65"
+    },
+    {
+      "path": "results/s03_homologs/pla1/candidates.tsv",
+      "sha256": "c72813ee5ba120bc4032706420b5c3a55207d7cb2cb050569b328156961ff3a3"
+    },
+    {
+      "path": "results/s03_homologs/pla1/exploratory.log",
+      "sha256": "a491fe7665f74d99c5f987ce5b73c2e5a171676c5f68034fa5040edaeee1e607"
+    },
+    {
+      "path": "results/s03_homologs/pla1/exploratory.treefile",
+      "sha256": "cefbf9c5d771fdee7c001dc9b381579d53dea6025485fcde724fb7b7a1507709"
+    },
+    {
+      "path": "results/s03_homologs/pla1/family.tsv",
+      "sha256": "f295f936423d5439197a3984b8bf7544dce93c2243f68bc44a8ae5273eaea69c"
+    },
+    {
+      "path": "results/s03_homologs/pla1/pla1.faa",
+      "sha256": "cd1fb6624693b10d20583fac5da43423f09f659b3c2a25c6249c1e013b28bdd4"
+    },
+    {
+      "path": "results/s03_homologs/pla1/tree_input.aln",
+      "sha256": "1087bac9b0690b4419693fd142b1c906486844c861a900276e26d44d81c5ee46"
+    },
+    {
+      "path": "results/s03_homologs/pla1/tree_input.trimmed.aln",
+      "sha256": "4183fcf6bd81a4507517ae7814215d3451b9bbfd4385339b439a0aa5054290f5"
+    },
+    {
+      "path": "results/s03_homologs/step9_queue.tsv",
+      "sha256": "aa7b9e6b4239ca28eefe208e364b8965c722eb4fb41aa2153cf87739b2e68a96"
+    },
+    {
+      "path": "results/s04_alignment/.done",
+      "sha256": "018b44dbc4942b34d30a57abb6f604d6a3cf6f0902a058a88c3b064f69c620ef"
+    },
+    {
+      "path": "results/s04_alignment/ag5/automated1.aln",
+      "sha256": "9b96d1d04ffbeb36755001771100d0d633e7943562696afe415084cb274efe59"
+    },
+    {
+      "path": "results/s04_alignment/ag5/automated1.named.aln",
+      "sha256": "96ce975ffac1d257eb7216a243978c11e1d7c9766427ed08401330a488e7ca8a"
+    },
+    {
+      "path": "results/s04_alignment/ag5/gappyout.aln",
+      "sha256": "504a9ac7a6135aba2ffa184b93b63fb6f78ece726991cbc639d3b962f8f4e40e"
+    },
+    {
+      "path": "results/s04_alignment/ag5/gappyout.named.aln",
+      "sha256": "5cf35fce7faa69f99dc615eb39fb990cecf00348beecc3b288743e6e559c405d"
+    },
+    {
+      "path": "results/s04_alignment/ag5/names.tsv",
+      "sha256": "7d23729fa0a14eb99673b23dbe7f6eac5befdda0047111c9209ba55724dc4bd0"
+    },
+    {
+      "path": "results/s04_alignment/ag5/untrimmed.aln",
+      "sha256": "1cf04980e9141c9bdaa5a85ff9bd9a52507c9c30ad803704f88b6d425b4228cf"
+    },
+    {
+      "path": "results/s04_alignment/ag5/untrimmed.named.aln",
+      "sha256": "5adcb6b941620f9631a78790b2eb06368077bc7df686439d1f108af9c29c86fd"
+    },
+    {
+      "path": "results/s04_alignment/alignment_summary.tsv",
+      "sha256": "60a2f73284456f142dc23af2a241766de7087aabc73018fa838ef13eed028d74"
+    },
+    {
+      "path": "results/s04_alignment/cysteine_columns.tsv",
+      "sha256": "b889b0bbfa3975049a5671498022d0958d154c65501e157bbae63752ab22d71d"
+    },
+    {
+      "path": "results/s04_alignment/cysteines.tsv",
+      "sha256": "3a230424faa33ef0566ed927d2af7578e0fce43a3a6290af81c78d358aee2a1b"
+    },
+    {
+      "path": "results/s04_alignment/pla1/automated1.aln",
+      "sha256": "c7ee5726c744ea7f7b30fad407df04a50267083d32ac87046bd5544c709c5c7a"
+    },
+    {
+      "path": "results/s04_alignment/pla1/automated1.named.aln",
+      "sha256": "532cc31f51070cf475068be30127c6e041b2bf223ef74a4ebdfe2286c5416187"
+    },
+    {
+      "path": "results/s04_alignment/pla1/gappyout.aln",
+      "sha256": "898117d9927184dc40f284461e8c5ab567c49fcb19ac442d4a655c5a00386c53"
+    },
+    {
+      "path": "results/s04_alignment/pla1/gappyout.named.aln",
+      "sha256": "3ed2e95c02fafce6ac1587d3aa8a45e96ebf3e32bd7c09507c401e8b5c66f8d1"
+    },
+    {
+      "path": "results/s04_alignment/pla1/names.tsv",
+      "sha256": "7dcfcad23c16df1d8680c8e1f3b32cc435eda0f36da9ae4333e75d7a203b0df7"
+    },
+    {
+      "path": "results/s04_alignment/pla1/untrimmed.aln",
+      "sha256": "978a161c0788b2ee9e2755a49dbac9563e3034a7e8a226b7d4d35d7ceb64414b"
+    },
+    {
+      "path": "results/s04_alignment/pla1/untrimmed.named.aln",
+      "sha256": "7503f034e2e59fde17b98b0b93f98b59d73dea1e059614a58d9476ea25699c95"
+    },
+    {
+      "path": "results/s07_species_tree/rooted/astral.tre",
+      "sha256": "77e8ad9fd8bf4505a69ab17d979271c1c69718404eb86ccf79935616e633ad08"
+    },
+    {
+      "path": "results/s07_species_tree/rooted/concat.tre",
+      "sha256": "b2a17f14123ea894abd9ba8b0ff442861419e88ad66935c5ba74b2ea45d77698"
+    },
+    {
+      "path": "results/s07_species_tree/taxa.tsv",
+      "sha256": "87cc901ca931624c2218a3b9e9a7e52b690ca55f0235357672a75d8947d9f3a3"
+    },
+    {
+      "path": "envs/ant-phylo.linux-64.lock.txt",
+      "sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e"
+    },
+    {
+      "path": "envs/ant-r.linux-64.lock.txt",
+      "sha256": "a3281220db1b6cd3159f02b6629743a84f0fc1d57fc0d1d73ea3bb6abbf2e879"
+    },
+    {
+      "path": "results/s05_gene_trees/ag5/ml_gappyout.treefile",
+      "sha256": "4575078b89261fd1c4ba394fb5b1b7c3b494af3315306f076b5b55b6304f61bd"
+    },
+    {
+      "path": "results/s05_gene_trees/pla1/ml_gappyout.treefile",
+      "sha256": "dc7f89d4360b9f23fca1ce87bc3df93293da1bb338e3d43fbd6bf583c63287e0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/s06_codon_signal/ag5/cds_match.tsv",
+      "sha256": "9e0f4543e4edf9f6ff5d1598b03cdca93073256c90242ad1a009daadb45f7347"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/codon_gappyout.fna",
+      "sha256": "260e43d29dcd90114c501973e3957eaf75ac7f1046bd81485c84e46e26d95b07"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt.iqtree",
+      "sha256": "faa9d751ac6d7397cf6cd236fb3102c9241d882be9b81c7c37cf50980d5807ca"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt.treefile",
+      "sha256": "327806e154cbf98449384c530f382b15b5ab9b8fb8f8692941ecc99293861f4d"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt12.iqtree",
+      "sha256": "d5fc96aba3dbabe5ecad4b4b018999a340dc4323b169f940ad40340d50f5a2d3"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt12.treefile",
+      "sha256": "278656755844e8ead60481318eab27495a97be07254b660c84f49e69c19fedb4"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/nt12_gappyout.fna",
+      "sha256": "f4657dab7196fd3587203484fdf2876310979ec39934457f59363ebd94bcacaf"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/saturation.tsv",
+      "sha256": "b2ec9028d0a7d48d4d456a209879663375fee09d779660126fe21eabce676f72"
+    },
+    {
+      "path": "results/s06_codon_signal/comparison.tsv",
+      "sha256": "21a552fc5f00c426c390dcdc084ed33065fdcf6b008c6de107b99319226b2a41"
+    },
+    {
+      "path": "results/s06_codon_signal/decision.tsv",
+      "sha256": "ee8e00458f743918ef0266d80fe6e976e01e10a42f59db2abab8460fa61c45be"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/cds_match.tsv",
+      "sha256": "d9a7098cb9805828e43213949996b94c28db1c27a869b51de12dffdb5c3c75c3"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/codon_gappyout.fna",
+      "sha256": "c95c104dae2180a3a806f88467cb03313ffe4957285021fcb19d3f92311ac7a8"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt.iqtree",
+      "sha256": "3832bab597381a94d1ff5607a7f272236025fd7c74d0d7a9a8974eb3140321ba"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt.treefile",
+      "sha256": "060068046c0f3f6d680c74461fd52439b3ca57dc3c2ca6d4db6e7fa68db22bae"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt12.iqtree",
+      "sha256": "9684b26f17b7d592f6a5709fae3fa3a032a86d228315ae5c859a944355a94da6"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt12.treefile",
+      "sha256": "d48910b8a949097561f4fd7d398e6df8f893aae36cad3ab9e6f16ee71916ce78"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/nt12_gappyout.fna",
+      "sha256": "20187ed82472713a2461c7a850a080734c095d03051ede31ebabe0eb5a88e648"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/saturation.tsv",
+      "sha256": "bb1c18e08d5c7116d5f4e1a225bb623cb5edceefd7a82872534b30a36c2773e7"
+    }
+  ],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-phylo",
+      "lock_sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-r",
+      "lock_sha256": "a3281220db1b6cd3159f02b6629743a84f0fc1d57fc0d1d73ea3bb6abbf2e879",
+      "matches_lock": true
+    }
+  ]
+}

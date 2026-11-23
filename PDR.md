@@ -165,6 +165,17 @@ Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/is
   - a venom hypothesis, chosen from Fig. 2 (decided by the user, 21 November 2026): for Ag5, the 12 myrmicine copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade (`sol_i_3_lineage_monophyletic`, listed in a file of `config/au_clades/`). The alternative, that the Sol i 3 and Ves v 5 models group apart from the *Nasonia* copies, was not chosen, because it rests on Ag5's uncertain root. For PLA1, the Ves v 1 model forms one clade with lineage A, the ant copies that hold the Sol i 1 model (`ves_v_1_in_sol_i_1_lineage`; its root is stable). Both are reported whatever their result (decided by the user, 21 November 2026).
 - **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8. When the ML tree splits them and the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), that constrained tree is also rooted on the outgroup copies and goes to Step 8 (decided by the user, 21 November 2026). Where each outgroup species' copies sit is tabulated (`outgroup_placement.tsv`).
 
+## Step 6 rules
+
+Decided 22 November 2026. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)) asks whether amino acids or nucleotides suit the Ag5 and PLA1 gene trees, sized like Step 7 to the 4-core laptop.
+
+- **Codon alignment** (decided by the user, 22 November 2026). PAL2NAL back-translates Step 4's alignment onto each protein's own CDS, and the codons of the `gappyout` columns are kept, so the protein tree compared is Step 5's main tree, not rerun.
+- **CDS that do not encode their protein** (decided by the user, 22 November 2026). Five RefSeq models differ from their genomic CDS. A codon that encodes another residue becomes a gap. A CDS that is not three times the protein length (frameshift-corrected: *Polistes canadensis* `XP_014608407.1`, PLA1) is left out of the nucleotide analysis, and the protein tree is pruned to the same copies for the comparison.
+- **Saturation.** Uncorrected p-distance against TN93 distance for every pair of sequences, separately for codon positions 1+2 and position 3 (ape), as the proposal asks.
+- **Nucleotide trees** (decided by the user, 22 November 2026). All positions, and positions 1+2, each partitioned by codon position, with Step 5's settings: ModelFinder per partition, 1,000 ultrafast bootstraps and 1,000 SH-aLRT, so their support is comparable with the protein tree's.
+- **Agreement with the species tree** (decided by the user, 22 November 2026). Each gene tree is reconciled with each Step 7 species tree by mapping every node to the smallest species clade holding its copies (LCA), rooted where it implies the fewest duplications. A gene tree that conflicts with the species tree needs extra duplications. Duplications are counted at supported nodes (both child branches resolved: UFBoot ≥ 95 and SH-aLRT ≥ 80), separately for deep nodes (mapped to a species clade spanning more than one subfamily) and shallow nodes (within one subfamily).
+- **Decision rule** (agreed by the user, 22 November 2026). Amino acids stay unless a nucleotide tree has a lower share of duplications among its supported nodes than the protein tree, under both species trees. A share, not a count: the nucleotide trees have three times the sites and resolve more nodes.
+
 ## Step 7 rules
 
 Decided 22 November 2026. The only machine is a 4-core laptop (Ryzen 7 3700U, 8 hardware threads, about 9 GB of memory); the group has no 16-core PCs for this project. The user asked for the analysis that is scientifically acceptable and nothing more, with run time as the deciding factor, and stopped the timing pilot of 21 November 2026 once its partial results showed that the full design would take days to weeks. The measurements behind each rule are in the Step 7 report (`checks/pilot.md`).
@@ -255,6 +266,10 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - The disputed branches have gCF 12–27%. Their sites split about equally in the poneroids; at the base of Myrmicinae, genes and sites prefer different arrangements. These data do not resolve them.
    - Pseudomyrmecinae is a clade, sister to Myrmeciinae, in both trees.
    - Following #18, Step 8 reconciles the gene trees with both species trees; inferences that depend on the disputed branches are reported as uncertain.
+9. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)) is done (`s06_codon_signal/20261122T234812Z`; [report](docs/reports/s06_codon_signal/README.md)). It took 7 minutes on the laptop.
+   - Third codon positions are saturated between subfamilies, not within them; positions 1+2 are not saturated.
+   - By the Step 6 rule, both families use the all-nucleotide trees downstream: PLA1 clearly, Ag5 by a margin of less than one duplication.
+   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Whether Step 8 also reconciles the protein trees, at least for Ag5, is to be decided before Step 8.
 
 ## Sources
 

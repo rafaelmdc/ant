@@ -1,0 +1,13 @@
+family	positions	pairs_of	pairs	median_p	median_corrected	undefined
+ag5	12	within a subfamily	1626	0.2667	0.3365	0
+ag5	12	between subfamilies	5634	0.3083	0.4066	0
+ag5	12	with an outgroup	868	0.3292	0.4431	0
+ag5	3	within a subfamily	1626	0.3583	0.5382	39
+ag5	3	between subfamilies	5634	0.5	0.9326	1633
+ag5	3	with an outgroup	868	0.6218	1.3504	656
+pla1	12	within a subfamily	1555	0.3256	0.4357	0
+pla1	12	between subfamilies	3495	0.3471	0.4774	0
+pla1	12	with an outgroup	621	0.4205	0.6259	0
+pla1	3	within a subfamily	1555	0.4661	0.8178	53
+pla1	3	between subfamilies	3495	0.5426	1.143	656
+pla1	3	with an outgroup	621	0.6783	1.8247	343

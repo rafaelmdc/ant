@@ -1,0 +1,18 @@
+check	expected	observed	pass
+run succeeded from a clean tree	success, clean	success, dirty=False	yes
+ag5: copies in the codon alignment = kept copies	128	128	yes
+ag5: codon alignment = 3 x gappyout columns	360	360	yes
+ag5: codons gapped (encode another residue)	<= 6	5	yes
+ag5: nucleotide trees hold the codon alignment's copies	128	128,128	yes
+ag5: every copy's species is in the species trees	0	0	yes
+pla1: copies in the codon alignment = kept copies	107	107	yes
+pla1: codon alignment = 3 x gappyout columns	774	774	yes
+pla1: codons gapped (encode another residue)	<= 6	2	yes
+pla1: nucleotide trees hold the codon alignment's copies	107	107,107	yes
+pla1: every copy's species is in the species trees	0	0	yes
+comparison rows = families x 3 data types x 2 species trees	12	12	yes
+decision: one row per family	2	2	yes
+ag5: decision		nt: nt has fewer duplications per supported node than aa under every species tree	info
+ag5: decision the same at every tied root	yes	yes	info
+pla1: decision		nt: nt has fewer duplications per supported node than aa under every species tree	info
+pla1: decision the same at every tied root	yes	yes	info

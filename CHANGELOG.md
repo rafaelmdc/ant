@@ -4,6 +4,16 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-22
 
+### Step 6: protein vs nucleotide signal (`s06_codon_signal/20261122T234812Z`)
+- **[Step 6 rules](PDR.md#step-6-rules)** (decided by the user, 22 November 2026): PAL2NAL codon alignments of the `gappyout` columns, so the protein tree compared is Step 5's; codons that encode another residue gapped and the one frameshifted CDS left out; nucleotide trees with Step 5's settings, partitioned by codon position; agreement with the species tree as LCA duplications at supported nodes, deep and shallow; amino acids stay unless a nucleotide tree has a lower share of duplications under both species trees.
+- **[Report](docs/reports/s06_codon_signal/README.md):**
+  - 235 of 236 CDS encode their protein; 7 codons gapped, 1 *Polistes* PLA1 copy left out ([check](docs/reports/s06_codon_signal/checks/cds_match.md)).
+  - Third codon positions are saturated between subfamilies (TN93 undefined for 29% of Ag5 and 19% of PLA1 pairs) but not within them; positions 1+2 are not saturated (Fig. 4a).
+  - The nucleotide trees resolve more nodes. By the rule, both families use the all-nucleotide trees downstream, PLA1 clearly (share 0.370 against 0.394, fewer duplications and losses), Ag5 by a margin under one duplication (0.554 against 0.559). The deep-node prediction could not be tested: 2–7 supported deep nodes per tree. The decision is the same at every equally parsimonious root (two Ag5 trees have 11 each; final review).
+- **Fig. 4** (`make fig-4`), **run checks** (`make checks-s06`) and the **report tables** (`make summary-s06`).
+- **PAL2NAL**: it rejects a residue its codon does not encode even with `-nomismatch`, and exits 0; such residues are given to it as X and their codons gapped afterwards.
+- **Tests that need a conda environment** skip when it is missing (`has_env` in `tests/conftest.py`).
+
 ### Step 7: the BUSCO species tree (`s07_species_tree/20261122T172112Z`)
 - **[Step 7 rules](PDR.md#step-7-rules)** (decided by the user, 22 November 2026): the timing pilot was stopped once it showed the full design would take days to weeks on the only machine, a 4-core laptop (there are no 16-core PCs for the project). The analysis is the smallest the user judged scientifically acceptable:
   - genes single-copy in all 60 taxa;

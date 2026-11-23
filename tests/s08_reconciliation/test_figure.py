@@ -2,6 +2,7 @@
 
 import csv
 import importlib.util
+import re
 import subprocess
 
 import pytest
@@ -25,70 +26,107 @@ EVENTS = {
 }
 
 
-def test_a_branch_shows_copies_and_robust_over_highest_events():
-    copies = {**COPIES, ("ag5", "B4"): (1, 3)}
-    assert figure_data.text("ag5", "B4", copies, EVENTS) == "1-3_+1/2_-0/1"
-    assert figure_data.text("ag5", "B0", copies, EVENTS) == "1_-1/1"
-    assert figure_data.text("ag5", "B1", copies, EVENTS) == "1"
+def rows(events=EVENTS, copies=None, tips=None):
+    found = figure_data.branch_rows(SP, "ag5", BRANCHES, copies or COPIES, events,
+                                    tips or {"A": 1, "B": 1, "C": 1, "O": 1})  # fmt: skip
+    return {r["branch"]: r for r in found}
 
 
-def test_the_tree_carries_the_text_at_internal_nodes_only():
-    tree = figure_data.labelled(SP, "ag5", BRANCHES, COPIES, EVENTS)
-    assert tree == "(((A,B)1_+1/2_-0/1,C)1,O)1;"
+def test_a_branch_has_its_robust_events_and_its_copies():
+    r = rows(copies={**COPIES, ("ag5", "B4"): (1, 3)})
+    assert (r["B4"]["duplications"], r["B4"]["inferred"], r["B4"]["copies"]) == (1, 0, "1-3")
+    assert (r["B0"]["inferred"], r["B0"]["copies"]) == (1, "1")
+    assert (r["B1"]["duplications"], r["B1"]["inferred"]) == (0, 0)
+
+
+def test_lineages_without_copies_are_marked_below_the_losing_branch():
+    r = rows({("ag5", "B4", "losses"): (1, 1)}, tips={"C": 1, "O": 1})
+    assert [b for b in sorted(r) if r[b]["absent"] == "yes"] == ["B0", "B1"]
 
 
 def test_a_family_without_rows_is_an_error():
     with pytest.raises(KeyError):
-        figure_data.text("pla1", "B4", COPIES, EVENTS)
+        figure_data.branch_rows(SP, "pla1", BRANCHES, COPIES, EVENTS, {})
+
+
+def test_a_robust_event_off_the_tree_is_an_error():
+    with pytest.raises(SystemExit, match="B9"):
+        rows({("ag5", "B9", "losses"): (1, 1)})
+
+
+def test_the_title_gives_the_counts_and_says_unchecked():
+    found = figure_data.title("a", "ag5", {**EVENTS, ("ag5", "B1", "duplications"): (4, 4)})
+    assert found == "Fig. S3a. Ag5: 5 duplications and 1 loss inferred, before the genome check"
+
+
+def test_no_figure_text_names_a_pipeline_step():
+    drawn = (ROOT / "scripts/lib/event_tree.R").read_text()
+    for text in (figure_data.SUBTITLE, figure_data.title("a", "ag5", EVENTS), drawn):
+        assert not re.search(r"\b[Ss]teps? ?\d", text)
 
 
 @pytest.mark.skipif(not has_env("ant-r"), reason="needs the ant-r environment")
-def test_panels_are_drawn_unverified_and_without_overlaps(tmp_path):
-    tree = figure_data.labelled(SP, "ag5", BRANCHES, COPIES, EVENTS)
-    (tmp_path / "t.tre").write_text(tree + "\n")
+def test_every_event_is_drawn_and_nothing_overlaps(tmp_path):
+    figure_data.write_tsv(tmp_path / "b.tsv", list(rows().values()))
+    (tmp_path / "t.tre").write_text(figure_data.labelled(SP, BRANCHES) + "\n")
     (tmp_path / "tips.tsv").write_text(
-        "dataset_id\tspecies\tsubfamily\trole\tevents\nA\tAus a\tMyrmicinae\tant\t1 -1/1\n"
+        "dataset_id\tspecies\tsubfamily\trole\tcopies\nA\tAus a\tMyrmicinae\tant\t1\n"
         "B\tBus b\tMyrmicinae\tant\t1\nC\tCus c\tFormicinae\tant\t1\n"
         "O\tOus o\tVespinae\toutgroup\t1\n"
     )
-    panels = tmp_path / "panels.tsv"
-    subtitle = figure_data.SUBTITLE.format(tree="concatenated")
-    panels.write_text("file\ttitle\tsubtitle\ttree\ttips\n"
-                      f"p\tT\t{subtitle}\t{tmp_path}/t.tre\t{tmp_path}/tips.tsv\n")  # fmt: skip
-    assert "unverified" in subtitle
-    run = subprocess.run(
-        ["bash", "-c", 'source scripts/lib/common.sh && in_env ant-r Rscript "$@"', "_",
-         "scripts/s08_reconciliation/figure.R", str(tmp_path), str(panels)],
-        cwd=ROOT, capture_output=True, text=True)  # fmt: skip
-    assert run.returncode == 0, run.stderr
-    assert (tmp_path / "p.png").stat().st_size > 5000
+    (tmp_path / "panels.tsv").write_text(
+        "file\ttitle\tsubtitle\ttree\tbranches\ttips\n"
+        f"fig_s3_x_y\tT\tS\t{tmp_path}/t.tre\t{tmp_path}/b.tsv\t{tmp_path}/tips.tsv\n"
+    )
+    _draw(tmp_path)
+    assert (tmp_path / "fig_s3_x_y.png").stat().st_size > 5000
     assert (tmp_path / "fig_s3_events.pdf").is_file()
-    with (tmp_path / "p_layout.tsv").open(newline="") as handle:
-        rows = list(csv.DictReader(handle, delimiter="\t"))
-    labels = [r for r in rows if r["kind"] == "label"]
-    assert {r["text"] for r in labels} == {"1 +1/2 -0/1", "1"}
-    for i, a in enumerate(labels):
-        for b in labels[i + 1 :] + [r for r in rows if r["kind"] != "label"]:
-            assert not _overlap(_box(a), _box(b)), (a, b)
+    layout = _layout(tmp_path / "fig_s3_x_y_layout.tsv")
+    marks = sorted((r["kind"], r["text"]) for r in layout if r["kind"] in KINDS)
+    assert marks == [("duplications", "B4"), ("inferred", "B0")]
+    _clear(layout)
+    _on_their_branch(layout)
 
 
+KINDS = ("duplications", "inferred")
 FIG = ROOT / "docs/reports/s08_reconciliation/figures/fig_s3"
 
 
-@pytest.mark.skipif(not has_env("ant-r"), reason="needs the ant-r environment")
-def test_legends_touch_no_branch_in_the_reported_panels(tmp_path):
-    panels = ["file\ttitle\tsubtitle\ttree\ttips"]
-    for name in ("ag5_concat", "pla1_astral"):
-        panels.append(f"{name}\tT\tS\t{FIG}/{name}.tre\t{FIG}/{name}_tips.tsv")
-    (tmp_path / "panels.tsv").write_text("\n".join(panels) + "\n")
-    subprocess.run(
+def _draw(folder):
+    run = subprocess.run(
         ["bash", "-c", 'source scripts/lib/common.sh && in_env ant-r Rscript "$@"', "_",
-         "scripts/s08_reconciliation/figure.R", str(tmp_path), str(tmp_path / "panels.tsv")],
-        cwd=ROOT, check=True, capture_output=True)  # fmt: skip
-    for name in ("ag5_concat", "pla1_astral"):
-        with (tmp_path / f"{name}_layout.tsv").open(newline="") as handle:
-            rows = list(csv.DictReader(handle, delimiter="\t"))
-        clear = [r for r in rows if r["kind"] in ("branch", "label")]
-        for legend in (r for r in rows if r["kind"] == "legend"):
-            for r in clear:
-                assert not _overlap(_box(legend), _box(r)), (name, legend["text"], r)
+         "scripts/s08_reconciliation/figure.R", str(folder), str(folder / "panels.tsv")],
+        cwd=ROOT, capture_output=True, text=True)  # fmt: skip
+    assert run.returncode == 0, run.stderr
+
+
+def _layout(path):
+    with path.open(newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def _on_their_branch(layout):
+    """Every duplication mark is centred on a horizontal branch, not between two."""
+    lines = [float(r["y0"]) for r in layout if r["kind"] == "branch" and r["y0"] == r["y1"]]
+    for r in (r for r in layout if r["kind"] == "duplications"):
+        middle = (float(r["y0"]) + float(r["y1"])) / 2
+        assert min(abs(middle - y) for y in lines) < 0.05, r
+
+
+def _clear(layout):
+    """No legend touches a branch, mark or label; no copy number touches anything else."""
+    legends = [r for r in layout if r["kind"] == "legend"]
+    labels = [r for r in layout if r["kind"] == "label"]
+    marks = [r for r in layout if r["kind"] in KINDS]
+    branches = [r for r in layout if r["kind"] == "branch"]
+    pairs = [(a, b) for a in legends for b in branches + marks + labels]
+    pairs += [(a, b) for i, a in enumerate(labels) for b in labels[i + 1 :] + marks + branches]
+    assert legends and labels and not [(a, b) for a, b in pairs if _overlap(_box(a), _box(b))]
+
+
+@pytest.mark.skipif(not has_env("ant-r"), reason="needs the ant-r environment")
+def test_nothing_overlaps_in_the_reported_panels():
+    for path in sorted(FIG.glob("fig_s3_*_layout.tsv")):
+        _clear(_layout(path))
+        _on_their_branch(_layout(path))
+    assert len(list(FIG.glob("fig_s3_*_layout.tsv"))) == 4

@@ -69,7 +69,7 @@ def test_no_figure_text_names_a_pipeline_step():
     texts = [
         figure_data.title("a", "ag5", [verdict("B6", 3, 2)]),
         figure_data.SUBTITLE,
-        (ROOT / "scripts/s09_loss_verification/figure.R").read_text().split("\n", 20)[-1],
+        (ROOT / "scripts/lib/event_tree.R").read_text(),
     ]
     assert not [t for t in texts if re.search(r"\b[Ss]teps? ?\d", t)]
 

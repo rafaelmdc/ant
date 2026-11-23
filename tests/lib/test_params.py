@@ -49,6 +49,15 @@ def test_real_params_file_has_required_keys():
         "s06_codon_signal.ufboot": 1000,
         "s06_codon_signal.alrt": 1000,
         "s07_species_tree.min_taxon_occupancy": 1.0,
+        "s08_reconciliation.notung_threshold": 50,
+        "s08_reconciliation.notung_costdup": 1.5,
+        "s08_reconciliation.notung_costloss": 1.0,
+        "s08_reconciliation.notung_maxtrees": 1000,
+        "s08_reconciliation.generax_model": "GTR+G",
+        "s08_reconciliation.generax_rec_model": "UndatedDL",
+        "s08_reconciliation.generax_spr_radius": 5,
+        "s08_reconciliation.rooting_constraint": "ant_copies_monophyletic",
+        "s08_reconciliation.parallel": 4,
         "s10_trait_evolution.stochastic_maps": 500,
     }
     for key, value in expected.items():

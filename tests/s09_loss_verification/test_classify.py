@@ -111,9 +111,10 @@ def test_a_broken_locus_beside_a_gap_is_still_unresolved():
 
 def test_gaga_genes_take_their_coding_sequence_from_their_mrnas(tmp_path):
     f = tmp_path / "g.gff3.gz"
-    f.write_bytes(gzip.compress(
-        b"s\tx\tgene\t1\t90\t.\t-\t.\tID=g1;\ns\tx\tmRNA\t1\t90\t.\t-\t.\tID=g1_i1;Parent=g1;a\n"
-        b"s\tx\tCDS\t1\t30\t.\t-\t0\tID=c;Parent=g1_i1;a\ns\tx\tCDS\t61\t90\t.\t-\t0\tParent=g1_i1\n"))  # fmt: skip
+    lines = ["gene\t1\t90\t.\t-\t.\tID=g1;", "mRNA\t1\t90\t.\t-\t.\tID=g1_i1;Parent=g1;a",
+             "CDS\t1\t30\t.\t-\t0\tID=c;Parent=g1_i1;a",
+             "CDS\t61\t90\t.\t-\t0\tParent=g1_i1"]  # fmt: skip
+    f.write_bytes(gzip.compress("".join(f"s\tx\t{x}\n" for x in lines).encode()))
     assert classify.gff_genes(f, "gaga", {"g1": "member"}) == [
         gene("g1", "member", (1, 30), (61, 90), strand="-")]  # fmt: skip
 

@@ -58,6 +58,18 @@ def test_real_params_file_has_required_keys():
         "s08_reconciliation.generax_spr_radius": 5,
         "s08_reconciliation.rooting_constraint": "ant_copies_monophyletic",
         "s08_reconciliation.parallel": 4,
+        "s09_loss_verification.region_gap": 20000,
+        "s09_loss_verification.region_flank": 5000,
+        "s09_loss_verification.miniprot_args": ["--outs=0", "-p", "0", "-N", "1000"],
+        "s09_loss_verification.locus_overlap": 0.3,
+        "s09_loss_verification.min_coverage": 0.8,
+        "s09_loss_verification.edge_bp": 1000,
+        "s09_loss_verification.gap_run": 10,
+        "s09_loss_verification.family_evalue": 1e-5,
+        "s09_loss_verification.min_sensitivity": 0.9,
+        "s09_loss_verification.cluster_max_genes": 5,
+        "s09_loss_verification.searches": 4,
+        "s09_loss_verification.threads": 1,
         "s10_trait_evolution.stochastic_maps": 500,
     }
     for key, value in expected.items():

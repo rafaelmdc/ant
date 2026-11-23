@@ -14,6 +14,7 @@ root is reported. Standard library only.
 
 import argparse
 import csv
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -22,7 +23,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "s03_homologs"))
 import codons  # noqa: E402
-import compare  # noqa: E402
+
+# compare.py by path: Steps 5 and 7 have modules of the same name.
+_spec = importlib.util.spec_from_file_location("s06_compare", HERE / "compare.py")
+compare = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(compare)
 from tree import leaf_names, parse_newick  # noqa: E402
 
 FIELDS = ["check", "expected", "observed", "pass"]

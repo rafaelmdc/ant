@@ -1,6 +1,6 @@
 # Step 6: protein vs nucleotide signal in Ag5 and PLA1
 
-**Run.** Produced by run `s06_codon_signal/20261122T232436Z` (commit `aa8d6a0`, clean working tree, status success), from the Step 3 gene sets, the Step 4 alignments, the Step 5 protein trees and the Step 7 species trees. Its provenance record is [logs/s06_codon_signal/20261122T232436Z/provenance.json](../../../logs/s06_codon_signal/20261122T232436Z/provenance.json). The run took 7 min 22 s on the 4-core laptop. Fig. 4 (`make fig-4`), the [run checks](checks/run_checks.tsv) (`make checks-s06`) and the summary tables (`make summary-s06`) were drawn from it afterwards.
+**Run.** Produced by run `s06_codon_signal/20261122T234812Z` (commit `28c85bf`, clean working tree, status success), from the Step 3 gene sets, the Step 4 alignments, the Step 5 protein trees and the Step 7 species trees. Its provenance record is [logs/s06_codon_signal/20261122T234812Z/provenance.json](../../../logs/s06_codon_signal/20261122T234812Z/provenance.json). The run took 6 min 51 s on the 4-core laptop. An earlier run, `20261122T232436Z` (commit `aa8d6a0`), gave the same trees and counts; it lacked the count of equally parsimonious roots, which the final review asked for. Fig. 4 (`make fig-4`), the [run checks](checks/run_checks.tsv) (`make checks-s06`) and the summary tables (`make summary-s06`) were drawn from it afterwards.
 
 **Method and decisions:** [PDR, Step 6 rules](../../../PDR.md#step-6-rules) and the [s06 README](../../../scripts/s06_codon_signal/README.md).
 
@@ -51,7 +51,7 @@
 | Codon alignment | 128 copies × 360 nt | 107 copies × 774 nt |
 | Codons set to gaps in the kept columns | 5 | 2 |
 
-The per-copy outcome is in [tables/cds_match_ag5.tsv](tables/cds_match_ag5.tsv) and [tables/cds_match_pla1.tsv](tables/cds_match_pla1.tsv), and the check behind it in [checks/cds_match.md](checks/cds_match.md). All 15 run checks pass ([checks/run_checks.tsv](checks/run_checks.tsv)). They include that every kept codon encodes Step 4's residue.
+The per-copy outcome is in [tables/cds_match_ag5.tsv](tables/cds_match_ag5.tsv) and [tables/cds_match_pla1.tsv](tables/cds_match_pla1.tsv), and the check behind it in [checks/cds_match.md](checks/cds_match.md). All 13 run checks pass, and 4 further rows report the decisions ([checks/run_checks.tsv](checks/run_checks.tsv)). The checks include that every kept codon encodes Step 4's residue.
 
 ### Saturation
 
@@ -94,15 +94,17 @@ Against the concatenated species tree ([tables/comparison.tsv](tables/comparison
 
 Few deep nodes are supported in any tree (2–7), because the deep branches of both gene trees are weakly supported. The comparison therefore rests almost entirely on shallow nodes.
 
+The Ag5 protein tree and the Ag5 positions-1+2 tree each have 11 equally parsimonious roots (the same duplications and losses), which count supported nodes slightly differently. Over them the Ag5 protein share ranges from 0.559 to 0.565 and the positions-1+2 share from 0.582 to 0.588; the table gives the root whose smaller side sorts first. Every PLA1 tree and the Ag5 all-nucleotide tree have a single best root.
+
 ### Decision
 
-[tables/decision.tsv](tables/decision.tsv): for both families the all-nucleotide tree has a lower share than the protein tree under both species trees, so the rule gives nucleotides. For Ag5 the margin is 0.005, the equivalent of less than one duplication. For PLA1 it is 0.024.
+[tables/decision.tsv](tables/decision.tsv): for both families the all-nucleotide tree has a lower share than the protein tree under both species trees, so the rule gives nucleotides. The decision is the same at every equally parsimonious root. For Ag5 the margin is 0.005, the equivalent of less than one duplication. For PLA1 it is 0.024.
 
 ## Interpretation
 
 **Prediction 1, third positions saturated at the depth of the ant crown: supported.** At position 3 the distances between subfamilies and to the outgroups sit on the plateau of Fig. 4a, and the TN93 distance cannot be computed for 19% (PLA1) to 29% (Ag5) of the pairs between subfamilies. Within subfamilies, position 3 is still informative. Positions 1+2 are not saturated at any depth in this sample.
 
-**Prediction 2, the all-nucleotide tree disagrees more with the species tree at deep nodes: not testable here.** Each tree supports only 2–7 deep nodes, with 0 or 1 duplication among them. The all-nucleotide PLA1 tree has one deep duplication where the protein tree has none, and Ag5 has one in both. These counts cannot distinguish the data types.
+**Prediction 2, the all-nucleotide tree disagrees more with the species tree at deep nodes: not testable here.** Each tree supports only 2–7 deep nodes, with 0 or 1 duplication among them. The all-nucleotide PLA1 tree has one deep duplication where the protein tree has none. Ag5 has one in both at the reported root, and up to two in the protein tree at other equally parsimonious roots. These counts cannot distinguish the data types.
 
 **Prediction 3, nucleotides resolve shallow nodes better: partly supported.** The all-nucleotide trees resolve more nodes than the protein trees: 61 against 49 splits for Ag5, 65 against 55 for PLA1. Their agreement with the species tree at shallow nodes is about the same, slightly worse for Ag5 (0.60 against 0.58) and slightly better for PLA1 (0.38 against 0.41). The extra resolution therefore does not come with more conflict, but it does not clearly reduce it either. The genera the proposal named (*Temnothorax*, *Camponotus*) were not examined separately.
 
@@ -114,6 +116,7 @@ Few deep nodes are supported in any tree (2–7), because the deep branches of b
 
 - **The share mixes two things.** Real duplications are part of every tree's share. Only the difference between data types reflects conflict with the species tree, so small differences, such as Ag5's, are within what a single misplaced copy can cause. No test of significance was made.
 - **Deep nodes are too few to compare.** Prediction 2 could not be tested with these trees.
+- **Equally parsimonious roots.** Two Ag5 trees have 11 roots each that fit the species tree equally well; their shares differ by up to 0.006. The decision does not depend on which is taken.
 - **Reconciliation without rearrangement.** Unsupported branches are counted in the totals of duplications and losses as they are. Step 8 rearranges weak branches before counting events. The share uses supported nodes only.
 - **Short Ag5 alignment.** Ag5's `gappyout` alignment has 120 codons, so all three Ag5 trees rest on few sites.
 - **Position 3 in the all-nucleotide trees.** Position 3 is saturated between subfamilies, but has its own partition and model. The trees were not tested with codon models or with position 3 recoded (e.g. RY-coding).
@@ -127,7 +130,7 @@ Few deep nodes are supported in any tree (2–7), because the deep branches of b
 | [tables/cds_match_ag5.tsv](tables/cds_match_ag5.tsv), [tables/cds_match_pla1.tsv](tables/cds_match_pla1.tsv) | Each copy: whether its CDS encodes the protein exactly, the codons that differ, and whether it was kept. |
 | [tables/saturation_summary.tsv](tables/saturation_summary.tsv) | Per family, codon positions and pair class: pairs, median p and TN93 distances, pairs with TN93 undefined. |
 | [tables/tree_distances.tsv](tables/tree_distances.tsv) | Robinson–Foulds distances and resolved splits of each pair of trees. |
-| [tables/comparison.tsv](tables/comparison.tsv) | Each gene tree against each species tree: root, duplications, losses, supported nodes and duplications, deep and shallow. |
+| [tables/comparison.tsv](tables/comparison.tsv) | Each gene tree against each species tree: root, duplications, losses, supported nodes and duplications, deep and shallow, and the number of equally parsimonious roots with the share range over them. |
 | [tables/decision.tsv](tables/decision.tsv) | The data type each family uses downstream. |
 | [trees/](trees/) | The nucleotide trees (`<family>_ml_nt.treefile`, `<family>_ml_nt12.treefile`) and their IQ-TREE reports, with support as SH-aLRT/UFBoot. The codon alignments are in `results/s06_codon_signal/<family>/` of the run (`make s06`). |
 | [checks/run_checks.tsv](checks/run_checks.tsv), [checks/cds_match.md](checks/cds_match.md) | The checks on the run; the CDS-to-protein check and PAL2NAL's handling of mismatches. |

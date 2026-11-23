@@ -13,4 +13,6 @@ pla1: every copy's species is in the species trees	0	0	yes
 comparison rows = families x 3 data types x 2 species trees	12	12	yes
 decision: one row per family	2	2	yes
 ag5: decision		nt: nt has fewer duplications per supported node than aa under every species tree	info
+ag5: decision the same at every tied root	yes	yes	info
 pla1: decision		nt: nt has fewer duplications per supported node than aa under every species tree	info
+pla1: decision the same at every tied root	yes	yes	info

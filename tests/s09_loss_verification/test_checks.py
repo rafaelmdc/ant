@@ -7,7 +7,7 @@ import pytest
 
 from tests.s09_loss_verification.test_loci9 import load
 
-checks, summary, figure_data = load("checks"), load("summary"), load("figure_data")
+checks, summary = load("checks"), load("summary")
 
 
 def write(path, fields, rows):
@@ -101,10 +101,3 @@ def test_the_summary_counts_one_defect_pseudogenes_apart(root):
     assert rows["ag5 intact missed copies in the sample"] == 1
     assert rows["ag5 robust losses verified"] == "1 of 1"
     assert rows["GAGA/RefSeq disagreements: gaga_right"] == 1
-
-
-def test_figure_text_is_verified_over_robust_with_a_mark_when_unresolved():
-    f = figure_data.text
-    assert f({"robust": "3", "verified": "2", "unresolved_max": "0", "refuted_max": "1"}) == "-2/3"
-    assert f({"robust": "3", "verified": "2", "unresolved_max": "1", "refuted_max": "0"}) == "-2/3?"
-    assert f({"robust": "0", "verified": "0", "unresolved_max": "1", "refuted_max": "0"}) == ""

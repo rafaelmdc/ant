@@ -1,0 +1,16 @@
+dataset_id	family	class	gaga_genes	refseq_genes	loci	loci_status	refseq_labels	verdict
+NCBI-0009	ag5	gaga_only	Hsal_g07516		NCBI-0009__gaga__L0006	family:intact:0		gaga_right
+NCBI-0001	ag5	gaga_only	Obir_g02315		NCBI-0001__gaga__L0004	family:broken:2	pseudogene	refseq_right
+NCBI-0008	pla1	refseq_only		GeneID:115239339	NCBI-0008__gaga__L0009	family:unresolved:0	LOW QUALITY PROTEIN	unresolved
+GAGA-0245	ag5	split_in_gaga	Mpha_g01322;Mpha_g01323	GeneID:105829658	GAGA-0245__gaga__L0002	family:intact:0		refseq_right
+GAGA-0245	ag5	refseq_only		GeneID:105829655	GAGA-0245__gaga__L0001	family:unresolved:0		unresolved
+NCBI-0014	ag5	merged_in_gaga	Waur_g13870	GeneID:105460092;GeneID:105460094	NCBI-0014__gaga__L0029,NCBI-0014__gaga__L0030	family:intact:0,family:broken:2		gaga_right
+NCBI-0014	ag5	gaga_only	Waur_g14594		NCBI-0014__gaga__L0044	family:intact:0		gaga_right
+NCBI-0014	ag5	refseq_only		GeneID:105452615	NCBI-0014__gaga__L0011	undetermined:unresolved:0		unresolved
+NCBI-0014	ag5	refseq_only		GeneID:105460530	NCBI-0014__gaga__L0036	family:unresolved:0		unresolved
+NCBI-0014	ag5	refseq_only		GeneID:105461531				gaga_right
+NCBI-0014	pla1	gaga_only	Waur_g02220		NCBI-0014__gaga__L0001	family:intact:0	pseudogene	gaga_right
+NCBI-0014	pla1	refseq_only		GeneID:105455689	NCBI-0014__gaga__L0015	family:unresolved:0		unresolved
+NCBI-0014	pla1	refseq_only		GeneID:105456326	NCBI-0014__gaga__L0017	family:unresolved:0		unresolved
+NCBI-0014	pla1	refseq_only		GeneID:105460082	NCBI-0014__gaga__L0028	family:unresolved:0		unresolved
+GAGA-0014	pla1	refseq_only		GeneID:105151546	GAGA-0014__gaga__L0011	family:intact:0		refseq_right

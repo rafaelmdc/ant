@@ -1,0 +1,37 @@
+item	value
+ag5 sensitivity	0.992
+ag5 sensitivity passes	yes
+pla1 sensitivity	1.0
+pla1 sensitivity passes	yes
+ag5 robust losses verified	29 of 31
+ag5 branches ambiguous between analyses	2
+ag5 losses verified per analysis (lowest-highest)	36-57
+ag5 losses refuted per analysis (lowest-highest)	0-0
+ag5 losses unresolved per analysis (lowest-highest)	2-4
+pla1 robust losses verified	15 of 19
+pla1 branches ambiguous between analyses	0
+pla1 losses verified per analysis (lowest-highest)	22-27
+pla1 losses refuted per analysis (lowest-highest)	0-0
+pla1 losses unresolved per analysis (lowest-highest)	4-4
+ag5 broken loci, one defect	34
+ag5 broken loci, several defects	8
+ag5 intact missed copies in the sample	1
+pla1 broken loci, one defect	4
+pla1 broken loci, several defects	7
+pla1 intact missed copies in the sample	2
+ag5 absences deleted	14
+pla1 absences deleted	3
+pla1 absences pseudogene	1
+GAGA/RefSeq disagreements: gaga_right	5
+GAGA/RefSeq disagreements: refseq_right	3
+GAGA/RefSeq disagreements: unresolved	7
+Step 3 queue absent: deleted	21
+Step 3 queue absent: pseudogene	1
+Step 3 queue absent: unresolved	1
+Step 3 queue refseq_only_locus: gaga_right	1
+Step 3 queue refseq_only_locus: refseq_right	1
+Step 3 queue refseq_only_locus: unresolved	7
+Step 3 queue refseq_surplus: annotated	4
+Step 3 queue refseq_surplus: not_in_gaga_genome	4
+Step 3 queue repeated_domain: one_locus	9
+Step 3 queue repeated_domain: two_or_more_loci	2

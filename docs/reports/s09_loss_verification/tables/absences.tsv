@@ -1,0 +1,19 @@
+dataset_id	species	family	busco_complete	busco_below_threshold	class	loci	defects
+GAGA-0552	Paraponera clavata	pla1	97.4	no	pseudogene	GAGA-0552__gaga__L0005,GAGA-0552__gaga__L0012	4,0
+NCBI-0009	Harpegnathos saltator	pla1	98.9	no	deleted	NCBI-0009__gaga__L0001,NCBI-0009__gaga__L0003,NCBI-0009__gaga__L0007,NCBI-0009__gaga__L0009,NCBI-0009__gaga__L0010	0,0,0,0,0
+GAGA-0352	Leptogenys diminuta	ag5	98.9	no	deleted		
+NCBI-0005	Camponotus floridanus	ag5	99.3	no	deleted		
+GAGA-0024	Lasius flavus s1	ag5	99.1	no	deleted		
+NCBI-0008	Formica exsecta	ag5	97.2	no	deleted		
+GAGA-0341	Nylanderia fulva	ag5	98.5	no	deleted	GAGA-0341__gaga__L0004	0
+GAGA-0336	Oecophylla smaragdina	ag5	98.6	no	deleted		
+GAGA-0354	Cataglyphis aenescens	ag5	98.9	no	deleted		
+GAGA-0199	Anoplolepis gracilipes	ag5	99.4	no	deleted		
+GCF_025532165.1	Camponotus vicinus	ag5	99.3	no	deleted	GCF_025532165.1__refseq__L0003	0
+GCF_021464435.1	Cataglyphis hispanica	ag5	99.4	no	deleted		
+GCF_030449975.1	Polyergus mexicanus	ag5	97.5	no	deleted		
+GCF_030444845.1	Prenolepis imparis	ag5	98.9	no	deleted		
+GCF_001313835.1	Polistes canadensis	ag5	97.9	no	deleted		
+GCF_003254395.2	Apis mellifera	ag5	98.8	no	deleted	GCF_003254395.2__refseq__L0001	0
+GCF_003254395.2	Apis mellifera	pla1	98.8	no	deleted	GCF_003254395.2__refseq__L0002	0
+GCF_009193385.2	Nasonia vitripennis	pla1	95.4	no	deleted	GCF_009193385.2__refseq__L0001	0

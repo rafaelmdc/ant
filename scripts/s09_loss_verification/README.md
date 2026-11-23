@@ -35,4 +35,4 @@ In `results/s09_loss_verification/`:
 - `positions.tsv`, `clusters.tsv`: gene positions and tandem clusters.
 
 ## Run
-`make s09`, then `make checks-s09`, `make summary-s09` and `make fig-s4`.
+`make s09`, then `make checks-s09`, `make summary-s09` and `make fig-s4`. `make splice-stops-s09` is a post hoc check of the broken loci ([report](../../docs/reports/s09_loss_verification/checks/splice_stops.md)).

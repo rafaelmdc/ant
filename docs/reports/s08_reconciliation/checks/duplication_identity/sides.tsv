@@ -1,0 +1,185 @@
+family	branch	label	method	species_tree	root	copies_per_side
+ag5	B004	Myrmica rubra	generax	astral	own	1 and 1; 1 and 1; 1 and 2
+ag5	B004	Myrmica rubra	generax	concat	own	1 and 1; 1 and 1; 1 and 2
+ag5	B004	Myrmica rubra	notung	astral	midpoint	1 and 1; 1 and 1; 1 and 2
+ag5	B004	Myrmica rubra	notung	astral	outgroup_constrained	1 and 1; 1 and 1; 1 and 2
+ag5	B004	Myrmica rubra	notung	concat	midpoint	1 and 1; 1 and 1; 1 and 2
+ag5	B004	Myrmica rubra	notung	concat	outgroup_constrained	1 and 1; 1 and 1; 1 and 2
+ag5	B005	Pheidole pallidula	generax	astral	own	1 and 1; 1 and 2
+ag5	B005	Pheidole pallidula	generax	concat	own	1 and 1; 1 and 2
+ag5	B005	Pheidole pallidula	notung	astral	midpoint	1 and 1; 1 and 2
+ag5	B005	Pheidole pallidula	notung	astral	outgroup_constrained	1 and 1; 1 and 2
+ag5	B005	Pheidole pallidula	notung	concat	midpoint	1 and 1; 1 and 2
+ag5	B005	Pheidole pallidula	notung	concat	outgroup_constrained	1 and 1; 1 and 2
+ag5	B009	Typhlomyrmex rogenhoferi	generax	astral	own	1 and 1; 1 and 2
+ag5	B009	Typhlomyrmex rogenhoferi	generax	concat	own	1 and 1; 1 and 2
+ag5	B009	Typhlomyrmex rogenhoferi	notung	astral	midpoint	1 and 1; 1 and 2
+ag5	B009	Typhlomyrmex rogenhoferi	notung	astral	outgroup_constrained	1 and 1; 1 and 2
+ag5	B009	Typhlomyrmex rogenhoferi	notung	concat	midpoint	1 and 1; 1 and 2
+ag5	B009	Typhlomyrmex rogenhoferi	notung	concat	outgroup_constrained	1 and 1; 1 and 2
+ag5	B011	Stictoponera bicolor	generax	astral	own	1 and 1; 1 and 1; 1 and 2
+ag5	B011	Stictoponera bicolor	generax	concat	own	1 and 1; 1 and 1; 1 and 2
+ag5	B011	Stictoponera bicolor	notung	astral	midpoint	1 and 1; 1 and 1; 1 and 2; 2 and 3
+ag5	B011	Stictoponera bicolor	notung	astral	outgroup_constrained	1 and 1; 1 and 1; 1 and 2; 2 and 3
+ag5	B011	Stictoponera bicolor	notung	concat	midpoint	1 and 1; 1 and 1; 1 and 2; 2 and 3
+ag5	B011	Stictoponera bicolor	notung	concat	outgroup_constrained	1 and 1; 1 and 1; 1 and 2; 2 and 3
+ag5	B012	Tetramorium bicarinatum	generax	astral	own	1 and 1; 1 and 1; 1 and 2
+ag5	B012	Tetramorium bicarinatum	generax	concat	own	1 and 1; 1 and 1; 1 and 2
+ag5	B012	Tetramorium bicarinatum	notung	astral	midpoint	1 and 1; 1 and 1; 1 and 2
+ag5	B012	Tetramorium bicarinatum	notung	astral	outgroup_constrained	1 and 1; 1 and 1; 1 and 2
+ag5	B012	Tetramorium bicarinatum	notung	concat	midpoint	1 and 1; 1 and 1; 1 and 2
+ag5	B012	Tetramorium bicarinatum	notung	concat	outgroup_constrained	1 and 1; 1 and 1; 1 and 2
+ag5	B014	Tapinoma melanocephalum	generax	astral	own	1 and 1
+ag5	B014	Tapinoma melanocephalum	generax	concat	own	1 and 1
+ag5	B014	Tapinoma melanocephalum	notung	astral	midpoint	1 and 1
+ag5	B014	Tapinoma melanocephalum	notung	astral	outgroup_constrained	1 and 1
+ag5	B014	Tapinoma melanocephalum	notung	concat	midpoint	1 and 1
+ag5	B014	Tapinoma melanocephalum	notung	concat	outgroup_constrained	1 and 1
+ag5	B021	Cerapachys sulcinodis	generax	astral	own	1 and 1
+ag5	B021	Cerapachys sulcinodis	generax	concat	own	1 and 1
+ag5	B021	Cerapachys sulcinodis	notung	astral	midpoint	1 and 1
+ag5	B021	Cerapachys sulcinodis	notung	astral	outgroup_constrained	1 and 1
+ag5	B021	Cerapachys sulcinodis	notung	concat	midpoint	1 and 1
+ag5	B021	Cerapachys sulcinodis	notung	concat	outgroup_constrained	1 and 1
+ag5	B022	Stigmatomma sp.	generax	astral	own	1 and 1
+ag5	B022	Stigmatomma sp.	generax	concat	own	1 and 1
+ag5	B022	Stigmatomma sp.	notung	astral	midpoint	1 and 1
+ag5	B022	Stigmatomma sp.	notung	astral	outgroup_constrained	1 and 1
+ag5	B022	Stigmatomma sp.	notung	concat	midpoint	1 and 1
+ag5	B022	Stigmatomma sp.	notung	concat	outgroup_constrained	1 and 1
+ag5	B023	Leptanilla sp.	generax	astral	own	1 and 1; 1 and 1; 1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 2; 1 and 2; 1 and 3; 3 and 3; 3 and 4; 6 and 7
+ag5	B023	Leptanilla sp.	generax	concat	own	1 and 1; 1 and 1; 1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 2; 1 and 2; 1 and 3; 3 and 3; 3 and 4; 6 and 7
+ag5	B023	Leptanilla sp.	notung	astral	midpoint	1 and 1; 1 and 1; 1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 3; 1 and 9; 1 and 10; 2 and 7; 2 and 11; 3 and 4
+ag5	B023	Leptanilla sp.	notung	astral	outgroup_constrained	1 and 1; 1 and 1; 1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 3; 1 and 9; 1 and 10; 2 and 7; 2 and 11; 3 and 4
+ag5	B023	Leptanilla sp.	notung	concat	midpoint	1 and 1; 1 and 1; 1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 3; 1 and 9; 1 and 10; 2 and 7; 2 and 11; 3 and 4
+ag5	B023	Leptanilla sp.	notung	concat	outgroup_constrained	1 and 1; 1 and 1; 1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 3; 1 and 9; 1 and 10; 2 and 7; 2 and 11; 3 and 4
+ag5	B024	Mystrium camillae	generax	astral	own	1 and 1
+ag5	B024	Mystrium camillae	generax	concat	own	1 and 1
+ag5	B024	Mystrium camillae	notung	astral	midpoint	1 and 1
+ag5	B024	Mystrium camillae	notung	astral	outgroup_constrained	1 and 1
+ag5	B024	Mystrium camillae	notung	concat	midpoint	1 and 1
+ag5	B024	Mystrium camillae	notung	concat	outgroup_constrained	1 and 1
+ag5	B033	Probolomyrmex sp.	generax	astral	own	1 and 1
+ag5	B033	Probolomyrmex sp.	generax	concat	own	1 and 1
+ag5	B033	Probolomyrmex sp.	notung	astral	midpoint	1 and 1
+ag5	B033	Probolomyrmex sp.	notung	astral	outgroup_constrained	1 and 1
+ag5	B033	Probolomyrmex sp.	notung	concat	midpoint	1 and 1
+ag5	B033	Probolomyrmex sp.	notung	concat	outgroup_constrained	1 and 1
+ag5	B038	Nasonia vitripennis	generax	astral	own	1 and 1; 1 and 1; 1 and 4; 1 and 5; 2 and 2
+ag5	B038	Nasonia vitripennis	generax	concat	own	1 and 1; 1 and 1; 1 and 1; 2 and 2; 2 and 4
+ag5	B038	Nasonia vitripennis	notung	astral	midpoint	1 and 1; 1 and 2; 1 and 3; 1 and 4; 1 and 5
+ag5	B038	Nasonia vitripennis	notung	astral	outgroup_constrained	1 and 1; 1 and 1; 1 and 4; 1 and 5; 2 and 2
+ag5	B038	Nasonia vitripennis	notung	concat	midpoint	1 and 1; 1 and 2; 1 and 3; 1 and 4; 1 and 5
+ag5	B038	Nasonia vitripennis	notung	concat	outgroup_constrained	1 and 1; 1 and 1; 1 and 4; 1 and 5; 2 and 2
+ag5	B044	Ooceraea biroi	generax	astral	own	1 and 1
+ag5	B044	Ooceraea biroi	generax	concat	own	1 and 1
+ag5	B044	Ooceraea biroi	notung	astral	midpoint	1 and 1
+ag5	B044	Ooceraea biroi	notung	astral	outgroup_constrained	1 and 1
+ag5	B044	Ooceraea biroi	notung	concat	midpoint	1 and 1
+ag5	B044	Ooceraea biroi	notung	concat	outgroup_constrained	1 and 1
+ag5	B056	Vollenhovia emeryi	generax	astral	own	1 and 1; 1 and 1
+ag5	B056	Vollenhovia emeryi	generax	concat	own	1 and 1; 1 and 1
+ag5	B056	Vollenhovia emeryi	notung	astral	midpoint	1 and 1; 1 and 2
+ag5	B056	Vollenhovia emeryi	notung	astral	outgroup_constrained	1 and 1; 1 and 1
+ag5	B056	Vollenhovia emeryi	notung	concat	midpoint	1 and 1; 1 and 2
+ag5	B056	Vollenhovia emeryi	notung	concat	outgroup_constrained	1 and 1; 1 and 1
+ag5	B057	Wasmannia auropunctata	generax	astral	own	1 and 1; 1 and 1; 1 and 2; 1 and 2
+ag5	B057	Wasmannia auropunctata	generax	concat	own	1 and 1; 1 and 1; 1 and 2; 1 and 2
+ag5	B057	Wasmannia auropunctata	notung	astral	midpoint	1 and 1; 1 and 1; 1 and 2; 1 and 2
+ag5	B057	Wasmannia auropunctata	notung	astral	outgroup_constrained	1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 3
+ag5	B057	Wasmannia auropunctata	notung	concat	midpoint	1 and 1; 1 and 1; 1 and 2; 1 and 2
+ag5	B057	Wasmannia auropunctata	notung	concat	outgroup_constrained	1 and 1; 1 and 1; 1 and 2; 1 and 2; 1 and 3
+ag5	B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	generax	astral	own	1 and 3
+ag5	B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	generax	concat	own	1 and 3
+ag5	B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	notung	astral	midpoint	1 and 3
+ag5	B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	notung	astral	outgroup_constrained	1 and 3
+ag5	B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	notung	concat	midpoint	1 and 3
+ag5	B068	MRCA of Tapinoma melanocephalum + Liometopum microcephalum	notung	concat	outgroup_constrained	1 and 3
+ag5	B075	Myrmeciinae	generax	astral	own	1 and 2; 2 and 2
+ag5	B075	Myrmeciinae	generax	concat	own	1 and 2; 2 and 2
+ag5	B075	Myrmeciinae	notung	astral	midpoint	1 and 2; 2 and 2
+ag5	B075	Myrmeciinae	notung	astral	outgroup_constrained	1 and 2; 2 and 2
+ag5	B075	Myrmeciinae	notung	concat	midpoint	1 and 2; 2 and 2
+ag5	B075	Myrmeciinae	notung	concat	outgroup_constrained	1 and 2; 2 and 2
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	generax	astral	own	1 and 6; 2 and 7
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	generax	concat	own	1 and 6; 2 and 7
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	notung	astral	midpoint	1 and 6
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	notung	astral	outgroup_constrained	1 and 6; 2 and 7
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	notung	concat	midpoint	1 and 6
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	notung	concat	outgroup_constrained	1 and 6; 2 and 7
+ag5	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	generax	astral	own	6 and 15
+ag5	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	generax	concat	own	6 and 15
+ag5	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	notung	astral	midpoint	12 and 48
+ag5	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	notung	astral	outgroup_constrained	12 and 53
+ag5	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	notung	concat	midpoint	12 and 48
+ag5	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	notung	concat	outgroup_constrained	12 and 53
+ag5	B121	MRCA of Megaponera analis + Acromyrmex echinatior	generax	astral	own	4 and 104; 33 and 71
+ag5	B121	MRCA of Megaponera analis + Acromyrmex echinatior	generax	concat	own	5 and 32; 37 and 69
+ag5	B121	MRCA of Megaponera analis + Acromyrmex echinatior	notung	astral	midpoint	15 and 28
+ag5	B121	MRCA of Megaponera analis + Acromyrmex echinatior	notung	astral	outgroup_constrained	28 and 80
+ag5	B121	MRCA of Megaponera analis + Acromyrmex echinatior	notung	concat	midpoint	15 and 28
+ag5	B121	MRCA of Megaponera analis + Acromyrmex echinatior	notung	concat	outgroup_constrained	28 and 80
+pla1	B001	Acromyrmex echinatior	generax	astral	own	1 and 1
+pla1	B001	Acromyrmex echinatior	generax	concat	own	1 and 1
+pla1	B001	Acromyrmex echinatior	notung	astral	outgroup	1 and 1
+pla1	B001	Acromyrmex echinatior	notung	concat	outgroup	1 and 1
+pla1	B002	Lasius flavus s1	generax	astral	own	1 and 1; 1 and 2
+pla1	B002	Lasius flavus s1	generax	concat	own	1 and 1; 1 and 2
+pla1	B002	Lasius flavus s1	notung	astral	outgroup	1 and 1; 1 and 2
+pla1	B002	Lasius flavus s1	notung	concat	outgroup	1 and 1; 1 and 2
+pla1	B003	Megaponera analis	generax	astral	own	1 and 1
+pla1	B003	Megaponera analis	generax	concat	own	1 and 1
+pla1	B003	Megaponera analis	notung	astral	outgroup	1 and 1; 1 and 2
+pla1	B003	Megaponera analis	notung	concat	outgroup	1 and 1; 1 and 2
+pla1	B005	Pheidole pallidula	generax	astral	own	1 and 1; 1 and 2
+pla1	B005	Pheidole pallidula	generax	concat	own	1 and 1; 1 and 2
+pla1	B005	Pheidole pallidula	notung	astral	outgroup	1 and 1; 1 and 2
+pla1	B005	Pheidole pallidula	notung	concat	outgroup	1 and 1; 1 and 2
+pla1	B012	Tetramorium bicarinatum	generax	astral	own	1 and 1; 1 and 2
+pla1	B012	Tetramorium bicarinatum	generax	concat	own	1 and 1; 1 and 2
+pla1	B012	Tetramorium bicarinatum	notung	astral	outgroup	1 and 1; 1 and 2
+pla1	B012	Tetramorium bicarinatum	notung	concat	outgroup	1 and 1; 1 and 2
+pla1	B034	Polistes canadensis	generax	astral	own	1 and 1; 1 and 1; 2 and 2
+pla1	B034	Polistes canadensis	generax	concat	own	1 and 1; 1 and 1; 2 and 2
+pla1	B034	Polistes canadensis	notung	astral	outgroup	1 and 1; 1 and 1
+pla1	B034	Polistes canadensis	notung	concat	outgroup	1 and 1; 1 and 1
+pla1	B035	Pseudomyrmex gracilis	generax	astral	own	1 and 1
+pla1	B035	Pseudomyrmex gracilis	generax	concat	own	1 and 1
+pla1	B035	Pseudomyrmex gracilis	notung	astral	outgroup	1 and 1
+pla1	B035	Pseudomyrmex gracilis	notung	concat	outgroup	1 and 1
+pla1	B045	Solenopsis invicta	generax	astral	own	1 and 1
+pla1	B045	Solenopsis invicta	generax	concat	own	1 and 1
+pla1	B045	Solenopsis invicta	notung	astral	outgroup	1 and 1
+pla1	B045	Solenopsis invicta	notung	concat	outgroup	1 and 1
+pla1	B048	Camponotus floridanus	generax	astral	own	1 and 1
+pla1	B048	Camponotus floridanus	generax	concat	own	1 and 1
+pla1	B048	Camponotus floridanus	notung	astral	outgroup	1 and 1
+pla1	B048	Camponotus floridanus	notung	concat	outgroup	1 and 1
+pla1	B056	Vollenhovia emeryi	generax	astral	own	1 and 1; 1 and 1; 1 and 2; 1 and 2
+pla1	B056	Vollenhovia emeryi	generax	concat	own	1 and 1; 1 and 1; 1 and 2; 1 and 2
+pla1	B056	Vollenhovia emeryi	notung	astral	outgroup	1 and 1; 1 and 1; 1 and 2; 1 and 2
+pla1	B056	Vollenhovia emeryi	notung	concat	outgroup	1 and 1; 1 and 1; 1 and 2; 1 and 2
+pla1	B057	Wasmannia auropunctata	generax	astral	own	1 and 1; 1 and 2
+pla1	B057	Wasmannia auropunctata	generax	concat	own	1 and 1; 1 and 2
+pla1	B057	Wasmannia auropunctata	notung	astral	outgroup	1 and 1
+pla1	B057	Wasmannia auropunctata	notung	concat	outgroup	1 and 1
+pla1	B060	Trachymyrmex cornetzi	generax	astral	own	1 and 1
+pla1	B060	Trachymyrmex cornetzi	generax	concat	own	1 and 1
+pla1	B060	Trachymyrmex cornetzi	notung	astral	outgroup	1 and 1
+pla1	B060	Trachymyrmex cornetzi	notung	concat	outgroup	1 and 1
+pla1	B071	MRCA of Cataglyphis aenescens + Cataglyphis hispanica	generax	astral	own	2 and 2
+pla1	B071	MRCA of Cataglyphis aenescens + Cataglyphis hispanica	generax	concat	own	2 and 2
+pla1	B071	MRCA of Cataglyphis aenescens + Cataglyphis hispanica	notung	astral	outgroup	2 and 2
+pla1	B071	MRCA of Cataglyphis aenescens + Cataglyphis hispanica	notung	concat	outgroup	2 and 2
+pla1	B075	Myrmeciinae	generax	astral	own	2 and 2
+pla1	B075	Myrmeciinae	generax	concat	own	2 and 2
+pla1	B075	Myrmeciinae	notung	astral	outgroup	2 and 2
+pla1	B075	Myrmeciinae	notung	concat	outgroup	2 and 2
+pla1	B086	Pseudomyrmecinae	generax	astral	own	3 and 4
+pla1	B086	Pseudomyrmecinae	generax	concat	own	3 and 4
+pla1	B086	Pseudomyrmecinae	notung	astral	outgroup	3 and 4
+pla1	B086	Pseudomyrmecinae	notung	concat	outgroup	3 and 4
+pla1	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	generax	astral	own	1 and 5; 4 and 6
+pla1	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	generax	concat	own	1 and 5; 4 and 6
+pla1	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	notung	astral	outgroup	1 and 5; 4 and 6
+pla1	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	notung	concat	outgroup	1 and 5; 4 and 6

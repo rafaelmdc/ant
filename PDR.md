@@ -285,6 +285,7 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Step 8 reconciles the nucleotide trees only (user decision, 23 November 2026; [Step 8 rules](#step-8-rules)).
 10. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) is done (`s08_reconciliation/20261123T193704Z`; [report](docs/reports/s08_reconciliation/README.md)). It took 7 minutes on the laptop. Every loss is unverified.
    - Robust counts (reached by both methods, under both species trees and every root; not necessarily the same events): 48 duplications and 31 losses in Ag5, 24 and 19 in PLA1. Most robust duplications are on terminal branches.
+   - Post hoc, 38 of Ag5's 48 and all 24 of PLA1's robust duplications have the same copies in every analysis. Ag5's two deepest do not, so they are not established ([check](docs/reports/s08_reconciliation/checks/duplication_identity.md)).
    - No formicine has an Ag5 copy; three copies are lost on the branch leading to them after rearrangement and in GeneRax (four at the midpoint root). PLA1 keeps one copy there.
    - Ag5's root stays unresolved: the ant-clade tree is not rejected (AU p = 0.498).
    - 87 branches with a loss go to Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)), in `losses_to_verify.tsv`.

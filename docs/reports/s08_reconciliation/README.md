@@ -8,10 +8,10 @@
 
 ## Summary
 
-- **Robust events** are counts per branch that both methods reach, under both species trees and every root. Equal counts need not be the same event. Ag5 has 48 robust duplications and 31 robust losses; PLA1 has 24 and 19.
+- **Robust events** are counts per branch that both methods reach, under both species trees and every root. Equal counts need not be the same event: in a post hoc comparison, 38 of Ag5's 48 and all 24 of PLA1's robust duplications have the same copies in every analysis. Ag5 has 48 robust duplications and 31 robust losses; PLA1 has 24 and 19.
 - **Most robust duplications are on terminal branches:** 42 of the 48 in Ag5 and 19 of the 24 in PLA1. *Leptanilla* alone has 12 of Ag5's, and *Nasonia* 5.
 - **Formicinae.** No formicine has an Ag5 copy. After rearrangement, and in GeneRax, three copies are lost on the branch leading to them, or four with the midpoint root. PLA1 keeps one copy there, and no loss is inferred.
-- **Deep events.** All analyses count at least one Ag5 duplication in the ancestor of all ants except *Leptanilla*, one in the ancestor of the formicoids except Dorylinae, and one PLA1 loss on that second branch. That they infer the same duplication or loss is not established.
+- **Deep events.** All analyses count at least one Ag5 duplication in the ancestor of all ants except *Leptanilla*, one in the ancestor of the formicoids except Dorylinae, and one PLA1 loss on that second branch. A post hoc comparison shows that the two Ag5 duplications are not the same duplication in all analyses, so neither is established; whether the loss is the same was not compared.
 - **Rearranging weak gene-tree branches** removes 28–33% of the duplications and 66–78% of the losses.
 - **Ag5's root is unresolved.** The tree in which the ant copies form one clade is not rejected (AU p = 0.498) and is 0.6 log-likelihood units worse than the ML tree.
 - **For Step 9:** 87 branches with a loss, which concern 117 pairs of species and family. Most rows are for species that still have copies (316 of 365).
@@ -59,11 +59,13 @@ No single analysis infers as many events as the last column, which adds the high
 **(iv) Roots (Ag5, Notung only).** Both roots give the same number of duplications after rearrangement. The ant-clade root gives 11 fewer losses. The midpoint root puts four copies lost on the formicine branch, the ant-clade root three, as GeneRax does (eight on the trees before rearrangement, at either root). GeneRax, which chooses its own root, puts it between the outgroup copies and the ant copies in both Ag5 runs, like the ant-clade root. The ancestor of all ants has one copy with the ant-clade root and by GeneRax on the ASTRAL tree, and two with the midpoint root and by GeneRax on the concatenated tree.
 
 **Where the robust events are** ([Fig. S3](figures/fig_s3/fig_s3_events.pdf); [robust.tsv](tables/robust.tsv)).
-The counts below are the same or higher in every analysis; whether the copies duplicated or lost are the same is not shown.
+The counts below are the lowest over the analyses.
 - **Ag5 duplications.** On terminal branches: *Leptanilla* 12, *Nasonia* 5, *Wasmannia* 4, *Myrmica*, *Tetramorium* and *Stictoponera* 3 each, and one or two in nine other species. On internal branches: Myrmeciinae 2, and one each in the fungus-growing ants (*Cyphomyrmex* to *Acromyrmex*), *Tapinoma* with *Liometopum*, the formicoids except Dorylinae, and all ants except *Leptanilla*.
 - **Ag5 losses.** On internal branches: Formicinae 3, and one each on the branches to Myrmicinae, Dolichoderinae, Ectatomminae, Pseudomyrmecinae with Myrmeciinae, *Temnothorax*, the myrmicine clade from *Monomorium* to *Acromyrmex*, and three nested groups of fungus-growing ants. The other 19 are on terminal branches.
 - **PLA1 duplications.** On terminal branches: *Vollenhovia* 4, *Polistes*, *Lasius*, *Pheidole* and *Tetramorium* 2 each, and one in seven other species. On internal branches: 2 in the fungus-growing ants, and one each in Myrmeciinae, Pseudomyrmecinae and *Cataglyphis*.
 - **PLA1 losses.** On internal branches: 2 in five of the fungus-growing ants (*Trachymyrmex cornetzi* to *Acromyrmex*) and 2 in *Atta*; one in the formicoids except Dorylinae, and one in Proceratiinae. The other 13 are on terminal branches, among them *Paraponera*, *Harpegnathos*, *Apis* and *Nasonia*, which have no copy.
+
+**Do the analyses duplicate the same copies? (post hoc)** ([check](checks/duplication_identity.md)). This comparison was added after the results were seen; it changes no count. All 24 robust PLA1 duplications, and 38 of 48 in Ag5, have the same copies below them in every analysis. Eight of the other ten in Ag5 are on terminal branches (*Leptanilla*, *Nasonia*, *Vollenhovia*, *Wasmannia*), where only the pairing of one species' copies differs. The last two are the deepest: the duplications counted in all ants except *Leptanilla*, and in the formicoids except Dorylinae, involve different copies in Notung and GeneRax, and the first also differs between roots and species trees. Losses were not compared.
 
 **Losses sent to Step 9** ([losses_to_verify.tsv](tables/losses_to_verify.tsv)). The list has 365 rows, one per species below a branch with a loss; 151 of them rest on a robust loss ([queue_summary.tsv](tables/queue_summary.tsv)). In 49 the species has no copy of the family; in the other 316 it still has some, and the table does not say which copy was lost, so Step 9 has to find it from the gene trees. In 92, Step 3 had already queued the species for that family. A loss on an internal branch sends every species below it, so all 60 species are listed for Ag5 and 57 for PLA1.
 
@@ -79,7 +81,7 @@ The counts below are the same or higher in every analysis; whether the copies du
 
 - **Unpartitioned likelihood model.** GeneRax used one GTR+G model for all sites, so the saturated third positions are not modelled separately, as they are in the starting trees.
 - **GeneRax's own root.** It cannot be given a root, so the comparison of roots is Notung's alone.
-- **Equal counts do not prove the same event.** Two methods can agree on the number of events on a branch and differ on which copies were duplicated or lost. The robust rule compares counts only. This matters most for the events on deep branches.
+- **Equal counts do not prove the same event.** Two methods can agree on the number of events on a branch and differ on which copies were duplicated or lost. The robust rule compares counts only. For Ag5's two deepest robust duplications they do differ ([check](checks/duplication_identity.md), post hoc).
 - **Wrong but well-supported branches stay.** Rearrangement moves weak branches only, and the root's branch not at all. Ag5's signal comes from 120 codons.
 - **Tied rearrangements.** Notung reported one optimum in every run. Its count may merge arrangements that differ only in which copies of one species are paired.
 - **One starting tree.** GeneRax searched from the Step 6 ML tree only, and its uncertainty was not sampled.
@@ -102,6 +104,7 @@ The counts below are the same or higher in every analysis; whether the copies du
 | [trees/](trees/) | Rooted, rearranged and GeneRax gene trees, and the constrained Ag5 tree. |
 | [figures/fig_s3/](figures/fig_s3/) | Fig. S3, unverified events on the species trees, and the tables it was drawn from. |
 | [checks/generax_build.md](checks/generax_build.md) | The GeneRax build, its models and its root. |
+| [checks/duplication_identity.md](checks/duplication_identity.md) | Post hoc: whether the analyses duplicate the same copies. |
 | [checks/run_checks.tsv](checks/run_checks.tsv) | Checks on the run. |
 
 ## Sources

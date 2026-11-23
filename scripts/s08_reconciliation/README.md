@@ -38,4 +38,4 @@ In `results/s08_reconciliation/`:
 - `<family>/roots.tsv`, `au.tsv`, `constrained.treefile`, `rooted_*.nwk`, `notung_*.nwk`, `generax_*.nwk`.
 
 ## Run
-`make s08`, then `make checks-s08`, `make summary-s08` (the report's summary tables) and `make fig-s3`. `make generax-build-s08` checks the GeneRax builds.
+`make s08`, then `make checks-s08`, `make summary-s08` (the report's summary tables) and `make fig-s3`. `make generax-build-s08` checks the GeneRax builds, and `make duplication-identity-s08` (post hoc) whether the analyses duplicate the same copies.

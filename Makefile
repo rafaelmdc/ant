@@ -8,7 +8,7 @@ CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08
 ENVS := ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp
 
 .PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 fig-s3 \
-  pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 summary-s08 generax-build-s08 sources refresh check-urls $(FETCH_TARGETS)
+  pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 summary-s08 duplication-identity-s08 generax-build-s08 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
 # Each refreshes only its own files and sources.json entries; s00 itself stays offline.
@@ -82,6 +82,10 @@ summary-s06: ## Tables for the Step 6 report: saturation by pair class, protein 
 summary-s08: ## Summary tables for the Step 8 report, from the last s08 run
 	@source scripts/lib/common.sh && ant_py scripts/s08_reconciliation/summary.py --root . \
 	  --out docs/reports/s08_reconciliation/tables
+
+duplication-identity-s08: ## Post hoc: do the analyses duplicate the same copies? (duplication_identity.md)
+	@source scripts/lib/common.sh && ant_py scripts/s08_reconciliation/identity.py --root . \
+	  --out docs/reports/s08_reconciliation/checks/duplication_identity
 
 generax-build-s08: ## Check the GeneRax builds on a simulated family (generax_build.md)
 	@bash scripts/s08_reconciliation/generax_build.sh docs/reports/s08_reconciliation/checks/generax_build

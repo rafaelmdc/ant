@@ -13,10 +13,11 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - Rearranging weak branches removes 28–33% of the duplications and 66–78% of the losses.
   - Ag5's ant-clade tree is not rejected by the AU test (p = 0.498), so both of its roots were used.
   - 87 branches with a loss go to Step 9.
+- **Post hoc check** (decided by the user, 23 November 2026, after the review of the run): whether the analyses behind a robust duplication duplicate the same copies. 38 of 48 in Ag5 and 24 of 24 in PLA1 do; Ag5's two deepest do not ([check](docs/reports/s08_reconciliation/checks/duplication_identity.md)). No rule or count changed.
 - **GeneRax environment:** the build in `ant-phylo` crashes; `ant-generax` pins one that works. Of a partition file GeneRax uses only the first model ([check](docs/reports/s08_reconciliation/checks/generax_build.md)).
 - **First attempt** (`20261123T192753Z`, not used): GeneRax leaves out the branches that no copy reaches; they are now read as without events only below a branch with no copies, and any other gap stops the run.
 - **Docs corrected:** PDR Next steps items 7 and 9 and the README's status were out of date.
-- **Make:** `make s08`, `make checks-s08`, `make fig-s3`, `make summary-s08`, `make generax-build-s08`. The node-label code of Fig. 1 is shared (`scripts/lib/figure_layout.R`).
+- **Make:** `make s08`, `make checks-s08`, `make fig-s3`, `make summary-s08`, `make duplication-identity-s08`, `make generax-build-s08`. The node-label code of Fig. 1 is shared (`scripts/lib/figure_layout.R`).
 
 ### Post hoc decisions labelled
 - **Rule** (decided by the user, 23 November 2026): a decision rule agreed before a run is applied as written; a close result is reported as close; robustness checks are planned before the run, never added after seeing the result. Step 8 therefore reconciles the nucleotide trees only, as Step 6's rule chose.

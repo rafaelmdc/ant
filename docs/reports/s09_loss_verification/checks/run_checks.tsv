@@ -4,9 +4,9 @@ genomes searched	63	63	yes
 losses with a verdict = losses of Step 8	408	408	yes
 branches with a loss have one verdict row	87	87	yes
 ag5: annotated copies looked for in the control	128	128	yes
-ag5: loci over two or more members		16	info
+ag5: loci over two or more members		9	info
 pla1: annotated copies looked for in the control	108	108	yes
-pla1: loci over two or more members		4	info
+pla1: loci over two or more members		1	info
 ag5: sensitivity (passes: yes)		0.992	info
 pla1: sensitivity (passes: yes)		1.0	info
 queue: every item has a verdict	51	51	yes

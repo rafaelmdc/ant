@@ -1,13 +1,13 @@
 family	annotation	kind	loci
-ag5	member	frameshift	8
-ag5	member	stop inside exon	4
-ag5	member	stop at splice boundary	5
-ag5	none	frameshift	16
+ag5	member	frameshift	6
+ag5	member	stop inside exon	3
+ag5	member	stop at splice boundary	4
+ag5	none	frameshift	17
 ag5	none	stop inside exon	24
-ag5	none	stop at splice boundary	2
-pla1	member	frameshift	5
-pla1	member	stop inside exon	1
+ag5	none	stop at splice boundary	3
+pla1	member	frameshift	4
+pla1	member	stop inside exon	2
 pla1	member	stop at splice boundary	2
-pla1	none	frameshift	10
+pla1	none	frameshift	11
 pla1	none	stop inside exon	1
 pla1	none	stop at splice boundary	0

@@ -3,24 +3,24 @@ ag5 sensitivity	0.992
 ag5 sensitivity passes	yes
 pla1 sensitivity	1.0
 pla1 sensitivity passes	yes
-ag5 robust losses verified	29 of 31
-ag5 branches ambiguous between analyses	2
-ag5 losses verified per analysis (lowest-highest)	36-57
+ag5 robust losses verified	25 of 31
+ag5 branches ambiguous between analyses	7
+ag5 losses verified per analysis (lowest-highest)	31-50
 ag5 losses refuted per analysis (lowest-highest)	0-0
-ag5 losses unresolved per analysis (lowest-highest)	2-4
-pla1 robust losses verified	15 of 19
+ag5 losses unresolved per analysis (lowest-highest)	7-10
+pla1 robust losses verified	10 of 19
 pla1 branches ambiguous between analyses	0
-pla1 losses verified per analysis (lowest-highest)	22-27
+pla1 losses verified per analysis (lowest-highest)	17-22
 pla1 losses refuted per analysis (lowest-highest)	0-0
-pla1 losses unresolved per analysis (lowest-highest)	4-4
-ag5 unannotated family loci in the sample	181
+pla1 losses unresolved per analysis (lowest-highest)	9-9
+ag5 unannotated family loci in the sample	184
 ag5 unannotated family loci, incomplete without a verdict	138
-ag5 broken loci, one defect	34
-ag5 broken loci, several defects	8
-ag5 intact missed copies in the sample	1
-pla1 unannotated family loci in the sample	35
+ag5 broken loci, one defect	35
+ag5 broken loci, several defects	9
+ag5 intact missed copies in the sample	2
+pla1 unannotated family loci in the sample	36
 pla1 unannotated family loci, incomplete without a verdict	22
-pla1 broken loci, one defect	4
+pla1 broken loci, one defect	5
 pla1 broken loci, several defects	7
 pla1 intact missed copies in the sample	2
 ag5 tandem clusters	28
@@ -29,19 +29,19 @@ ag5 neighbours in clusters that are sister copies	14 of 54
 pla1 tandem clusters	13
 pla1 copies in tandem clusters	33 of 108
 pla1 neighbours in clusters that are sister copies	5 of 20
-ag5 absences deleted	14
-pla1 absences deleted	3
+ag5 absences deleted	11
+ag5 absences unresolved	3
 pla1 absences pseudogene	1
-GAGA/RefSeq disagreements: gaga_right	5
-GAGA/RefSeq disagreements: refseq_right	3
-GAGA/RefSeq disagreements: unresolved	7
-Step 3 queue absent: deleted	21
+pla1 absences unresolved	3
+GAGA/RefSeq disagreements: gaga_right	6
+GAGA/RefSeq disagreements: refseq_right	1
+GAGA/RefSeq disagreements: unresolved	8
+Step 3 queue absent: deleted	13
 Step 3 queue absent: pseudogene	1
-Step 3 queue absent: unresolved	1
+Step 3 queue absent: unresolved	9
 Step 3 queue refseq_only_locus: gaga_right	1
-Step 3 queue refseq_only_locus: refseq_right	1
-Step 3 queue refseq_only_locus: unresolved	7
+Step 3 queue refseq_only_locus: unresolved	8
 Step 3 queue refseq_surplus: annotated	4
 Step 3 queue refseq_surplus: not_in_gaga_genome	4
-Step 3 queue repeated_domain: one_locus	9
-Step 3 queue repeated_domain: two_or_more_loci	2
+Step 3 queue repeated_domain: one_locus	5
+Step 3 queue repeated_domain: two_or_more_loci	6

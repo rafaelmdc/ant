@@ -36,4 +36,4 @@ In `results/s09_loss_verification/`:
 - `positions.tsv`, `clusters.tsv`: gene positions and tandem clusters.
 
 ## Run
-`make s09`, then `make checks-s09`, `make summary-s09` and `make fig-s4`. `make rerun-s09` adds the intact missed copies to the gene sets and runs the trees and Step 8 again (`rerun.sh`, `rerun.py`; results in `results/s09_loss_verification_rerun/`). `make splice-stops-s09` is a post hoc check of the broken loci ([report](../../docs/reports/s09_loss_verification/checks/splice_stops.md)).
+`make s09`, then `make checks-s09`, `make summary-s09` and `make fig-s4`. `make rerun-s09` adds the intact missed copies to the gene sets and runs the trees and Step 8 again (`rerun.sh`, `rerun.py`; results in `results/s09_loss_verification_rerun/`). Post hoc checks: `make splice-stops-s09` ([broken loci and splice boundaries](../../docs/reports/s09_loss_verification/checks/splice_stops.md)) and `make hidden-models-s09` ([intact models hidden behind a locus](../../docs/reports/s09_loss_verification/checks/hidden_models.md)).

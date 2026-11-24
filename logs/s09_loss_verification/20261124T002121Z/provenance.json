@@ -1,12 +1,12 @@
 {
   "step": "s09_loss_verification",
-  "run_id": "20261123T224633Z",
-  "started_utc": "2026-11-23T22:46:33.541517+00:00",
+  "run_id": "20261124T002121Z",
+  "started_utc": "2026-11-24T00:21:21.489476+00:00",
   "command": [
     "bash",
     "scripts/s09_loss_verification/run.sh"
   ],
-  "git_commit": "b2061de9fe22bad49523a9193b55ca1ab3ccbc54",
+  "git_commit": "2608faedf18692d46c739f2f0c8f4a456b63aaf0",
   "git_dirty": false,
   "params_sha256": "19b689e9cbce9231341359a7a062d5cd1689b089d59912802957e76817ca081e",
   "params": {
@@ -35,7 +35,7 @@
       "threads": 1
     }
   },
-  "finished_utc": "2026-11-23T22:54:01.463670+00:00",
+  "finished_utc": "2026-11-24T00:29:03.037467+00:00",
   "status": "success",
   "exit_code": 0,
   "inputs": [
@@ -291,11 +291,11 @@
   "outputs": [
     {
       "path": "results/s09_loss_verification/absences.tsv",
-      "sha256": "3fe9dacf249cdee661694ce4c2dc4c7efe463d4e61706bd659c1d99518221155"
+      "sha256": "2dfc6f5337d67169d1010f892e1b7b4dfcbef8a2817e81d8b28b246181605299"
     },
     {
       "path": "results/s09_loss_verification/branch_verdicts.tsv",
-      "sha256": "e00604ff99deef1d3ad972c0d82f06fa9064ea41f62138ac9a3d7b103e964e27"
+      "sha256": "08c109fece6e7ea2eaed513e5044e28e32062409b8c3850371b8d4ab5e44ad22"
     },
     {
       "path": "results/s09_loss_verification/clusters.tsv",
@@ -303,19 +303,23 @@
     },
     {
       "path": "results/s09_loss_verification/comparison.tsv",
-      "sha256": "2e8db3c27d1c55797d0035e1af34a51579a17a6dcabd24d0c6cb13a6461f03d2"
+      "sha256": "d9ce5edeed40a436c82c925fc35ece116cc05782763d26466658efdeb2f4bd37"
     },
     {
       "path": "results/s09_loss_verification/loci.tsv",
-      "sha256": "2fb757d78af2e0fc364df208788f904563109f009d774bd0bf7500db0553e30d"
+      "sha256": "bf41df90c93a98a84f8b6bfe641991a77285bfc8ee3ee05e6bd9d12d3837d837"
     },
     {
       "path": "results/s09_loss_verification/losses.tsv",
-      "sha256": "0d9a1140d51e55a3f1cb02f04b7eb05cc73122a662da676f89cd3f26cebaffd6"
+      "sha256": "6688567e6009aba9a42a6ba54965b2a3c96c39ad30357253b25042b61130002e"
+    },
+    {
+      "path": "results/s09_loss_verification/merged_models.tsv",
+      "sha256": "d9f4dcbf58a38323566e2f0e2947c4a38a4c46ee30c7e4f0d4bff6400c8a1a77"
     },
     {
       "path": "results/s09_loss_verification/missed_copies.tsv",
-      "sha256": "6ed9f7c77975cfdacd55318d43ab9d7f2f735738b6a9b2cec80f82487420545d"
+      "sha256": "37d9caa8ec0799de3ee424e85c3bffe948f649c066a326338b44de6f62e7ab81"
     },
     {
       "path": "results/s09_loss_verification/positions.tsv",
@@ -323,7 +327,7 @@
     },
     {
       "path": "results/s09_loss_verification/queue.tsv",
-      "sha256": "300fb7d7760e9a928e3b9b40b385322530295d390ffe90518786ecd02c7082b1"
+      "sha256": "75a7d0d1c0fb3235ca46a39643b3fa07c2b2ad4a8230d10c532c7fe692aed80d"
     },
     {
       "path": "results/s09_loss_verification/sensitivity.tsv",
@@ -335,7 +339,7 @@
     },
     {
       "path": "results/s09_loss_verification/surviving.tsv",
-      "sha256": "2ab55931a3e480d10f4e13cbc5c3814e4e24d5e3fe9568cddc3f0558ddab6104"
+      "sha256": "c4dddc01019169721f8dcd9b1a8d5966677363c3c00e39ef984349a099f74229"
     }
   ],
   "missing_inputs": [],

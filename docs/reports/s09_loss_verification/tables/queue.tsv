@@ -1,42 +1,42 @@
 dataset_id	source	family	reason	item	verdict	loci
-GAGA-0552	gaga	pla1	absent		pseudogene	GAGA-0552__gaga__L0005,GAGA-0552__gaga__L0012
-NCBI-0009	gaga	pla1	absent		deleted	NCBI-0009__gaga__L0001,NCBI-0009__gaga__L0003,NCBI-0009__gaga__L0007,NCBI-0009__gaga__L0009,NCBI-0009__gaga__L0010
+GAGA-0552	gaga	pla1	absent		pseudogene	GAGA-0552__gaga__L0005,GAGA-0552__gaga__L0010
+NCBI-0009	gaga	pla1	absent		unresolved	NCBI-0009__gaga__L0001,NCBI-0009__gaga__L0003,NCBI-0009__gaga__L0007,NCBI-0009__gaga__L0009,NCBI-0009__gaga__L0010
 NCBI-0009	refseq	ag5	absent		unresolved	NCBI-0009__gaga__L0005,NCBI-0009__gaga__L0008,NCBI-0009__gaga__L0011,NCBI-0009__gaga__L0012
-NCBI-0009	refseq	pla1	absent		deleted	NCBI-0009__gaga__L0001,NCBI-0009__gaga__L0003,NCBI-0009__gaga__L0007,NCBI-0009__gaga__L0009,NCBI-0009__gaga__L0010
+NCBI-0009	refseq	pla1	absent		unresolved	NCBI-0009__gaga__L0001,NCBI-0009__gaga__L0003,NCBI-0009__gaga__L0007,NCBI-0009__gaga__L0009,NCBI-0009__gaga__L0010
 GAGA-0352	gaga	ag5	absent		deleted	
 GAGA-0534	gaga	pla1	repeated_domain	Dori_g01667_i1	one_locus	GAGA-0534__gaga__L0002
 NCBI-0001	gaga	pla1	repeated_domain	Obir_g01305_i1	one_locus	NCBI-0001__gaga__L0002
 NCBI-0001	refseq	pla1	repeated_domain	XP_011335118.1	one_locus	NCBI-0001__gaga__L0002
-GAGA-0365	gaga	ag5	repeated_domain	Truf_g13089_i1	one_locus	GAGA-0365__gaga__L0019
-GAGA-0517	gaga	pla1	repeated_domain	Mpil_g09718_i1	one_locus	GAGA-0517__gaga__L0008
+GAGA-0365	gaga	ag5	repeated_domain	Truf_g13089_i1	two_or_more_loci	GAGA-0365__gaga__L0020,GAGA-0365__gaga__L0021
+GAGA-0517	gaga	pla1	repeated_domain	Mpil_g09718_i1	two_or_more_loci	GAGA-0517__gaga__L0008,GAGA-0517__gaga__L0009
 NCBI-0005	gaga	ag5	absent		deleted	
 NCBI-0005	refseq	ag5	absent		deleted	
 GAGA-0024	gaga	ag5	absent		deleted	
-GAGA-0024	gaga	pla1	repeated_domain	Lfla_g12327_i1	two_or_more_loci	GAGA-0024__gaga__L0006,GAGA-0024__gaga__L0007
-GAGA-0024	gaga	pla1	repeated_domain	Lfla_g16755_i1	one_locus	GAGA-0024__gaga__L0011
+GAGA-0024	gaga	pla1	repeated_domain	Lfla_g12327_i1	two_or_more_loci	GAGA-0024__gaga__L0007,GAGA-0024__gaga__L0008,GAGA-0024__gaga__L0009
+GAGA-0024	gaga	pla1	repeated_domain	Lfla_g16755_i1	one_locus	GAGA-0024__gaga__L0013
 NCBI-0008	gaga	ag5	absent		deleted	
 NCBI-0008	refseq	ag5	absent		deleted	
-GAGA-0341	gaga	ag5	absent		deleted	GAGA-0341__gaga__L0004
-GAGA-0341	refseq	ag5	absent		deleted	GAGA-0341__gaga__L0004
+GAGA-0341	gaga	ag5	absent		unresolved	GAGA-0341__gaga__L0004
+GAGA-0341	refseq	ag5	absent		unresolved	GAGA-0341__gaga__L0004
 GAGA-0336	gaga	ag5	absent		deleted	
 GAGA-0354	gaga	ag5	absent		deleted	
-GAGA-0245	refseq	ag5	repeated_domain	XP_012524138.2	one_locus	GAGA-0245__gaga__L0002
+GAGA-0245	refseq	ag5	repeated_domain	XP_012524138.2	two_or_more_loci	GAGA-0245__gaga__L0002,GAGA-0245__gaga__L0003
 GAGA-0014	gaga	pla1	repeated_domain	Aech_g10130_i2	one_locus	GAGA-0014__gaga__L0010
-GAGA-0510	gaga	ag5	repeated_domain	Tnyl_g15494_i1	one_locus	GAGA-0510__gaga__L0041
+GAGA-0510	gaga	ag5	repeated_domain	Tnyl_g15494_i1	two_or_more_loci	GAGA-0510__gaga__L0041,GAGA-0510__gaga__L0042
 GAGA-0199	gaga	ag5	absent		deleted	
-GCF_025532165.1	refseq	ag5	absent		deleted	GCF_025532165.1__refseq__L0003
+GCF_025532165.1	refseq	ag5	absent		unresolved	GCF_025532165.1__refseq__L0003
 GCF_021464435.1	refseq	ag5	absent		deleted	
 GCF_030449975.1	refseq	ag5	absent		deleted	
 GCF_030444845.1	refseq	ag5	absent		deleted	
 GCF_001313835.1	refseq	ag5	absent		deleted	
-GCF_003254395.2	refseq	ag5	absent		deleted	GCF_003254395.2__refseq__L0001
-GCF_003254395.2	refseq	pla1	absent		deleted	GCF_003254395.2__refseq__L0002
-GCF_009193385.2	refseq	ag5	repeated_domain	XP_031786448.1	two_or_more_loci	GCF_009193385.2__refseq__L0015,GCF_009193385.2__refseq__L0016
-GCF_009193385.2	refseq	pla1	absent		deleted	GCF_009193385.2__refseq__L0001
+GCF_003254395.2	refseq	ag5	absent		unresolved	GCF_003254395.2__refseq__L0001
+GCF_003254395.2	refseq	pla1	absent		unresolved	GCF_003254395.2__refseq__L0002
+GCF_009193385.2	refseq	ag5	repeated_domain	XP_031786448.1	two_or_more_loci	GCF_009193385.2__refseq__L0015,GCF_009193385.2__refseq__L0016,GCF_009193385.2__refseq__L0017
+GCF_009193385.2	refseq	pla1	absent		unresolved	GCF_009193385.2__refseq__L0001
 NCBI-0008	gaga	pla1	refseq_only_locus	GeneID:115239339	unresolved	NCBI-0008__gaga__L0009
 NCBI-0002	gaga	pla1	refseq_surplus	NP_001291510.1	annotated	NCBI-0002__gaga__L0006
 NCBI-0002	gaga	pla1	refseq_surplus	XP_011163015.1	annotated	NCBI-0002__gaga__L0008
-NCBI-0002	gaga	pla1	refseq_surplus	XP_011163016.1	annotated	NCBI-0002__gaga__L0007,NCBI-0002__gaga__L0018
+NCBI-0002	gaga	pla1	refseq_surplus	XP_011163016.1	annotated	NCBI-0002__gaga__L0007,NCBI-0002__gaga__L0019
 NCBI-0002	gaga	pla1	refseq_surplus	XP_011173579.1	annotated	NCBI-0002__gaga__L0005
 NCBI-0002	gaga	pla1	refseq_surplus	XP_025990208.2	not_in_gaga_genome	
 NCBI-0012	gaga	pla1	refseq_surplus	XP_011636828.2	not_in_gaga_genome	
@@ -49,4 +49,4 @@ NCBI-0014	gaga	ag5	refseq_only_locus	GeneID:105461531	gaga_right
 NCBI-0014	gaga	pla1	refseq_only_locus	GeneID:105455689	unresolved	NCBI-0014__gaga__L0015
 NCBI-0014	gaga	pla1	refseq_only_locus	GeneID:105456326	unresolved	NCBI-0014__gaga__L0017
 NCBI-0014	gaga	pla1	refseq_only_locus	GeneID:105460082	unresolved	NCBI-0014__gaga__L0028
-GAGA-0014	gaga	pla1	refseq_only_locus	GeneID:105151546	refseq_right	GAGA-0014__gaga__L0011
+GAGA-0014	gaga	pla1	refseq_only_locus	GeneID:105151546	unresolved	GAGA-0014__gaga__L0012

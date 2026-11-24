@@ -1,8 +1,11 @@
 """Shared pytest fixtures for the repository tests."""
 
+import csv
 import os
+import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -28,6 +31,76 @@ def has_env(name: str) -> bool:
     found = subprocess.run(["bash", "-c", f"source scripts/lib/common.sh && env_prefix {name}"],
                            cwd=ROOT, capture_output=True)  # fmt: skip
     return found.returncode == 0
+
+
+# Checking a report's numbers against its committed tables (tests/<step>/test_report.py).
+NUMBER = re.compile(r"[+−-]?\d[\d,]*(?:\.\d+)?")
+
+
+def tsv(path: Path) -> list[dict]:
+    """A committed table; `path` relative to the repository root."""
+    with (ROOT / path).open(newline="") as handle:
+        lines = (line for line in handle if not line.startswith("# "))
+        return list(csv.DictReader(lines, delimiter="\t"))
+
+
+def report(step: str, name: str = "README.md") -> str:
+    return (ROOT / "docs/reports" / step / name).read_text()
+
+
+def md_table(text: str, *header: str, nth: int = 0) -> list[list[str]]:
+    """The rows (cells) of the nth Markdown table whose header starts with these cells."""
+    found, inside, left = [], False, nth
+    for line in text.splitlines():
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if not line.lstrip().startswith("|"):
+            if inside:
+                break
+        elif inside:
+            if not set("".join(cells)) <= set("-: "):
+                found.append(cells)
+        elif cells[: len(header)] == list(header):
+            inside, left = left == 0, left - 1
+    assert found, f"no table with the header {header}"
+    return found
+
+
+def number(cell: str) -> float:
+    """The first number of a cell, as written: thousands separators, a typographic minus."""
+    return float(NUMBER.search(cell)[0].replace(",", "").replace("−", "-"))
+
+
+def agrees(cell: str, value: float) -> bool:
+    """Whether `value`, rounded to the decimals the cell shows, is the number in the cell."""
+    shown = NUMBER.search(cell)[0]
+    decimals = len(shown.partition(".")[2])
+    return abs(number(cell) - float(value)) <= 0.5 * 10**-decimals + 1e-9
+
+
+def says(text: str, *phrases: str) -> list[str]:
+    """The phrases a report lacks. Links count as their text; emphasis and line breaks do not."""
+
+    def flat(s: str) -> str:
+        s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
+        return re.sub(r"\s+", " ", re.sub(r"[*`]", "", s))
+
+    whole = flat(text)
+    return [p for p in phrases if flat(p) not in whole]
+
+
+def leptanilla_loci() -> tuple[dict, set, int, int]:
+    """Step 9's loci of the annotated Leptanilla Ag5 copies: how many of each status, the
+    (frameshifts, stops) of the broken ones, and the clustered copies and clusters."""
+    tables = "docs/reports/s09_loss_verification/tables/"
+    mine = [r for r in tsv(tables + "positions.tsv")
+            if (r["dataset_id"], r["family"]) == ("GAGA-0392", "ag5")]  # fmt: skip
+    loci = {r["genes"]: r for r in tsv(tables + "loci.tsv")
+            if (r["dataset_id"], r["family"]) == ("GAGA-0392", "ag5")
+            and r["annotation"] == "member"}  # fmt: skip
+    assert {r["gene"] for r in mine} == set(loci)  # one locus per copy, one copy per locus
+    broken = {(r["frameshifts"], r["stops"]) for r in loci.values() if r["status"] == "broken"}
+    clustered = [r["cluster"] for r in mine if r["cluster"]]
+    return Counter(r["status"] for r in loci.values()), broken, len(clustered), len(set(clustered))
 
 
 @pytest.fixture

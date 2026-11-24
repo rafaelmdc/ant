@@ -28,9 +28,11 @@ As in the PDR rules, except where noted:
 | MAFFT L-INS-i | 11 s | 17 s |
 | IQ-TREE on `gappyout` | 944 s | 232 s |
 | Model (BIC) | WAG+I+G4 | cpREV+I+G4 |
-| MrBayes, 50,000 generations | 768 s | 1,011 s |
+| MrBayes, 50,000 generations (its own time) | 768 s | 1,011 s |
 | Seconds per generation | 0.0154 | 0.0202 |
 | Generations in 3 h (cap, multiple of 5,000) | 700,000 | 530,000 |
+
+The MrBayes row is the time MrBayes reports (12 min 48 s and 16 min 51 s), on which the caps rest. `pilot.tsv` has the stage's 769 and 1,013 s of wall time.
 
 ASDSF by generation:
 
@@ -45,7 +47,7 @@ The Ag5 seconds per generation include about a minute when the test suite ran be
 
 - **The caps follow the user's 3-hour budget.** Six hours of MrBayes in all, after about 1–2 hours of ML trees on the three alignments.
 - **Convergence to 0.01 is unlikely within the caps.** Ag5's ASDSF fell by about 15% for each doubling of the run between 25,000 and 50,000 generations; at that rate it would be near 0.03 at 700,000. PLA1's has not started to fall, which is common early in a run whose two runs are still exploring different trees. The step reports the value reached and does not call a capped run converged.
-- **`gappyout` removed most columns.** Gappyout keeps columns by the alignment's own gap distribution; with many fragments and divergent copies opening gaps, it kept little more than the conserved core of each domain. The ML trees of all three alignments and the trimming comparison will show how much this changes the trees. Whether MrBayes should run on another alignment is a method question for the user; the run goes ahead as agreed in the meantime.
+- **`gappyout` removed most columns.** Gappyout keeps columns by the alignment's own gap distribution; with many fragments and divergent copies opening gaps, it kept little more than the conserved core of each domain. The ML trees of all three alignments and the trimming comparison will show how much this changes the trees. Whether MrBayes should run on another alignment is a method question for the user; the run goes ahead as agreed in the meantime. *Outcome ([Step 5](../README.md)):* both runs stopped at their caps, with ASDSF 0.040 (Ag5) and 0.056 (PLA1). The trees of the three alignments were compared. MrBayes was not run on another alignment.
 
 ## Correction
 

@@ -80,9 +80,9 @@ To see whether a modest change would pass, `scripts/s03_homologs/tree_variants.s
 
 Reading:
 
-- **No faster tree reproduces the reference.** The difference is always the same: GAPR-1 branches just inside the in-anchors' group instead of just outside it.
+- **No faster tree reproduces the reference.** In five the difference is the same: GAPR-1 branches just inside the in-anchors' group instead of just outside it. The sixth keeps GAPR-1 out, but loses six of the 151 members and leaves the defining split at SH-like 0.127.
 - **The family's contents are stable.** In five of the six trees, the 151 reference members and the two in-anchors share a 162-leaf group with GAPR-1. The reference tree has the same 162-leaf group too, and its strongly supported 153-leaf family sits inside it.
-- **The standard IQ-TREE search does not fix it on the trimmed alignment.** Its best tree (log-likelihood −52,928.666) keeps GAPR-1 inside. The only tree that puts GAPR-1 outside so far is the full IQ-TREE search with UFBoot on the untrimmed alignment, which took 12 h 16 min.
+- **The standard IQ-TREE search does not fix it on the trimmed alignment.** Its best tree (log-likelihood −52,928.666) keeps GAPR-1 inside. The only tree that puts GAPR-1 outside with a supported defining split is the full IQ-TREE search with UFBoot on the untrimmed alignment, which took 12 h 16 min.
 
 ## Fourth run: the final method
 

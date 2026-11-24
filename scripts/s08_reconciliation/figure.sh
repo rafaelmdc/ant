@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fig. S3 from the last s08_reconciliation run: duplications, losses and copy numbers on the
-# species trees, unverified.
+# species trees, before the genome check.
 #
 #   figure.sh OUT_DIR
 #

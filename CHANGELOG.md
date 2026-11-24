@@ -2,6 +2,35 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-24
+
+### Documentation of Steps 1–10 checked against the data
+- **Checked** (requested by the user): the Methods and Results of the ten step reports and of their method checks, the script READMEs, the PDR, the data guides and the environment tables, against the committed tables, the code, the parameters, the lock files and the run records. No result, table or figure changed.
+- **Tests:** `tests/<step>/test_report.py`, one per step and one for Step 0 and the data guides, recomputes a report's numbers from its committed tables; `tests/layout/test_docs_links.py` also checks that the heading a link names exists.
+- **Numbers corrected:**
+  - Step 2: the record of run `20261118T201132Z` is under 3 KB (was 4 KB).
+  - Step 4: the Ag5 sequences lacking a conserved cysteine have a median of 186 aa (was 189).
+  - Step 5: 11 subfamily hypotheses were tested (was 13; also in the PDR). The MrBayes row of the [pilot](docs/reports/s05_gene_trees/checks/mrbayes_pilot.md) is MrBayes's own time; the stage's wall time is 769 and 1,013 s.
+  - Step 6: the trees took 4.7–6.7 minutes (was 4.6).
+  - Step 7: the two records kept locally are 85 MB each (was 83).
+  - Step 10: `touchard_2016` is also a source of the chemistry of *Tetraponera rufonigra* (the table of the report left it out; `config/sting_traits.tsv` has it).
+  - Data guides: 75 rows in the download manifest (was 73), 180 endpoints (was 177), ten comparison ants that share the RefSeq assembly (was eight), 16 reference records (was 11). The Step 0 report keeps the numbers of its run and says what was added since.
+- **Statements corrected:**
+  - Step 3: of the six faster trees tried for Ag5, five put GAPR-1 inside the in-anchors' group; the sixth left the defining split at SH-like 0.127 (the report of the check, the PDR and the s03 README said all six did the first). The choice of one protein per gene also prefers a protein without an extra domain, as the code does; that decided 13 PLA1 isoforms of nine genes, none in the family, and no Ag5 isoform.
+  - Step 4: Step 9 did not examine the missing cysteines, and whether another trimming suits MrBayes better was not tested.
+  - Step 5: *Cerapachys sulcinodis* (was *sulcinodus*). Step 8: its losses are described as inferred before the genome check.
+  - PDR: what the record says about analyses being run, MrBayes's run time, and the state of Fig. 3. README: the steps that have been run, and the 56 ants of the inventory tables.
+  - [Environments](docs/environments.md) and [design system](docs/design_system.md): which step uses which environment, the two tools no step uses (NCBI Datasets CLI, SeqKit), PAL2NAL 14.1, ape 5.8-1. The machine has 4 cores and 8 hardware threads (was "8-core").
+  - A link of the 16 November entry pointed to a section that moved to CONTRIBUTING.md; the pull request template has the checklist line of CONTRIBUTING.md that it lacked.
+- **Outcomes added** where the reports of Steps 2, 3, 5 and 8 pointed to a later step. *Leptanilla*'s 13 Ag5 copies each have a locus of their own in the genome, ten intact and three with one in-frame stop; haplotypes and split models were not tested.
+- **Found by the review of this entry's changes** and corrected:
+  - Step 5: the Sol i 3 lineage holds copies of six genera (was five, without *Solenopsis*); the PDR names the run the report uses; the rule on a split outgroup is described as the code applies it (midpoint root, and the constrained tree's outgroup root).
+  - Step 9: the report describes the incomplete loci near scaffold ends that have a defect (unresolved, not broken), why *Harpegnathos* PLA1 and *Apis* Ag5 are unresolved absences with supported losses, and that the supported PLA1 loss of Proceratiinae rests on the two least complete proteomes.
+  - Steps 1, 3, 6, 7 and 10: disk space (19 GB with BUSCO and Pfam), the list of fast trees, the inputs of Step 6, a run time (4 min 32 s), and three sting and four chemistry states.
+  - The MrBayes pilot's open questions have their outcome; the index of reports, the reference guide's dates and the design system's list of tests are complete.
+- **Methods added** to the script READMEs: Step 5's two venom hypotheses, Step 9's triggered rerun and post hoc checks.
+- **Earlier entries keep their wording.** Three repeat a statement corrected here: the entry on the exploratory trees ("failed the same way"), the Step 7 entry (83 MB) and the 16 November list of environments (PAL2NAL 14 for 14.1, ape 5.8.1 for 5.8-1).
+
 ## 2026-11-23
 
 ### Step 9: loss verification (`s09_loss_verification/20261124T002121Z`)
@@ -417,7 +446,7 @@ All three group members agree on the following.
   - Re-scoped: #4 (Steps 1–2 stage), #13 (Step 1, downloads), #14 (Step 3, homologs), #15 (Steps 4–5), #5 (Step 7 stage), and #16, #17 and #18 (Step 7a–c).
   - New: #31 (Step 2), #23 (Steps 3–6 stage), #24 (Step 6), #25 (Steps 8–9 stage), #26 (Step 8), #27 (Step 9), #28 (Steps 10–11 stage), #29 (sting coding), #30 (Steps 10–11 analysis), #32 (report) and #33 (extension).
   - [PDR.md](PDR.md#work-tracking) maps each step to its issue; README, the test-run guide and the inventory docs point to the new issues.
-- [README.md](README.md#branches-and-pull-requests) gets a "Branches and pull requests" section: every PR starts from `main`, one topic per PR, and merged branches are deleted on GitHub and locally. GitHub's automatic branch deletion needs the repository owner to enable it.
+- README.md gets a "Branches and pull requests" section (since 17 November in [CONTRIBUTING.md](CONTRIBUTING.md#branches-and-pull-requests)): every PR starts from `main`, one topic per PR, and merged branches are deleted on GitHub and locally. GitHub's automatic branch deletion needs the repository owner to enable it.
 
 ## 2026-11-05
 

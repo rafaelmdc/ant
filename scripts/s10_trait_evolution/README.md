@@ -18,7 +18,7 @@ The coding rules are in the [PDR, Step 10 rules](../../PDR.md#step-10-rules). St
 
 ## Decisions
 
-- Four sting-and-venom states per the user's decisions of 21 November 2026 — sting `functional`, `reduced`, `lost`; chemistry with `non_venom_defence` as a fourth state, so ants that do not defend with venom are not forced into a venom state.
+- Three sting states and four chemistry states, per the user's decisions of 21 November 2026 — sting `functional`, `reduced`, `lost`; chemistry with `non_venom_defence` as a fourth state, so ants that do not defend with venom are not forced into a venom state.
 - Species or genus evidence, with one subfamily exception — a subfamily-wide statement hides the variation the reconstruction is meant to find, so it is used only for the dolichoderine sting (user decision, 21 November 2026): no species- or genus-level source calls that sting vestigial, and without it sting reduction has almost no tips. The level `subfamily` marks these states, and a species-level source that disagrees is kept as a second state.
 - Genus-level states from a congener stay (user decision, 21 November 2026) — congeners are usually alike, every such state is labelled `genus`, and the species-only matrices leave them out.
 - Two uncertain states `a|b`, never with `unknown` — evidence that does not settle between two states is recorded as both, not decided by hand.

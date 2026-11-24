@@ -123,10 +123,10 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 | Environment | Used by |
 | --- | --- |
 | `ant-py` | Running steps, Python logic, tests and linting |
-| `ant-phylo` | `s01`, `s03`–`s09` |
+| `ant-phylo` | `s03`–`s09` |
 | `ant-generax` | `s08` (GeneRax only), and `s09`'s rerun of it |
-| `ant-busco` | `s02`, `s03` (FastTree, PLA1), `s07` |
-| `ant-r` | `s03` (Fig. S1), `s04` (Robinson–Foulds distances), `s06`, `s07` (Fig. 1), `s08` (Fig. S3), `s09` (Fig. S4), `s10` |
+| `ant-busco` | `s02`, `s03` (FastTree, PLA1) |
+| `ant-r` | `s03` (Fig. S1), `s05` (neighbour-joining; Figs. 2 and S2), `s06` (saturation; Fig. 4), `s07` (Fig. 1), `s08` (Fig. S3), `s09` (Fig. S4); `s10` (planned) |
 | `ant-signalp` | `s03` (secretion filter) |
 
 `in_env` runs a command as if the environment were activated: `bin/` first on PATH, `CONDA_PREFIX` set, and the environment's `etc/conda/activate.d` hooks sourced. Environments are looked up in `$(conda info --base)/envs/`, or in `ANT_CONDA_ENVS` if set. Specifications, lock files and the Notung fetcher are in `envs/`; installation and the update procedure are in [docs/environments.md](environments.md). Install with `make envs`. Change an environment only by that procedure: edit the `.yml`, recreate it, retest it, re-export its lock file, and record the change in the changelog.
@@ -135,7 +135,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Bash** for `run.sh`. `common.sh` sets `set -euo pipefail`. Scripts must pass ShellCheck.
 - **Python 3.13** in `ant-py` for logic: parsing, filtering and building tables. ruff lints and formats it (configuration in `pyproject.toml`).
-- **R** only in `s06` and `s10`, run as scripts from `run.sh` with `in_env ant-r Rscript …`, and for report figures drawn from a step's results (Step 3's Fig. S1, `scripts/s03_homologs/figure.sh`).
+- **R** only in `s05` (neighbour-joining), `s06` (saturation) and `s10` (planned), run as scripts from `run.sh` with `in_env ant-r Rscript …`, and for report figures drawn from a step's results (each step's `figure.sh`, such as Step 3's Fig. S1).
 - Paths in scripts are relative to the repository root (`$ANT_ROOT`); never absolute or user-specific.
 - Never `source scripts/lib/common.sh` in an interactive terminal: it sets strict mode (`set -euo pipefail`). Use `bash -c 'source scripts/lib/common.sh && …'`.
 
@@ -143,7 +143,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Before a PR:** run `make check` (pre-commit hooks plus the pytest suite). CI runs the same checks on every PR and on `main`.
 - **Tests:** Python logic gets tests in `tests/`. A bug fix starts with a test that reproduces the bug. The suite mirrors `scripts/`: `tests/sNN_<name>/` holds a step's tests (`test_<topic>.py`) and its fixtures, `tests/lib/` the tests of `scripts/lib/`, and `tests/layout/` the repository-wide layout and link tests. Shared fixtures stay in `tests/conftest.py`. No test file sits directly in `tests/` (`tests/layout/test_tests_layout.py`).
-- **Enforcement:** `tests/layout/test_step_layout.py` checks step folder names and README headings. `tests/layout/test_report_layout.py` checks the layout and headings of the step reports. `tests/layout/test_docs_links.py` checks every relative link in the Markdown files. `tests/layout/test_tests_layout.py` checks the layout of the suite. `tests/layout/test_make_targets.py` checks that every step's `checks.py` and every step shell script other than `run.sh` has a Make target, and that no README runs a step script by hand.
+- **Enforcement:** `tests/layout/test_step_layout.py` checks step folder names and README headings. `tests/layout/test_report_layout.py` checks the layout and headings of the step reports. `tests/layout/test_docs_links.py` checks every relative link in the Markdown files, and that the heading it names exists. `tests/sNN_<name>/test_report.py` checks the numbers of a step's report against its committed tables. `tests/layout/test_tests_layout.py` checks the layout of the suite. `tests/layout/test_make_targets.py` checks that every step's `checks.py` and every step shell script other than `run.sh` has a Make target, and that no README runs a step script by hand.
 - **Workflow:** branches and PRs follow [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 11. Adding a step

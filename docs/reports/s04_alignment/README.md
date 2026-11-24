@@ -39,15 +39,15 @@ A column of the untrimmed alignment was taken as a conserved cysteine when at le
 
 ([cysteine_columns.tsv](tables/cysteine_columns.tsv), [cysteines.tsv](tables/cysteines.tsv))
 
-- **Ag5:** the sequences lacking a conserved cysteine are shorter than the family as a whole (median 189 against 228 aa), and 4 of them are the fragments flagged in Step 3.
+- **Ag5:** the sequences lacking a conserved cysteine are shorter than the family as a whole (median 186 against 228 aa), and 4 of them are the fragments flagged in Step 3.
 - **PLA1:** the sequences lacking one are of normal length (median 337 against 340 aa) and none is flagged in Step 3.
 
 ## Interpretation
 
-- **The ant Ag5 proteins share the venom Ag5 cysteines.** The family has eight conserved cysteine columns, and both venom Ag5 references, Sol i 3 and Ves v 5, have exactly eight cysteines ([anchors](../../../data/references/anchors/ag5.faa)). Most Ag5 sequences that lack some of them are short, so these are more likely incomplete gene models than proteins without the disulfides; Step 9's genome search can tell.
+- **The ant Ag5 proteins share the venom Ag5 cysteines.** The family has eight conserved cysteine columns, and both venom Ag5 references, Sol i 3 and Ves v 5, have exactly eight cysteines ([anchors](../../../data/references/anchors/ag5.faa)). Most Ag5 sequences that lack some of them are short, so these are more likely incomplete gene models than proteins without the disulfides; the genomes could tell, but Step 9 did not examine this.
 - **PLA1's missing cysteines need a closer look before any reading.** They occur in full-length proteins, so they are either divergent copies or cysteines that the alignment places one column off. Neither changes the gene set; Step 5's trees show where these sequences sit.
 - **Trimming removes most columns.** The untrimmed alignments are long because fragments and divergent copies open gaps that most sequences do not fill. `gappyout` and `automated1` keep little more than the conserved core of each domain. Step 5 compares the trees of all three versions; nodes that change with trimming are flagged there as alignment-sensitive.
-- **MrBayes runs on `gappyout`** (agreed with the user, 20 November), which for Ag5 is 120 columns for 128 sequences. Whether another version suits MrBayes better is open; see the [Step 5 pilot](../s05_gene_trees/checks/mrbayes_pilot.md).
+- **MrBayes runs on `gappyout`** (agreed with the user, 20 November), which for Ag5 is 120 columns for 128 sequences. Whether another version suits MrBayes better was not tested; see the [Step 5 pilot](../s05_gene_trees/checks/mrbayes_pilot.md).
 
 ## Files
 

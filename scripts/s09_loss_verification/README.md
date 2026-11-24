@@ -17,11 +17,16 @@ Checks every loss inferred in Step 8 against the genomes, settles the disagreeme
 
 **Other evidence.** Each GAGA/RefSeq disagreement and each item of Step 3's queue got a verdict from the loci at it (`comparison.py`). In the sensitivity control, every annotated copy had to be found by queries of other species, in both searches: a model counted only if its query and the hits that opened its region were another species' (`controls.py`, `min_sensitivity`). Copies with at most `cluster_max_genes` annotated genes between neighbours on a scaffold were a cluster (`positions.py`).
 
+**Triggered rerun.** The intact missed copies of the sample genomes (`missed_copies.tsv`, `sample` yes), with the coding sequence of their gene model, were added to the gene sets, and Step 4's alignment, Step 6's codon alignment and all-nucleotide tree, and Step 8 were run once on the result, with those steps' own commands and parameters (`rerun.sh`, `rerun.py`). Step 8's `run.sh` ran unchanged, in a folder that is this repository except for the Step 6 trees. Each copy is named `<dataset>__genome__<scaffold>_<start>`, and had to be in every alignment and tree.
+
+**Post hoc checks.** `splice_stops.py` sorted the broken loci by whether every in-frame stop lay within two codons of an intron boundary. `hidden_models.py` looked, at each unannotated locus that is broken or incomplete, for intact models sharing its place and lying on no annotated gene, and listed their number, the best-scoring one and the losses it would contradict. Neither changes a class or a verdict.
+
 ## Decisions
 The rules and their reasons are in the [decision record](../../PDR.md#step-9-rules). Also:
 
 - Regions are extracted and searched with miniprot, not the whole genomes — miniprot reports only its best locus per query by default, and every locus is wanted.
 - The genome of an annotation's absence is searched in GAGA's when the assembly is shared — the same sequence.
+- A model over two genes is set aside rather than split — the models of the two genes then stand for their own loci; every one is listed.
 
 ## Outputs
 In `results/s09_loss_verification/`:

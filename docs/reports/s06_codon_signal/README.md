@@ -68,7 +68,7 @@ At position 3 the uncorrected distance stops rising near 0.5–0.6 while the cor
 
 ### Trees
 
-ModelFinder chose GTR-family models with rate variation for every partition (in the [IQ-TREE reports](trees/)). Each tree took 4.6–6.7 minutes.
+ModelFinder chose GTR-family models with rate variation for every partition (in the [IQ-TREE reports](trees/)). Each tree took 4.7–6.7 minutes.
 
 | Family | Trees compared | Robinson–Foulds (normalised) | Resolved splits (first / second tree) | Resolved in both |
 | --- | --- | --- | --- | --- |

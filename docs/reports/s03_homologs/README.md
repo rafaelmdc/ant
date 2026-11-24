@@ -19,9 +19,9 @@ The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain
 - **Absences from the annotations.**
   - Ag5: all 11 Formicinae and *Leptogenys diminuta*; outgroups *Polistes canadensis* and *Apis mellifera*.
   - PLA1: *Paraponera clavata* and *Harpegnathos saltator*; outgroups *Apis mellifera* and *Nasonia vitripennis*.
-  - Every one of these datasets is at least 95.4% BUSCO-complete. Each absence stays an annotation absence until the Step 9 genome search.
+  - Every one of these datasets is at least 95.4% BUSCO-complete. Each absence stays an annotation absence until the Step 9 genome search ([outcome](../s09_loss_verification/README.md#absences-table-1)).
 - **Names do not track homology.** Of the RefSeq proteins named for a family, 66% (Ag5) and 60% (PLA1) fall outside it.
-- **Step 9** receives 51 items to check in the genomes.
+- **Step 9** receives 51 items to check in the genomes ([outcome](../s09_loss_verification/README.md#comparison-ants-and-step-3s-queue)).
 - All 34 checks on the run pass.
 
 ## Methods
@@ -34,7 +34,7 @@ Every keep or drop follows a rule written before the run, and is logged with tha
    - A domain is complete when it covers at least 0.8 times the lowest coverage among the family's in-anchors, scanned the same way. This gives 0.8 for Ag5 and 0.424 for PLA1, because Sol i 1 covers only 53% of the Lipase model ([check](checks/domain_coverage.md)).
    - Hits outside the family's clan and away from its domain count as extra domains. Two non-overlapping family-domain copies mark a repeated domain.
 3. **Secretion.** SignalP 6.0h (Teufel et al. 2022), eukarya, fast mode. A protein without a signal peptide was excluded, unless its gene model is truncated at the N-terminus. Such proteins were kept and flagged.
-4. **One protein per gene.** The gene is the GAGA `Parent` or the RefSeq GeneID. The protein kept has a complete domain, then the best BLAST score, then the greatest length, then the earliest place in the file.
+4. **One protein per gene.** The gene is the GAGA `Parent` or the RefSeq GeneID. The protein kept has a complete domain, then no extra domain, then the best BLAST score, then the greatest length, then the earliest place in the file. The extra-domain criterion decided 13 PLA1 isoforms of nine genes, none of them in the family, and no Ag5 isoform.
 5. **Family.** The kept proteins and four anchors were aligned with MAFFT 7.525 `--auto` (Katoh & Standley 2013). The family is the smallest group of the tree holding both in-anchors and neither out-anchor.
    - Ag5: in-anchors Sol i 3 and Ves v 5; out-anchors human GLIPR1 and GAPR-1.
    - PLA1: in-anchors Sol i 1 and Ves v 1; out-anchors human pancreatic lipase and lipoprotein lipase.
@@ -123,7 +123,7 @@ RefSeq product names, crossed with family membership ([names_vs_homology.tsv](ta
 
 ### Step 9 queue
 
-51 items ([step9_queue.tsv](tables/step9_queue.tsv)):
+51 items ([step9_queue.tsv](tables/step9_queue.tsv); their verdicts are in the [Step 9 report](../s09_loss_verification/README.md#comparison-ants-and-step-3s-queue)):
 
 | Family | Absent | RefSeq-only locus | RefSeq surplus (different assembly) | Repeated domain | Total |
 | --- | --- | --- | --- | --- | --- |
@@ -161,14 +161,14 @@ Reading the two together: each tip is one protein from one species, so a species
 
 The trees, and the member counts in the legends (151 and 138), include the RefSeq annotations of the 13 comparison ants. The gene sets above count only the 60 sample datasets (128 and 108).
 
-The figure was drawn with ape 5.8.1 (Paradis & Schliep 2019) by `scripts/s03_homologs/figure.sh` ([PDF](figures/fig_s1/fig_s1_exploratory_trees.pdf), one panel per page).
+The figure was drawn with ape 5.8-1 (Paradis & Schliep 2019) by `scripts/s03_homologs/figure.sh` ([PDF](figures/fig_s1/fig_s1_exploratory_trees.pdf), one panel per page).
 
 ## Interpretation
 
-- These gene sets are homologs by sequence, domain, secretion signal and tree position. **A retained gene is not evidence that its protein is in venom or active there.** An absence here is an absence from an annotation, not a gene loss, until Step 9 has searched the genome.
+- These gene sets are homologs by sequence, domain, secretion signal and tree position. **A retained gene is not evidence that its protein is in venom or active there.** An absence here is an absence from an annotation, not a gene loss, until Step 9 has searched the genome. *Outcome ([Step 9](../s09_loss_verification/README.md)):* of the 18 absences in the sample, 11 are deletions, one is a pseudogene and six are unresolved.
 - **The annotation method changes the counts.** In the same genome, GAGA and RefSeq disagree on about a third of loci. Copy-number differences between species of this size must therefore be read against annotation error, which is why the comparison is reported first.
-- **The Formicinae pattern needs Step 9 before any reading.** No formicine annotation has an Ag5 member, in eleven species from both sources. The pattern is consistent across sources and well-assembled genomes, but it is only an annotation pattern until then.
-- **Ag5 copy number varies more than PLA1** (0–13 against 0–6). The 13 Ag5 copies of *Leptanilla* sp., from a fragmented genome, are a case for checking merged or split models in Step 9 before reading them as duplications.
+- **The Formicinae pattern needs Step 9 before any reading.** No formicine annotation has an Ag5 member, in eleven species from both sources. The pattern is consistent across sources and well-assembled genomes, but it is only an annotation pattern until then. *Outcome ([Step 9](../s09_loss_verification/README.md)):* nine of the 11 formicine genomes hold no locus that could be Ag5, and two (*Nylanderia fulva* and *Camponotus vicinus*) hold an undetermined one.
+- **Ag5 copy number varies more than PLA1** (0–13 against 0–6). The 13 Ag5 copies of *Leptanilla* sp., from a fragmented genome, are a case for checking merged or split models in Step 9 before reading them as duplications. *Outcome ([Step 9](../s09_loss_verification/README.md)):* each of the 13 has its own locus in the genome, ten intact and three with one in-frame stop, and five lie in two tandem clusters. Unmerged haplotypes and split gene models were not tested: a locus counts as intact against its own copy, however short.
 
 ## Files
 

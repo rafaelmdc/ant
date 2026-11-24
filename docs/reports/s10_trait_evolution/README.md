@@ -115,7 +115,7 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 | GAGA-0534 | *Dorylus orientalis* | Dorylinae | `reduced` | genus | `unknown` | – | `touchard_2016`, `borowiec_2016`; – |
 | NCBI-0001 | *Ooceraea biroi* | Dorylinae | `functional` | species | `unknown` | – | `li_2025`; – |
 | GAGA-0343 | *Pseudomyrmex spinicola* | Pseudomyrmecinae | `functional` | species | `protein` | genus | `whitehead_2014`; `touchard_2014`, `touchard_2024b` |
-| GAGA-0365 | *Tetraponera rufonigra* | Pseudomyrmecinae | `functional` | species | `protein` | species | `potiwat_2015`, `naephrai_2026`; `naephrai_2026`, `naephrai_2021` |
+| GAGA-0365 | *Tetraponera rufonigra* | Pseudomyrmecinae | `functional` | species | `protein` | species | `potiwat_2015`, `naephrai_2026`; `naephrai_2026`, `naephrai_2021`, `touchard_2016` |
 | GAGA-0517 | *Myrmecia pilosula* | Myrmeciinae | `functional` | species | `protein` | species | `nixon_2020`, `schmidt_2019`, `taylor_2015`; `nixon_2020`, `touchard_2016` |
 | GAGA-0522 | *Myrmecia croslandi 2n=4* | Myrmeciinae | `functional` | species | `protein` | genus | `taylor_2015`, `schmidt_2019`; `nixon_2020`, `dejean_2025` |
 | NCBI-0010 | *Linepithema humile* | Dolichoderinae | `reduced\|lost` | species | `non_venom_defence` | species | `salado_2021`, `llopart_2023`; `welzel_2018`, `salado_2021` |

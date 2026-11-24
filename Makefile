@@ -55,7 +55,7 @@ fig-1: ## Draw Fig. 1 (species tree, sting states) from the last s07 run into it
 fig-4: ## Draw Fig. 4 (saturation, protein vs nucleotide trees) from the last s06 run
 	@bash scripts/s06_codon_signal/figure.sh docs/reports/s06_codon_signal/figures/fig_4
 
-fig-s3: ## Draw Fig. S3 (unverified duplications and losses) from the last s08 run
+fig-s3: ## Draw Fig. S3 (duplications and losses before the genome check) from the last s08 run
 	@bash scripts/s08_reconciliation/figure.sh docs/reports/s08_reconciliation/figures/fig_s3
 
 fig-s4: ## Draw Fig. S4 (losses checked in the genomes) from the last s09 run

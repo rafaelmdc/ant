@@ -131,7 +131,7 @@ def test_gene_stage_keeps_usable_genes_and_lists_the_rest(repo, tmp_path):
 
 
 def test_busco_inputs_are_declared_by_their_checksum_manifest(repo, tmp_path):
-    # Declaring results/s02_busco_qc itself hashes its ~420,000 files into an 83 MB provenance
+    # Declaring results/s02_busco_qc itself hashes its ~420,000 files into an 85 MB provenance
     # record; Step 2 writes busco.sha256 so that later steps declare it instead.
     assert run(repo, tmp_path).returncode == 0
     declared = (tmp_path / "run0" / "inputs.txt").read_text().split()

@@ -8,6 +8,8 @@ Proposal Step 6: whether amino acids or nucleotides suit the Ag5 and PLA1 gene t
 
 - `results/s03_homologs/<family>/<family>.faa`: the Step 3 gene sets (one chosen isoform per gene).
 - `results/s04_alignment/<family>/untrimmed.aln`, `gappyout.aln` and `names.tsv`: the Step 4 alignments, in safe names, and the name table.
+- `results/s05_gene_trees/<family>/ml_gappyout.treefile`: the Step 5 protein trees.
+- `results/s07_species_tree/rooted/` and `taxa.tsv`: the two rooted species trees and their taxa (Step 7).
 - The coding sequences in `data/raw/` (Step 1): for GAGA bundles, `<id>_final_annotation_repfilt_addreannot.cds.fasta.gz` (the full gene set, never the `_noparpse_representative` file); for RefSeq assemblies, `*_cds_from_genomic.fna.gz`. The provenance record declares them through `data/checksums/raw.sha256` and `data/inventory/download_manifest.tsv`.
 - `config/params.toml`: `[s06_codon_signal]`, and `s03_homologs.families`.
 

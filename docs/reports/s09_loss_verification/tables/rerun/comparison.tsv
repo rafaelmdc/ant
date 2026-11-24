@@ -1,9 +1,9 @@
 family	item	main	rerun
-ag5	copies	128	129
-ag5	roots	midpoint,outgroup_constrained	outgroup,midpoint
-ag5	robust duplications	48	48
-ag5	robust losses	31	28
-ag5	Formicinae stem: losses, robust/highest	3/4	2/3
+ag5	copies	128	130
+ag5	roots	midpoint,outgroup_constrained	outgroup
+ag5	robust duplications	48	54
+ag5	robust losses	31	38
+ag5	Formicinae stem: losses, robust/highest	3/4	3/4
 pla1	copies	107	109
 pla1	roots	outgroup	outgroup
 pla1	robust duplications	24	30

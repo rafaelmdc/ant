@@ -1,33 +1,30 @@
 family	event	branch	robust	max	depends_on
 ag5	duplications	B004	3	3	
-ag5	losses	B004	0	1	method,species_tree
+ag5	losses	B004	0	2	method,species_tree
 ag5	duplications	B005	2	2	
-ag5	losses	B005	1	1	
+ag5	losses	B005	2	2	
 ag5	losses	B008	2	2	
 ag5	duplications	B009	2	2	
 ag5	losses	B009	1	1	
-ag5	losses	B010	1	1	
+ag5	losses	B010	1	2	method
 ag5	duplications	B011	3	3	
 ag5	losses	B011	1	1	
 ag5	duplications	B012	3	3	
-ag5	losses	B012	0	2	method,species_tree
+ag5	losses	B012	0	3	method,species_tree
 ag5	duplications	B014	1	1	
-ag5	losses	B014	1	1	
 ag5	losses	B016	1	1	
 ag5	losses	B017	1	1	
-ag5	losses	B020	1	1	
+ag5	losses	B019	0	1	method
 ag5	duplications	B021	1	1	
-ag5	losses	B021	0	1	method
-ag5	duplications	B022	1	1	
+ag5	duplications	B022	0	1	method
 ag5	duplications	B023	13	13	
-ag5	losses	B023	0	2	method,root
 ag5	duplications	B024	1	1	
+ag5	losses	B024	0	1	method
 ag5	losses	B025	1	1	
-ag5	losses	B026	1	3	method,species_tree
+ag5	losses	B026	1	4	method,species_tree
 ag5	losses	B027	1	1	
-ag5	losses	B030	0	1	method
+ag5	duplications	B029	1	1	
 ag5	duplications	B031	0	1	method
-ag5	duplications	B032	0	1	root,species_tree
 ag5	losses	B032	0	1	method,species_tree
 ag5	duplications	B033	1	1	
 ag5	losses	B033	0	1	method
@@ -35,65 +32,59 @@ ag5	losses	B034	1	1
 ag5	losses	B037	1	1	
 ag5	duplications	B038	5	5	
 ag5	duplications	B044	1	1	
-ag5	losses	B044	0	1	method
+ag5	losses	B045	0	1	method
 ag5	losses	B049	2	2	
-ag5	losses	B050	0	1	root,species_tree
-ag5	losses	B052	0	1	method
-ag5	losses	B054	0	1	method
-ag5	losses	B055	0	2	method,species_tree
-ag5	duplications	B056	2	2	
+ag5	losses	B053	0	1	method
+ag5	losses	B055	2	4	method,species_tree
+ag5	duplications	B056	2	3	method
+ag5	losses	B056	0	1	method
 ag5	duplications	B057	4	4	
+ag5	losses	B057	1	1	
 ag5	losses	B058	1	1	
 ag5	losses	B060	1	1	
-ag5	losses	B061	0	1	method
-ag5	losses	B062	0	1	method,species_tree
+ag5	losses	B062	0	1	species_tree
+ag5	losses	B063	0	1	method
 ag5	duplications	B065	1	1	
-ag5	losses	B065	0	1	method
-ag5	duplications	B066	0	1	method
-ag5	losses	B066	1	1	
-ag5	losses	B067	0	2	species_tree
-ag5	duplications	B068	1	1	
-ag5	losses	B074	0	2	method,root,species_tree
+ag5	losses	B065	1	2	method
+ag5	duplications	B066	1	1	
+ag5	losses	B066	1	2	method
+ag5	losses	B067	0	3	method,species_tree
+ag5	losses	B068	0	1	method
+ag5	duplications	B074	0	1	method
+ag5	losses	B074	0	1	method,species_tree
 ag5	duplications	B075	2	2	
-ag5	losses	B075	0	1	root
-ag5	duplications	B076	0	1	method
-ag5	losses	B076	0	2	method,root,species_tree
+ag5	losses	B075	1	1	
+ag5	duplications	B076	0	1	method,species_tree
+ag5	losses	B076	0	1	species_tree
 ag5	losses	B081	1	1	
-ag5	duplications	B086	0	1	root
-ag5	losses	B086	0	1	method
-ag5	duplications	B087	0	1	method
-ag5	losses	B087	0	1	root
-ag5	losses	B088	0	1	method,species_tree
-ag5	duplications	B091	0	1	method,root,species_tree
-ag5	duplications	B092	0	1	method
-ag5	losses	B092	1	2	method
-ag5	losses	B093	0	1	root
-ag5	losses	B095	0	2	method,root,species_tree
-ag5	losses	B096	0	1	root
+ag5	duplications	B086	1	1	
+ag5	losses	B086	1	1	
+ag5	losses	B087	0	2	method,species_tree
+ag5	duplications	B092	1	1	
+ag5	losses	B092	1	3	method
+ag5	duplications	B093	0	1	method
+ag5	losses	B093	1	1	
+ag5	losses	B095	0	2	method,species_tree
 ag5	losses	B097	1	1	
-ag5	losses	B098	0	2	root,species_tree
-ag5	duplications	B099	0	1	method,species_tree
-ag5	duplications	B103	0	1	root,species_tree
-ag5	losses	B103	0	1	species_tree
-ag5	duplications	B105	1	2	method
-ag5	losses	B105	1	2	method
-ag5	losses	B106	0	1	method
-ag5	losses	B109	0	1	method
-ag5	losses	B110	0	1	method
-ag5	duplications	B112	0	1	method,species_tree
+ag5	losses	B098	1	2	method
+ag5	losses	B101	0	1	method,species_tree
+ag5	losses	B103	0	1	method,species_tree
+ag5	duplications	B105	1	1	
+ag5	losses	B105	2	3	method
+ag5	losses	B106	1	1	
+ag5	duplications	B109	0	1	method
+ag5	losses	B110	0	2	method
 ag5	losses	B112	1	1	
-ag5	losses	B113	2	3	method
-ag5	duplications	B114	0	1	method,species_tree
-ag5	duplications	B115	0	3	method,species_tree
-ag5	duplications	B116	0	3	method,species_tree
-ag5	losses	B116	1	1	
-ag5	losses	B118	0	1	root
-ag5	duplications	B119	0	1	method
-ag5	duplications	B120	0	1	method
-ag5	losses	B120	0	1	method
-ag5	duplications	B121	0	1	method
-ag5	duplications	B122	0	2	method
-ag5	duplications	B123	0	1	root
+ag5	losses	B113	3	4	method
+ag5	duplications	B114	0	2	method
+ag5	losses	B114	0	1	method
+ag5	duplications	B116	2	3	method
+ag5	losses	B116	1	2	method
+ag5	losses	B118	0	1	method
+ag5	duplications	B119	1	2	method,species_tree
+ag5	duplications	B120	0	1	method,species_tree
+ag5	losses	B120	0	1	method,species_tree
+ag5	duplications	B121	1	3	method,species_tree
 pla1	duplications	B001	1	1	
 pla1	duplications	B002	2	2	
 pla1	duplications	B003	1	2	method

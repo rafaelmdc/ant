@@ -4,7 +4,7 @@
 
 **Method and decisions:** [PDR, Step 8 rules](../../../PDR.md#step-8-rules), set before any run on the real families, and the [s08 README](../../../scripts/s08_reconciliation/README.md).
 
-**Every loss below is inferred, not verified.** They were checked in the genomes by [Step 9](../s09_loss_verification/README.md): 44 of the 50 robust losses are supported, 6 unresolved and none refuted. Step 9's rerun with three more copies changes several robust counts.
+**Every loss below is inferred, not verified.** They were checked in the genomes by [Step 9](../s09_loss_verification/README.md): 35 of the 50 robust losses are supported and 15 unresolved; by the rules none is refuted, but three are doubtful on other evidence. Step 9's rerun with four more copies changes several robust counts.
 
 ## Summary
 

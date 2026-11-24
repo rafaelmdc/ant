@@ -4,17 +4,19 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-23
 
-### Step 9: loss verification (`s09_loss_verification/20261123T224633Z`)
+### Step 9: loss verification (`s09_loss_verification/20261124T002121Z`)
 - **[Step 9 rules](PDR.md#step-9-rules)** (decided by the user, 23 November 2026, before any search result was read): feedback by the loss map only; one rerun of the alignments, all-nucleotide trees and Step 8 if a sample genome holds an intact missed copy; losses tested by their lineage.
 - **[Report](docs/reports/s09_loss_verification/README.md):**
-  - Of the 50 robust losses, 44 supported, 6 unresolved, none refuted. The control finds 127 of 128 Ag5 and 108 of 108 PLA1 copies by other species' queries.
-  - No formicine genome holds an identifiable Ag5 copy. 17 of the 18 family absences are deletions and one a pseudogene.
-  - Of the 15 GAGA/RefSeq disagreements, GAGA is right in 5, RefSeq in 3, and 7 are unresolved.
-  - The rerun with three missed copies changes several robust counts (Ag5 losses 31 → 28; PLA1 duplications 24 → 30), mostly on branches other than those of the new copies.
-- **First run** (`20261123T210236Z`, not used): the sensitivity control kept a species' own hits when it opened the search regions, so it did not follow its own rule. Corrected after reading; every other table is identical.
-- **Post hoc check** (decided by the user, 23 November 2026): broken loci whose stops sit at splice boundaries ([check](docs/reports/s09_loss_verification/checks/splice_stops.md)). No rule, class or verdict changed.
+  - Of the 50 robust losses, 35 supported (Ag5 25 of 31, PLA1 10 of 19) and 15 unresolved; none refuted by the rules. One supported Ag5 loss (*Tetraponera*) is contradicted by the rerun's tree.
+  - The control finds 127 of 128 Ag5 and 108 of 108 PLA1 copies by other species' queries.
+  - Of the 18 family absences, 11 are deletions, 1 a pseudogene and 6 unresolved. Nine formicine genomes are Ag5 deletions and two unresolved.
+  - Of the 15 GAGA/RefSeq disagreements, GAGA is right in 6, RefSeq in 1, and 8 are unresolved.
+  - The rerun with four missed copies (`s09_loss_verification_rerun/20261124T003520Z`) changes several robust counts (Ag5 losses 31 → 38; PLA1 duplications 24 → 30), mostly on branches other than those of the new copies.
+- **Corrections, 24 November 2026** (found by the final review after the results were read; approved by the user before the corrected run; no rule changed): the code had ignored undetermined loci on annotated genes, and let a model over two genes stand for both. The run before them (`20261123T224633Z`) gave 44 of 50. The rerun with three copies (`20261123T231623Z`) was replaced, since it was to hold all missed copies.
+- **First run** (`20261123T210236Z`, not used): the sensitivity control kept a species' own hits when it opened the search regions.
+- **Post hoc checks** (user decisions, 23 and 24 November 2026): broken loci whose stops sit at splice boundaries ([check](docs/reports/s09_loss_verification/checks/splice_stops.md)), and intact models hidden behind a locus ([check](docs/reports/s09_loss_verification/checks/hidden_models.md)). No rule, class or verdict changed.
 - **Figures:** Fig. S3 (Step 8) and Fig. S4 share one drawing (`scripts/lib/event_tree.R`): one circle per robust loss, open before the check and filled when supported; they name no pipeline step. `codons.py prepare` takes the CDS of copies that no annotation holds (`--extra-cds`).
-- **Make:** `make s09`, `make checks-s09`, `make summary-s09`, `make fig-s4`, `make rerun-s09`, `make splice-stops-s09`.
+- **Make:** `make s09`, `make checks-s09`, `make summary-s09`, `make fig-s4`, `make rerun-s09`, `make splice-stops-s09`, `make hidden-models-s09`.
 
 ### Step 8: reconciliation (`s08_reconciliation/20261123T193704Z`)
 - **[Step 8 rules](PDR.md#step-8-rules)** (decided by the user, 23 November 2026, before any run on the real families): nucleotide gene trees, both species trees; Notung with rearrangement, on the roots Step 5's rule gives; GeneRax with one GTR+G model; robust events = the lowest count per branch over both methods, both species trees and every root; Fig. S3 is marked unverified and Fig. 3 waits for Step 9.

@@ -7,7 +7,7 @@
 **Answer.**
 - **13 unannotated loci** of the sample genomes (9 Ag5, 4 PLA1) hide at least one intact model.
 - **Two robust PLA1 losses would be refuted** if the hidden model were right. Both are already unresolved under the rules, so no supported loss changes.
-  - *Trachymyrmex cornetzi* to *Acromyrmex* (one of its two losses, in all four analyses): hidden models in *Acromyrmex* (`GAGA-0014__gaga__L0012`), *T. septentrionalis* (`NCBI-0016__gaga__L0005`) and *T. cornetzi* (`NCBI-0017__gaga__L0008`). The *Acromyrmex* one is family by the rules as written, and RefSeq annotates an intact gene there (GeneID:105151546), which the GAGA/RefSeq comparison also sides with.
+  - *Trachymyrmex cornetzi* to *Acromyrmex* (one of its two losses, in all four analyses): hidden models in *Acromyrmex* (`GAGA-0014__gaga__L0012`), *T. septentrionalis* (`NCBI-0016__gaga__L0005`) and *T. cornetzi* (`NCBI-0017__gaga__L0008`). The *Acromyrmex* one is family by the rules as written, and RefSeq annotates a gene there (GeneID:105151546). The GAGA/RefSeq comparison leaves that gene unresolved, since its locus is undetermined and broken.
   - *Cyphomyrmex costatus* (one of its two losses, in all four analyses): `NCBI-0006__gaga__L0001`.
 - **The two *Trachymyrmex* loci and the *Cyphomyrmex* locus are undetermined by the rules** because their best hit is `Tzet_g01932_i1`, an isoform that Step 3 left out as not secreted, of a gene whose other isoform is a member. Taking every isoform of an accepted gene as a member makes them family (`call_by_gene`).
 - **One Ag5 loss that is not robust** (*Probolomyrmex*, one analysis) would also be refuted.

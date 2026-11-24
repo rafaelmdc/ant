@@ -19,7 +19,7 @@ Checks every loss inferred in Step 8 against the genomes, settles the disagreeme
 
 **Triggered rerun.** The intact missed copies of the sample genomes (`missed_copies.tsv`, `sample` yes), with the coding sequence of their gene model, were added to the gene sets, and Step 4's alignment, Step 6's codon alignment and all-nucleotide tree, and Step 8 were run once on the result, with those steps' own commands and parameters (`rerun.sh`, `rerun.py`). Step 8's `run.sh` ran unchanged, in a folder that is this repository except for the Step 6 trees. Each copy is named `<dataset>__genome__<scaffold>_<start>`, and had to be in every alignment and tree.
 
-**Post hoc checks.** `splice_stops.py` sorted the broken loci by whether every in-frame stop lay within two codons of an intron boundary. `hidden_models.py` listed the intact models that share the place of an unannotated locus that is broken or incomplete, with the losses they would contradict. Neither changes a class or a verdict.
+**Post hoc checks.** `splice_stops.py` sorted the broken loci by whether every in-frame stop lay within two codons of an intron boundary. `hidden_models.py` looked, at each unannotated locus that is broken or incomplete, for intact models sharing its place and lying on no annotated gene, and listed their number, the best-scoring one and the losses it would contradict. Neither changes a class or a verdict.
 
 ## Decisions
 The rules and their reasons are in the [decision record](../../PDR.md#step-9-rules). Also:

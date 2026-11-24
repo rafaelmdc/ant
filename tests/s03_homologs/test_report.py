@@ -276,7 +276,8 @@ def test_exploratory_tree_check():
         assert agrees(shown[4], r["test_side_with_reference"]), r["variant"]
         wall = shown[2]
         seconds = int(r["wall_seconds"])
-        assert wall == f"{seconds} s" or wall.startswith("1 h 23 min"), r["variant"]
+        minutes = f"{seconds // 3600} h {seconds % 3600 // 60} min"
+        assert wall == f"{seconds} s" or wall.startswith(minutes), r["variant"]
 
 
 def test_family_boundary_check():

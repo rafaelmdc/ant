@@ -221,6 +221,18 @@ def test_where_the_robust_events_are():
         "Pheidole pallidula",
         "Tetramorium bicarinatum",
     }
+    assert (
+        says(
+            TEXT,
+            "Leptanilla 12, Nasonia 5, Wasmannia 4, Myrmica, Tetramorium and Stictoponera 3 each",
+            "Vollenhovia 4, Polistes, Lasius, Pheidole and Tetramorium 2 each, and one in seven",
+            "Formicinae 3, and one each on the branches to Myrmicinae",
+            "The other 19 are on terminal branches",
+            "Myrmeciinae 2, and one each in the fungus-growing ants",
+        )
+        == []
+    )
+    assert sum(label_counts("ag5", "losses", True).values()) == 19
     internal = label_counts("ag5", "losses", False)
     assert internal["Formicinae"] == 3 and len(internal) == 10 and sum(internal.values()) == 12
     internal = label_counts("ag5", "duplications", False)

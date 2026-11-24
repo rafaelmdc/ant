@@ -27,7 +27,7 @@
 
 ## Reading
 
-- **Ag5 has the fragile spot.** GAPR-1 sits in a 9-leaf group right beside the family, joining at 162 leaves against the family's 153. Only the defining edge (UFBoot 97) keeps it out, and that is the edge the fast trees got wrong.
+- **Ag5 has the fragile spot.** GAPR-1 sits in a 9-leaf group right beside the family, joining at 162 leaves against the family's 153. Only the defining edge (UFBoot 97) keeps it out, and that is the edge five of the six fast trees got wrong (the sixth left it at SH-like 0.127).
 - **PLA1 has no such spot.**
   - Both out-anchors sit inside a 295-leaf group of other lipases. They are at least two edges from the family: the defining edge, at SH-like 1.0, the highest possible, and then 0.887.
   - No named PLA1 lies near the boundary. The closest join the family only at 435 leaves, the level that also brings in the out-anchors.

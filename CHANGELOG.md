@@ -22,9 +22,14 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - PDR: what the record says about analyses being run, MrBayes's run time, and the state of Fig. 3. README: the steps that have been run, and the 56 ants of the inventory tables.
   - [Environments](docs/environments.md) and [design system](docs/design_system.md): which step uses which environment, the two tools no step uses (NCBI Datasets CLI, SeqKit), PAL2NAL 14.1, ape 5.8-1. The machine has 4 cores and 8 hardware threads (was "8-core").
   - A link of the 16 November entry pointed to a section that moved to CONTRIBUTING.md; the pull request template has the checklist line of CONTRIBUTING.md that it lacked.
-- **Outcomes added** where the reports of Steps 2, 3, 5 and 8 pointed to a later step. *Leptanilla*'s 13 Ag5 copies each have a locus of their own in the genome, ten intact and three with one in-frame stop; haplotypes were not tested.
+- **Outcomes added** where the reports of Steps 2, 3, 5 and 8 pointed to a later step. *Leptanilla*'s 13 Ag5 copies each have a locus of their own in the genome, ten intact and three with one in-frame stop; haplotypes and split models were not tested.
+- **Found by the review of this entry's changes** and corrected:
+  - Step 5: the Sol i 3 lineage holds copies of six genera (was five, without *Solenopsis*); the PDR names the run the report uses; the rule on a split outgroup is described as the code applies it (midpoint root, and the constrained tree's outgroup root).
+  - Step 9: the report describes the incomplete loci near scaffold ends that have a defect (unresolved, not broken), why *Harpegnathos* PLA1 and *Apis* Ag5 are unresolved absences with supported losses, and that the supported PLA1 loss of Proceratiinae rests on the two least complete proteomes.
+  - Steps 1, 3, 6, 7 and 10: disk space (19 GB with BUSCO and Pfam), the list of fast trees, the inputs of Step 6, a run time (4 min 32 s), and three sting and four chemistry states.
+  - The MrBayes pilot's open questions have their outcome; the index of reports, the reference guide's dates and the design system's list of tests are complete.
 - **Methods added** to the script READMEs: Step 5's two venom hypotheses, Step 9's triggered rerun and post hoc checks.
-- **Earlier entries keep their wording.** Two repeat a statement corrected here: the entry on the exploratory trees ("failed the same way") and the Step 7 entry (83 MB).
+- **Earlier entries keep their wording.** Three repeat a statement corrected here: the entry on the exploratory trees ("failed the same way"), the Step 7 entry (83 MB) and the 16 November list of environments (PAL2NAL 14 for 14.1, ape 5.8.1 for 5.8-1).
 
 ## 2026-11-23
 

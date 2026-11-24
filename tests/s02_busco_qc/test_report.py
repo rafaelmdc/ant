@@ -118,10 +118,24 @@ def test_the_outcomes_of_later_steps():
     assert (
         says(
             TEXT,
-            "each has two Ag5 copies and one PLA1 copy, so no absence rests on either",
+            "each has two Ag5 copies and one PLA1 copy, so neither lacks a family",
             "all three have copies of both families",
             "two of its three Ag5 copies form a tandem cluster but are not sister copies in "
             "the gene tree, and its two PLA1 copies are not clustered",
+        )
+        == []
+    )
+    verdicts = {
+        (r["family"], r["label"]): (r["robust"], r["verified"])
+        for r in tsv("docs/reports/s09_loss_verification/tables/branch_verdicts.tsv")
+    }
+    assert verdicts[("pla1", "Proceratiinae")] == ("1", "1")
+    assert verdicts[("pla1", "MRCA of Atta cephalotes + Atta colombica")] == ("2", "0")
+    assert (
+        says(
+            TEXT,
+            "the one robust PLA1 loss on that branch (Step 9: supported by both genomes)",
+            "the two robust PLA1 losses shared by Atta cephalotes and A. colombica are unresolved",
         )
         == []
     )

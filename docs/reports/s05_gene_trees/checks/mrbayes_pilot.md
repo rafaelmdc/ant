@@ -47,7 +47,7 @@ The Ag5 seconds per generation include about a minute when the test suite ran be
 
 - **The caps follow the user's 3-hour budget.** Six hours of MrBayes in all, after about 1–2 hours of ML trees on the three alignments.
 - **Convergence to 0.01 is unlikely within the caps.** Ag5's ASDSF fell by about 15% for each doubling of the run between 25,000 and 50,000 generations; at that rate it would be near 0.03 at 700,000. PLA1's has not started to fall, which is common early in a run whose two runs are still exploring different trees. The step reports the value reached and does not call a capped run converged.
-- **`gappyout` removed most columns.** Gappyout keeps columns by the alignment's own gap distribution; with many fragments and divergent copies opening gaps, it kept little more than the conserved core of each domain. The ML trees of all three alignments and the trimming comparison will show how much this changes the trees. Whether MrBayes should run on another alignment is a method question for the user; the run goes ahead as agreed in the meantime.
+- **`gappyout` removed most columns.** Gappyout keeps columns by the alignment's own gap distribution; with many fragments and divergent copies opening gaps, it kept little more than the conserved core of each domain. The ML trees of all three alignments and the trimming comparison will show how much this changes the trees. Whether MrBayes should run on another alignment is a method question for the user; the run goes ahead as agreed in the meantime. *Outcome ([Step 5](../README.md)):* both runs stopped at their caps, with ASDSF 0.040 (Ag5) and 0.056 (PLA1). The trees of the three alignments were compared. MrBayes was not run on another alignment.
 
 ## Correction
 

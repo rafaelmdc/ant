@@ -66,6 +66,25 @@ def test_the_unresolved_branches():
         "MRCA of Acromyrmex echinatior + Atta cephalotes",
     }
     assert left[("pla1", "MRCA of Atta cephalotes + Atta colombica")] == 2
+    assert (
+        says(
+            TEXT,
+            "Ag5, one loss each: Formicinae, Myrmicinae, Ectatomminae, Monomorium, Pseudomyrmex "
+            "spinicola, and Acromyrmex with Atta. PLA1: both losses of Atta, one of two on "
+            "Cyphomyrmex, Trachymyrmex zeteki and T. cornetzi to Acromyrmex, and the single losses "
+            "of Apis, Nasonia, Pogonomyrmex and the formicoids except Dorylinae.",
+        )
+        == []
+    )
+    pla1 = {k[1]: n for k, n in left.items() if k[0] == "pla1"}
+    single = {"Apis mellifera", "Nasonia vitripennis", "Pogonomyrmex barbatus"}
+    two = {"Cyphomyrmex costatus", "Trachymyrmex zeteki"}
+    two.add("MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior")
+    robust = {r["label"]: int(r["robust"]) for r in VERDICTS if r["family"] == "pla1"}
+    assert {k for k in pla1 if robust[k] == 1} == single | {
+        "MRCA of Tapinoma melanocephalum + Acromyrmex echinatior"
+    }
+    assert {k for k, n in pla1.items() if robust[k] == 2 and n == 1} == two
     assert len([k for k in left if k[0] == "pla1"]) == 8
     ambiguous = [r for r in VERDICTS if r["ambiguous"] == "yes"]
     assert {r["family"] for r in ambiguous} == {"ag5"} and len(ambiguous) == 7
@@ -216,6 +235,45 @@ def test_the_tetraponera_loss():
         if (r["family"], r["event"], r["branch"]) == ("ag5", "losses", "B020")
     ]
     assert [r["rerun_robust"] for r in again] == ["0"]
+    assert says(TEXT, "Its best hit is a two-domain copy of Tetraponera itself") == []
+    assert (
+        says(TEXT, "The lost lineage is one Pseudomyrmex spinicola and one P. gracilis copy") == []
+    )
+
+
+def test_unresolved_absences_with_supported_losses():
+    absent = {
+        (r["species"], r["family"])
+        for r in tsv(TABLES + "absences.tsv")
+        if r["class"] == "unresolved"
+    }
+    supported = {
+        (r["label"], r["family"])
+        for r in VERDICTS
+        if int(r["robust"]) and r["robust"] == r["verified"]
+    }
+    assert absent & supported == {("Harpegnathos saltator", "pla1"), ("Apis mellifera", "ag5")}
+    assert (
+        says(TEXT, "Harpegnathos PLA1 and Apis Ag5 are unresolved here, but their losses are") == []
+    )
+
+
+def test_incomplete_loci_with_a_defect():
+    rows = [
+        r for r in LOCI if r["status"] == "unresolved" and int(r["frameshifts"]) + int(r["stops"])
+    ]
+    assert says(TEXT, f"{len(rows)} loci of the sample have a defect and are unresolved") == []
+    busco = {
+        r["dataset_id"]: r["complete"]
+        for r in tsv("docs/reports/s02_busco_qc/tables/busco_summary.tsv")
+    }
+    assert (
+        says(
+            TEXT,
+            f"(Proceratium {busco['GAGA-0537']}% and Probolomyrmex {busco['GAGA-0580']}% complete)",
+        )
+        == []
+    )
 
 
 def test_comparison_ants_and_queue():

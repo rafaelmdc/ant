@@ -268,7 +268,6 @@ def test_mrbayes_pilot():
     ):
         assert 0 <= rows[(f, "mrbayes")] - number(cell) <= 2, f
         assert agrees(rate, number(cell) / rows[(f, "mrbayes_generations")]), f
-    assert says(text, "769 and 1,013 s of wall time") == []
     assert (rows[("ag5", "mrbayes")], rows[("pla1", "mrbayes")]) == (769, 1013)
     for cells in md_table(text, "Generations", "5,000"):
         f = FAMILIES[cells[0]]
@@ -280,7 +279,13 @@ def test_mrbayes_pilot():
             cells[1:], (5000, 10000, 20000, 30000, 40000, 50000), strict=True
         ):
             assert agrees(cell, asdsf[generation]), (f, generation)
-    assert number(shown["Generations in 3 h (cap, multiple of 5,000)"][0]) == 700000
+    caps = [number(c) for c in shown["Generations in 3 h (cap, multiple of 5,000)"]]
+    diagnostics = [table(f, "mrbayes_diagnostics")[0] for f in FAMILIES.values()]
+    assert caps == [float(r["generations"]) for r in diagnostics] == [700000, 530000]
+    ended = " and ".join(
+        f"{float(r['asdsf']):.3f} ({n})" for r, n in zip(diagnostics, FAMILIES, strict=True)
+    )
+    assert says(text, f"both runs stopped at their caps, with ASDSF {ended}") == []
     assert says(text, "`pilot.tsv` has the stage's 769 and 1,013 s of wall time") == []
     walls = [rows[(f, "mrbayes")] for f in FAMILIES.values()]
     assert agrees("769", walls[0]) and agrees("1,013", walls[1])
@@ -360,6 +365,20 @@ def test_the_doryline_copies_in_the_genomes():
     assert re.search(
         r"\(NCBI-0001__gaga__Obir_g02315_i2:[\d.]+,NCBI-0001__gaga__Obir_g02317_i1:", tree
     )
+    lineages = (  # the two Ag5 lineages of the report
+        {"Csul_g00372", "Dori_g10008", "Obir_g02318"},
+        {"Csul_g00373", "Csul_g00374", "Dori_g10009", "Obir_g02317"},
+    )
+    whole = {r["genes"] for r in loci if r["status"] == "intact"}
+    for lineage in lineages:
+        assert {g[:4] for g in lineage & whole} == {"Csul", "Dori", "Obir"}
+    assert (
+        says(
+            TEXT,
+            "sister to another O. biroi copy, so both lineages keep an intact copy in all three",
+        )
+        == []
+    )
     intact = Counter(dorylines[r["dataset_id"]] for r in loci if r["status"] == "intact")
     assert len(dorylines) == 3 and min(intact.values()) >= 2
     assert (
@@ -371,3 +390,17 @@ def test_the_doryline_copies_in_the_genomes():
         )
         == []
     )
+
+
+def test_the_genera_of_the_sol_i_3_lineage():
+    rows = tsv("config/au_clades/sol_i_3_lineage_monophyletic.tsv")
+    genera = {r["species"].split()[0] for r in rows}
+    assert len(genera) == 6 and says(TEXT, "and six genera kept it") == []
+    bullet = TEXT[TEXT.index("A separate myrmicine Sol i 3 lineage") :].split("\n- ")[0]
+    assert [g for g in genera if g not in bullet] == []
+
+
+def test_the_roots():
+    ag5, pla1 = (table(f, "rooting")[0] for f in FAMILIES.values())
+    assert (ag5["outgroup_is_one_side"], pla1["outgroup_is_one_side"]) == ("False", "True")
+    assert "midpoint" in ag5["roots"] and "outgroup" not in ag5["roots"].split(",")

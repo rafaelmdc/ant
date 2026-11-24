@@ -90,7 +90,7 @@ Run from the repository root:
 make s00   # runs scripts/s00_preparation/prepare_reference_sequences.py
 ```
 
-The script uses Python's standard library and the committed snapshots, with no network access. It recreates the query, audit, catalog and QC files. Source retrieval URLs, date and hashes are in [../sources/references/sources.json](../sources/references/sources.json). Sequence versions and UniProt entry versions are recorded separately in the catalog. Retrieved: 5 November 2026.
+The script uses Python's standard library and the committed snapshots, with no network access. It recreates the query, audit, catalog and QC files. Source retrieval URLs, date and hashes are in [../sources/references/sources.json](../sources/references/sources.json). Sequence versions and UniProt entry versions are recorded separately in the catalog. Retrieved: 5 November 2026; the five new anchors, 19 November 2026.
 
 Sources are provided by NCBI RefSeq and the UniProt Consortium; domain annotations and their underlying database attributions are retained in the source records. Literature/registry evidence includes:
 

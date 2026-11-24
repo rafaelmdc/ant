@@ -86,6 +86,6 @@ The per-gene jobs took about 40% longer than extrapolated, for two reasons:
 - **MAFFT L-INS-i on the longest genes.** The pilot's 58 genes took at most 103 s each, but some of the 1,202 took several minutes. The sample missed this long tail.
 - **Environment look-ups.** A first full run (`20261122T132956Z`, stopped by the executor at 63 genes, its log deleted) managed one gene per 17.7 s. Each tool call asked conda for its base folder, which costs 1.8 s of CPU, about 5 times per gene. `scripts/lib/common.sh` now looks it up once per run (commit `95dfb09`). The run above was started after that fix.
 
-The run reported, `20261122T172112Z`, is the same analysis rerun from commit `07ab68b`, entirely from the cache, so its trees are those of `20261122T134945Z`. A first such rerun took 4 min 34 s.
+The run reported, `20261122T172112Z`, is the same analysis rerun from commit `07ab68b`, entirely from the cache, so its trees are those of `20261122T134945Z`. A first such rerun took 4 min 32 s.
 
 The provenance record of `20261122T134945Z` lists every file of Step 2's BUSCO folder, about 420,000 of them in 85 MB, so it is kept locally but not committed. Step 7 now declares Step 2's checksum manifest instead.

@@ -84,8 +84,11 @@ def says(text: str, *phrases: str) -> list[str]:
         s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
         return re.sub(r"\s+", " ", re.sub(r"[*`]", "", s))
 
+    def found(p: str) -> bool:  # "3 of 40" is not in "33 of 40"
+        return re.search(rf"(?<![\d.,]){re.escape(p)}(?!\d|[.,]\d)", whole) is not None
+
     whole = flat(text)
-    return [p for p in phrases if flat(p) not in whole]
+    return [p for p in phrases if not found(flat(p))]
 
 
 def leptanilla_loci() -> tuple[dict, set, int, int]:

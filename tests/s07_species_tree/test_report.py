@@ -84,6 +84,17 @@ def test_where_the_trees_differ():
             and all(agrees(c, r[k]) for c, k in zip(cells[2:], columns, strict=True))
         ]
         assert len(match) == 1, cells
+        ids = match[0]["split"].split(",")
+        taxa = {r["dataset_id"]: r for r in tsv(TABLES + "taxa.tsv")}
+        held = {taxa[i]["species"].split()[0] for i in ids} | {taxa[i]["subfamily"] for i in ids}
+        clade = cells[1].replace("*", "")
+        if " without " in clade:  # shown from the side without the outgroups
+            whole, left_out = clade.split(" without ")
+            side = set(taxa) - set(ids)
+            assert {taxa[i]["subfamily"] for i in side} == {whole}
+            assert left_out not in {taxa[i]["species"].split()[0] for i in side}
+        else:
+            assert all(name in held for name in clade.split(" + ")), clade
 
 
 def test_robinson_foulds_distances():

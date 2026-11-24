@@ -22,7 +22,7 @@
 
 **Genomes and search.** The genomes of the 60 sample datasets, and the RefSeq assemblies of three comparison ants that GAGA did not use (*Solenopsis invicta*, *Linepithema humile*, *Pogonomyrmex barbatus*), were searched with the 236 gene-set proteins: tblastn (BLAST+ 2.17.0, Camacho et al. 2009; E ≤ 10⁻⁵), then protein-to-genome alignment with miniprot 0.18 (Li 2023) in the regions hit. Overlapping models on one strand are one locus.
 
-**Loci.** A model with two or more separate whole models inside it (each at least 80% of its query) is set aside, so that neighbouring genes are separate loci. A locus belongs to the family when the best BLASTp hit of its protein is a gene-set member and not a sequence that Step 3 had rejected. Without an annotated gene, a family locus is *intact* (no frameshift or in-frame stop, at least 80% of the query), *broken* (a frameshift or in-frame stop) or *unresolved* (incomplete).
+**Loci.** A model with two or more separate whole models inside it (each at least 80% of its query) is set aside, so that neighbouring genes are separate loci. A locus belongs to the family when the best BLASTp hit of its protein is a gene-set member and not a sequence that Step 3 had rejected. Without an annotated gene, a family locus is *intact* (no frameshift or in-frame stop, at least 80% of the query), *broken* (a frameshift or in-frame stop) or *unresolved* (incomplete without a defect, or incomplete within 1 kb of a scaffold end or of a run of 10 or more N; 21 loci of the sample have a defect and are unresolved for this reason).
 
 **Losses.** Each loss was tested by its lineage: the copies sister to the lost one in the gene tree it was inferred from. In every species below the branch, a locus bears on the loss only when its nearest copy is in that lineage. An intact locus *refutes* the loss; otherwise an incomplete, tied or undetermined one, or one on an annotated gene outside the family, leaves it *unresolved* (broken ones count as pseudogenes); otherwise it is *verified*, whether the species has a broken copy or none. "Supported" below means verified. The verified count of a branch is the lowest over the analyses behind the robust count.
 
@@ -76,6 +76,8 @@ Eighteen absences of a whole family ([absences.tsv](tables/absences.tsv)). All a
 | Unresolved | 3 | 3 |
 
 The 11 deletions are nine formicines, *Leptogenys* and *Polistes*. The pseudogene is *Paraponera* PLA1, with four defects and about half the query. The unresolved ones have undetermined loci, on genes that Step 3 left out of the family: one each in *Nylanderia*, *Camponotus vicinus* and *Apis* for Ag5, and in *Apis* and *Nasonia* for PLA1, and five in *Harpegnathos* PLA1.
+
+An absence asks whether the whole family is gone, and a loss whether one lineage is, so the two can differ. *Harpegnathos* PLA1 and *Apis* Ag5 are unresolved here, but their losses are supported (Fig. S4): the nearest copies of their undetermined loci are outside the lost lineage.
 
 ### Missed copies
 
@@ -141,6 +143,7 @@ Added after the results were seen (user decisions); no rule, class or verdict ch
 - **One-defect pseudogenes** (35 of 44 broken Ag5 loci, 5 of 12 in PLA1) may be sequencing errors or alignment errors.
 - **Fragmented assemblies.** Incomplete loci near scaffold ends are unresolved rather than absent, and limit the gene positions.
 - **A recovered copy shares any coding sequence** with a model; the control does not ask that the whole gene be recovered.
+- **Incomplete proteomes.** The supported PLA1 loss of Proceratiinae rests on the two sample datasets below the Step 2 BUSCO bar (*Proceratium* 83.0% and *Probolomyrmex* 80.7% complete). Both genomes were searched and hold no locus of the lost lineage.
 - **Three comparison ants** differ in assembly as well as annotation, so their surplus copies mix the two.
 - **The rerun** was one run from one starting tree per family, as planned, and its losses were not checked.
 - ***Polistes*.** Fig. S3 counts the copies in the gene trees and leaves out one *Polistes* PLA1 copy; Fig. S4 counts the gene set, so it shows 5 against 4.

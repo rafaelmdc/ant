@@ -15,7 +15,7 @@ Downloads the genome, proteins, CDS and gene annotation of every dataset in the 
 ## Decisions
 - Files fetched from the manifest URLs, not with NCBI's `datasets` tool — keeps NCBI's original filenames and lets each file be checked against NCBI's own MD5s; one download route for both sources.
 - GAGA bundles verified by size, a full archive read and the gzip CRC of each member — ERDA publishes no checksums.
-- Bundles kept unchanged and unpacked next to themselves — the original stays available for re-checking; about 17 GB on disk in total.
+- Bundles kept unchanged and unpacked next to themselves — the original stays available for re-checking; about 19 GB on disk in total (16.3 GB for the 73 genome datasets, the rest for the BUSCO gene set and Pfam).
 - A RefSeq annotation other than the one in the manifest stops that dataset (`annotation_changed`) — NCBI can re-annotate under the same accession, and a change must be a recorded decision.
 - Sequence files parsed in Python rather than with `seqkit` — the checks and their tests run in one environment; slower.
 - The BUSCO gene set downloaded here, not by BUSCO itself in `s02` — all outside data enters through `s01`, pinned in `raw.sha256`; BUSCO then runs offline.
@@ -34,7 +34,7 @@ Downloads the genome, proteins, CDS and gene annotation of every dataset in the 
 - `results/s01_download/genome_comparison.tsv`: GAGA vs RefSeq genome identity for the 13 ants.
 
 ## Run
-`make s01`. It needs the network and about 17 GB of disk; it can be interrupted (Ctrl-C lets the downloads in progress finish first), and a rerun fetches only what is missing. A failed dataset is listed at the end of the run; rerun `make s01` once the cause is fixed.
+`make s01`. It needs the network and about 19 GB of disk; it can be interrupted (Ctrl-C lets the downloads in progress finish first), and a rerun fetches only what is missing. A failed dataset is listed at the end of the run; rerun `make s01` once the cause is fixed.
 
 - **`annotation_changed`:** rerun `make fetch-ncbi-datasets` and `FORCE=1 make s00` (see the s00 README), review the new annotation in the manifest diff, record the decision in PDR.md and CHANGELOG.md, then `make s01`.
 - **A corrupted or wrong raw dataset (`failed:altered`):** `chmod -R u+w data/raw/<source>/<id>`, remove the directory, record why in CHANGELOG.md, then `make s01`.

@@ -5,7 +5,7 @@ Produced by four runs of `s02_busco_qc`, all from a clean working tree:
 - `20261118T011023Z` (commit `d8b3eaa`) finished and cached 4 BUSCO jobs, then stopped when the session that started it ended, so it has no finish record.
 - `20261118T040827Z` (commit `d8b3eaa`) reused those 4 and ran the other 69, from 04:08 to 19:56 UTC on 18 November 2026.
 - `20261118T200024Z` (commit `49d03ea`) took all 73 BUSCO results from the cache and added the comparison tables.
-- `20261118T201132Z` (commit `4d26493`) again took all 73 BUSCO results from the cache. It declares the kept BUSCO files through a checksum manifest, so its record is 4 KB. The tables here are from this run and are byte-identical to the previous run's.
+- `20261118T201132Z` (commit `4d26493`) again took all 73 BUSCO results from the cache. It declares the kept BUSCO files through a checksum manifest, so its record is under 3 KB. The tables here are from this run and are byte-identical to the previous run's.
 
 The records of `040827Z` and `200024Z` listed the checksum of every kept file and were 85 MB each, too large to commit; they were deleted on 19 November 2026. The committed records are `011023Z` and `201132Z`. The BUSCO results are reused from the cache only when every input that affects them matches, so `201132Z` stands for the results of all four runs.
 
@@ -102,9 +102,9 @@ The seven GAGA datasets more than 0.5 points away are all higher here: *O. brunn
 
 ## Interpretation
 
-- **Flagged species.** For *Proceratium* (GAGA-0537) and *Probolomyrmex* (GAGA-0580), about 10% of conserved single-copy genes are missing and 8% fragmented. Under the Step 2 rule, an Ag5 or PLA1 absence in either species is unreliable until the genome search in Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)) confirms it. Both stay in the sample.
-- **The rest of the sample.** Completeness of 91.7% or more supports treating absences as informative. The lowest, *Typhlomyrmex*, *Atta cephalotes* and *Leptanilla*, are above the threshold, but absences in them deserve a check in Step 9 before they carry an argument.
-- **Duplicated BUSCOs.** *T. curvispinosus*'s 6.0% duplicated BUSCOs, about twice the next highest, suggest some duplicated genes or uncollapsed haplotypes in its RefSeq annotation. Extra Ag5 or PLA1 copies in it should be checked for identical neighbouring copies before they are counted as expansions.
+- **Flagged species.** For *Proceratium* (GAGA-0537) and *Probolomyrmex* (GAGA-0580), about 10% of conserved single-copy genes are missing and 8% fragmented. Under the Step 2 rule, an Ag5 or PLA1 absence in either species is unreliable until the genome search in Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)) confirms it. Both stay in the sample. *Outcome ([Step 3](../s03_homologs/README.md)):* each has two Ag5 copies and one PLA1 copy, so no absence rests on either.
+- **The rest of the sample.** Completeness of 91.7% or more supports treating absences as informative. The lowest, *Typhlomyrmex*, *Atta cephalotes* and *Leptanilla*, are above the threshold, but absences in them deserve a check in Step 9 before they carry an argument. *Outcome ([Step 3](../s03_homologs/README.md)):* all three have copies of both families.
+- **Duplicated BUSCOs.** *T. curvispinosus*'s 6.0% duplicated BUSCOs, about twice the next highest, suggest some duplicated genes or uncollapsed haplotypes in its RefSeq annotation. Extra Ag5 or PLA1 copies in it should be checked for identical neighbouring copies before they are counted as expansions. *Outcome ([Step 9](../s09_loss_verification/README.md)):* two of its three Ag5 copies form a tandem cluster but are not sister copies in the gene tree, and its two PLA1 copies are not clustered. Identical copies were not looked for.
 - **Annotation method.** In the ten ants that share an assembly, RefSeq and GAGA differ by −0.1 to +0.8 points: at this resolution the two pipelines are about equally complete. A GAGA vs RefSeq copy-number difference in these ants is therefore unlikely to come from overall completeness, and needs a gene-level explanation.
   - **_P. barbatus_:** the 4.5-point gap matches its different, more contiguous RefSeq assembly; GAGA's set has 3.0% fragmented genes.
   - **_S. invicta_:** completeness is equal but GAGA has more duplicated BUSCOs (2.7% vs 0.8%), again with a different assembly.

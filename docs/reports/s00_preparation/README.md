@@ -23,7 +23,7 @@ For the 13 ants with both a GAGA dataset and a RefSeq annotation, GAGA's final f
 
 ## Results
 
-**Datasets.** The manifest lists 73 datasets: 50 GAGA bundles, 6 RefSeq ants, 4 RefSeq outgroups, and 13 RefSeq annotations for ants that use GAGA annotations, kept for comparison only. All 177 endpoints answered HTTP 200 on 17 November 2026. The GAGA bundles are 90–223 MB each, 6.86 GB in total; the RefSeq files total 2.52 GB.
+**Datasets.** The manifest lists 73 datasets: 50 GAGA bundles, 6 RefSeq ants, 4 RefSeq outgroups, and 13 RefSeq annotations for ants that use GAGA annotations, kept for comparison only. All 177 endpoints answered HTTP 200 on 17 November 2026. The GAGA bundles are 90–223 MB each, 6.86 GB in total; the RefSeq files total 2.52 GB. *Since then the BUSCO gene set and the Pfam library were added ([s01 report](../s01_download/README.md#additions-the-busco-gene-set-and-pfam)): the tables now list 75 datasets and 180 endpoints, all of which answered on 19 November 2026.*
 
 **RefSeq-annotated ants.** The proposal names these six species without accessions. Each pinned accession is the assembly NCBI listed as the species' RefSeq reference on 17 November 2026.
 

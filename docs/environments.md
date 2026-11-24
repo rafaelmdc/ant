@@ -5,10 +5,10 @@ The analysis tools are installed as six conda environments, split by purpose so 
 | Environment | Used in proposal steps | Tools (pinned versions) |
 | --- | --- | --- |
 | [ant-py](../envs/ant-py.yml) | all (step driver, Python logic, `make check`) | Python 3.13, pandas 3.1.1, Biopython 1.88, pytest 9.2.0, ruff 0.17.5, ShellCheck 0.11.0, pre-commit 4.7.0 |
-| [ant-phylo](../envs/ant-phylo.yml) | 1, 3–9 | NCBI Datasets CLI 18.41.1, SeqKit 2.14.0, BLAST+ 2.17.0, HMMER 3.4, MAFFT 7.525, trimAl 1.5.1, IQ-TREE 2.4.0 (`iqtree2`), MrBayes 3.2.9 (`mb`), ASTRAL-III 5.7.8 (`astral`), PAL2NAL 14 (`pal2nal.pl`), GeneRax 2.1.3 (a build that crashes; use `ant-generax`), miniprot 0.18, OpenJDK (for Notung) |
-| [ant-generax](../envs/ant-generax.yml) | 8 | GeneRax 2.1.3, build `h103dbdd_1` |
-| [ant-busco](../envs/ant-busco.yml) | 2, 3, 7 | BUSCO 6.1.0; FastTree 2.2.0 (a BUSCO dependency, pinned in the lock; Step 3's PLA1 exploratory tree) |
-| [ant-r](../envs/ant-r.yml) | 3 (Fig. S1), 4, 6, 10 | R 4.5.3, ape 5.8.1, phangorn 2.12.1, phytools 2.5.2 |
+| [ant-phylo](../envs/ant-phylo.yml) | 3–9 | NCBI Datasets CLI 18.41.1 and SeqKit 2.14.0 (installed; no step uses them), BLAST+ 2.17.0, HMMER 3.4, MAFFT 7.525, trimAl 1.5.1, IQ-TREE 2.4.0 (`iqtree2`), MrBayes 3.2.9 (`mb`), ASTRAL-III 5.7.8 (`astral`), PAL2NAL 14.1 (`pal2nal.pl`), GeneRax 2.1.3 (a build that crashes; use `ant-generax`), miniprot 0.18, OpenJDK (for Notung) |
+| [ant-generax](../envs/ant-generax.yml) | 8, and Step 9's rerun of it | GeneRax 2.1.3, build `h103dbdd_1` |
+| [ant-busco](../envs/ant-busco.yml) | 2, 3 | BUSCO 6.1.0; FastTree 2.2.0 (a BUSCO dependency, pinned in the lock; Step 3's PLA1 exploratory tree) |
+| [ant-r](../envs/ant-r.yml) | 3 (Fig. S1), 5 (neighbour-joining, Figs. 2 and S2), 6 (saturation, Fig. 4), 7 (Fig. 1), 8 (Fig. S3), 9 (Fig. S4); 10 (planned) | R 4.5.3, ape 5.8-1, phangorn 2.12.1, phytools 2.5-2 (for Step 10; not used yet) |
 | [ant-signalp](../envs/ant-signalp.yml) | 3 | Python 3.10 and pip; SignalP 6.0 is installed by hand (below) |
 
 Outside conda: **Notung 2.9.1.5** (Step 8), fetched by a script (below).
@@ -86,7 +86,7 @@ The SignalP version is not in the lock file: `s03_homologs` reads it from the in
 
 ## What was tested
 
-On 16 November 2026, on Linux (8 cores, 9 GB RAM):
+On 16 November 2026, on Linux (4 cores, 8 hardware threads, 9 GB RAM):
 
 - **Versions:** every tool in the table reported its pinned version.
 - **Notung:** started and printed its usage, using the environment's Java.
@@ -99,7 +99,7 @@ On 16 November 2026, on Linux (8 cores, 9 GB RAM):
 
 - **GeneRax (23 November 2026):** the build in `ant-phylo` crashes on every input, so `ant-generax` pins one that works ([check](reports/s08_reconciliation/checks/generax_build.md), `make generax-build-s08`).
 
-Smaller analyses run on this machine. The concatenated species tree (Step 7b) and MrBayes (Step 5) will probably need the group's 16-core PCs.
+All analyses so far ran on one laptop (4 cores, 8 hardware threads, about 9 GB of memory). The concatenated species tree (Step 7b) and MrBayes (Step 5), once expected to need 16-core PCs, were sized to it; there are no such PCs for the project ([PDR](../PDR.md#computing-and-feasibility)).
 
 ## Updating an environment
 

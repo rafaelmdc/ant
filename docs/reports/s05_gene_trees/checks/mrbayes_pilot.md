@@ -28,9 +28,11 @@ As in the PDR rules, except where noted:
 | MAFFT L-INS-i | 11 s | 17 s |
 | IQ-TREE on `gappyout` | 944 s | 232 s |
 | Model (BIC) | WAG+I+G4 | cpREV+I+G4 |
-| MrBayes, 50,000 generations | 768 s | 1,011 s |
+| MrBayes, 50,000 generations (its own time) | 768 s | 1,011 s |
 | Seconds per generation | 0.0154 | 0.0202 |
 | Generations in 3 h (cap, multiple of 5,000) | 700,000 | 530,000 |
+
+The MrBayes row is the time MrBayes reports (12 min 48 s and 16 min 51 s), on which the caps rest. `pilot.tsv` has the stage's 769 and 1,013 s of wall time.
 
 ASDSF by generation:
 

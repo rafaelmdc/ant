@@ -6,12 +6,12 @@ Course project on the duplication and loss of venom allergen genes across ants, 
 - **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–8 and the tip states of Step 10 have been run; their reports are in [docs/reports/](docs/reports/README.md).
+Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–9 and the tip states of Step 10 have been run; their reports are in [docs/reports/](docs/reports/README.md).
 
 ## Start here
 
 1. Read the [project decision record](PDR.md).
-2. The 56-ant sample is listed in the [decision record](PDR.md#sampling). The inventory tables still hold Rafael's [38-ant GAGA sample](data/inventory/proposed_taxa.tsv); the [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 GAGA datasets.
+2. The 56-ant sample is listed in the [decision record](PDR.md#sampling). The inventory tables hold the same [56 ants](data/inventory/proposed_taxa.tsv) (Rafael's earlier 38-ant GAGA sample is in the [GAGA inventory findings](docs/gaga_inventory.md)); the [full inventory](data/inventory/gaga_species_inventory.tsv) contains all 163 GAGA datasets.
 3. Use the [default reference queries](data/references/queries/all_queries.faa): Ag5 and PLA1 are core; hyaluronidase and DPP-IV are the extension ([config/families.tsv](config/families.tsv)). Four [supporting references](data/references/supporting/all_supporting_queries.faa) are optional; see the [validation findings](data/references/README.md).
 4. Install the software with `make envs`: six conda environments (in [envs/](envs/)) and Notung ([setup guide](docs/environments.md)). SignalP 6.0 needs a personal academic licence.
 5. Read the [design system](docs/design_system.md) (how steps are written, run and recorded) and [CONTRIBUTING.md](CONTRIBUTING.md) (branches and PRs).

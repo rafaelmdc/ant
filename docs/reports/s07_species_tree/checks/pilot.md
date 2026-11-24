@@ -88,4 +88,4 @@ The per-gene jobs took about 40% longer than extrapolated, for two reasons:
 
 The run reported, `20261122T172112Z`, is the same analysis rerun from commit `07ab68b`, entirely from the cache, so its trees are those of `20261122T134945Z`. A first such rerun took 4 min 34 s.
 
-The provenance record of `20261122T134945Z` lists every file of Step 2's BUSCO folder, about 420,000 of them in 83 MB, so it is kept locally but not committed. Step 7 now declares Step 2's checksum manifest instead.
+The provenance record of `20261122T134945Z` lists every file of Step 2's BUSCO folder, about 420,000 of them in 85 MB, so it is kept locally but not committed. Step 7 now declares Step 2's checksum manifest instead.

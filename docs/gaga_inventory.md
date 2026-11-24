@@ -68,7 +68,7 @@ Published evidence motivates several inclusions:
 - *Lasius flavus*: [venom-gland study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9961005/) provides context for venom-associated gene expression in a formicine. The GAGA sample/population identity still needs checking.
 - *Solenopsis invicta*: the project retains it as the characterised Sol i 3 reference species, as recorded in the original proposal. Reference accession validation belongs to #9.
 
-These observations do not validate every genomic relative as a venom protein. A species-level sting and chemistry matrix has not yet been compiled. Broad planning comparisons must not be used as a scored character matrix: Dorylinae vary, and myrmicine membership alone does not establish a functional sting. *Acromyrmex* is deliberately included as a fungus-growing lineage for which delivery traits require care.
+These observations do not validate every genomic relative as a venom protein. A species-level sting and chemistry matrix has not yet been compiled. (**Update, 21 November 2026:** a draft is in [config/sting_traits.tsv](../config/sting_traits.tsv); see the [Step 10 report](reports/s10_trait_evolution/README.md).) Broad planning comparisons must not be used as a scored character matrix: Dorylinae vary, and myrmicine membership alone does not establish a functional sting. *Acromyrmex* is deliberately included as a fungus-growing lineage for which delivery traits require care.
 
 ## Original study annotations on ERDA
 
@@ -90,6 +90,8 @@ Take exact filenames from the share listing. Some follow the species label liter
 The other bundles' contents have not been listed. **Update, 17 November 2026:** the bundles of all 50 GAGA-annotated ants in the agreed sample, including the 12 added from the proposal, are in the [download manifest](../data/inventory/download_manifest.tsv), with sizes from the ERDA listing (90–223 MB, 6.86 GB in total); all answered HTTP 200. See the [sample datasets report](reports/s00_preparation/README.md).
 
 ## Remaining retrieval work
+
+**Update, 24 November 2026:** item 1 is done ([Step 1](reports/s01_download/README.md), 17 November), and item 2's rule was applied in [Step 3](reports/s03_homologs/README.md). The list is kept as written.
 
 1. Download the bundles for the 50 GAGA-annotated ants (Step 1, [#13](https://github.com/rafaelmdc/ant/issues/13)). Bundle paths are in the manifest; record internal filenames and SHA-256 checksums, and check that annotation and genome identifiers match.
 2. Use the **full** gene set, not the representative-isoform files (decided 16 November 2026; see the [decision record](../PDR.md#data-and-annotation)). The representative set drops partial copies and pseudogenes of some families, which can hide exactly the absences Step 9 is meant to classify. In *Solenopsis invicta* (NCBI-0002) it also picked the wrong isoform for both core genes: a truncated 198-aa Ag5 model (`Sinv_g12585_i1`) and a 577-aa PLA1 model (`Sinv_g04017_i1`). The full set contains `Sinv_g12585_i2`, 234 aa and 98.3% identical to Sol i 3, and `Sinv_g04017_i3`, 346 aa and identical to Sol i 1 (EMBOSS `needle`). The NCBI-0002 annotation comes from GAGA's own pipeline (GeMoMa, StringTie and AUGUSTUS), not from RefSeq.

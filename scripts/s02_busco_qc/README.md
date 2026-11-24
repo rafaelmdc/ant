@@ -30,4 +30,4 @@ The step first verified every raw file against `raw.sha256`. `isoforms.py` then 
 - `data/cache/s02_busco_qc/<key>/`: the BUSCO runs (ignored by Git).
 
 ## Run
-`make s02` (about 16 hours the first time on an 8-core machine: 13–15 minutes per proteome; a few minutes when every BUSCO run is cached). It can be interrupted: finished BUSCO runs are kept in the cache, and `FORCE=1 make s02` reruns only what is missing. Cache hits are listed in `logs/s02_busco_qc/<run_id>/cache_hits.tsv`.
+`make s02` (about 16 hours the first time on the laptop, 4 cores and 8 hardware threads: 13–15 minutes per proteome; a few minutes when every BUSCO run is cached). It can be interrupted: finished BUSCO runs are kept in the cache, and `FORCE=1 make s02` reruns only what is missing. Cache hits are listed in `logs/s02_busco_qc/<run_id>/cache_hits.tsv`.

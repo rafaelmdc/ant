@@ -44,13 +44,13 @@ Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../
 - [queries/all_queries.faa](queries/all_queries.faa): the four default queries, as four separate FASTA records.
 - [queries/ag5.faa](queries/ag5.faa), [queries/pla1.faa](queries/pla1.faa), [queries/hyaluronidase.faa](queries/hyaluronidase.faa), [queries/dpp_iv.faa](queries/dpp_iv.faa): one default reference per family.
 - [supporting/all_supporting_queries.faa](supporting/all_supporting_queries.faa): the four optional supporting queries; also available separately by family in that directory.
-- [reference_catalog.tsv](reference_catalog.tsv): all 11 retrieved accession records, including versions, sequence hashes, provenance, existing domain annotations and acceptance/exclusion decisions.
+- [reference_catalog.tsv](reference_catalog.tsv): all 16 retrieved accession records (11 on 5 November 2026, and the five new anchors on 19 November), including versions, sequence hashes, provenance, existing domain annotations and acceptance/exclusion decisions.
 - [existing_domain_annotations.tsv](existing_domain_annotations.tsv): annotations already present in NCBI/UniProt records, with coordinates or database cross-references where supplied.
 - [sequence_qc.tsv](sequence_qc.tsv): sequence integrity and annotation checks.
 - [reference_decisions.tsv](reference_decisions.tsv): reviewable reference-selection decisions used by the preparation script.
 - [audit/flagged_candidates.faa](audit/flagged_candidates.faa): the two problematic Dinoponera candidates, excluded from default and supporting queries.
 - [audit/duplicate_aliases.faa](audit/duplicate_aliases.faa): the redundant RefSeq Sol i 3 accession.
-- [audit/all_retrieved_records.faa](audit/all_retrieved_records.faa): all 11 accession records, including that duplicate alias. [audit/validated_references.faa](audit/validated_references.faa) contains the eight distinct validated references.
+- [audit/all_retrieved_records.faa](audit/all_retrieved_records.faa): all 16 accession records, including that duplicate alias. [audit/validated_references.faa](audit/validated_references.faa) contains the eight distinct validated references.
 
 The combined files are multi-FASTA collections, not concatenated proteins or alignments. Retain separate family identity during the pilot. Sequences are saved as recorded; no signal peptides, propeptides or uncertain regions have been trimmed or repaired.
 
@@ -73,7 +73,7 @@ UniProt also records historical sequence conflicts for P35778 and an erroneous-i
 - Source snapshots match their recorded SHA-256 hashes.
 - Requested accession, species and recorded sequence length match the downloaded records.
 - UniProt FASTA and JSON sequences agree exactly; the supplied sequence MD5 values match.
-- All 11 sequences contain standard amino acids only, without gaps or stop characters.
+- All 16 sequences contain standard amino acids only, without gaps or stop characters.
 - The required existing annotations are present: CAP/SCP for Ag5; lipase PF00151 for the complete PLA1 references; GH56 PF01630 for hyaluronidase; DPPIV_N PF00930 and Peptidase_S9 PF00326 for the reviewed DPP-IV reference, with corresponding named regions in the ant model.
 - Annotated catalytic positions in the reviewed enzyme references contain the expected residue types. This is a sequence sanity check, not a new enzyme-activity experiment.
 - The four default references cover all four families once; the eight validated references are distinct; the alias and two flagged models do not enter query files.

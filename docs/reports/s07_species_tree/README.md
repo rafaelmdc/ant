@@ -6,7 +6,7 @@
 - `20261122T171102Z` (commit `aec7933`) added the discordance columns of `conflicts.tsv`.
 - This run declares Step 2's BUSCO checksum manifest instead of its ~420,000 files.
 
-The provenance records of the two earlier runs are 83 MB each, because they list every one of those files. They are kept locally but not committed.
+The provenance records of the two earlier runs are 85 MB each, because they list every one of those files. They are kept locally but not committed.
 
 **Method and decisions:** [PDR, Step 7 rules](../../../PDR.md#step-7-rules) and the [s07 README](../../../scripts/s07_species_tree/README.md). The analysis is the smallest one the user judged scientifically acceptable on the only machine available, a 4-core laptop (22 November 2026). The run times behind each choice are in [checks/pilot.md](checks/pilot.md).
 

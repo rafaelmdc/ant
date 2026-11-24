@@ -1,0 +1,88 @@
+family	branch	label	robust	max	verified	refuted_max	unresolved_max	ambiguous	depends_on
+ag5	B004	Myrmica rubra	0	1	0	0	0	no	method,species_tree
+ag5	B005	Pheidole pallidula	1	2	1	0	0	no	method,species_tree
+ag5	B008	Temnothorax americanus	2	2	2	0	0	no	
+ag5	B009	Typhlomyrmex rogenhoferi	0	1	0	0	0	no	method
+ag5	B010	Monomorium pharaonis	1	1	0	0	1	no	
+ag5	B011	Stictoponera bicolor	1	1	1	0	0	no	
+ag5	B012	Tetramorium bicarinatum	0	2	0	0	0	no	method,species_tree
+ag5	B014	Tapinoma melanocephalum	1	1	1	0	0	no	
+ag5	B016	Pseudomyrmex spinicola	1	1	0	0	1	no	
+ag5	B017	Leptogenys diminuta	1	1	1	0	0	no	
+ag5	B020	Tetraponera rufonigra	1	1	1	0	0	no	
+ag5	B021	Cerapachys sulcinodis	0	1	0	0	0	no	root
+ag5	B023	Leptanilla sp.	0	1	0	0	1	yes	root,species_tree
+ag5	B025	Temnothorax nylanderi	1	1	1	0	0	no	
+ag5	B026	Cardiocondyla obscurior	1	3	1	0	0	no	method,species_tree
+ag5	B027	Myrmecia pilosula	1	1	1	0	0	no	
+ag5	B030	Dorylus orientalis	0	1	0	0	0	no	root
+ag5	B033	Probolomyrmex sp.	0	1	0	0	1	yes	method
+ag5	B034	Polistes canadensis	1	1	1	0	0	no	
+ag5	B037	Apis mellifera	1	1	1	0	0	no	
+ag5	B044	Ooceraea biroi	0	1	0	0	0	no	root
+ag5	B049	Cyphomyrmex costatus	2	2	2	0	0	no	
+ag5	B055	Pogonomyrmex barbatus	1	2	1	0	1	yes	method,species_tree
+ag5	B057	Wasmannia auropunctata	0	1	0	0	0	no	root,species_tree
+ag5	B058	Trachymyrmex zeteki	1	1	1	0	0	no	
+ag5	B060	Trachymyrmex cornetzi	1	1	1	0	0	no	
+ag5	B065	Ectatomminae	1	2	0	0	1	yes	root
+ag5	B066	MRCA of Monomorium pharaonis + Solenopsis invicta	0	2	0	0	0	no	method,species_tree
+ag5	B067	MRCA of Tetramorium bicarinatum + Cardiocondyla obscurior	0	2	0	0	0	no	species_tree
+ag5	B074	Amblyoponinae	0	1	0	0	0	no	method,species_tree
+ag5	B075	Myrmeciinae	0	2	0	0	0	no	method,root,species_tree
+ag5	B076	Proceratiinae	0	1	0	0	0	no	method,species_tree
+ag5	B081	MRCA of Acromyrmex echinatior + Atta cephalotes	1	1	0	0	1	no	
+ag5	B086	Pseudomyrmecinae	0	1	0	0	0	no	root
+ag5	B087	Dorylinae	0	3	0	0	0	no	method,root,species_tree
+ag5	B088	MRCA of Paraponera clavata + Stigmatomma sp.	0	1	0	0	0	no	method,species_tree
+ag5	B092	MRCA of Temnothorax longispinosus + Temnothorax nylanderi	1	2	1	0	0	no	method
+ag5	B093	Dolichoderinae	1	3	1	0	0	no	method,root,species_tree
+ag5	B095	MRCA of Stigmatomma sp. + Proceratium cf. bruelheidei	0	2	0	0	0	no	method,species_tree
+ag5	B096	MRCA of Polistes canadensis + Nasonia vitripennis	0	1	0	0	1	no	root
+ag5	B097	MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior	1	1	1	0	0	no	
+ag5	B098	Ponerinae	0	1	0	0	0	no	method,species_tree
+ag5	B100	MRCA of Pseudomyrmex spinicola + Myrmecia pilosula	1	1	1	0	0	no	
+ag5	B103	MRCA of Megaponera analis + Paraponera clavata	0	1	0	0	0	no	species_tree
+ag5	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	1	3	1	0	1	yes	method,root,species_tree
+ag5	B106	MRCA of Temnothorax longispinosus + Tetramorium bicarinatum	0	1	0	0	1	no	method,species_tree
+ag5	B110	MRCA of Tapinoma melanocephalum + Pseudomyrmex spinicola	0	1	0	0	1	no	method
+ag5	B111	MRCA of Megaponera analis + Stigmatomma sp.	0	1	0	0	1	yes	root
+ag5	B112	MRCA of Monomorium pharaonis + Acromyrmex echinatior	1	1	1	0	0	no	
+ag5	B113	Formicinae	3	4	2	0	1	no	root
+ag5	B114	MRCA of Temnothorax longispinosus + Acromyrmex echinatior	0	1	0	0	0	no	method,species_tree
+ag5	B116	Myrmicinae	1	2	0	0	1	yes	root
+ag5	B118	MRCA of Lasius flavus s1 + Acromyrmex echinatior	0	3	0	0	1	no	method,species_tree
+ag5	B120	MRCA of Cerapachys sulcinodis + Acromyrmex echinatior	0	1	0	0	0	no	method,species_tree
+pla1	B005	Pheidole pallidula	0	1	0	0	0	no	method
+pla1	B008	Temnothorax americanus	1	1	1	0	0	no	
+pla1	B012	Tetramorium bicarinatum	0	1	0	0	0	no	method,species_tree
+pla1	B017	Leptogenys diminuta	0	1	0	0	0	no	method
+pla1	B021	Cerapachys sulcinodis	0	1	0	0	0	no	method
+pla1	B026	Cardiocondyla obscurior	1	1	1	0	0	no	
+pla1	B030	Dorylus orientalis	1	2	1	0	0	no	method
+pla1	B032	Paraponera clavata	1	1	1	0	0	no	
+pla1	B037	Apis mellifera	1	1	0	0	1	no	
+pla1	B038	Nasonia vitripennis	1	1	0	0	1	no	
+pla1	B044	Ooceraea biroi	1	2	1	0	0	no	method
+pla1	B049	Cyphomyrmex costatus	2	2	1	0	1	no	
+pla1	B052	Harpegnathos saltator	1	1	1	0	0	no	
+pla1	B055	Pogonomyrmex barbatus	1	1	0	0	1	no	
+pla1	B056	Vollenhovia emeryi	0	1	0	0	0	no	method
+pla1	B058	Trachymyrmex zeteki	2	2	1	0	1	no	
+pla1	B059	Trachymyrmex septentrionalis	0	1	0	0	0	no	method
+pla1	B060	Trachymyrmex cornetzi	0	1	0	0	0	no	method
+pla1	B063	MRCA of Pheidole pallidula + Wasmannia auropunctata	0	1	0	0	0	no	method
+pla1	B065	Ectatomminae	0	1	0	0	0	no	method
+pla1	B066	MRCA of Monomorium pharaonis + Solenopsis invicta	0	1	0	0	0	no	method
+pla1	B067	MRCA of Tetramorium bicarinatum + Cardiocondyla obscurior	0	1	0	0	0	no	method,species_tree
+pla1	B074	Amblyoponinae	0	1	0	0	0	no	species_tree
+pla1	B076	Proceratiinae	1	1	1	0	0	no	
+pla1	B080	MRCA of Atta cephalotes + Atta colombica	2	2	0	0	2	no	
+pla1	B081	MRCA of Acromyrmex echinatior + Atta cephalotes	0	1	0	0	0	no	method
+pla1	B088	MRCA of Paraponera clavata + Stigmatomma sp.	0	1	0	0	0	no	species_tree
+pla1	B092	MRCA of Temnothorax longispinosus + Temnothorax nylanderi	0	1	0	0	0	no	method
+pla1	B097	MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior	2	2	1	0	1	no	
+pla1	B098	Ponerinae	0	1	0	0	0	no	species_tree
+pla1	B103	MRCA of Megaponera analis + Paraponera clavata	0	1	0	0	0	no	species_tree
+pla1	B106	MRCA of Temnothorax longispinosus + Tetramorium bicarinatum	0	1	0	0	0	no	method
+pla1	B119	MRCA of Tapinoma melanocephalum + Acromyrmex echinatior	1	1	0	0	1	no	

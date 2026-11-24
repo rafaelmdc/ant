@@ -1,0 +1,4 @@
+locus	dataset_id	family	qstart	qend	qlen	stops	nearest	class_without_stop
+GAGA-0392__gaga__L0002	GAGA-0392	ag5	1	258	258	1	GAGA-0392__gaga__Lesp_g00053_i1	intact
+GAGA-0392__gaga__L0007	GAGA-0392	ag5	1	230	234	1	GAGA-0392__gaga__Lesp_g11773_i1	intact
+GAGA-0028__gaga__L0011	GAGA-0028	ag5	7	78	259	1	GCF_003070985.1__refseq__XP_024889111.1	unresolved

@@ -4,7 +4,7 @@
 
 **Method and decisions:** [PDR, Step 8 rules](../../../PDR.md#step-8-rules), set before any run on the real families, and the [s08 README](../../../scripts/s08_reconciliation/README.md).
 
-**Every loss below is inferred, not verified.** None has been checked in a genome; that is Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)).
+**Every loss below is inferred, not verified.** They were checked in the genomes by [Step 9](../s09_loss_verification/README.md): 35 of the 50 robust losses are supported and 15 unresolved; by the rules none is refuted, but three are doubtful on other evidence. Step 9's rerun with four more copies changes several robust counts.
 
 ## Summary
 
@@ -102,7 +102,7 @@ The counts below are the lowest over the analyses.
 | [tables/losses_to_verify.tsv](tables/losses_to_verify.tsv) | The losses for Step 9. |
 | [tables/roots_ag5.tsv](tables/roots_ag5.tsv), [tables/roots_pla1.tsv](tables/roots_pla1.tsv), [tables/au_ag5.tsv](tables/au_ag5.tsv) | Roots and the AU test. |
 | [trees/](trees/) | Rooted, rearranged and GeneRax gene trees, and the constrained Ag5 tree. |
-| [figures/fig_s3/](figures/fig_s3/) | Fig. S3, unverified events on the species trees, and the tables it was drawn from. |
+| [figures/fig_s3/](figures/fig_s3/) | Fig. S3, the robust events on the species trees before the genome check, and the tables it was drawn from. Redrawn on 23 November 2026 (the numbers are the same; highest counts are in robust.tsv). |
 | [checks/generax_build.md](checks/generax_build.md) | The GeneRax build, its models and its root. |
 | [checks/duplication_identity.md](checks/duplication_identity.md) | Post hoc: whether the analyses duplicate the same copies. |
 | [checks/run_checks.tsv](checks/run_checks.tsv) | Checks on the run. |

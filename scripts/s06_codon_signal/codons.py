@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Codon alignments for Step 6: the CDS of each gene-set protein, and the gappyout codon columns.
 
-    codons.py prepare --faa F.faa --aln untrimmed.aln --names names.tsv --raw data/raw --out DIR
+    codons.py prepare --faa F.faa --aln untrimmed.aln --names names.tsv --raw data/raw --out DIR \\
+        [--extra-cds COPIES.fna]
     codons.py gappyout --codon DIR/codon_untrimmed.fna --protein untrimmed.aln \\
         --kept DIR/protein.aln --columns COLS.txt --out DIR
     codons.py check --protein gappyout.aln --codon DIR/codon_gappyout.fna
@@ -192,14 +193,20 @@ def _names(table: Path) -> dict[str, str]:
     return dict(line.split("\t")[:2] for line in rows if line)
 
 
-def prepare(faa: Path, aln: Path, names: Path, raw: Path, out: Path) -> list[dict]:
+def prepare(faa: Path, aln: Path, names: Path, raw: Path, out: Path,
+            extra: Path | None = None) -> list[dict]:  # fmt: skip
+    """`extra`: a FASTA of CDSs, by full name, of copies that no annotation holds."""
     real = _names(names)
     safe = {v: k for k, v in real.items()}
     proteins = dict(parse_fasta(faa.read_text()))
+    found_cds: dict[str, list[str]] = {}
+    for name, cds in parse_fasta(extra.read_text()) if extra else []:
+        found_cds[name] = [cds.upper()]
     by_dataset: dict[str, list[str]] = {}
     for name in proteins:
+        if name in found_cds:
+            continue
         by_dataset.setdefault(name.split("__")[0], []).append(name)
-    found_cds: dict[str, list[str]] = {}
     for dataset, names_here in sorted(by_dataset.items()):
         source = names_here[0].split("__")[1]
         wanted = {n.split("__", 2)[2] for n in names_here}
@@ -262,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("prepare")
     for flag in ("faa", "aln", "names", "raw", "out"):
         p.add_argument(f"--{flag}", type=Path, required=True)
+    p.add_argument("--extra-cds", type=Path)
     g = sub.add_parser("gappyout")
     for flag in ("codon", "protein", "kept", "columns", "out"):
         g.add_argument(f"--{flag}", type=Path, required=True)
@@ -270,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
         c.add_argument(f"--{flag}", type=Path, required=True)
     a = parser.parse_args(argv)
     if a.command == "prepare":
-        rows = prepare(a.faa, a.aln, a.names, a.raw, a.out)
+        rows = prepare(a.faa, a.aln, a.names, a.raw, a.out, a.extra_cds)
         counts = {
             s: sum(r["status"] == s for r in rows) for s in ("exact", "mismatch", "frameshift")
         }

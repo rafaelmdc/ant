@@ -113,5 +113,20 @@ generax_spr_radius = 5
 rooting_constraint = "ant_copies_monophyletic"  # its tree is rooted on the outgroup when the ML tree splits it
 parallel = 4             # GeneRax runs at once, one process each (4 cores)
 
+[s09_loss_verification]  # proposal Step 9; decisions of 2026-11-23 (PDR, Step 9 rules)
+# Families and tblastn E-value: s03_homologs.families and blastp_evalue.
+region_gap = 20000       # tblastn hits closer than this on one scaffold are one region (bp)
+region_flank = 5000      # sequence added on each side of a region for miniprot (bp)
+miniprot_args = ["--outs=0", "-p", "0", "-N", "1000"]   # every alignment, not only the best locus
+locus_overlap = 0.3      # models whose coding sequences overlap by this share of the shorter are one locus
+min_coverage = 0.8       # an intact locus covers this share of its query
+edge_bp = 1000           # an incomplete locus this close to a scaffold end or a gap is unresolved
+gap_run = 10             # a gap is a run of at least this many N
+family_evalue = 1e-5     # BLASTp of a locus's protein against members and rejected candidates
+min_sensitivity = 0.9    # below this recovery of known copies, "deleted" calls are low confidence
+cluster_max_genes = 5    # annotated genes allowed between neighbouring copies of a tandem cluster
+searches = 4             # genomes searched at once
+threads = 1              # threads per search
+
 [s10_trait_evolution]    # proposal Step 10; the ancestral-state parameters come with the reconstruction
 stochastic_maps = 500

@@ -65,9 +65,10 @@ Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a metho
   - Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)): alignments and gene trees.
   - Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)): protein against nucleotide signal.
   - Step 7 ([#16](https://github.com/rafaelmdc/ant/issues/16)–[#18](https://github.com/rafaelmdc/ant/issues/18)): the BUSCO species trees.
-  - Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)): reconciliation of the Ag5 and PLA1 gene trees (losses unverified).
+  - Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)): reconciliation of the Ag5 and PLA1 gene trees.
+  - Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)): the inferred losses checked in the genomes.
   - Step 10, tip states only ([#29](https://github.com/rafaelmdc/ant/issues/29)): sting and venom coding, draft.
-- **Next:** Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)), checking the inferred losses in the genomes.
+- **Next:** review of the Step 10 coding ([#29](https://github.com/rafaelmdc/ant/issues/29)), then the ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)). Fig. 3 is not drawn.
 - **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 
 Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link step READMEs, provenance records and reviewed outputs to the relevant issues.

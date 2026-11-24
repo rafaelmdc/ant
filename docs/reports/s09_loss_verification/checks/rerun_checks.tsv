@@ -1,0 +1,16 @@
+check	expected	observed	pass
+run succeeded from a clean tree	success, clean	success, dirty=False	yes
+ag5: analyses		6	info
+ag5: copies at every tip = gene copies of that species	0	0	yes
+ag5: every branch of the species tree has a row in every analysis	0	0	yes
+ag5: every gene tree holds the Step 6 copies	130	7 of 7 trees	yes
+ag5: Notung ran on every root	outgroup	outgroup	yes
+ag5: most tied optima in one Notung run		1	info
+pla1: analyses		6	info
+pla1: copies at every tip = gene copies of that species	0	0	yes
+pla1: every branch of the species tree has a row in every analysis	0	0	yes
+pla1: every gene tree holds the Step 6 copies	109	7 of 7 trees	yes
+pla1: Notung ran on every root	outgroup	outgroup	yes
+pla1: most tied optima in one Notung run		1	info
+every inferred loss is queued with the species below its branch	92	92	yes
+no result holds a safe name	0	0	yes

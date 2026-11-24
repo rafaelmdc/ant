@@ -1,4 +1,4 @@
-# Shared by the species-tree figures (Fig. 1, Fig. S3): subfamily colours, and node labels placed
+# Shared by the species-tree figures (Fig. 1, Fig. S3, Fig. S4): subfamily colours, and node labels placed
 # clear of the branches, the legends and each other. Sourced, not run.
 # The Fig. S1 colours, so a subfamily has the same colour in every figure.
 sub_cols <- c(

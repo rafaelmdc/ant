@@ -44,6 +44,16 @@ def test_undetermined_and_excluded_loci_leave_the_loss_unresolved():
     assert status(locus("broken"), locus(call="undetermined")) == "pseudogene"
 
 
+def test_an_undetermined_locus_on_an_annotated_gene_of_the_lineage_counts():
+    x = {"annotation": "excluded:not_secreted", "call": "undetermined"}
+    assert status(locus(**x)) == "unresolved"
+    assert status(locus(**x, nearest=("m9", "m2"))) == "unresolved"
+    assert status(locus(**x, nearest=("m9",))) == "deleted"
+    assert status(locus(annotation="other", call="undetermined")) == "unresolved"
+    assert status(locus(annotation="excluded:outside_clade", call="not_family")) == "deleted"
+    assert status(locus(annotation="member", call="undetermined")) == "deleted"
+
+
 def test_a_not_family_locus_and_another_family_do_not_count():
     assert status(locus(call="not_family")) == "deleted"
     assert status(locus(family="pla1")) == "deleted"

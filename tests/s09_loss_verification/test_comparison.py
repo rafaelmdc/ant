@@ -75,6 +75,8 @@ def test_an_absence_takes_the_best_status_of_the_unannotated_family_loci():
     assert a([locus("broken"), locus()], "ag5") == "annotation_miss"
     assert a([locus(call="undetermined")], "ag5") == "unresolved"
     assert a([locus(annotation="excluded:no_domain")], "ag5") == "unresolved"
+    assert a([locus(annotation="excluded:no_domain", call="undetermined")], "ag5") == "unresolved"
+    assert a([locus(annotation="excluded:outside_clade", call="not_family")], "ag5") == "deleted"
     assert a([locus(call="not_family"), locus(annotation="other", call="not_family")],
              "ag5") == "deleted"  # fmt: skip
     assert a([locus()], "pla1") == "deleted"

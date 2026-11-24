@@ -134,6 +134,32 @@ def overlap(a: tuple[tuple[int, int], ...], b: tuple[tuple[int, int], ...]) -> i
     return sum(max(0, min(x1, y1) - max(x0, y0) + 1) for x0, x1 in a for y0, y1 in b)
 
 
+def set_aside(models: list[Model], min_coverage: float) -> tuple[list[Model], list[tuple]]:
+    """The models, and those over several genes: (model, separate whole models inside it).
+
+    A model is set aside when two or more other models with separate spans lie within its span, on
+    its strand, and each covers `min_coverage` of its own query. Each gene is then its own locus.
+    """
+    places = defaultdict(list)
+    for m in models:
+        places[(m.scaffold, m.strand)].append(m)
+    whole = {k: sorted((m for m in v if (m.qend - m.qstart + 1) / m.qlen >= min_coverage),
+                       key=lambda m: m.end) for k, v in places.items()}  # fmt: skip
+    kept, aside = [], []
+    for m in models:
+        inside, last = 0, None
+        for other in whole[(m.scaffold, m.strand)]:
+            if other is m or other.start < m.start or other.end > m.end:
+                continue
+            if last is None or other.start > last:  # the earliest ends first: the most that fit
+                inside, last = inside + 1, other.end
+        if inside > 1:
+            aside.append((m, inside))
+        else:
+            kept.append(m)
+    return kept, aside
+
+
 def merge(models: list[Model], min_overlap: float) -> list[Locus]:
     """Best model first; a later one sharing enough coding sequence on the strand joins it."""
     chosen: list[tuple[Model, set[str]]] = []

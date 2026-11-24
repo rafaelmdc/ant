@@ -243,9 +243,11 @@ def out(repo, name):
 def test_every_table_is_written(repo, tmp_path):
     result = run(repo, tmp_path)
     assert result.returncode == 0, result.stderr
-    for name in ("loci", "losses", "branch_verdicts", "surviving", "absences", "missed_copies",
-                 "comparison", "queue", "sensitivity", "sensitivity_rates", "positions",
-                 "clusters"):  # fmt: skip
+    for name in (
+        "loci", "losses", "branch_verdicts", "surviving", "absences", "missed_copies",
+        "merged_models", "comparison", "queue", "sensitivity", "sensitivity_rates", "positions",
+        "clusters",
+    ):  # fmt: skip
         assert (repo / f"results/s09_loss_verification/{name}.tsv").is_file(), name
 
 

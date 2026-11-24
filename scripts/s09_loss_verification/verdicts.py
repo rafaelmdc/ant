@@ -18,8 +18,7 @@ def species_status(loci: list[dict], family: str, lineage: frozenset[str]) -> st
         if x["call"] == "not_family":
             continue
         if x["annotation"] != "none":  # on an annotated gene outside the family
-            if x["call"] == "family":
-                found.add("unresolved")
+            found.add("unresolved")
         elif x["call"] == "undetermined" or x["status"] == "unresolved":
             found.add("unresolved")
         elif x["nearest"] - lineage:  # tied with copies of another lineage

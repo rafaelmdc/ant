@@ -9,7 +9,7 @@ Checks every loss inferred in Step 8 against the genomes, settles the disagreeme
 - Step 6: the all-nucleotide gene trees. Step 7: the rooted species trees. Step 8: the gene trees, `events.tsv`, `branches.tsv`, `robust.tsv`.
 
 ## Method
-**Search.** The 60 sample genomes, and the RefSeq assemblies of the three comparison ants whose assembly is not GAGA's, were searched with the 236 gene-set proteins: tblastn (BLAST+ 2.17.0, E ≤ `s03_homologs.blastp_evalue`), hits joined into regions (`region_gap`, `region_flank`), and miniprot 0.18 on the regions (`miniprot_args`). Models sharing at least `locus_overlap` of the shorter coding sequence on one strand were one locus, the best-scoring kept (`loci9.py`). One cache entry per genome.
+**Search.** The 60 sample genomes, and the RefSeq assemblies of the three comparison ants whose assembly is not GAGA's, were searched with the 236 gene-set proteins: tblastn (BLAST+ 2.17.0, E ≤ `s03_homologs.blastp_evalue`), hits joined into regions (`region_gap`, `region_flank`), and miniprot 0.18 on the regions (`miniprot_args`). A model with two or more separate whole models inside it (each at least `min_coverage` of its query) was set aside, so that neighbouring genes were separate loci (`merged_models.tsv`). Models sharing at least `locus_overlap` of the shorter coding sequence on one strand were one locus, the best-scoring kept (`loci9.py`). One cache entry per genome.
 
 **Loci.** A locus's coding sequence was compared with the annotated genes (`classify.py`), its protein with the members and with Step 3's rejected candidates and anchors (BLASTp, E ≤ `family_evalue`), and its completeness and defects with `min_coverage`, `edge_bp` and `gap_run`.
 
@@ -30,6 +30,7 @@ In `results/s09_loss_verification/`:
 - `losses.tsv`: per analysis and loss, the verdict and the status of each species below the branch; `branch_verdicts.tsv` per branch; `surviving.tsv` per analysis.
 - `absences.tsv` (Table 1): per species without a copy, the class of the absence and BUSCO completeness.
 - `missed_copies.tsv`: intact copies no annotation has.
+- `merged_models.tsv`: the models set aside because several whole genes lie inside them.
 - `comparison.tsv`, `queue.tsv`: verdicts on the GAGA/RefSeq disagreements and on Step 3's queue.
 - `sensitivity.tsv`, `sensitivity_rates.tsv`: the control.
 - `positions.tsv`, `clusters.tsv`: gene positions and tandem clusters.

@@ -61,6 +61,8 @@ FIELDS = {
     "sensitivity_rates": ["family", "copies", "recovered", "rate", "passes"],
     "positions": ["dataset_id", "family", "gene", "copy", "scaffold", "start", "end", "strand",
                   "end_distance", "scaffold_n50", "cluster"],
+    "merged_models": ["dataset_id", "source", "query", "scaffold", "start", "end", "strand",
+                      "qstart", "qend", "qlen", "score", "separate_models", "genes"],
     "clusters": ["dataset_id", "family", "cluster", "genes", "size", "neighbour_pairs",
                  "sister_pairs"],
 }  # fmt: skip
@@ -137,7 +139,8 @@ class Genome:
         self.entry = entry
         regions = loci9.read_regions(entry / "regions.tsv")
         self.models = loci9.parse_miniprot((entry / "miniprot.gff").read_text(), regions)
-        self.loci = loci9.merge(self.models, params["locus_overlap"])
+        kept, self.merged_models = loci9.set_aside(self.models, params["min_coverage"])
+        self.loci = loci9.merge(kept, params["locus_overlap"])
 
     def names(self) -> list[str]:
         return [f"{self.target.key}__L{i:04d}" for i in range(1, len(self.loci) + 1)]
@@ -250,6 +253,16 @@ class Tables:
                  "near_edge": "yes" if r["near_edge"] else "no", "genes": ",".join(r["genes"]),
                  "nearest": ",".join(sorted(r["nearest"])), "top": ",".join(sorted(r["top"]))}
                 for r in self.rows]  # fmt: skip
+
+    def merged_models(self) -> list[dict]:
+        """The models set aside because several whole genes lie inside them."""
+        return [{"dataset_id": g.target.dataset_id, "source": g.target.source, "query": m.query,
+                 "scaffold": m.scaffold, "start": m.start, "end": m.end, "strand": m.strand,
+                 "qstart": m.qstart, "qend": m.qend, "qlen": m.qlen, "score": m.score,
+                 "separate_models": n, "genes": ",".join(sorted(
+                     x.name for x in g.genes if (x.scaffold, x.strand) == (m.scaffold, m.strand)
+                     and loci9.overlap(m.cds, x.cds)))}
+                for g in self.genomes for m, n in g.merged_models]  # fmt: skip
 
     def missed(self) -> list[dict]:
         return [{**r, "sample": "yes" if r["sample"] else "no",
@@ -460,7 +473,8 @@ class Tables:
         for name, rows in (
             ("loci", self.loci_rows()), ("losses", losses), ("branch_verdicts", branch_rows),
             ("surviving", surviving), ("absences", self.absences()),
-            ("missed_copies", self.missed()), ("comparison", self.comparison_rows),
+            ("missed_copies", self.missed()),
+            ("merged_models", self.merged_models()), ("comparison", self.comparison_rows),
             ("queue", self.queue()), ("sensitivity", sensitivity), ("sensitivity_rates", rates),
             ("positions", where), ("clusters", cluster_rows),
         ):  # fmt: skip

@@ -88,6 +88,30 @@ def test_an_intron_is_not_an_overlap():
     assert len(loci9.merge([outer, model(400, 600, 50)], 0.3)) == 2
 
 
+def whole(start, end, score, query, qend=100, strand="+", scaffold="s"):
+    return Model(query, scaffold, start, end, strand, ((start, end),), score, 1, qend, 100, 0, 0,
+                 "M")  # fmt: skip
+
+
+def test_a_model_over_two_whole_genes_is_set_aside_and_each_gene_is_a_locus():
+    big = whole(100, 2000, 900, "two_domains")
+    one, two = whole(100, 900, 400, "q1"), whole(1200, 2000, 380, "q2")
+    kept, aside = loci9.set_aside([big, one, two], 0.8)
+    assert kept == [one, two] and aside == [(big, 2)]
+    assert [x.model.query for x in loci9.merge(kept, 0.3)] == ["q1", "q2"]
+
+
+def test_a_model_is_kept_unless_two_separate_whole_models_lie_inside_it():
+    big = whole(100, 2000, 900, "big")
+    one = whole(100, 900, 400, "q1")
+    for other in (whole(800, 2000, 380, "overlaps"), whole(1200, 2000, 380, "partial", qend=79),
+                  whole(1200, 2001, 380, "outside"), whole(1200, 2000, 380, "minus", strand="-"),
+                  whole(1200, 2000, 380, "elsewhere", scaffold="t")):  # fmt: skip
+        assert loci9.set_aside([big, one, other], 0.8)[1] == [], other.query
+    edge = whole(1200, 2000, 380, "at the bar", qend=80)
+    assert loci9.set_aside([big, one, edge], 0.8)[1] == [(big, 2)]
+
+
 def test_the_control_leaves_out_the_species_own_queries():
     found = loci9.without_queries([model(1, 9, 5, "A__gaga__1"), model(1, 9, 5, "B__gaga__1")], "A")
     assert [m.query for m in found] == ["B__gaga__1"]
@@ -105,10 +129,15 @@ ant_py scripts/s09_loss_verification/loci9.py regions "$1/tblastn.tsv" "$1/genom
 in_env ant-phylo miniprot -t 1 --gff --trans --outs=0 -p 0 -N 1000 "$1/regions.fa" \
   "$1/query.faa" >"$1/miniprot.gff" 2>/dev/null
 """
+    query = (tmp_path / "query.faa").read_text().split("\n", 1)[1].replace("\n", "")
+    with (tmp_path / "query.faa").open("a") as handle:  # an annotated gene merging two copies
+        handle.write(f"\n>two_copies\n{query}{query}\n")
     subprocess.run(["bash", "-c", script, "x", tmp_path], cwd=ROOT, check=True)
     regions = loci9.read_regions(tmp_path / "regions.tsv")
     models = loci9.parse_miniprot((tmp_path / "miniprot.gff").read_text(), regions)
-    loci = loci9.merge(models, 0.3)
+    merged = [x for x in loci9.merge(models, 0.3) if x.model.scaffold == "tandem"]
+    assert len(merged) == 1 and merged[0].model.query == "two_copies"
+    loci = loci9.merge(loci9.set_aside(models, 0.8)[0], 0.3)
     found = {}
     for x in loci:
         found.setdefault(x.model.scaffold, []).append(x.model)

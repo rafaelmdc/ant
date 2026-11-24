@@ -67,8 +67,7 @@ def absence(loci: list[dict], family: str) -> str:
         if x["family"] != family or x["call"] == "not_family" or x["annotation"] == "member":
             continue
         if x["annotation"] != "none":
-            if x["call"] == "family":
-                statuses.add("unresolved")
+            statuses.add("unresolved")
         else:
             kind = _family(x)
             statuses.add({"intact": "annotation_miss", "not": "pseudogene"}.get(kind, kind))

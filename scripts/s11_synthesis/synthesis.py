@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 
 FAMILIES = ("ag5", "pla1")
+TIERS = ["called", "favoured", "unresolved"]
+NAMES = {"ag5": "Ag5", "pla1": "PLA1"}
 CHARACTERS = {"sting": "sting_main", "chemistry": "chem_main"}
 STATES = {
     "sting": ["functional", "reduced", "lost"],
@@ -78,7 +80,8 @@ def change_branches(nodes: list[dict], tips: dict[str, str | None]) -> list[dict
 
     A node's state is its top state; a tip's, its coded state if it has one (None for two-state
     or unknown tips, which are never counted). Rows: members (sorted, joined by ","), from, to,
-    and tier: the end node's tier in Step 10b (called, favoured, unresolved), or `coded` at a tip.
+    and tier: the weaker of the two ends' tiers in Step 10b (called, favoured, unresolved); a
+    coded tip counts as called.
     """
     sets = {r["key"]: frozenset(r["key"].split(",")) for r in nodes}
     state = {r["key"]: r["top_state"] for r in nodes}
@@ -89,8 +92,9 @@ def change_branches(nodes: list[dict], tips: dict[str, str | None]) -> list[dict
         parent = _parent(frozenset(key.split(",")), sets)
         if parent is not None and state[parent] != end:
             members = ",".join(sorted(key.split(",")))
+            ends = (tier[parent], tier.get(key, "called"))
             rows.append({"members": members, "from": state[parent], "to": end,
-                         "tier": tier.get(key, "coded")})  # fmt: skip
+                         "tier": max(ends, key=TIERS.index)})  # fmt: skip
     return rows
 
 
@@ -109,6 +113,7 @@ def trait_branches(changes: dict[str, list[dict]], robust: list[dict], verdicts:
                    "from": c["from"], "to": c["to"], "tier": c["tier"]}  # fmt: skip
             for family in FAMILIES:
                 row[f"{family}_duplications"] = _int(dups.get((family, branch)), "robust")
+                row[f"{family}_robust_losses"] = _int(losses.get((family, branch)), "robust")
                 row[f"{family}_verified_losses"] = _int(losses.get((family, branch)), "verified")
             rows.append(row)
     return rows
@@ -123,10 +128,40 @@ def formicine_copies(
               for r in copy_numbers if r["branch"] in tip_of}  # fmt: skip
     return [
         {"dataset_id": t["dataset_id"], "species": t["species"]}
-        | {f: lowest.get((f, t["dataset_id"]), 0) for f in FAMILIES}
+        | {f: lowest[(f, t["dataset_id"])] for f in FAMILIES}
         for t in taxa
         if t["subfamily"] == "Formicinae"
     ]
+
+
+def branch_baseline(nodes: list[dict], tips: list[str], verdicts: list[dict],
+                    branches: list[dict]) -> list[dict]:  # fmt: skip
+    """Per family: the ant branches of Step 10b's tree (inner, below the root; and tips), and how
+    many carry a verified loss. The baseline for the losses on the branches where the sting changed.
+    """
+    by_members = {frozenset(b["members"].split(",")): b["branch"] for b in branches}
+    keys = [frozenset(n["key"].split(",")) for n in nodes]
+    root = max(keys, key=len)
+    inner = [by_members[k] for k in keys if k != root]
+    tip = [by_members[frozenset([t])] for t in tips]
+    rows = []
+    for family in FAMILIES:
+        lost = {v["branch"] for v in verdicts if v["family"] == family and int(v["verified"])}
+        for name, ids in (("inner", inner), ("tip", tip)):
+            rows.append({"family": family, "branches": name, "total": len(ids),
+                         "with_verified_loss": len(lost & set(ids))})  # fmt: skip
+    return rows
+
+
+def undetermined(losses: list[dict], family: str, branch: str, names: dict[str, str]) -> list[str]:
+    """Species below a loss that Step 9 leaves unresolved in any analysis, by name."""
+    found = set()
+    for r in losses:
+        if (r["family"], r["branch"]) == (family, branch):
+            found |= {
+                s.split("=")[0] for s in r["statuses"].split(",") if s.endswith("=unresolved")
+            }
+    return sorted(names[i] for i in found)
 
 
 def verdict_of(holds: bool, depends_on: str = "") -> tuple[str, str]:
@@ -152,13 +187,14 @@ def _coded(row: dict, states: list[str]) -> str | None:
 
 
 def conclusions(r: dict) -> list[dict]:
-    """C1-C7 of the design, from the tables in `r` (see main)."""
+    """C1-C7b of the design, from the tables in `r` (see main)."""
     tot = {t["family"]: t for t in r["totals"]}
     ag5_b113 = next(v for v in r["verdicts"] if (v["family"], v["branch"]) == ("ag5", "B113"))
     form = r["formicine_copies"]
     agreement = r["agreement"]
-    counts_agree = {(a["check"], a["item"]): a["agrees"] for a in agreement if a["kind"] == "count"}
+    counts = {(a["check"], a["item"]): a for a in agreement if a["kind"] == "count"}
     sting_checks = sorted({a["check"] for a in agreement if a["check"].startswith("sting")})
+    rerun = {(x["family"], x["item"]): x for x in r["rerun"]}
     rows = []
 
     def add(cid, question, statement, holds, depends_on, evidence):
@@ -166,17 +202,22 @@ def conclusions(r: dict) -> list[dict]:
         rows.append({"id": cid, "question": question, "statement": statement, "holds": h,
                      "depends_on": d, "evidence": evidence})  # fmt: skip
 
-    a = tot["ag5"]
-    add("C1", "Q1", "Ag5 is a multi-copy family that duplicated repeatedly in ants",
-        a["duplications"] > 0, "",
-        f"{a['duplications']} robust duplications: the lowest count over both methods, both "
+    a, p = tot["ag5"], tot["pla1"]
+    add("C1", "Q1", "Ag5 is a multi-copy family that duplicated repeatedly", a["duplications"] > 0,
+        "", f"{a['duplications']} robust duplications: the lowest count over both methods, both "
         "species trees and every root")  # fmt: skip
     gone = all(f["ag5"] == 0 for f in form)
     c2 = int(ag5_b113["robust"]) >= 1 and int(ag5_b113["verified"]) >= 1 and gone
-    add("C2", "Q1", "Ag5 was lost on the formicine stem, and no formicine keeps a copy", c2, "",
-        f"{ag5_b113['robust']} robust losses on the formicine stem ({ag5_b113['max']} at most; "
-        f"the count depends on the {ag5_b113['depends_on'] or 'analysis'}), "
-        f"{ag5_b113['verified']} verified; 0 Ag5 copies in all {len(form)} formicines")  # fmt: skip
+    open_ = r["undetermined"]
+    c2_text = "Ag5 was lost on the formicine stem, and no formicine has an annotated Ag5 copy"
+    depends = ag5_b113["depends_on"].replace(",", " and ")
+    c2_evidence = (
+        f"{ag5_b113['robust']} robust losses on the formicine stem ({ag5_b113['max']} at most, "
+        f"depending on the {depends}), {ag5_b113['verified']} supported by the genomes; no "
+        f"working copy was recognised in any formicine genome, but {len(open_)} of {len(form)} "
+        f"hold an undetermined locus ({', '.join(open_)})"
+    )
+    add("C2", "Q1", c2_text, c2, "", c2_evidence)
     kept = [f["pla1"] for f in form]
     add(
         "C3",
@@ -186,41 +227,43 @@ def conclusions(r: dict) -> list[dict]:
         "",
         f"{min(kept)}–{max(kept)} PLA1 copies in each of the {len(form)} formicines",
     )
-    p = tot["pla1"]
-    mostly = all(2 * tot[f]["verified"] > tot[f]["losses"] for f in tot)
-    add("C4", "Q2", "Most inferred losses are real: the genomes support them", mostly,
-        "the family",
-        f"verified: Ag5 {a['verified']} of {a['losses']}, PLA1 {p['verified']} of {p['losses']}; "
-        f"refuted: Ag5 {a['refuted']}, PLA1 {p['refuted']}")  # fmt: skip
-    loss_ok = all(counts_agree.get((c, "losses")) == "yes" for c in sting_checks)
-    red_bad = [c for c in sting_checks if counts_agree.get((c, "reductions")) == "no"]
+    shift = "; ".join(f"{NAMES[f]} {x['main']} → {x['rerun']}"
+                      for f in FAMILIES if (x := rerun.get((f, "robust losses"))))  # fmt: skip
+    add("C4", "Q2", "Most robust losses are supported by the genomes", False,
+        "the gene set (the rerun's added losses were not checked); close for PLA1",
+        f"supported: Ag5 {a['verified']} of {a['losses']}, PLA1 {p['verified']} of {p['losses']} "
+        f"(a majority by {2 * p['verified'] - p['losses']} loss); refuted: Ag5 {a['refuted']}, "
+        f"PLA1 {p['refuted']}; with the missed copies, robust losses go {shift}")  # fmt: skip
+    loss_ok = all(counts.get((c, "losses"), {}).get("agrees") == "yes" for c in sting_checks)
+    red_bad = [c for c in sting_checks if counts.get((c, "reductions"), {}).get("agrees") == "no"]
+    species = counts.get(("sting_species", "losses"), {})
+    reductions = counts.get(("sting_species", "reductions"), {})
     add("C5", "Q3", "The sting was lost once and reduced about four times in the sample",
-        loss_ok and not red_bad,
-        "the evidence level, for the reductions (lost once holds in every check)" if loss_ok
-        else "the checks", f"loss count agrees in {', '.join(sting_checks)}; reductions disagree "
-        f"in {', '.join(red_bad) or 'none'}")  # fmt: skip
+        loss_ok and not red_bad, "the evidence level of the trait codes, for the reductions",
+        f"losses: every check agrees by the rule (the main median inside the check's interval); "
+        f"with species-level tips only the median is {species.get('in_check', '?')} against "
+        f"{species.get('main', '?')}. Reductions: {reductions.get('in_check', '?')} with "
+        f"species-level tips only, against {reductions.get('main', '?')}")  # fmt: skip
     key = r["b113_key"]
-    nodes_ok = all(x["agrees"] == "yes" for x in agreement
-                   if x["kind"] == "node" and x["item"] == key)  # fmt: skip
+    matched = [x for x in agreement if x["kind"] == "node" and x["item"] == key]
+    nodes_ok = bool(matched) and all(x["agrees"] == "yes" for x in matched)
     changes = {(t["character"], t["branch"]): t for t in r["trait_branches"]}
     on_stem = (changes.get(("sting", "B113"), {}).get("to") == "lost"
                and changes.get(("chemistry", "B113"), {}).get("to") == "formic_acid")  # fmt: skip
-    add("C6", "Q3", "Ag5's formicine loss coincides with the sting loss and the switch to formic "
-        "acid, on one branch", c2 and on_stem and nodes_ok, "",
+    add("C6", "Q3", "Ag5's formicine loss, the sting loss and the switch to formic acid fall on "
+        "the same branch", c2 and on_stem and nodes_ok, "",
         "Step 10b changes the formicine stem to lost and to formic acid, and every check agrees "
-        "on that node; C2 holds")  # fmt: skip
+        "on that node; C2 holds. The order of the three along the branch is not known")  # fmt: skip
     shared = r["shared_losses"]
     attine = r["attine_members"]
-    labels = [s["label"] for s in shared]
     in_attines = [s for s in shared if set(r["members"][s["branch"]].split(",")) <= attine]
-    others = [s["label"] for s in shared if s not in in_attines]
+    add("C7a", "Q3", f"Ag5 and PLA1 have verified losses on the same {len(shared)} branches",
+        True, "", "; ".join(s["label"] for s in shared))  # fmt: skip
     species_attine = [x for x in agreement if x["check"] == "sting_species" and x["kind"] == "node"
                       and x["agrees"] == "no" and set(x["item"].split(",")) <= attine]  # fmt: skip
-    add("C7", "Q3", "Ag5 and PLA1 share verified losses only in the attines and in "
-        + (" and ".join(f"*{o}*" for o in others) or "no other lineage"),
-        not species_attine, "the evidence level, for the link to sting reduction (the attine "
-        "nodes are `reduced` only with genus-level tips)",
-        f"{len(shared)} branches: {'; '.join(labels)}")  # fmt: skip
+    add("C7b", "Q3", f"{len(in_attines)} of them are in the attines, whose sting is reduced",
+        not species_attine, "the evidence level of the trait codes (the attine nodes are `reduced` "
+        "only with genus-level tips)", "; ".join(s["label"] for s in in_attines))  # fmt: skip
     return rows
 
 
@@ -241,8 +284,11 @@ def main(argv: list[str] | None = None) -> int:
         matrix = _read(res / f"s10_trait_evolution/{character}_matrix.tsv")
         tips = {m["dataset_id"]: _coded(m, STATES[character]) for m in matrix}
         changes[character] = change_branches(_read(s10b / run / "nodes.tsv"), tips)
+    nodes_sting = _read(s10b / "sting_main/nodes.tsv")
+    ants = [m["dataset_id"] for m in _read(res / "s10_trait_evolution/sting_matrix.tsv")]
     tables = {
         "totals": totals(robust, verdicts),
+        "baseline": branch_baseline(nodes_sting, ants, verdicts, branches),
         "shared_losses": shared_losses(verdicts),
         "trait_branches": trait_branches(changes, robust, verdicts, branches),
         "formicine_copies": formicine_copies(
@@ -251,7 +297,13 @@ def main(argv: list[str] | None = None) -> int:
     }
     members = {b["branch"]: b["members"] for b in branches}
     attine = next(b for b in branches if b["label"].startswith("MRCA of Cyphomyrmex costatus"))
+    names = {t["dataset_id"]: t["species"] for t in taxa}
+    for t in _read(a.root / "config/taxa_selection.tsv"):
+        names.setdefault(t["refseq_accession"], t["species"])
+    losses = _read(res / "s09_loss_verification/losses.tsv")
     tables["conclusions"] = conclusions(tables | {
+        "undetermined": undetermined(losses, "ag5", "B113", names),
+        "rerun": _read(res / "s09_loss_verification_rerun/comparison.tsv"),
         "verdicts": verdicts, "agreement": _read(s10b / "agreement.tsv"), "members": members,
         "attine_members": set(attine["members"].split(",")),
         "b113_key": ",".join(sorted(members["B113"].split(","))),

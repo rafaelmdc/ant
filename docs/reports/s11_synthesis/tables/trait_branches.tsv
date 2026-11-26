@@ -1,9 +1,9 @@
-character	branch	label	from	to	tier	ag5_duplications	ag5_verified_losses	pla1_duplications	pla1_verified_losses
-sting	B113	Formicinae	functional	lost	called	0	2	0	0
-sting	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	functional	reduced	called	1	1	2	0
-sting	B093	Dolichoderinae	functional	reduced	called	0	1	0	0
-sting	B010	Monomorium pharaonis	functional	reduced	coded	0	0	0	0
-sting	B030	Dorylus orientalis	functional	reduced	coded	0	0	0	1
-chemistry	B113	Formicinae	protein	formic_acid	called	0	2	0	0
-chemistry	B093	Dolichoderinae	protein	non_venom_defence	unresolved	0	1	0	0
-chemistry	B066	MRCA of Monomorium pharaonis + Solenopsis invicta	protein	alkaloid	favoured	0	0	0	0
+character	branch	label	from	to	tier	ag5_duplications	ag5_robust_losses	ag5_verified_losses	pla1_duplications	pla1_robust_losses	pla1_verified_losses
+sting	B113	Formicinae	functional	lost	called	0	3	2	0	0	0
+sting	B105	MRCA of Cyphomyrmex costatus + Acromyrmex echinatior	functional	reduced	called	1	1	1	2	0	0
+sting	B093	Dolichoderinae	functional	reduced	called	0	1	1	0	0	0
+sting	B010	Monomorium pharaonis	functional	reduced	called	0	1	0	0	0	0
+sting	B030	Dorylus orientalis	functional	reduced	called	0	0	0	0	1	1
+chemistry	B113	Formicinae	protein	formic_acid	called	0	3	2	0	0	0
+chemistry	B093	Dolichoderinae	protein	non_venom_defence	unresolved	0	1	1	0	0	0
+chemistry	B066	MRCA of Monomorium pharaonis + Solenopsis invicta	protein	alkaloid	favoured	0	0	0	0	0	0

@@ -4,9 +4,10 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-26
 
-### Step 11: Ag5 against PLA1, and Table 2 (`s11_synthesis/20261126T224248Z`)
+### Step 11: Ag5 against PLA1, and Table 2 (`s11_synthesis/20261126T230732Z`)
 - **Design agreed with the user** (26 November 2026): no new analysis; robust duplications and verified losses only; events on the branches where the sting or chemistry changes; Table 2 as the proposal's method comparisons with their findings (`config/table2_methods.tsv`) and seven conclusions marked *holds* or *depends on*.
-- **Results:** the families differ. Ag5 is lost in Formicinae and PLA1 kept; Ag5 has verified losses on the three stems where the sting changes (Formicinae, Dolichoderinae, attines), PLA1 on *Dorylus*. Five branches have verified losses in both (three attine). Five of seven conclusions hold under every method choice; the number of sting reductions and the attine link depend on the evidence level.
+- **Results:** the families differ. Ag5 is lost in Formicinae and PLA1 kept; Ag5 has verified losses on the three stems where the sting changes (Formicinae, Dolichoderinae, attines), PLA1 on *Dorylus*. Five branches have verified losses in both (three attine). Five of eight conclusions hold under every method choice; that most losses are supported depends on the gene set (the rerun's losses were not checked; PLA1 is 10 of 19), and the number of sting reductions and the attine link depend on the evidence level.
+- **Final review** (a fresh reviewer): one false sentence corrected (shared branches have one or two Ag5 losses); C4 reworded and marked *depends*, C7 split into C7a (holds) and C7b (depends), both with the user's approval; close results stated (PLA1 10 of 19; the species-only sting-loss median of two); the ants-only baseline computed (20 of 110 branches) instead of 22 of 119; and the formicine statement limited to annotated copies. The earlier run `20261126T224248Z` is kept.
 - **Correction:** of the five shared-loss branches, three are attine, not four as said when the design was approved; the fifth is *Cardiocondyla obscurior*.
 
 ### Extension deferred

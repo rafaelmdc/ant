@@ -1,18 +1,24 @@
 # Step 11: Ag5 against PLA1, and which conclusions hold (Table 2)
 
-**Run.** Produced by run `s11_synthesis/20261126T224248Z` (commit `32ba113`, clean working tree, status success), from the results of Steps 7–10b. Its provenance record is [logs/s11_synthesis/20261126T224248Z/provenance.json](../../../logs/s11_synthesis/20261126T224248Z/provenance.json). No new analysis was run.
+**Run.** Produced by run `s11_synthesis/20261126T230732Z` (commit `7d30795`, clean working tree, status success), from the results of Steps 7–10b. Its provenance record is [logs/s11_synthesis/20261126T230732Z/provenance.json](../../../logs/s11_synthesis/20261126T230732Z/provenance.json). No new analysis was run.
+
+**Earlier run, not used.** `20261126T224248Z` (commit `32ba113`; [provenance record](../../../logs/s11_synthesis/20261126T224248Z/provenance.json)). A final review found that some of its conclusions said more than Steps 9 and 10b support. With the user's approval, C4 was reworded and marked *depends*, and C7 was split in two. The baseline of ant branches is now computed, and a change takes the weaker tier of its two ends.
 
 **Method:** the [s11 README](../../../scripts/s11_synthesis/README.md). The design was agreed with the user on 26 November 2026; the extension to hyaluronidase and DPP-IV is deferred ([PDR, gene-family scope](../../../PDR.md#gene-family-scope)).
 
 ## Summary
 
 - **The two families differ.** The proposal asked whether Ag5 and PLA1 are lost in the same stingless lineages, which would point to a change of the whole venom system, or differ, which would make each gene's fate depend on its family (proposal, Step 11). They differ:
-  - In Formicinae, where the sting was lost and formic acid replaced a protein venom, Ag5 was lost on the stem and no formicine keeps a copy. Every formicine keeps 1–3 PLA1 copies.
-- **Ag5 losses fall where the sting changed.** Of the five branches where the sting changes in the reconstruction, three carry a verified Ag5 loss: the stems of Formicinae (lost), Dolichoderinae (reduced) and the attines (reduced). PLA1 has a verified loss on one, *Dorylus*. Ag5 has verified losses on 22 of the 119 branches of the tree in all, so this is a pattern to describe, not a test.
+  - In Formicinae, where the sting was lost and formic acid replaced a protein venom, Ag5 was lost on the stem. No formicine has an annotated Ag5 copy, and none was recognised in their genomes, though 2 of 11 hold an undetermined locus. Every formicine keeps 1–3 PLA1 copies.
+- **Ag5 losses on the branches where the sting changed.**
+  - The reconstruction places three sting changes on inner branches: the stems of Formicinae (lost), Dolichoderinae (reduced) and the attines (reduced). Each carries a verified Ag5 loss.
+  - For comparison, 7 of the 54 inner ant branches carry one.
+  - Neither sting change on a tip (*M. pharaonis*, *Dorylus*) has a verified Ag5 loss. PLA1 has one, on *Dorylus*.
+  - This is a description, not a test. The formicine placement follows from the absence of Ag5 in every formicine, and two of the three inner reductions rest on genus- or subfamily-level codes.
 - **Shared losses are few.** Five branches carry a verified loss in both families: three in the attines, and *Temnothorax americanus* and *Cardiocondyla obscurior*.
-- **Table 2.**
-  - Five of the seven conclusions hold under every method choice the project ran.
-  - The number of sting reductions depends on the evidence level: with species-level tips only it drops from about four to two.
+- **Table 2.** Five of the eight conclusions hold under every method choice the project ran. Three depend on a choice:
+  - That most losses are supported by the genomes depends on the gene set, because the triggered rerun's added losses were not checked. It is also close for PLA1: 10 of 19.
+  - The number of sting reductions depends on the evidence level: with species-level tips only it drops from about four to two. The single loss holds in every check, though with species-level tips only its median is two.
   - So does the link between the shared attine losses and sting reduction.
 
 ## Methods
@@ -21,7 +27,7 @@ Events are Step 8's robust duplications (the lowest count over Notung and GeneRa
 
 A branch counts as a change of the sting or of venom chemistry when the state at its end in Step 10b's main run differs from the state at its start. At a tip, the coded state is used, and only when it is a single state. Each change is given with its end node's tier (called, favoured, unresolved). The comparison is descriptive: the sample holds one loss and about four reductions of the sting, too few for a test (PDR, interpretation limits).
 
-A conclusion *holds* when it is true under every analysis the project ran: both gene-tree roots, both reconciliation methods, both species trees, the genome check, and Step 10b's checks. Otherwise it *depends* on the named choice.
+A conclusion *holds* when it is true under every analysis the project ran: both gene-tree roots, both reconciliation methods, both species trees, the genome check with its triggered rerun, and Step 10b's checks. Otherwise it *depends* on the named choice. The rerun's added losses were not checked against the genomes, so no conclusion on verified losses can hold across both gene sets. A change counts at a tip only when the tip has one coded state; the two-state tips (*Linepithema*, *Tapinoma*, *Acromyrmex*) are left out. Each change takes the weaker tier of its two ends.
 
 ## Results
 
@@ -34,30 +40,32 @@ From [totals.tsv](tables/totals.tsv):
 | Ag5 | 48 | 31 | 25 | 0 | 6 |
 | PLA1 | 24 | 19 | 10 | 0 | 9 |
 
-Ag5 duplicated twice as often as PLA1, and more of its losses are verified.
+Ag5 has twice as many robust duplications as PLA1, and a larger share of its robust losses is supported by the genomes. These are counts on one tree, not rates. With the four copies the annotations missed (Step 9's triggered rerun), robust losses rise to 38 for Ag5 and 21 for PLA1, and those added losses were not checked.
 
-**Formicinae** ([formicine_copies.tsv](tables/formicine_copies.tsv)). All 11 formicines have no Ag5 copy and 1–3 PLA1 copies.
+**Formicinae** ([formicine_copies.tsv](tables/formicine_copies.tsv)). All 11 formicines have no annotated Ag5 copy and 1–3 PLA1 copies. In the genomes no working Ag5 copy was recognised, but *Camponotus vicinus* and *Nylanderia fulva* each hold an undetermined locus, which leaves one of the three formicine losses unresolved (Step 9).
 
 ### Events where the sting or venom changed
 
 From [trait_branches.tsv](tables/trait_branches.tsv); these are the branches of Figs. S6 and S7 ([Step 10b](../s10b_ancestral_states/README.md)) where the state changes.
 
-| Character | Branch | Change | Tier | Ag5 duplications | Ag5 verified losses | PLA1 duplications | PLA1 verified losses |
+| Character | Branch | Change | Tier | Ag5 duplications | Ag5 losses (robust/verified) | PLA1 duplications | PLA1 losses (robust/verified) |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| Sting | Formicinae stem | functional → lost | called | 0 | 2 | 0 | 0 |
-| Sting | Attine stem (*Cyphomyrmex* + *Acromyrmex*) | functional → reduced | called | 1 | 1 | 2 | 0 |
-| Sting | Dolichoderinae stem | functional → reduced | called | 0 | 1 | 0 | 0 |
-| Sting | *Monomorium pharaonis* | functional → reduced | coded | 0 | 0 | 0 | 0 |
-| Sting | *Dorylus orientalis* | functional → reduced | coded | 0 | 0 | 0 | 1 |
-| Chemistry | Formicinae stem | protein → formic acid | called | 0 | 2 | 0 | 0 |
-| Chemistry | Dolichoderinae stem | protein → non-venom defence | unresolved | 0 | 1 | 0 | 0 |
-| Chemistry | *Monomorium* + *Solenopsis* | protein → alkaloid | favoured | 0 | 0 | 0 | 0 |
+| Sting | Formicinae stem | functional → lost | called | 0 | 3/2 | 0 | 0/0 |
+| Sting | Attine stem (*Cyphomyrmex* + *Acromyrmex*) | functional → reduced | called | 1 | 1/1 | 2 | 0/0 |
+| Sting | Dolichoderinae stem | functional → reduced | called | 0 | 1/1 | 0 | 0/0 |
+| Sting | *Monomorium pharaonis* | functional → reduced | called | 0 | 1/0 | 0 | 0/0 |
+| Sting | *Dorylus orientalis* | functional → reduced | called | 0 | 0/0 | 0 | 1/1 |
+| Chemistry | Formicinae stem | protein → formic acid | called | 0 | 3/2 | 0 | 0/0 |
+| Chemistry | Dolichoderinae stem | protein → non-venom defence | unresolved | 0 | 1/1 | 0 | 0/0 |
+| Chemistry | *Monomorium* + *Solenopsis* | protein → alkaloid | favoured | 0 | 0/0 | 0 | 0/0 |
 
-The dolichoderine chemistry change ends in an unresolved node, so it is only the reconstruction's most likely state there.
+The dolichoderine chemistry change ends in an unresolved node, so it is only the reconstruction's most likely state there. *Dorylus*'s reduction is coded at genus level and becomes `unknown` with species-level tips only (Step 10b). *M. pharaonis* has one robust Ag5 loss that the genomes leave unresolved.
+
+**Baseline** ([baseline.tsv](tables/baseline.tsv)). Of the 110 ant branches of the tree (54 inner, 56 tips), Ag5 has a verified loss on 20: 7 inner and 13 tips. PLA1 has one on 10: 2 inner and 8 tips.
 
 ### Losses in both families
 
-From [shared_losses.tsv](tables/shared_losses.tsv): *Temnothorax americanus*, *Cardiocondyla obscurior*, *Cyphomyrmex costatus*, *Trachymyrmex zeteki*, and the ancestor of *Trachymyrmex cornetzi* and *Acromyrmex*. Each has one verified loss in each family. Three are in the attines, whose sting is `reduced` in the main run. Step 9 notes that two *unresolved* PLA1 losses in the attines might be refuted by intact gene models hidden behind a broken one (post hoc). Unresolved losses are not counted here.
+From [shared_losses.tsv](tables/shared_losses.tsv): *Temnothorax americanus*, *Cardiocondyla obscurior*, *Cyphomyrmex costatus*, *Trachymyrmex zeteki*, and the ancestor of *Trachymyrmex cornetzi* and *Acromyrmex*. Each has one verified PLA1 loss and one or two verified Ag5 losses. Three are in the attines, whose sting is `reduced` in the main run. Step 9 notes that two *unresolved* PLA1 losses in the attines might be refuted by intact gene models hidden behind a broken one (post hoc). Unresolved losses are not counted here.
 
 ### Table 2A: where methods could disagree
 
@@ -84,20 +92,27 @@ From [conclusions.tsv](tables/conclusions.tsv):
 
 | | Question | Conclusion | Holds | Depends on | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Q1 | Ag5 is a multi-copy family that duplicated repeatedly in ants | yes | | 48 robust duplications: the lowest count over both methods, both species trees and every root |
-| C2 | Q1 | Ag5 was lost on the formicine stem, and no formicine keeps a copy | yes | | 3 robust losses on the formicine stem (4 at most; the count depends on the root), 2 verified; 0 Ag5 copies in all 11 formicines |
-| C3 | Q1 | PLA1 is kept in every formicine | yes | | 1–3 PLA1 copies in each of the 11 formicines |
-| C4 | Q2 | Most inferred losses are real: the genomes support them | yes | | verified: Ag5 25 of 31, PLA1 10 of 19; refuted: Ag5 0, PLA1 0 |
-| C5 | Q3 | The sting was lost once and reduced about four times in the sample | depends | the evidence level, for the reductions (lost once holds in every check) | loss count agrees in sting_astral, sting_root, sting_species; reductions disagree in sting_species |
-| C6 | Q3 | Ag5's formicine loss coincides with the sting loss and the switch to formic acid, on one branch | yes | | Step 10b changes the formicine stem to lost and to formic acid, and every check agrees on that node; C2 holds |
-| C7 | Q3 | Ag5 and PLA1 share verified losses only in the attines and in *Temnothorax americanus* and *Cardiocondyla obscurior* | depends | the evidence level, for the link to sting reduction (the attine nodes are `reduced` only with genus-level tips) | 5 branches: Temnothorax americanus; Cardiocondyla obscurior; Cyphomyrmex costatus; Trachymyrmex zeteki; MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior |
+| C1 | Q1 | Ag5 is a multi-copy family that duplicated repeatedly | yes |  | 48 robust duplications: the lowest count over both methods, both species trees and every root |
+| C2 | Q1 | Ag5 was lost on the formicine stem, and no formicine has an annotated Ag5 copy | yes |  | 3 robust losses on the formicine stem (4 at most, depending on the root), 2 supported by the genomes; no working copy was recognised in any formicine genome, but 2 of 11 hold an undetermined locus (Camponotus vicinus, Nylanderia fulva) |
+| C3 | Q1 | PLA1 is kept in every formicine | yes |  | 1–3 PLA1 copies in each of the 11 formicines |
+| C4 | Q2 | Most robust losses are supported by the genomes | depends | the gene set (the rerun's added losses were not checked); close for PLA1 | supported: Ag5 25 of 31, PLA1 10 of 19 (a majority by 1 loss); refuted: Ag5 0, PLA1 0; with the missed copies, robust losses go Ag5 31 → 38; PLA1 19 → 21 |
+| C5 | Q3 | The sting was lost once and reduced about four times in the sample | depends | the evidence level of the trait codes, for the reductions | losses: every check agrees by the rule (the main median inside the check's interval); with species-level tips only the median is 2 (1–3) against 1 (1–2). Reductions: 2 (1–3) with species-level tips only, against 4 (3–5) |
+| C6 | Q3 | Ag5's formicine loss, the sting loss and the switch to formic acid fall on the same branch | yes |  | Step 10b changes the formicine stem to lost and to formic acid, and every check agrees on that node; C2 holds. The order of the three along the branch is not known |
+| C7a | Q3 | Ag5 and PLA1 have verified losses on the same 5 branches | yes |  | Temnothorax americanus; Cardiocondyla obscurior; Cyphomyrmex costatus; Trachymyrmex zeteki; MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior |
+| C7b | Q3 | 3 of them are in the attines, whose sting is reduced | depends | the evidence level of the trait codes (the attine nodes are `reduced` only with genus-level tips) | Cyphomyrmex costatus; Trachymyrmex zeteki; MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior |
 
 ## Interpretation
 
-- **Q3: the Ag5 pattern is not shared by PLA1.** In the one stingless lineage, Ag5 is gone and PLA1 is kept. By the proposal's reading, the fate of each gene depends on its family rather than on the venom system as a whole. The proposal's example of why they might differ is that PLA1 also has digestive roles outside venom. We did not test this.
-- **Ag5 losses track changes of the sting.** Ag5 is lost on the stem of every lineage where the reconstruction calls a change of the sting at an inner node: Formicinae (lost), Dolichoderinae and the attines (reduced). Three branches out of the 22 with an Ag5 loss is a pattern worth stating, not a correlation: the changes are few, and two of the reductions rest on genus- or subfamily-level codes (Step 10b).
+- **Q3: the Ag5 pattern is not shared by PLA1.** In the one stingless lineage of the sample, Ag5 is gone and PLA1 is kept. That the sting was lost only once holds in every check; with species-level tips only, the median is two losses. By the proposal's reading, the fate of each gene depends on its family rather than on the venom system as a whole. The proposal's example of why they might differ is that PLA1 also has digestive roles outside venom. We did not test this.
+- **Ag5 losses on the branches where the sting changed.**
+  - Ag5 has a verified loss on each of the three inner branches where the reconstruction changes the sting: Formicinae (lost), Dolichoderinae and the attines (reduced). By comparison, 7 of 54 inner ant branches carry one.
+  - This is worth stating, but it is not evidence of a link. Three events cannot support a test.
+  - The formicine loss sits on that stem because no formicine has a copy, so it is not independent of the formicine sting loss.
+  - Two of the reductions rest on genus- or subfamily-level codes (Step 10b).
 - **Sting loss and formic acid cannot be separated here.** Both changes fall on the formicine stem, together with the Ag5 loss. Which of them, if either, matters for Ag5 needs lineages where they occur apart.
-- **The core results are robust.** The family's duplications, the formicine loss, the retention of PLA1 and the reality of most losses hold under every method choice. What depends on a choice is the number of sting reductions and the attine link, both through the evidence level of the trait codes, not through the gene methods.
+- **The core results are robust.** Ag5's duplications, its formicine loss, the retention of PLA1 in formicines and the coincidence on the formicine stem hold under every method choice.
+  - The number of losses depends on the gene trees: the triggered rerun adds losses. That most losses are supported therefore depends on the gene set, and it is close for PLA1.
+  - The number of sting reductions and the attine link depend on the evidence level of the trait codes.
 
 ### Limitations
 
@@ -110,6 +125,7 @@ From [conclusions.tsv](tables/conclusions.tsv):
 | File | Contents |
 | --- | --- |
 | [tables/totals.tsv](tables/totals.tsv) | Duplications and losses per family |
+| [tables/baseline.tsv](tables/baseline.tsv) | Ant branches, inner and tips, with a verified loss of each family |
 | [tables/trait_branches.tsv](tables/trait_branches.tsv) | Branches where the sting or chemistry changes, with the Ag5 and PLA1 events |
 | [tables/shared_losses.tsv](tables/shared_losses.tsv) | Branches with a verified loss in both families |
 | [tables/formicine_copies.tsv](tables/formicine_copies.tsv) | Ag5 and PLA1 copies in each formicine |

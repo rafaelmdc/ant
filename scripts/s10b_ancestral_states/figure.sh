@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Fig. 3 (the sting reconstruction with Ag5 and PLA1 duplications and losses) and Fig. S5 (venom
-# chemistry) from the last s10b_ancestral_states run.
+# Fig. 3 (the sting on the species tree), Fig. S5 (venom chemistry) and Fig. S6 (the sting with the
+# Ag5 and PLA1 duplications and losses) from the last s10b_ancestral_states run.
 #
 #   figure.sh FIGURES
 #
-# Writes FIGURES/fig_3/ (fig_3_<family>.png, fig_3.pdf) and FIGURES/fig_s5/ (fig_s5.png,
-# fig_s5.pdf), each with the tables it was drawn from.
+# Writes FIGURES/fig_3/, FIGURES/fig_s5/ and FIGURES/fig_s6/, each with the tables it was drawn
+# from.
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 out="$(realpath -m --relative-to="$ANT_ROOT" "$1")"

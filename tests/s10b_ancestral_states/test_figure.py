@@ -1,4 +1,4 @@
-"""The tables Fig. 3 and Fig. S5 are drawn from (s10b figure_data.py)."""
+"""The tables Fig. 3, Fig. S5 and Fig. S6 are drawn from (s10b figure_data.py)."""
 
 import csv
 import importlib.util
@@ -17,6 +17,7 @@ from tree import leaf_names, parse_newick  # noqa: E402
 
 DONE = (ROOT / "results/s10b_ancestral_states/.done").exists()
 STING = ["functional", "reduced", "lost"]
+CHEM = ["protein", "alkaloid", "formic_acid", "non_venom_defence"]
 
 
 def tsv(path):
@@ -43,13 +44,14 @@ def drawn(tmp_path_factory):
 
 
 def test_panels(drawn):
-    panels = tsv(drawn / "fig_3/panels.tsv")
-    assert [p["file"] for p in panels] == ["fig_3_ag5", "fig_3_pla1"]
+    panels = tsv(drawn / "fig_s6/panels.tsv")
+    assert [p["file"] for p in panels] == ["fig_s6_ag5", "fig_s6_pla1"]
+    assert [p["title"][:9] for p in panels] == ["Fig. S6a.", "Fig. S6b."]
     assert all(p["pies"] and p["states"] for p in panels)
 
 
 def test_figure_tips_are_coded_not_sampled(drawn):
-    states = {r["dataset_id"]: r["state"] for r in tsv(drawn / "fig_3/sting_states.tsv")}
+    states = {r["dataset_id"]: r["state"] for r in tsv(drawn / "fig_s6/sting_states.tsv")}
     assert states["NCBI-0010"] == "reduced|lost"
     assert len(states) == 56
     chem = {r["dataset_id"]: r["state"] for r in tsv(drawn / "fig_s5/fig_s5_states.tsv")}
@@ -57,7 +59,7 @@ def test_figure_tips_are_coded_not_sampled(drawn):
 
 
 def test_pies_are_ant_nodes_of_the_tree(drawn):
-    newick = (drawn / "fig_3/ag5_concat.tre").read_text()
+    newick = (drawn / "fig_s6/ag5_concat.tre").read_text()
     labels = set()
 
     def walk(n):
@@ -67,7 +69,7 @@ def test_pies_are_ant_nodes_of_the_tree(drawn):
                 walk(c)
 
     walk(parse_newick(newick))
-    pies = tsv(drawn / "fig_3/sting_pies.tsv")
+    pies = tsv(drawn / "fig_s6/sting_pies.tsv")
     assert len(pies) == 55
     assert {p["branch"] for p in pies} <= labels
     for p in pies:
@@ -80,7 +82,7 @@ def test_duplications_match_step8(drawn):
         for r in tsv(ROOT / "results/s08_reconciliation/robust.tsv")
         if r["family"] == "ag5" and r["event"] == "duplications" and int(r["robust"])
     }
-    rows = tsv(drawn / "fig_3/ag5_concat_branches.tsv")
+    rows = tsv(drawn / "fig_s6/ag5_concat_branches.tsv")
     drawn_dups = {r["branch"]: int(r["duplications"]) for r in rows if int(r["duplications"])}
     assert drawn_dups == robust
 
@@ -92,7 +94,7 @@ def test_copies_match_step8(drawn):
         for r in tsv(ROOT / "results/s08_reconciliation/copy_numbers.tsv")
         if r["family"] == "pla1" and branches[r["branch"]]["n_taxa"] == "1"
     }
-    tips = {r["dataset_id"]: int(r["copies"]) for r in tsv(drawn / "fig_3/pla1_concat_tips.tsv")}
+    tips = {r["dataset_id"]: int(r["copies"]) for r in tsv(drawn / "fig_s6/pla1_concat_tips.tsv")}
     assert {k: tips[k] for k in lowest} == lowest
 
 
@@ -101,3 +103,21 @@ def test_chemistry_tree_is_the_ant_tree(drawn):
     assert len(leaf_names(tree)) == 56
     pies = tsv(drawn / "fig_s5/fig_s5_pies.tsv")
     assert len(pies) == 55
+
+
+@pytest.mark.parametrize("name, run, states, title", [
+    ("fig_3", "sting_main", STING, "Fig. 3."),
+    ("fig_s5", "chem_main", CHEM, "Fig. S5."),
+])  # fmt: skip
+def test_species_tree_figures_are_gene_agnostic(drawn, name, run, states, title):
+    folder = drawn / name
+    tree = parse_newick((folder / f"{name}.tre").read_text())
+    assert len(leaf_names(tree)) == 56
+    pies = tsv(folder / f"{name}_pies.tsv")
+    assert len(pies) == 55
+    assert all(abs(sum(float(p[s]) for s in states) - 1) < 1e-6 for p in pies)
+    [panel] = tsv(folder / f"{name}_panel.tsv")
+    assert panel["title"].startswith(title) and "branches" not in panel
+    assert len(tsv(folder / f"{name}_states.tsv")) == 56
+    coded = {r["dataset_id"]: r["state"] for r in tsv(drawn / "fig_3/fig_3_states.tsv")}
+    assert coded["NCBI-0010"] == "reduced|lost"

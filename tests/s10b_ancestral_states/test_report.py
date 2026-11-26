@@ -97,16 +97,28 @@ def test_all_called_in_main():
 
 def test_summary_states():
     main, chem = nodes("sting_main"), nodes("chem_main")
-    assert says(TEXT, f"p = {float(main['B122']['p']):.3f}, with the root left open") == []
-    assert says(TEXT, f"is `lost`, p = {float(main['B113']['p']):.3f}") == []
-    assert says(TEXT, f"`reduced`, p = {float(main['B093']['p']):.3f}") == []
-    assert says(TEXT, f"`reduced`, p = {float(main['B105']['p']):.3f}") == []
-    assert says(TEXT, f"protein venom (called, p = {float(chem['B122']['p']):.3f})") == []
-    assert says(TEXT, f"formicine stem (called, p = {float(chem['B113']['p']):.3f})") == []
+    assert (
+        says(TEXT, f"probability {float(main['B122']['probability']):.3f}, with the root left open")
+        == []
+    )
+    assert says(TEXT, f"is `lost`, probability {float(main['B113']['probability']):.3f}") == []
+    assert says(TEXT, f"`reduced`, probability {float(main['B093']['probability']):.3f}") == []
+    assert says(TEXT, f"`reduced`, probability {float(main['B105']['probability']):.3f}") == []
+    assert (
+        says(TEXT, f"protein venom (called, probability {float(chem['B122']['probability']):.3f})")
+        == []
+    )
+    assert (
+        says(TEXT, f"formicine stem (called, probability {float(chem['B113']['probability']):.3f})")
+        == []
+    )
     assert chem["B066"]["top_state"] == "alkaloid" and chem["B066"]["tier"] == "favoured"
-    assert says(TEXT, f"`alkaloid` (p = {float(chem['B066']['p']):.3f})") == []
+    assert says(TEXT, f"`alkaloid` (probability {float(chem['B066']['probability']):.3f})") == []
     assert chem["B093"]["tier"] == "unresolved"
-    assert says(TEXT, f"`non_venom_defence`, p = {float(chem['B093']['p']):.3f}") == []
+    assert (
+        says(TEXT, f"`non_venom_defence`, probability {float(chem['B093']['probability']):.3f}")
+        == []
+    )
     tiers = Counter(n["tier"] for n in nodes("chem_main").values())
     assert says(TEXT, f"{tiers['called']} nodes are called, {tiers['favoured']} favoured and "
                       f"{tiers['unresolved']} unresolved") == []  # fmt: skip
@@ -129,10 +141,10 @@ def test_counts_table():
 
 
 def test_chemistry_changes():
-    for state, shown in [("alkaloid", "1–3"), ("formic_acid", "1–3"), ("non_venom_defence", "0–2")]:
+    for state, shown in [("alkaloid", "1–3"), ("formic_acid", "0–3"), ("non_venom_defence", "0–3")]:
         r = COUNTS[("chem_main", f"protein>{state}")]
         assert r["median"] == "1" and f"{r['low']}–{r['high']}" == shown
-    assert says(TEXT, "intervals of 1–3, 1–3 and 0–2 in the main run") == []
+    assert says(TEXT, "intervals of 1–3, 0–3 and 0–3 in the main run") == []
 
 
 def test_agreement_table():
@@ -149,7 +161,8 @@ def test_agreement_table():
         c = Counter(r["agrees"] for r in AGREEMENT if (r["check"], r["kind"]) == (check, "count"))
         expected = [n["yes"], n["no"], n["not in this tree"], n["not tested"]]
         assert [int(x) for x in cells[1:5]] == expected, check
-        assert cells[5] == f"{c['yes']} of {sum(c.values())}"
+        assert cells[5] == f"{c['yes']} of {c['yes'] + c['no']}"
+        assert c["not tested"] == 1  # the excluded line
 
 
 def test_species_check_disagreements():
@@ -171,3 +184,49 @@ def test_parsimony_steps():
     assert [steps(r) for r in ["sting_main", "sting_root", "sting_astral"]] == ["# steps=6"] * 3
     assert steps("sting_species") == "# steps=4" and steps("chem_main") == "# steps=3"
     assert says(TEXT, "Parsimony needs 6 steps", "Chemistry needs 3 steps") == []
+
+
+def test_stepping_stones_are_rare_not_absent():
+    stones = COUNTS[("sting_main", "stepping_stones")]
+    assert interval("sting_main", "stepping_stones") == "0 (0–0)"
+    assert int(stones["maps_with_any"]) > 0
+    assert says(TEXT, f"{stones['maps_with_any']} of 500 maps pass through `reduced`") == []
+    assert says(TEXT, "No map passes") != []
+
+
+def test_selected_rates():
+    for run in ["sting_main", "chem_main"]:
+        rates = {float(x.split("=")[1]) for x in fit(run, "ER")["rates"].split(";")}
+        assert len(rates) == 1
+        assert says(TEXT, f"{rates.pop():.3f}") == []
+    assert says(TEXT, "The selected ER rate for the sting is") == []
+
+
+def test_no_p_notation():
+    assert "p = " not in TEXT and "p ≥" not in TEXT
+    assert says(TEXT, "they are not p-values") == []
+
+
+def test_tapinoma_is_two_state():
+    assert says(TEXT, "*Tapinoma* (`reduced|lost`)") == []
+
+
+def test_hemiplasy_changes_avoid_disputed_branches():
+    """No called change of state sits on a clade the ASTRAL tree lacks."""
+    missing = {r["item"] for r in AGREEMENT
+               if r["check"] == "sting_astral" and r["agrees"] == "not in this tree"}  # fmt: skip
+    rows = {r["key"]: r for r in nodes("sting_main").values()}
+    keys = sorted(rows, key=lambda k: len(k.split(",")))
+    for k in keys:
+        parents = [p for p in keys if set(k.split(",")) < set(p.split(","))]
+        if not parents:
+            continue
+        parent = min(parents, key=lambda p: len(p.split(",")))
+        if rows[k]["top_state"] != rows[parent]["top_state"]:
+            assert k not in missing and parent not in missing
+    assert len(missing) == 4
+    assert says(TEXT, "no sting change falls on them") == []
+
+
+def test_earlier_run_named():
+    assert says(TEXT, "20261126T195252Z", "1 (1–3) in the earlier run and 2 (1–3) here") == []

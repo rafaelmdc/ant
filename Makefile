@@ -62,7 +62,7 @@ fig-s3: ## Draw Fig. S3 (duplications and losses before the genome check) from t
 fig-s4: ## Draw Fig. S4 (losses checked in the genomes) from the last s09 run
 	@bash scripts/s09_loss_verification/figure.sh docs/reports/s09_loss_verification/figures/fig_s4
 
-fig-3: ## Draw Fig. 3 (ancestral sting, Ag5 and PLA1 events) and Fig. S5 (chemistry) from the last s10b run
+fig-3: ## Draw Fig. 3 (ancestral sting), Fig. S5 (chemistry) and Fig. S6 (with Ag5/PLA1 events), last s10b run
 	@bash scripts/s10b_ancestral_states/figure.sh docs/reports/s10b_ancestral_states/figures
 
 figures: fig-s1 fig-1 fig-2 fig-4 fig-s3 fig-s4 fig-3 ## Draw every report figure

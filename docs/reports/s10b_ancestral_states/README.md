@@ -1,28 +1,30 @@
 # Step 10b: ancestral states of the sting and venom chemistry
 
-**Run.** Produced by run `s10b_ancestral_states/20261126T195252Z` (commit `a111302`, clean working tree, status success), from the reviewed Step 10 tip states and the Step 7 species trees. It took 19 minutes on the laptop. Its provenance record is [logs/s10b_ancestral_states/20261126T195252Z/provenance.json](../../../logs/s10b_ancestral_states/20261126T195252Z/provenance.json).
+**Run.** Produced by run `s10b_ancestral_states/20261126T213417Z` (commit `d429e9c`, clean working tree, status success), from the reviewed Step 10 tip states and the Step 7 species trees. It took about 20 minutes on the laptop. Its provenance record is [logs/s10b_ancestral_states/20261126T213417Z/provenance.json](../../../logs/s10b_ancestral_states/20261126T213417Z/provenance.json).
+
+**Earlier run, not used.** `20261126T195252Z` (commit `a111302`, status success; [provenance record](../../../logs/s10b_ancestral_states/20261126T195252Z/provenance.json)). The final review found that it did not record the fitted rates and did not seed the random starts of the fits. Both were corrected, and the node tables now call the state probability `probability`. No rule changed. The two runs give the same models, AICs, node probabilities and tiers. The map-based numbers differ within Monte Carlo error. The only one that crosses a reported value is the median number of losses with species-level tips only, 1 (1–3) in the earlier run and 2 (1–3) here.
 
 **Method and decisions:** [PDR, Step 10b rules](../../../PDR.md#step-10b-rules), set on 26 November 2026 before the step was run, and the [s10b README](../../../scripts/s10b_ancestral_states/README.md). This is part 2 of proposal Step 10; part 1, the tip states, is [Step 10](../s10_trait_evolution/README.md).
 
 ## Summary
 
 - **Model.** The equal-rates model (ER) was selected in all seven runs. For the sting, ER and the ordered model (functional ↔ reduced ↔ lost) fit almost equally well: AIC 44.45 against 44.53, a difference of 0.08. Both have one rate, so the rule took the lower AIC. The data do not distinguish the two.
-- **The ancestral ant had a functional sting**: called, p = 0.993, with the root left open.
-- **Every node is called** in the main sting run (55 of 55 inner nodes, each state at p ≥ 0.95).
-- **One loss.** The sting was lost once in the sample, on the stem of Formicinae (the formicine ancestor is `lost`, p = 0.998). Across the 500 maps, the median number of losses is 1 (95% interval 1–2).
+- **The ancestral ant had a functional sting**: called, probability 0.993, with the root left open.
+- **Every node is called** in the main sting run (55 of 55 inner nodes, each state at probability ≥ 0.95).
+- **One loss.** The sting was lost once in the sample, on the stem of Formicinae (the formicine ancestor is `lost`, probability 0.998). Across the 500 maps, the median number of losses is 1 (95% interval 1–2).
 - **Four reductions** (median 4, 95% interval 3–5):
-  - on the stem of Dolichoderinae (ancestor `reduced`, p = 0.994);
-  - on the stem of the fungus-growing ants sampled (the ancestor of *Cyphomyrmex* and *Acromyrmex*, `reduced`, p = 0.966);
+  - on the stem of Dolichoderinae (ancestor `reduced`, probability 0.994);
+  - on the stem of the fungus-growing ants sampled (the ancestor of *Cyphomyrmex* and *Acromyrmex*, `reduced`, probability 0.966);
   - in *Dorylus orientalis*;
   - in *Monomorium pharaonis*.
-- **Stepping stones: 0.** No map passes through `reduced` on its way to `lost`: under ER the formicine loss is a direct change.
+- **Stepping stones: rare.** The median is 0 (95% interval 0–0): under ER the formicine loss is drawn as a direct change in most maps. 12 of 500 maps pass through `reduced` on the way to `lost`.
 - **Checks.**
   - With the root fixed as `functional`, and on the ASTRAL tree, every node and every count tested agrees with the main run.
   - With species-level tips only, 9 nodes and the reduction count disagree: the dolichoderine and attine nodes are no longer `reduced`, and reductions fall to 2 (1–3). Three of the four reductions (Dolichoderinae, the attines and *Dorylus*) rest on subfamily- or genus-level evidence.
 - **Parsimony** needs 6 steps (one loss at cost 2, four reductions) and gives the same state at every called node.
 - **Venom chemistry** (Fig. S5).
-  - The ancestral ant had a protein venom (called, p = 0.994), and formic acid arose on the formicine stem (called, p = 0.999).
-  - The ancestor of *Monomorium* and *Solenopsis* is favoured `alkaloid` (p = 0.928). Dolichoderinae is unresolved: `non_venom_defence`, p = 0.627.
+  - The ancestral ant had a protein venom (called, probability 0.994), and formic acid arose on the formicine stem (called, probability 0.999).
+  - The ancestor of *Monomorium* and *Solenopsis* is favoured `alkaloid` (probability 0.928). Dolichoderinae is unresolved: `non_venom_defence`, probability 0.627.
   - 34 nodes are called, 19 favoured and 2 unresolved.
   - Every check agrees with the main run.
 
@@ -40,7 +42,7 @@
 - In the main runs, every state was equally likely at the root.
 - The lowest AIC won. Among models within 2 units of it, the fewest parameters won, then the lowest AIC.
 
-**Ancestral states.** Each node's exact marginal probabilities came from the selected model. A node's state is *called* at p ≥ 0.95, *favoured* at 0.70 ≤ p < 0.95, and *unresolved* below 0.70. A favoured state is the one the data lean to, not a call.
+**Ancestral states.** Each node's exact marginal probabilities came from the selected model. These are probabilities of each state at a node, given the tree, the tip states and the model; they are not p-values, and nothing here is a hypothesis test. A node's state is *called* when its probability is at least 0.95, *favoured* from 0.70 to below 0.95, and *unresolved* below 0.70. A favoured state is the one the data lean to, not a call.
 
 **Changes.** 500 stochastic maps (Huelsenbeck et al. 2003; Bollback 2006) were drawn from the selected model.
 - A *loss* is any change into `lost`, and a *reduction* a change from `functional` to `reduced`.
@@ -61,7 +63,7 @@ Each check refitted every model. A node *agrees* when the check calls or favours
 
 ### Models
 
-The model fits for every run are in [fits.tsv](tables/fits.tsv). ARD set at least one rate to zero in every run, and in the species-only sting run also one at its upper bound.
+The model fits for every run, with each fitted rate, are in [fits.tsv](tables/fits.tsv). The selected ER rate for the sting is 0.825 and for chemistry 0.600, in changes per unit of branch length (substitutions per site). ARD set at least one rate to zero in every run, and in the species-only sting run also one at its upper bound.
 
 | Run | ER (AIC) | ordered (AIC) | ARD (AIC) | Selected |
 | --- | ---: | ---: | ---: | --- |
@@ -75,7 +77,7 @@ The model fits for every run are in [fits.tsv](tables/fits.tsv). ARD set at leas
 
 ### Sting: ancestral states
 
-Fig. 3 shows the main run on the concatenated tree, with the Ag5 (Fig. 3a) and PLA1 (Fig. 3b) duplications and losses of Steps 8 and 9 on the same branches. In the main run all 55 inner nodes are called. The table gives the stems of the subfamilies and the nodes where the sting changed; every node is in [nodes_sting_main.tsv](tables/nodes_sting_main.tsv).
+Fig. 3 shows the main run on the species tree alone. Fig. S6 draws the same reconstruction with the Ag5 (S6a) and PLA1 (S6b) duplications and losses of Steps 8 and 9 on the same branches, side by side; the gene trees enter only there, through Step 8's reconciliation with the species tree. In the main run all 55 inner nodes are called. The table gives the stems of the subfamilies and the nodes where the sting changed; every node is in [nodes_sting_main.tsv](tables/nodes_sting_main.tsv).
 
 | Node | Main run | Species-level tips |
 | --- | --- | --- |
@@ -96,27 +98,27 @@ Medians and 95% intervals over 500 maps ([counts.tsv](tables/counts.tsv)).
 | --- | --- | --- | --- | --- |
 | Main | 1 (1–2) | 4 (3–5) | 0 (0–0) | 0 (0–2) |
 | Root `functional` | 1 (1–2) | 4 (3–5) | 0 (0–0) | 0 (0–2) |
-| Species-level tips | 1 (1–3) | 2 (1–3) | 0 (0–1) | 2 (0–6) |
+| Species-level tips | 2 (1–3) | 2 (1–3) | 0 (0–1) | 2 (0–6) |
 | ASTRAL tree | 1 (1–2) | 4 (3–5) | 0 (0–0) | 0 (0–2) |
 
 Few changes run in the opposite direction. The medians of every change out of `lost`, and of `reduced` back to `functional`, are 0 in every run.
 
 ### Agreement with the main run
 
-From [agreement.tsv](tables/agreement.tsv):
+From [agreement.tsv](tables/agreement.tsv). The excluded line is not tested, because the uncertain tips differ between runs.
 
 | Check | Nodes agree | Nodes disagree | Not in this tree | Not tested | Counts agree |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Sting, root `functional` | 55 | 0 | 0 | 0 | 10 of 10 |
-| Sting, species-level tips | 46 | 9 | 0 | 0 | 8 of 10 |
-| Sting, ASTRAL tree | 51 | 0 | 4 | 0 | 10 of 10 |
-| Chemistry, species-level tips | 53 | 0 | 0 | 2 | 13 of 13 |
-| Chemistry, ASTRAL tree | 49 | 0 | 4 | 2 | 13 of 13 |
+| Sting, root `functional` | 55 | 0 | 0 | 0 | 9 of 9 |
+| Sting, species-level tips | 46 | 9 | 0 | 0 | 7 of 9 |
+| Sting, ASTRAL tree | 51 | 0 | 4 | 0 | 9 of 9 |
+| Chemistry, species-level tips | 53 | 0 | 0 | 2 | 12 of 12 |
+| Chemistry, ASTRAL tree | 49 | 0 | 4 | 2 | 12 of 12 |
 
-**Species-level tips.** The 9 sting nodes that disagree are the three dolichoderine nodes and the six attine nodes. In the main run they are all called `reduced`. With species-level tips only, the dolichoderine nodes are unresolved and the attine nodes favour `functional` (p = 0.90–0.95). The two counts that disagree are the reductions and the functional → reduced changes: 2 (1–3) against 4 (3–5).
+**Species-level tips.** The 9 sting nodes that disagree are the three dolichoderine nodes and the six attine nodes. In the main run they are all called `reduced`. With species-level tips only, the dolichoderine nodes are unresolved and the attine nodes favour `functional` (probability 0.896–0.946). The two counts that disagree are the reductions and the functional → reduced changes: 2 (1–3) against 4 (3–5).
 
 These nodes rest on genus- or subfamily-level evidence:
-- The dolichoderine `reduced` states of *Iridomyrmex*, *Liometopum* and *Tapinoma* come from the subfamily-wide statement (Step 10's one subfamily exception).
+- The dolichoderine states of *Iridomyrmex* and *Liometopum* (`reduced`) and *Tapinoma* (`reduced|lost`) come from the subfamily-wide statement (Step 10's one subfamily exception).
 - The attine `reduced` states of *Atta* and *Cyphomyrmex* are genus-level.
 
 ### Parsimony
@@ -126,11 +128,11 @@ The sting needs 6 steps in the main, root and ASTRAL runs and 4 with species-lev
 ### Venom chemistry (Fig. S5)
 
 All nodes are in [nodes_chem_main.tsv](tables/nodes_chem_main.tsv).
-- The ancestral ant had a protein venom (p = 0.994, called).
-- Formic acid arose on the formicine stem (p = 0.999, called).
-- The ancestor of *Monomorium* and *Solenopsis* is favoured `alkaloid` (p = 0.928).
-- The ancestor of *Iridomyrmex* and *Linepithema* is favoured `non_venom_defence` (p = 0.741). Dolichoderinae as a whole is unresolved (p = 0.627).
-- The maps place one change from protein to each of the other three states: median 1 each, with intervals of 1–3, 1–3 and 0–2 in the main run.
+- The ancestral ant had a protein venom (probability 0.994, called).
+- Formic acid arose on the formicine stem (probability 0.999, called).
+- The ancestor of *Monomorium* and *Solenopsis* is favoured `alkaloid` (probability 0.928).
+- The ancestor of *Iridomyrmex* and *Linepithema* is favoured `non_venom_defence` (probability 0.741). Dolichoderinae as a whole is unresolved (probability 0.627).
+- The maps place one change from protein to each of the other three states: median 1 each, with intervals of 1–3, 0–3 and 0–3 in the main run.
 - With 31 of 56 tips unknown, 19 nodes are only favoured. Every check agrees on every node and count it tests.
 
 ## Interpretation
@@ -142,21 +144,23 @@ All nodes are in [nodes_chem_main.tsv](tables/nodes_chem_main.tsv).
   - The attine reduction and the one in *Dorylus* rest on genus-level codes.
   - With species-level evidence alone, the dolichoderine and attine nodes are no longer `reduced`, and *Dorylus* becomes `unknown`, so its branch is counted apart.
   - What remains is the reduction in *M. pharaonis*, the one species-level `reduced` tip, and a change somewhere in Dolichoderinae, where *L. humile* is `reduced|lost` at species level.
-- **Whether sting loss passes through reduction is not decided by these data.** The ordered model, in which every loss goes through `reduced`, fits as well as ER (ΔAIC 0.08), but ER has fewer constraints and the rule selected it. Under ER the formicine loss is drawn as a direct change, so the absence of stepping stones reflects the model chosen, not evidence against an intermediate stage.
-- **Venom chemistry is reconstructed only where it is known.** Protein venom is ancestral, and formic acid and alkaloids each arose once. Dolichoderinae remains open, and most myrmicine nodes are only favoured.
+- **Whether sting loss passes through reduction is not decided by these data.** The ordered model, in which every loss goes through `reduced`, fits as well as ER (ΔAIC 0.08), but ER has fewer constraints and the rule selected it. Under ER the formicine loss is drawn as a direct change in most maps, so the rarity of stepping stones reflects the model chosen, not evidence against an intermediate stage.
+- **Venom chemistry is reconstructed only where it is known.** Protein venom is ancestral (called). Formic acid arose once, on the formicine stem (called). Most maps also place a single origin of alkaloids (median 1, 95% interval 1–3), but its node is only favoured. Dolichoderinae remains open, and most myrmicine nodes are only favoured.
 
 ### Limitations
 
 - The tree is not dated. Branch lengths are substitutions per site, so rates are per substitution, not per unit time.
 - ARD fitted rates at zero in every run, a sign that the data are too few for six or twelve rates. AIC penalised it in every run.
 - Changes on terminal branches to tips coded from a congener or from the subfamily count in the main run. The species-level check shows what they contribute.
+- **Hemiplasy.** The reconstruction assumes that the sting evolved along the species tree. Where gene trees disagree with the species tree (incomplete lineage sorting), a trait can follow the history of the genes behind it instead, and one change can look like two, or two like one (hemiplasy; Avise & Robinson 2008). The risk is greatest on short branches with discordant genes. Step 7 found such branches among the poneroids and at the base of Myrmicinae; no sting change falls on them. The changes inferred here lie on the formicine and dolichoderine stems, on the attine stem and on two terminal branches. The ASTRAL check, on the species tree estimated from gene trees under the coalescent, gives the same result.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| [figures/fig_3/](figures/fig_3/) | Fig. 3: the sting reconstruction with the Ag5 (a) and PLA1 (b) events, and the tables it was drawn from |
+| [figures/fig_3/](figures/fig_3/) | Fig. 3: the sting reconstruction on the species tree, and the tables it was drawn from |
 | [figures/fig_s5/](figures/fig_s5/) | Fig. S5: the venom-chemistry reconstruction |
+| [figures/fig_s6/](figures/fig_s6/) | Fig. S6: the sting reconstruction with the Ag5 (a) and PLA1 (b) duplications and losses, as separate panels and side by side (`fig_s6.png`) |
 | [tables/fits.tsv](tables/fits.tsv) | Every model fit: parameters, lnL, AIC, selection and warnings |
 | [tables/counts.tsv](tables/counts.tsv) | Each kind of change and the totals: median and 95% interval over the maps |
 | [tables/agreement.tsv](tables/agreement.tsv) | Each check against its main run, node by node and count by count |
@@ -173,4 +177,5 @@ All nodes are in [nodes_chem_main.tsv](tables/nodes_chem_main.tsv).
 - Paradis E, Schliep K (2019). ape 5.0: an environment for modern phylogenetics and evolutionary analyses in R. *Bioinformatics* 35: 526–528. [doi:10.1093/bioinformatics/bty633](https://doi.org/10.1093/bioinformatics/bty633)
 - Revell LJ (2024). phytools 2.0: an updated R ecosystem for phylogenetic comparative methods (and other things). *PeerJ* 12: e16505. [doi:10.7717/peerj.16505](https://doi.org/10.7717/peerj.16505)
 - Sankoff D (1975). Minimal mutation trees of sequences. *SIAM Journal on Applied Mathematics* 28: 35–42. [doi:10.1137/0128004](https://doi.org/10.1137/0128004)
+- Avise JC, Robinson TJ (2008). Hemiplasy: a new term in the lexicon of phylogenetics. *Systematic Biology* 57: 503–507. [doi:10.1080/10635150802164587](https://doi.org/10.1080/10635150802164587)
 - Schliep KP (2011). phangorn: phylogenetic analysis in R. *Bioinformatics* 27: 592–593. [doi:10.1093/bioinformatics/btq706](https://doi.org/10.1093/bioinformatics/btq706)

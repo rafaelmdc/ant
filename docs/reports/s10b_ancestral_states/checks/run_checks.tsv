@@ -24,7 +24,7 @@ sting_species: one selected model	1	ER	yes
 sting_species: fit warnings	reported	ARD: rate at lower bound; rate at upper bound	info
 sting_astral: tips	56	56	yes
 sting_astral: inner nodes	55	55	yes
-sting_astral: marginals sum to 1	< 1e-6	5.2e-09	yes
+sting_astral: marginals sum to 1	< 1e-6	4.9e-09	yes
 sting_astral: marginals for every inner node	55	55	yes
 sting_astral: maps	500	500	yes
 sting_astral: one selected model	1	ER	yes
@@ -38,7 +38,7 @@ chem_main: one selected model	1	ER	yes
 chem_main: fit warnings	reported	ARD: rate at lower bound	info
 chem_species: tips	56	56	yes
 chem_species: inner nodes	55	55	yes
-chem_species: marginals sum to 1	< 1e-6	1.0e-08	yes
+chem_species: marginals sum to 1	< 1e-6	8.3e-09	yes
 chem_species: marginals for every inner node	55	55	yes
 chem_species: maps	500	500	yes
 chem_species: one selected model	1	ER	yes

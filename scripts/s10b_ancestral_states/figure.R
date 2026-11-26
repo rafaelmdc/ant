@@ -1,10 +1,12 @@
-# Fig. 3 and Fig. S5 from figure_data.py. Drawn with ape (ant-r).
+# Fig. 3, Fig. S5 and Fig. S6 from figure_data.py. Drawn with ape (ant-r).
 #
 #   Rscript figure.R FIGURES
 #
-# Fig. 3: Fig. S4's drawing (lib/event_tree.R) with the sting reconstruction, one panel per family:
-# FIGURES/fig_3/fig_3_<family>.png, fig_3.pdf and their layout tables. Fig. S5: the chemistry
-# reconstruction on the ant tree: FIGURES/fig_s5/fig_s5.png and fig_s5.pdf.
+# Fig. 3 (sting) and Fig. S5 (venom chemistry): the reconstruction on the ant species tree alone,
+# FIGURES/fig_3/fig_3.png and .pdf, FIGURES/fig_s5/fig_s5.png and .pdf. Fig. S6: Fig. S4's drawing
+# (lib/event_tree.R) with the sting reconstruction, one panel per family: FIGURES/fig_s6/
+# fig_s6_<family>.png, their layout tables, fig_s6.pdf (a page per panel) and fig_s6.png (the two
+# panels side by side).
 suppressPackageStartupMessages(library(ape))
 args <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(args) == 1)
@@ -15,11 +17,8 @@ source(file.path(lib, "figure_layout.R"))
 source(file.path(lib, "event_tree.R"))
 read <- function(path) read.delim(path, stringsAsFactors = FALSE, quote = "")
 
-fig3 <- file.path(out, "fig_3")
-fig_s5 <- file.path(out, "fig_s5")
-draw_panels(fig3, read(file.path(fig3, "panels.tsv")), "fig_3.pdf")
-
-draw_chemistry <- function(p) {
+# The ant tree with node pies and coded tip states, no gene events.
+draw_state_tree <- function(p, legend_title) {
   tree <- ladderize(read.tree(p$tree), right = FALSE)
   tips <- read.delim(p$tips, colClasses = "character", quote = "")
   tips <- tips[match(tree$tip.label, tips$dataset_id), ]
@@ -45,16 +44,29 @@ draw_chemistry <- function(p) {
   used <- names(sub_cols)[names(sub_cols) %in% group]
   legend("topleft", bty = "n", cex = 0.6, title = "Subfamily", title.adj = 0, legend = used,
          pch = 15, col = sub_cols[used], pt.cex = 1.1)
-  legend("bottomleft", bty = "n", cex = 0.65, title.adj = 0,
-         title = "Venom chemistry (pie: share of maps; square: coded)",
+  legend("bottomleft", bty = "n", cex = 0.65, title.adj = 0, title = legend_title,
          legend = c(gsub("_", " ", cols), "unknown"), pch = 22,
          pt.bg = c(STATE_COLS[cols], "white"), col = "grey20", pt.cex = 1.2)
 }
 
-s5 <- read(file.path(fig_s5, "fig_s5_panel.tsv"))[1, ]
-pdf(file.path(fig_s5, "fig_s5.pdf"), width = 11, height = 14)
-draw_chemistry(s5)
-invisible(dev.off())
-png(file.path(fig_s5, "fig_s5.png"), width = 11, height = 14, units = "in", res = 200)
-draw_chemistry(s5)
+state_figure <- function(folder, name, legend_title) {
+  p <- read(file.path(folder, paste0(name, "_panel.tsv")))[1, ]
+  pdf(file.path(folder, paste0(name, ".pdf")), width = 11, height = 14)
+  draw_state_tree(p, legend_title)
+  invisible(dev.off())
+  png(file.path(folder, paste0(name, ".png")), width = 11, height = 14, units = "in", res = 200)
+  draw_state_tree(p, legend_title)
+  invisible(dev.off())
+}
+
+state_figure(file.path(out, "fig_3"), "fig_3", "Sting (pie: share of maps; square: coded)")
+state_figure(file.path(out, "fig_s5"), "fig_s5",
+             "Venom chemistry (pie: share of maps; square: coded)")
+
+s6 <- file.path(out, "fig_s6")
+panels <- read(file.path(s6, "panels.tsv"))
+draw_panels(s6, panels, "fig_s6.pdf")
+png(file.path(s6, "fig_s6.png"), width = 22, height = 14, units = "in", res = 150)
+par(mfrow = c(1, nrow(panels)))
+for (i in seq_len(nrow(panels))) draw_events(panels[i, ])
 invisible(dev.off())

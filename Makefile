@@ -8,7 +8,7 @@ STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_* scripts/s[0-9][0-9]
 CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08 checks-s09 checks-s10b
 ENVS := ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp
 
-.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 fig-s3 fig-s4 \
+.PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 fig-s3 fig-s4 fig-3 \
   pilot-s05 domain-coverage-s03 tree-variants-s03 differences-s07 summary-s06 summary-s08 summary-s09 duplication-identity-s08 splice-stops-s09 hidden-models-s09 rerun-s09 generax-build-s08 sources refresh check-urls $(FETCH_TARGETS)
 
 # Network snapshots for s00, one script per outside service (scripts/s00_preparation/fetch/).
@@ -62,7 +62,10 @@ fig-s3: ## Draw Fig. S3 (duplications and losses before the genome check) from t
 fig-s4: ## Draw Fig. S4 (losses checked in the genomes) from the last s09 run
 	@bash scripts/s09_loss_verification/figure.sh docs/reports/s09_loss_verification/figures/fig_s4
 
-figures: fig-s1 fig-1 fig-2 fig-4 fig-s3 fig-s4 ## Draw every report figure
+fig-3: ## Draw Fig. 3 (ancestral sting, Ag5 and PLA1 events) and Fig. S5 (chemistry) from the last s10b run
+	@bash scripts/s10b_ancestral_states/figure.sh docs/reports/s10b_ancestral_states/figures
+
+figures: fig-s1 fig-1 fig-2 fig-4 fig-s3 fig-s4 fig-3 ## Draw every report figure
 
 pilot-s05: ## Time MAFFT, IQ-TREE and a short MrBayes run per family (sets mrbayes_ngen)
 	@bash scripts/s05_gene_trees/pilot/pilot.sh data/interim/s05_gene_trees_pilot

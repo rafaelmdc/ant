@@ -7,7 +7,7 @@ chemistry	Ectatomminae	unknown		2
 chemistry	Formicinae	formic_acid	genus	4
 chemistry	Formicinae	formic_acid	species	6
 chemistry	Formicinae	unknown		1
-chemistry	Leptanillinae	unknown		1
+chemistry	Leptanillinae	protein	genus	1
 chemistry	Myrmeciinae	protein	genus	1
 chemistry	Myrmeciinae	protein	species	1
 chemistry	Myrmicinae	alkaloid	species	2
@@ -28,17 +28,18 @@ sting	Dolichoderinae	reduced|lost	subfamily	1
 sting	Dorylinae	functional	genus	1
 sting	Dorylinae	functional	species	1
 sting	Dorylinae	reduced	genus	1
-sting	Ectatomminae	unknown		2
-sting	Formicinae	lost	genus	4
+sting	Ectatomminae	functional	genus	1
+sting	Ectatomminae	unknown		1
+sting	Formicinae	lost	genus	5
 sting	Formicinae	lost	species	6
-sting	Formicinae	unknown		1
 sting	Leptanillinae	functional	genus	1
 sting	Myrmeciinae	functional	species	2
 sting	Myrmicinae	functional	genus	5
 sting	Myrmicinae	functional	species	4
+sting	Myrmicinae	functional|reduced	genus	1
 sting	Myrmicinae	reduced	genus	3
 sting	Myrmicinae	reduced	species	1
-sting	Myrmicinae	unknown		7
+sting	Myrmicinae	unknown		6
 sting	Paraponerinae	functional	species	1
 sting	Ponerinae	functional	genus	2
 sting	Ponerinae	functional	species	3

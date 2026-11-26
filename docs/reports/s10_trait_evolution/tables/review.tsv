@@ -1,6 +1,6 @@
 dataset_id	species	character	before_state	before_level	decision	proposed_state	proposed_level	proposed_source	note	after_state	after_level	row_status
-GAGA-0392	Leptanilla sp.	sting	unknown	-	fix	functional	-	https://www.researchgate.net/publication/225459263_Behavior_and_ecology_of_the_enigmatic_antLeptanilla_japonica_Baroni_Urbani_Hymenoptera_Formicidae_Leptanillinae	-	functional	genus	draft
-GAGA-0392	Leptanilla sp.	chemistry	unknown	-	fix	protein	species	10.1007/s00040-022-00861-9	-	unknown	-	draft
+GAGA-0392	Leptanilla sp.	sting	unknown	-	fix	functional	-	https://www.researchgate.net/publication/225459263_Behavior_and_ecology_of_the_enigmatic_antLeptanilla_japonica_Baroni_Urbani_Hymenoptera_Formicidae_Leptanillinae	-	functional	genus	reviewed
+GAGA-0392	Leptanilla sp.	chemistry	unknown	-	fix	protein	species	10.1007/s00040-022-00861-9	-	protein	genus	reviewed
 GAGA-0537	Proceratium cf. bruelheidei	sting	unknown	-	fix	functional	-	https://zookeys.pensoft.net/article/24908/list/9/	-	unknown	-	draft
 GAGA-0537	Proceratium cf. bruelheidei	chemistry	unknown	-	agree	-	-	-	-	unknown	-	draft
 GAGA-0580	Probolomyrmex sp.	sting	unknown	-	fix	functional	-	https://dez.pensoft.net/article/1129/	-	functional	genus	reviewed
@@ -13,8 +13,8 @@ GAGA-0552	Paraponera clavata	sting	functional	species	agree	-	-	-	-	functional	s
 GAGA-0552	Paraponera clavata	chemistry	protein	species	agree	-	-	-	-	protein	species	reviewed
 NCBI-0007	Dinoponera quadriceps	sting	functional	species	agree	-	-	-	-	functional	species	reviewed
 NCBI-0007	Dinoponera quadriceps	chemistry	protein	species	agree	-	-	-	-	protein	species	reviewed
-NCBI-0009	Harpegnathos saltator	sting	functional	species	agree	-	-	-	-	functional	species	draft
-NCBI-0009	Harpegnathos saltator	chemistry	unknown	-	fix	protein	genus	https://www.sciencedirect.com/science/article/abs/pii/S0022191012002387	-	unknown	-	draft
+NCBI-0009	Harpegnathos saltator	sting	functional	species	agree	-	-	-	-	functional	species	reviewed
+NCBI-0009	Harpegnathos saltator	chemistry	unknown	-	fix	protein	genus	https://www.sciencedirect.com/science/article/abs/pii/S0022191012002387	-	unknown	-	reviewed
 NCBI-0011	Odontomachus brunneus	sting	functional	genus	agree	-	-	-	-	functional	genus	reviewed
 NCBI-0011	Odontomachus brunneus	chemistry	protein	genus	agree	-	-	-	-	protein	genus	reviewed
 GAGA-0025	Megaponera analis	sting	functional	species	agree	-	-	-	-	functional	species	reviewed
@@ -39,10 +39,10 @@ NCBI-0010	Linepithema humile	sting	reduced|lost	species	agree	-	-	-	-	reduced|lo
 NCBI-0010	Linepithema humile	chemistry	non_venom_defence	species	agree	-	-	-	-	non_venom_defence	species	reviewed
 GAGA-0337	Tapinoma melanocephalum	sting	reduced|lost	subfamily	agree	-	-	-	-	reduced|lost	subfamily	reviewed
 GAGA-0337	Tapinoma melanocephalum	chemistry	non_venom_defence	species	fix	-	-	-	I believe we should consider not calling bulbous venom glands a \"non venom defense\". This is the second time I've seen this classifaction.	unknown	-	reviewed
-GAGA-0363	Iridomyrmex anceps	sting	reduced	subfamily	agree	-	-	-	-	reduced	subfamily	draft
-GAGA-0363	Iridomyrmex anceps	chemistry	unknown	-	fix	-	-	https://link.springer.com/article/10.1007/s00049-023-00381-3	No category for terpenes or similar organic group as of yet.	unknown	-	draft
-GAGA-0528	Liometopum microcephalum	sting	reduced	subfamily	agree	-	-	-	-	reduced	subfamily	draft
-GAGA-0528	Liometopum microcephalum	chemistry	unknown	-	fix	-	-	Casnati, Pavan, and Ricca (1964), \"Ricerche sul secreto delle glandole anali di Liometopum microcephalum Panz.	Ketones and short-chain carboxylic acids, which we also have no category as well as of yet.	unknown	-	draft
+GAGA-0363	Iridomyrmex anceps	sting	reduced	subfamily	agree	-	-	-	-	reduced	subfamily	reviewed
+GAGA-0363	Iridomyrmex anceps	chemistry	unknown	-	fix	-	-	https://link.springer.com/article/10.1007/s00049-023-00381-3	No category for terpenes or similar organic group as of yet.	unknown	-	reviewed
+GAGA-0528	Liometopum microcephalum	sting	reduced	subfamily	agree	-	-	-	-	reduced	subfamily	reviewed
+GAGA-0528	Liometopum microcephalum	chemistry	unknown	-	fix	-	-	Casnati, Pavan, and Ricca (1964), \"Ricerche sul secreto delle glandole anali di Liometopum microcephalum Panz.	Ketones and short-chain carboxylic acids, which we also have no category as well as of yet.	unknown	-	reviewed
 NCBI-0005	Camponotus floridanus	sting	lost	species	agree	-	-	-	-	lost	species	reviewed
 NCBI-0005	Camponotus floridanus	chemistry	formic_acid	species	agree	-	-	-	-	formic_acid	species	reviewed
 GAGA-0024	Lasius flavus s1	sting	lost	species	fix	-	-	-	I believe parsing the name incorrectly lead to including the \"s1\" here. Or is it like 2n=4 where we are talking about dyploids?	lost	species	reviewed
@@ -57,8 +57,8 @@ GAGA-0354	Cataglyphis aenescens	sting	lost	genus	agree	-	-	-	-	lost	genus	review
 GAGA-0354	Cataglyphis aenescens	chemistry	formic_acid	genus	agree	-	-	-	-	formic_acid	genus	reviewed
 GAGA-0306	Stictoponera bicolor	sting	unknown	-	fix	functional	-	https://academic.oup.com/evolut/article/79/1/80/7811365 and https://digitalcommons.unl.edu/insectamundi/409/	I think you didnt find it because Stictoponera was classified under Gnamptogenys until its reinstatement in 2022, academic literature addresses its sting apparatus across both genus names.	unknown	-	draft
 GAGA-0306	Stictoponera bicolor	chemistry	unknown	-	unsure	-	-	-	Subfamily (Ectatomminae) declares a peptide- and protein-rich profile. https://www.mdpi.com/2072-6651/8/1/30	unknown	-	draft
-GAGA-0234	Typhlomyrmex rogenhoferi	sting	unknown	-	fix	functional	-	\"Typhlomyrmex Mayr, 1862: un genre méconnu de petites fourmis cryptiques et prédatrices (Ectatomminae: Typhlomyrmecini)\" (pp. 241–283)	-	unknown	-	draft
-GAGA-0234	Typhlomyrmex rogenhoferi	chemistry	unknown	-	unsure	-	-	-	https://www.biorxiv.org/content/10.64898/2026.09.24.754088v1.full.pdf. Protein profile like the rest of the family?	unknown	-	draft
+GAGA-0234	Typhlomyrmex rogenhoferi	sting	unknown	-	fix	functional	-	\"Typhlomyrmex Mayr, 1862: un genre méconnu de petites fourmis cryptiques et prédatrices (Ectatomminae: Typhlomyrmecini)\" (pp. 241–283)	-	functional	genus	reviewed
+GAGA-0234	Typhlomyrmex rogenhoferi	chemistry	unknown	-	unsure	-	-	-	https://www.biorxiv.org/content/10.64898/2026.09.24.754088v1.full.pdf. Protein profile like the rest of the family?	unknown	-	reviewed
 NCBI-0002	Solenopsis invicta	sting	functional	species	agree	-	-	-	-	functional	species	reviewed
 NCBI-0002	Solenopsis invicta	chemistry	alkaloid	species	agree	-	-	-	-	alkaloid	species	reviewed
 NCBI-0012	Pogonomyrmex barbatus	sting	functional	species	agree	-	-	-	-	functional	species	reviewed
@@ -73,8 +73,8 @@ NCBI-0014	Wasmannia auropunctata	sting	functional	species	agree	-	-	-	-	function
 NCBI-0014	Wasmannia auropunctata	chemistry	unknown	-	agree	-	-	-	-	unknown	-	reviewed
 GAGA-0080	Pheidole pallidula	sting	unknown	-	fix	functional	-	https://www.sciencedirect.com/science/article/abs/pii/037663579190004J.	I think it is functional though.	unknown	-	reviewed
 GAGA-0080	Pheidole pallidula	chemistry	unknown	-	unsure	-	-	-	ABSTRACT The poison gland of minor workers of P.pallidula.Nyl. contains 3-ethyl-2,5-dimethylpyrazine which induces trail-following in other workers, but does not account for the full trail-following effect of one worker's poison gland. No pyrazines were detected in major workers and their glands do not contain the pheromone. https://resjournals.onlinelibrary.wiley.com/doi/abs/10.1111/j.1365-3032.1988.tb00477.x. I opened it through SciHub: Sting: The paper never says outright whether it stings. It does describe a poison (venom) gland, a \"poison gland apparatus\" and a Dufour gland in the abdomen. That set of glands is the sting system of myrmicine ants. From general knowledge rather than this paper: Pheidole workers do have a sting, but it's small and weak, and they defend themselves mostly by biting (the majors have big mandibles). Venom composition (only what the paper reports): Minor workers: the poison gland contains 3-ethyl-2,5-dimethylpyrazine (EDMP), under 1 ng per gland. Here it works as a trail pheromone, not as a toxin. There's also a trace of a butyldimethylpyrazine. Major workers: no pyrazines were found. EDMP alone gives a weaker trail response than a whole gland, so the authors think something else is involved. They found no evidence of any other active compound. The paper didn't study the actual toxic part of the venom (proteins, peptides or alkaloids), so it can't tell you that. Source: Ali, M. F., Morgan, E. D., Detrain, C. & Attygalle, A. B. (1988). Identification of a component of the trail pheromone of the ant Pheidole pallidula (Hymenoptera: Formicidae). Physiological Entomology, 13, 251–265. See the abstract and the Discussion.	unknown	-	reviewed
-GAGA-0014	Acromyrmex echinatior	sting	unknown	-	fix	functional|reduced	genus	https://d1wqtxts1xzle7.cloudfront.net/47480904/Description_and_Morphometry_of_the_Sting20160724-4029-jakkcq-libre.pdf?1469384079=&response-content-disposition=inline%3B+filename%3DDescription_and_Morphometry_of_the_Sting.pdf&Expires=1795628211&Signature=ZkIY3Pc0JNBnSLjjOR~qb1WVcm4y-4lcrSoC3nkiLZ60uR057ROmd4Io95wLxUAH~0iz752MbAe8PAQEZmvoF005h8KcUT3VMNUz8Uk5O90UqPfP9ALJKj33IQq45gIbsaE6tjR8ulLzf95gfZD30laBElLx70mVdNRlwLa650Xc01VeIIir9oAExfhx~k-3pywTMprzX8Px8GcR~O-CqhnEa3uPZPxqj1dr3dzgwLuCvYoARySqG5Q8LqtWlWGYD-iPmTO8APFcMz-1qHmWXLI5KJKNIY65DqBVP0H22Pvi3~HNTuhB7942QGpwLuMRcnn5kwMWjEIDFjd4XlNeyw__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA	Unsure if the sting is functional, and if this applies genus wide. So far, we have done a lot of genus-wide extrapolation, but I don't know. I am leaning towards reduced, also due to the \"https://pubmed.ncbi.nlm.nih.gov/26718582/\" paper.	unknown	-	draft
-GAGA-0014	Acromyrmex echinatior	chemistry	unknown	-	fix	non_venom_defence	-	https://resjournals.onlinelibrary.wiley.com/doi/10.1111/j.1365-3032.2008.00658.x	No venom, emits pheromones.	unknown	-	draft
+GAGA-0014	Acromyrmex echinatior	sting	unknown	-	fix	functional|reduced	genus	https://d1wqtxts1xzle7.cloudfront.net/47480904/Description_and_Morphometry_of_the_Sting20160724-4029-jakkcq-libre.pdf?1469384079=&response-content-disposition=inline%3B+filename%3DDescription_and_Morphometry_of_the_Sting.pdf&Expires=1795628211&Signature=ZkIY3Pc0JNBnSLjjOR~qb1WVcm4y-4lcrSoC3nkiLZ60uR057ROmd4Io95wLxUAH~0iz752MbAe8PAQEZmvoF005h8KcUT3VMNUz8Uk5O90UqPfP9ALJKj33IQq45gIbsaE6tjR8ulLzf95gfZD30laBElLx70mVdNRlwLa650Xc01VeIIir9oAExfhx~k-3pywTMprzX8Px8GcR~O-CqhnEa3uPZPxqj1dr3dzgwLuCvYoARySqG5Q8LqtWlWGYD-iPmTO8APFcMz-1qHmWXLI5KJKNIY65DqBVP0H22Pvi3~HNTuhB7942QGpwLuMRcnn5kwMWjEIDFjd4XlNeyw__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA	Unsure if the sting is functional, and if this applies genus wide. So far, we have done a lot of genus-wide extrapolation, but I don't know. I am leaning towards reduced, also due to the \"https://pubmed.ncbi.nlm.nih.gov/26718582/\" paper.	functional|reduced	genus	reviewed
+GAGA-0014	Acromyrmex echinatior	chemistry	unknown	-	fix	non_venom_defence	-	https://resjournals.onlinelibrary.wiley.com/doi/10.1111/j.1365-3032.2008.00658.x	No venom, emits pheromones.	unknown	-	reviewed
 NCBI-0003	Atta cephalotes	sting	reduced	genus	agree	-	-	-	-	reduced	genus	reviewed
 NCBI-0003	Atta cephalotes	chemistry	unknown	-	fix	non_venom_defence	-	https://www.sciencedirect.com/science/article/abs/pii/0020179081900135	Once again, tree leaf cutter ants seem to have a special venom gland that specialized into secreting pheromones instead.	unknown	-	reviewed
 NCBI-0004	Atta colombica	sting	reduced	genus	agree	-	-	-	-	reduced	genus	reviewed
@@ -105,8 +105,8 @@ GCF_025532165.1	Camponotus vicinus	sting	lost	genus	agree	-	-	-	-	lost	genus	rev
 GCF_025532165.1	Camponotus vicinus	chemistry	formic_acid	genus	agree	-	-	-	-	formic_acid	genus	reviewed
 GCF_021464435.1	Cataglyphis hispanica	sting	lost	genus	agree	-	-	-	-	lost	genus	reviewed
 GCF_021464435.1	Cataglyphis hispanica	chemistry	formic_acid	genus	agree	-	-	-	-	formic_acid	genus	reviewed
-GCF_030449975.1	Polyergus mexicanus	sting	unknown	-	fix	lost	-	https://pubmed.ncbi.nlm.nih.gov/26171540/	-	unknown	-	draft
-GCF_030449975.1	Polyergus mexicanus	chemistry	formic_acid	genus	agree	-	-	-	-	formic_acid	genus	draft
+GCF_030449975.1	Polyergus mexicanus	sting	unknown	-	fix	lost	-	https://pubmed.ncbi.nlm.nih.gov/26171540/	-	lost	genus	reviewed
+GCF_030449975.1	Polyergus mexicanus	chemistry	formic_acid	genus	agree	-	-	-	-	formic_acid	genus	reviewed
 GCF_030444845.1	Prenolepis imparis	sting	lost	species	agree	-	-	-	-	lost	species	reviewed
 GCF_030444845.1	Prenolepis imparis	chemistry	unknown	-	fix	-	-	https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0018717	Main compounds (% of GC peak area): Hexadecene: 10.51–15.76% journals.plos.org Octadecene: 5.36–8.47% journals.plos.org Tetradecene: 5.61–7.20% journals.plos.org Tetradecane: the page shows \"4.75–36%\", which looks like a typo, so check it in the PDF's table. Octylcyclohexane 4.11–4.66%, decylcyclohexane 3.59–5.61%, hexadecane 3.24–5.01%, dodecylcyclohexane 1.96–3.64% journals.plos.org. What should we consider its state?	unknown	-	reviewed
 GCF_002006095.1	Pseudomyrmex gracilis	sting	functional	species	agree	-	-	-	-	functional	species	reviewed

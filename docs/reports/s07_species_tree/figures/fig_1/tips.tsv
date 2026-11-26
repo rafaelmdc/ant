@@ -28,7 +28,7 @@ GAGA-0341	Nylanderia fulva	Formicinae	ant	lost
 GAGA-0336	Oecophylla smaragdina	Formicinae	ant	lost
 GAGA-0354	Cataglyphis aenescens	Formicinae	ant	lost
 GAGA-0306	Stictoponera bicolor	Ectatomminae	ant	unknown
-GAGA-0234	Typhlomyrmex rogenhoferi	Ectatomminae	ant	unknown
+GAGA-0234	Typhlomyrmex rogenhoferi	Ectatomminae	ant	functional
 NCBI-0002	Solenopsis invicta	Myrmicinae	ant	functional
 NCBI-0012	Pogonomyrmex barbatus	Myrmicinae	ant	functional
 GAGA-0028	Myrmica rubra	Myrmicinae	ant	functional
@@ -36,7 +36,7 @@ GAGA-0333	Tetramorium bicarinatum	Myrmicinae	ant	functional
 GAGA-0245	Monomorium pharaonis	Myrmicinae	ant	reduced
 NCBI-0014	Wasmannia auropunctata	Myrmicinae	ant	functional
 GAGA-0080	Pheidole pallidula	Myrmicinae	ant	unknown
-GAGA-0014	Acromyrmex echinatior	Myrmicinae	ant	unknown
+GAGA-0014	Acromyrmex echinatior	Myrmicinae	ant	functional|reduced
 NCBI-0003	Atta cephalotes	Myrmicinae	ant	reduced
 NCBI-0004	Atta colombica	Myrmicinae	ant	reduced
 NCBI-0017	Trachymyrmex cornetzi	Myrmicinae	ant	unknown
@@ -52,7 +52,7 @@ GAGA-0199	Anoplolepis gracilipes	Formicinae	ant	lost
 GCF_003070985.1	Temnothorax curvispinosus	Myrmicinae	ant	functional
 GCF_025532165.1	Camponotus vicinus	Formicinae	ant	lost
 GCF_021464435.1	Cataglyphis hispanica	Formicinae	ant	lost
-GCF_030449975.1	Polyergus mexicanus	Formicinae	ant	unknown
+GCF_030449975.1	Polyergus mexicanus	Formicinae	ant	lost
 GCF_030444845.1	Prenolepis imparis	Formicinae	ant	lost
 GCF_002006095.1	Pseudomyrmex gracilis	Pseudomyrmecinae	ant	functional
 GCF_905475345.1	Vespula vulgaris	Vespinae	outgroup	outgroup

@@ -1,43 +1,44 @@
 # Step 10: sting and venom tip states
 
-**Run.** Produced by run `s10_trait_evolution/20261126T001754Z` (commit `a29ce23`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv` after the user's review. Its provenance record is [logs/s10_trait_evolution/20261126T001754Z/provenance.json](../../../logs/s10_trait_evolution/20261126T001754Z/provenance.json). This is part 1 of Step 10: the tip states. The ancestral-state reconstruction (part 2) comes next.
+**Run.** Produced by run `s10_trait_evolution/20261126T004940Z` (commit `23ce89a`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv` after the user's review. Its provenance record is [logs/s10_trait_evolution/20261126T004940Z/provenance.json](../../../logs/s10_trait_evolution/20261126T004940Z/provenance.json). This is part 1 of Step 10: the tip states. The ancestral-state reconstruction (part 2) comes next.
 
 **Earlier runs.**
+- `20261126T001754Z` (commit `a29ce23`, status success) produced the five tables after the first part of the review, with 9 rows still `draft`; its [provenance record](../../../logs/s10_trait_evolution/20261126T001754Z/provenance.json) stays committed.
 - `20261121T201742Z` (commit `1b962bd`, status success) produced the five tables from the table before the user's review, with all 56 rows `draft`; its [provenance record](../../../logs/s10_trait_evolution/20261121T201742Z/provenance.json) stays committed.
 - `20261121T194252Z` (commit `0f4276e`, status success) produced the five tables from the table before the user's review decisions of 21 November (no dolichoderine sting state, 19 uniform sting tips); its [provenance record](../../../logs/s10_trait_evolution/20261121T194252Z/provenance.json) stays committed.
 - `20261121T192557Z` (commit `c3560ae`, status success) produced the same five tables from the table before the final-review fixes; its [provenance record](../../../logs/s10_trait_evolution/20261121T192557Z/provenance.json) stays committed.
 
 **Method and decisions:** [PDR, Step 10 rules](../../../PDR.md#step-10-rules) and the [s10 README](../../../scripts/s10_trait_evolution/README.md).
 
-**Status: 47 rows reviewed, 9 draft.** The user checked every state against its sources (24–25 November 2026; see Review below and [review.tsv](tables/review.tsv)). Nine rows stay `draft` because a change the user proposed waits for a source that could not be opened (listed under Interpretation).
+**Status: 54 rows reviewed, 2 draft.** The user checked every state against its sources (24–25 November 2026; see Review below). Two rows stay `draft`, waiting for the user's call on a source (listed under Interpretation).
 
 ## Summary
 
-- **Coverage.** The 56 ants are coded for both characters from 64 sources. The sting is known for 45 ants and venom chemistry for 24.
+- **Coverage.** The 56 ants are coded for both characters from 68 sources. The sting is known for 48 ants and venom chemistry for 25.
 - **Evidence level.**
-  - Sting: 23 species-level, 19 genus-level, 3 subfamily-level, 11 `unknown`.
-  - Chemistry: 17 species-level, 7 genus-level, 32 `unknown`.
-- **Two-state codes.** Two, both sting `reduced|lost`: *Linepithema humile* (species-level) and *Tapinoma melanocephalum* (subfamily-level). No chemistry tip has two states.
+  - Sting: 23 species-level, 22 genus-level, 3 subfamily-level, 8 `unknown`.
+  - Chemistry: 17 species-level, 8 genus-level, 31 `unknown`.
+- **Two-state codes.** Three, all in the sting: `reduced|lost` in *Linepithema humile* (species-level) and *Tapinoma melanocephalum* (subfamily-level), and `functional|reduced` in *Acromyrmex echinatior* (genus-level). No chemistry tip has two states.
 - **Sting by subfamily.**
-  - `lost`: 10 of 11 Formicinae (6 species-level).
+  - `lost`: all 11 Formicinae (6 species-level).
   - `reduced`: 7 ants. One is at species level: *Monomorium pharaonis* (Myrmicinae). Four are at genus level: *Dorylus orientalis* (Dorylinae), the two *Atta* and *Cyphomyrmex costatus* (Myrmicinae). Two are at subfamily level: *Iridomyrmex anceps* and *Liometopum microcephalum* (Dolichoderinae).
-  - `functional`: 26 ants in 9 subfamilies: all known Paraponerinae, Ponerinae, Pseudomyrmecinae and Myrmeciinae (11), *Leptanilla* (Leptanillinae), *Probolomyrmex* (Proceratiinae), *Stigmatomma* and *Mystrium* (Amblyoponinae), *Cerapachys* and *Ooceraea biroi* (Dorylinae) and 9 Myrmicinae.
+  - `functional`: 27 ants in 10 subfamilies: all known Paraponerinae, Ponerinae, Pseudomyrmecinae and Myrmeciinae (11), *Leptanilla* (Leptanillinae), *Probolomyrmex* (Proceratiinae), *Stigmatomma* and *Mystrium* (Amblyoponinae), *Cerapachys* and *Ooceraea biroi* (Dorylinae), *Typhlomyrmex* (Ectatomminae) and 9 Myrmicinae. *Acromyrmex* is `functional|reduced`.
   - Dolichoderinae: all four have a sting state. *Iridomyrmex* and *Liometopum* are `reduced` and *Tapinoma* is `reduced|lost`, all three from the subfamily statement of Wheeler (1910); *L. humile* is `reduced|lost` at species level.
 - **Chemistry by subfamily.**
   - `formic_acid`: 10 of 11 Formicinae (6 species-level).
-  - `protein`: 11 ants: Paraponerinae (1), Ponerinae (2), Pseudomyrmecinae (3), Myrmeciinae (2) and Myrmicinae (3).
+  - `protein`: 12 ants: Leptanillinae (1, genus level), Paraponerinae (1), Ponerinae (2), Pseudomyrmecinae (3), Myrmeciinae (2) and Myrmicinae (3).
   - `alkaloid`: *Solenopsis invicta* and *Monomorium pharaonis*, both at species level.
   - `non_venom_defence`: *L. humile* only (Dolichoderinae).
   - 15 of 20 Myrmicinae are `unknown`.
-- **Whole subfamilies.** Ectatomminae (2 ants) has no known state for either character. Paraponerinae, Pseudomyrmecinae and Myrmeciinae (6 ants) are known for both in every ant.
-- **Matrices.** Each character has a tip-probability matrix (56 rows) and a species-only version, in which the genus-level tips and the subfamily-level tips are `unknown`. The species-only matrices have 33 uniform sting tips (11 in the full matrix) and 39 uniform chemistry tips (32).
+- **Whole subfamilies.** Every subfamily has a known state for at least one character. Paraponerinae, Pseudomyrmecinae and Myrmeciinae (6 ants) are known for both in every ant.
+- **Matrices.** Each character has a tip-probability matrix (56 rows) and a species-only version, in which the genus-level tips and the subfamily-level tips are `unknown`. The species-only matrices have 33 uniform sting tips (8 in the full matrix) and 39 uniform chemistry tips (31).
 
 ## Methods
 
 **Coding rules.** The rules were decided by the user on 21 November 2026 ([PDR, Step 10 rules](../../../PDR.md#step-10-rules)).
 - Sting: `functional`, the sting is present and used to pierce and inject; `reduced`, the sting is present but vestigial, or cannot pierce, or is used only to smear or daub; `lost`, there is no sting (for example an acidopore in its place).
 - Chemistry: `protein`, venom mainly peptides and proteins; `alkaloid`, venom dominated by alkaloids (piperidines, pyrrolidines, indolizidines, and others); `formic_acid`, venom dominated by formic acid; `non_venom_defence`, the venom gland is reduced and the main chemical defence comes from another gland (for example pygidial-gland iridoids). The fourth chemistry state was added by user decision on 21 November 2026.
-- Level: each state comes from evidence on the species (`species`) or on a congener (`genus`), and the level is recorded. The first rule asked for a congener's state only when the literature describes the genus as uniform. That uniformity condition was not applied to 21 of the 26 genus-level states; the user decided to keep them (21 November 2026), so all 26 are labelled `genus` and the species-only matrices leave them out.
+- Level: each state comes from evidence on the species (`species`) or on a congener (`genus`), and the level is recorded. The first rule asked for a congener's state only when the literature describes the genus as uniform. That uniformity condition was not applied to 24 of the 30 genus-level states; the user decided to keep them (21 November 2026), so all 30 are labelled `genus` and the species-only matrices leave them out.
 - Subfamily exception: the sting of Dolichoderinae, and only that, may be coded from a subfamily-wide statement, labelled `subfamily` (user decision, 21 November 2026; `SUBFAMILY_EXCEPTIONS` in `traits.py`). No species- or genus-level source calls the dolichoderine sting vestigial, so without the exception sting reduction has almost no tips. A species-level source that disagrees is kept, which makes the tip two-state. The species-only matrices leave these states out. Elsewhere a subfamily-wide statement is never used.
 - A tip is `unknown`, one state, or two states `a|b` when the evidence does not settle between them.
 - A known state needs at least one source, with a DOI or URL, and a short evidence text, usually a quote. A state with no source stays `unknown`.
@@ -51,7 +52,7 @@
 
 The table was coded in three batches (the three dolichoderine sting rows were recoded afterwards, after the user's decision on the subfamily exception): A, Formicinae and Dolichoderinae (15 ants); B, Myrmicinae (20); C, the other ten subfamilies (21). A separate reviewer checked each batch against its sources (that every source exists, that each quote is verbatim, and that each state and level follows the rules), and the batch was corrected before the next one. These checks are not the second-person review of the rules.
 
-**Review.** The user checked the table one judgement at a time, a character of one ant (112 in all), against the evidence and its sources, and either agreed (70), asked for a fix (26) or was unsure (16). Most fixes and unsure judgements proposed a source for an `unknown` tip. Each proposed source was opened before it was coded, and only text found in it was quoted; the user supplied the papers that could not be reached online. The rules were applied as written, with these decisions of the user (25 November 2026):
+**Review.** The user checked the table one judgement at a time, a character of one ant (112 in all), against the evidence and its sources, and either agreed (70), asked for a fix (26) or was unsure (16). Most fixes and unsure judgements proposed a source for an `unknown` tip. Each proposed source was opened before it was coded, and only text found in it was quoted; the user supplied the papers that could not be reached online, and decided that *Liometopum* chemistry stays `unknown` (no source known). The rules were applied as written, with these decisions of the user (25 November 2026):
 - A trail pheromone made by the poison gland (the attines, *Pheidole*, *Cardiocondyla*) says nothing about what the venom is, so those tips stay `unknown`.
 - Chemicals of other glands (pygidial or anal gland, Dufour's gland) code `non_venom_defence` only where a source also shows the venom gland reduced; otherwise the tip stays `unknown`. No new chemistry state was added.
 - Subfamily-wide evidence stays limited to the dolichoderine sting, so subfamily-wide venom statements (Ponerinae, Amblyoponinae, Ectatomminae, Dorylinae) and a venom gene in a genome do not code a tip.
@@ -67,27 +68,27 @@ Counts of ants per state; the number of genus-level or subfamily-level tips is i
 
 **Sting**
 
-| Subfamily | Ants | `functional` | `reduced` | `lost` | `reduced\|lost` | `unknown` |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Leptanillinae | 1 | 1 (1 genus) |  |  |  |  |
-| Proceratiinae | 2 | 1 (1 genus) |  |  |  | 1 |
-| Amblyoponinae | 2 | 2 (1 genus) |  |  |  |  |
-| Paraponerinae | 1 | 1 |  |  |  |  |
-| Ponerinae | 5 | 5 (2 genus) |  |  |  |  |
-| Dorylinae | 3 | 2 (1 genus) | 1 (1 genus) |  |  |  |
-| Pseudomyrmecinae | 3 | 3 |  |  |  |  |
-| Myrmeciinae | 2 | 2 |  |  |  |  |
-| Dolichoderinae | 4 |  | 2 (2 subfamily) |  | 2 (1 subfamily) |  |
-| Formicinae | 11 |  |  | 10 (4 genus) |  | 1 |
-| Ectatomminae | 2 |  |  |  |  | 2 |
-| Myrmicinae | 20 | 9 (5 genus) | 4 (3 genus) |  |  | 7 |
-| **All** | **56** | **26** (11 genus) | **7** (4 genus, 2 subfamily) | **10** (4 genus) | **2** (1 subfamily) | **11** |
+| Subfamily | Ants | `functional` | `reduced` | `lost` | `functional\|reduced` | `reduced\|lost` | `unknown` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leptanillinae | 1 | 1 (1 genus) |  |  |  |  |  |
+| Proceratiinae | 2 | 1 (1 genus) |  |  |  |  | 1 |
+| Amblyoponinae | 2 | 2 (1 genus) |  |  |  |  |  |
+| Paraponerinae | 1 | 1 |  |  |  |  |  |
+| Ponerinae | 5 | 5 (2 genus) |  |  |  |  |  |
+| Dorylinae | 3 | 2 (1 genus) | 1 (1 genus) |  |  |  |  |
+| Pseudomyrmecinae | 3 | 3 |  |  |  |  |  |
+| Myrmeciinae | 2 | 2 |  |  |  |  |  |
+| Dolichoderinae | 4 |  | 2 (2 subfamily) |  |  | 2 (1 subfamily) |  |
+| Formicinae | 11 |  |  | 11 (5 genus) |  |  |  |
+| Ectatomminae | 2 | 1 (1 genus) |  |  |  |  | 1 |
+| Myrmicinae | 20 | 9 (5 genus) | 4 (3 genus) |  | 1 (1 genus) |  | 6 |
+| **All** | **56** | **27** (12 genus) | **7** (4 genus, 2 subfamily) | **11** (5 genus) | **1** (1 genus) | **2** (1 subfamily) | **8** |
 
 **Chemistry**
 
 | Subfamily | Ants | `protein` | `alkaloid` | `formic_acid` | `non_venom_defence` | `unknown` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Leptanillinae | 1 |  |  |  |  | 1 |
+| Leptanillinae | 1 | 1 (1 genus) |  |  |  |  |
 | Proceratiinae | 2 |  |  |  |  | 2 |
 | Amblyoponinae | 2 |  |  |  |  | 2 |
 | Paraponerinae | 1 | 1 |  |  |  |  |
@@ -99,7 +100,7 @@ Counts of ants per state; the number of genus-level or subfamily-level tips is i
 | Formicinae | 11 |  |  | 10 (4 genus) |  | 1 |
 | Ectatomminae | 2 |  |  |  |  | 2 |
 | Myrmicinae | 20 | 3 | 2 |  |  | 15 |
-| **All** | **56** | **11** (3 genus) | **2** | **10** (4 genus) | **1** | **32** |
+| **All** | **56** | **12** (4 genus) | **2** | **10** (4 genus) | **1** | **31** |
 
 ### The 56 ants
 
@@ -107,7 +108,7 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 
 | Dataset | Species | Subfamily | Sting | Level | Chemistry | Level | Sources (sting; chemistry) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GAGA-0392 | *Leptanilla sp.* | Leptanillinae | `functional` | genus | `unknown` | – | `masuko_1990`; – |
+| GAGA-0392 | *Leptanilla sp.* | Leptanillinae | `functional` | genus | `protein` | genus | `masuko_1990`; `billen_2022` |
 | GAGA-0537 | *Proceratium cf. bruelheidei* | Proceratiinae | `unknown` | – | `unknown` | – | –; – |
 | GAGA-0580 | *Probolomyrmex sp.* | Proceratiinae | `functional` | genus | `unknown` | – | `hitagarcia_2014`; – |
 | GAGA-0391 | *Stigmatomma sp.* | Amblyoponinae | `functional` | genus | `unknown` | – | `traniello_1982`, `esteves_2016`; – |
@@ -136,7 +137,7 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 | GAGA-0336 | *Oecophylla smaragdina* | Formicinae | `lost` | species | `formic_acid` | species | `koch_2025`; `koch_2025`, `kempraj_2020`, `mekonnen_2021` |
 | GAGA-0354 | *Cataglyphis aenescens* | Formicinae | `lost` | genus | `formic_acid` | genus | `amor_2014`; `nowbahari_2009`, `koch_2025` |
 | GAGA-0306 | *Stictoponera bicolor* | Ectatomminae | `unknown` | – | `unknown` | – | –; – |
-| GAGA-0234 | *Typhlomyrmex rogenhoferi* | Ectatomminae | `unknown` | – | `unknown` | – | –; – |
+| GAGA-0234 | *Typhlomyrmex rogenhoferi* | Ectatomminae | `functional` | genus | `unknown` | – | `lacau_2008`; – |
 | NCBI-0002 | *Solenopsis invicta* | Myrmicinae | `functional` | species | `alkaloid` | species | `chen_2023`, `schmidt_2019`; `chen_2023` |
 | NCBI-0012 | *Pogonomyrmex barbatus* | Myrmicinae | `functional` | species | `protein` | species | `williams_1965`, `schmidt_2019`; `williams_1965`, `robinson_2024` |
 | GAGA-0028 | *Myrmica rubra* | Myrmicinae | `functional` | species | `protein` | species | `hurka_2022`, `schmidt_2019`; `hurka_2022`, `heep_2019` |
@@ -144,7 +145,7 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 | GAGA-0245 | *Monomorium pharaonis* | Myrmicinae | `reduced` | species | `alkaloid` | species | `legakis_1979`; `legakis_1979`, `wang_2015`, `jones_1984`, `jones_2003` |
 | NCBI-0014 | *Wasmannia auropunctata* | Myrmicinae | `functional` | species | `unknown` | – | `rosselli_2017`; – |
 | GAGA-0080 | *Pheidole pallidula* | Myrmicinae | `unknown` | – | `unknown` | – | –; – |
-| GAGA-0014 | *Acromyrmex echinatior* | Myrmicinae | `unknown` | – | `unknown` | – | –; – |
+| GAGA-0014 | *Acromyrmex echinatior* | Myrmicinae | `functional\|reduced` | genus | `unknown` | – | `camargo_2007`; – |
 | NCBI-0003 | *Atta cephalotes* | Myrmicinae | `reduced` | genus | `unknown` | – | `hermann_1970`, `blum_1964`; – |
 | NCBI-0004 | *Atta colombica* | Myrmicinae | `reduced` | genus | `unknown` | – | `hermann_1970`, `blum_1964`; – |
 | NCBI-0017 | *Trachymyrmex cornetzi* | Myrmicinae | `unknown` | – | `unknown` | – | –; – |
@@ -160,7 +161,7 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 | GCF_003070985.1 | *Temnothorax curvispinosus* | Myrmicinae | `functional` | genus | `unknown` | – | `pamminger_2011`, `seifert_2014`; – |
 | GCF_025532165.1 | *Camponotus vicinus* | Formicinae | `lost` | genus | `formic_acid` | genus | `hermann_1968`, `tragust_2020`; `hermann_1968`, `koch_2026` |
 | GCF_021464435.1 | *Cataglyphis hispanica* | Formicinae | `lost` | genus | `formic_acid` | genus | `amor_2014`; `nowbahari_2009`, `koch_2025` |
-| GCF_030449975.1 | *Polyergus mexicanus* | Formicinae | `unknown` | – | `formic_acid` | genus | –; `koch_2025` |
+| GCF_030449975.1 | *Polyergus mexicanus* | Formicinae | `lost` | genus | `formic_acid` | genus | `trager_2013`; `koch_2025` |
 | GCF_030444845.1 | *Prenolepis imparis* | Formicinae | `lost` | species | `unknown` | – | `sorrells_2011`; – |
 | GCF_002006095.1 | *Pseudomyrmex gracilis* | Pseudomyrmecinae | `functional` | species | `protein` | species | `schmidt_2019`; `touchard_2014`, `touchard_2024b` |
 
@@ -168,12 +169,12 @@ In table order, which is the order of the matrix rows. A dash is an empty cell: 
 
 | Matrix | Rows | Uniform tips | Two-state tips | One-state tips |
 | --- | ---: | ---: | ---: | ---: |
-| [sting_matrix.tsv](tables/sting_matrix.tsv) | 56 | 11 | 2 | 43 |
+| [sting_matrix.tsv](tables/sting_matrix.tsv) | 56 | 8 | 3 | 45 |
 | [sting_matrix_species_only.tsv](tables/sting_matrix_species_only.tsv) | 56 | 33 | 1 | 22 |
-| [chemistry_matrix.tsv](tables/chemistry_matrix.tsv) | 56 | 32 | 0 | 24 |
+| [chemistry_matrix.tsv](tables/chemistry_matrix.tsv) | 56 | 31 | 0 | 25 |
 | [chemistry_matrix_species_only.tsv](tables/chemistry_matrix_species_only.tsv) | 56 | 39 | 0 | 17 |
 
-In the species-only sting matrix, `reduced` is carried by two tips: *M. pharaonis* (`reduced`) and *L. humile* (0.5 `reduced`, 0.5 `lost`). The other 6 `reduced` tips are genus-level (4) or subfamily-level (2).
+In the species-only sting matrix, `reduced` is carried by two tips: *M. pharaonis* (`reduced`) and *L. humile* (0.5 `reduced`, 0.5 `lost`). The other 6 `reduced` tips are genus-level (4) or subfamily-level (2), and *Acromyrmex* (0.5 `functional`, 0.5 `reduced`) is genus-level.
 
 ## Interpretation
 
@@ -181,11 +182,11 @@ Each point is read from the evidence column of [config/sting_traits.tsv](../../.
 
 **What the table can carry.**
 - **The formicine sting loss and formic acid are well coded.** 10 of 11 Formicinae are `lost` and 10 of 11 `formic_acid`, 6 of each at species level, from acidopore descriptions, dissections and formic-acid measurements.
-- **The stinging lineages are well coded.** All 11 known stings in Paraponerinae, Ponerinae, Pseudomyrmecinae and Myrmeciinae are `functional`, 9 at species level, and all 8 known venoms in these subfamilies are `protein`. The review added a `functional` sting in four cryptic lineages: *Leptanilla* (prey stung until paralysed, in *L. japonica*), *Probolomyrmex*, *Mystrium* and *Cerapachys*.
+- **The stinging lineages are well coded.** All 11 known stings in Paraponerinae, Ponerinae, Pseudomyrmecinae and Myrmeciinae are `functional`, 9 at species level, and all 8 known venoms in these subfamilies are `protein`. The review added a `functional` sting in five cryptic lineages: *Leptanilla* (prey stung until paralysed, in *L. japonica*), *Probolomyrmex*, *Mystrium*, *Cerapachys* and *Typhlomyrmex*, and a `protein` venom in *Leptanilla*.
 - **The dolichoderine sting rests on a 1910 subfamily statement** (below). All 4 Dolichoderinae have a sting state, but 3 of them come from that statement, and only 2 are `reduced` alone.
 - **Three coding decisions were taken after the evidence was seen** (post hoc): keeping the genus-level states coded without a statement that the genus is uniform and the dolichoderine subfamily exception (user decisions of 21 November 2026), and reading a well-developed sting in a taxonomic description as `functional` (25 November 2026). The exception was made because, without it, sting reduction has almost no tips. A reduced state that the reconstruction infers for the dolichoderine ancestor with the full matrix therefore restates the subfamily statement rather than testing it; the species-only matrices, in which these tips are `unknown`, show what species-level evidence alone supports.
 
-**Where genus-level evidence carries the coding.** 19 sting and 7 chemistry tips are genus-level. Five of them rest on a statement about the whole genus (*Dorylus orientalis*, the two *Atta*, *Cerapachys* and *Cardiocondyla*). The other 21 rest on one or more congeners named in the evidence cell, without a statement that the genus is uniform. The user decided to keep them, labelled `genus`; the species-only matrices test the effect.
+**Where genus-level evidence carries the coding.** 22 sting and 8 chemistry tips are genus-level. Six of them rest on a statement about the whole genus (*Dorylus orientalis*, the two *Atta*, *Cerapachys*, *Cardiocondyla* and *Typhlomyrmex*). The other 24 rest on one or more congeners named in the evidence cell, without a statement that the genus is uniform. The user decided to keep them, labelled `genus`; the species-only matrices test the effect.
 
 **Caveats, by lineage.**
 - **Dolichoderinae, the sting-reduction lineage of the proposal.**
@@ -195,11 +196,11 @@ Each point is read from the evidence column of [config/sting_traits.tsv](../../.
   - Two points rest on subfamily-wide wording. The *L. humile* sting, coded at species level, rests partly on Salado et al. (2021) restating a subfamily generalisation: "like other Dolichoderinae, lacks a functional sting associated with poison gland (Billen 1986)". The reduced-gland half of *L. humile* chemistry is inferred from Salado et al.'s "instead" ("most defensive secretions come from the extremely large pygidial gland instead").
   - The proposal expected sting reduction once in the sample, in Dolichoderinae; the PDR now leaves the number of events to the reconstruction ([Interpretation limits](../../../PDR.md#interpretation-limits), revised 21 November 2026). With the exception, two dolichoderines are `reduced` alone and two more carry `reduced` as one of two states. The table also codes `reduced` in *Dorylus* and in the myrmicines *Atta*, *Cyphomyrmex* (genus level) and *Monomorium pharaonis* (species level), so the reduction is not confined to Dolichoderinae. `lost` is coded in Formicinae, and as one of two states in *Tapinoma* and *L. humile*.
 - **Formicinae, the sting-loss lineage.**
-  - Two tips are `unknown`: the *Polyergus mexicanus* sting and the *Prenolepis imparis* chemistry. The hydrocarbons reported for *Prenolepis* are not shown to be the venom.
+  - All 11 stings are `lost`. The *Polyergus mexicanus* sting is coded indirectly, at genus level: Trager (2013) measures the gaster "to the tip of the acidopore". The *Prenolepis imparis* chemistry is `unknown`: the hydrocarbons reported for it are not shown to be the venom.
   - *Polyergus* `formic_acid` (genus) is a weak call: *P. rufescens* has 0.5% formic acid of body weight, and Koch et al. (2025) say mandible-fighting species have "only small amounts". It is the only venom constituent reported.
   - *Oecophylla smaragdina* `formic_acid` (species) rests on Koch et al. (2025) Tab. 1 (9.7–43.7% by caste), while the poison-gland GC-MS of Kempraj et al. (2020) reported mostly undecane and no formic acid. The evidence cell keeps `formic_acid` because hexane GC-MS is unlikely to recover formic acid and the scheme has no hydrocarbon state.
 - **Myrmicinae.**
-  - 7 of 20 stings are `unknown`: the four attines *Acromyrmex* and *Trachymyrmex* (3), *Pheidole pallidula*, *Temnothorax americanus* and *Vollenhovia emeryi*. *Atta* (2) and *Cyphomyrmex* are `reduced` at genus level, from *A. texana* (Hermann et al. 1970) and *C. rimosus* (Blum et al. 1964). The *Pheidole* sources show the sting extruded while laying a trail, not piercing; the *T. americanus* source says it "uses the Dufour's gland secretion to divert host aggression".
+  - 6 of 20 stings are `unknown`: the three *Trachymyrmex*, *Pheidole pallidula*, *Temnothorax americanus* and *Vollenhovia emeryi*. *Acromyrmex* is `functional|reduced` at genus level: in *A. subterraneus brunneus* the sting apparatus is complete, but "its primary function is for pheromone deposition on the trail" (Camargo et al. 2007), and piercing was not studied. *Atta* (2) and *Cyphomyrmex* are `reduced` at genus level, from *A. texana* (Hermann et al. 1970) and *C. rimosus* (Blum et al. 1964). The *Pheidole* sources show the sting extruded while laying a trail, not piercing; the *T. americanus* source says it "uses the Dufour's gland secretion to divert host aggression".
   - *M. pharaonis* has a `reduced` sting at species level: Legakis (1979) found it "does not use its sting for stinging its enemies", with barbs that "have almost disappeared". Its chemistry is `alkaloid` at species level, because its own poison gland holds the monomorine alkaloids; whether they dominate the venom is shown only in the congener *M. minimum*, and the genus is not uniform (Jones et al. 2003 found no alkaloids in two African species).
   - 15 of 20 chemistry tips are `unknown`, so the myrmicine shift between `protein` and `alkaloid` rests on 5 tips. In the attines, *Pheidole* and *Cardiocondyla*, the poison-gland chemistry studied is a trail pheromone.
 - **The other subfamilies.**
@@ -208,36 +209,38 @@ Each point is read from the evidence column of [config/sting_traits.tsv](../../.
   - *Myrmecia pilosula*: Taylor (2015) split the species complex, and older venom studies may include the split-off species. Whether the cited studies and the GAGA sample are *M. pilosula* in the strict sense was not checked.
   - `protein` dominance is inferred, not measured, for *Pseudomyrmex gracilis* (peptides identified, venom cytolytic), *P. spinicola* (genus, from congeners) and *Odontomachus brunneus* (genus, "ponericins are very prevalent" in congeners).
   - *Tetraponera rufonigra* is `protein` at species level, but its genus is not uniform: the evidence cites tetraponerine alkaloids in another *Tetraponera* (Touchard et al. 2016 Table 4).
-  - Three of the four new cryptic stings rest on morphology alone: "Sting well developed and very long" in three Malagasy *Probolomyrmex* (Hita Garcia & Fisher 2014), "sting well developed" in *Mystrium camillae* (Eguchi et al. 2014, read from a screenshot of the text that the user supplied) and the *Cerapachys* genus account (General & Alpert 2012), which describes prey that "they sting"; that account predates the division of *Cerapachys* by Borowiec (2016). *Proceratium*, *Stictoponera* and *Typhlomyrmex* stings, and the chemistry of every cryptic taxon, are `unknown`.
+  - Three of the four new cryptic stings rest on morphology alone: "Sting well developed and very long" in three Malagasy *Probolomyrmex* (Hita Garcia & Fisher 2014), "sting well developed" in *Mystrium camillae* (Eguchi et al. 2014, read from a screenshot of the text that the user supplied) and the *Cerapachys* genus account (General & Alpert 2012), which describes prey that "they sting"; that account predates the division of *Cerapachys* by Borowiec (2016). *Typhlomyrmex* is `functional` at genus level from the genus diagnosis of Lacau et al. (2008), "aiguillon bien développé mais court", and their statement that females use the venom apparatus to paralyse prey. The *Leptanilla* venom is `protein` at genus level, inferred from the ultrastructure of the venom gland of *L. clypeata* (Billen et al. 2022), not from an analysis of the venom. *Proceratium* and *Stictoponera* stings, and the chemistry of the other cryptic taxa, are `unknown`.
 
-**Still open (the 9 draft rows).** Each holds a change the user proposed, from a source that could not be opened or did not support it; the state stays as before until it is read.
-- Stings: *Polyergus mexicanus* (`lost` proposed; the abstract of Trager's 2013 revision says nothing on the sting), *Acromyrmex echinatior* (`functional|reduced` proposed; the PubMed paper cited is about the *Atta opaciceps* trail pheromone, and the morphometry PDF could not be opened), *Proceratium* (Staab et al. 2018, too large to download), *Typhlomyrmex* (a French chapter without a link) and *Stictoponera* (Kugler 1991, abstract only; the genus was then part of *Gnamptogenys*).
-- Chemistry: *Leptanilla* (`protein` proposed from gland ultrastructure; paper behind a login), *Harpegnathos saltator* (the cited sentence says only that the venom seems poor in phospholipase), *Iridomyrmex anceps* and *Liometopum microcephalum* (other-gland secretions; a reduced venom gland must be shown first).
-- Leads the user noted but did not propose as changes: Kugler (1978) on the attine sting apparatus, and subfamily-wide venom accounts.
+**Still open (the 2 draft rows).**
+- *Proceratium* sting: the file supplied for Staab et al. (2018) holds only the web page's header, not the article text.
+- *Stictoponera* sting: Kugler (1991) studied only Neotropical *Gnamptogenys*, and no *Stictoponera* species. Casadei-Ferreira et al. (2025) scanned the stingers of three *Stictoponera* species and class the genus among predatory lineages, but do not describe its sting as well developed or used. Coding it `functional` would go one step beyond the reading of morphology decided above, so it waits for the user's decision.
+
+**Proposed sources that did not code a state.** *Harpegnathos* chemistry stays `unknown`: Haight (2012) says the venom "has not yet been characterized chemically" and is "at least partly proteinaceous", which is not mainly protein. *Iridomyrmex* chemistry stays `unknown`: the paper supplied (Salado et al. 2023) is on the Argentine ant and does not mention *I. anceps*, and no source shows its venom gland reduced. *Liometopum* chemistry stays `unknown` by the user's decision. The *Pheidole* and *T. americanus* stings stay `unknown` (above). Leads the user noted but did not propose as changes: Kugler (1978) on the attine sting apparatus, and subfamily-wide venom accounts.
 
 **What the unknowns mean for the reconstruction.**
-- An `unknown` tip enters the phytools reconstruction with a uniform prior (1/3 per sting state, 1/4 per chemistry state). It adds no information on its own state; the model infers it from the tree and from rates estimated on the known tips. 11 sting tips and 32 chemistry tips are uniform.
-- Nodes whose descendants in the sample are all `unknown` are reconstructed from the model and the root prior, not from data. This holds for Ectatomminae on both characters, and for Leptanillinae, Proceratiinae, Amblyoponinae and Dorylinae on chemistry.
+- An `unknown` tip enters the phytools reconstruction with a uniform prior (1/3 per sting state, 1/4 per chemistry state). It adds no information on its own state; the model infers it from the tree and from rates estimated on the known tips. 8 sting tips and 31 chemistry tips are uniform.
+- Nodes whose descendants in the sample are all `unknown` are reconstructed from the model and the root prior, not from data. This holds for Proceratiinae, Amblyoponinae, Dorylinae and Ectatomminae on chemistry.
 - Chemistry has 4 states and few tips for two of them (2 `alkaloid`, 1 `non_venom_defence`), so rates into and out of those states will be poorly estimated.
-- **The species-only matrices give a sensitivity check.** They turn the 19 genus-level and 3 subfamily-level sting tips and the 7 genus-level chemistry tips into uniform priors. A node whose reconstructed state changes between the full and the species-only matrix rests on genus- or subfamily-level evidence. On species-level evidence alone, `reduced` survives in *M. pharaonis* and as half of *L. humile*.
+- **The species-only matrices give a sensitivity check.** They turn the 22 genus-level and 3 subfamily-level sting tips and the 8 genus-level chemistry tips into uniform priors. A node whose reconstructed state changes between the full and the species-only matrix rests on genus- or subfamily-level evidence. On species-level evidence alone, `reduced` survives in *M. pharaonis* and as half of *L. humile*.
 
 ## Files
 
 - [tables/sting_matrix.tsv](tables/sting_matrix.tsv) and [tables/chemistry_matrix.tsv](tables/chemistry_matrix.tsv): `dataset_id` and the probability of each state, one row per ant.
 - [tables/sting_matrix_species_only.tsv](tables/sting_matrix_species_only.tsv) and [tables/chemistry_matrix_species_only.tsv](tables/chemistry_matrix_species_only.tsv): the same, with genus-level and subfamily-level states as `unknown`.
 - [tables/summary.tsv](tables/summary.tsv): tips by `character`, `subfamily`, `state` and `level`.
-- [tables/review.tsv](tables/review.tsv): the user's review, one row per ant and character: the state before, the decision (`agree`, `fix` or `unsure`), any state, level, source or note proposed, the state after and the row's status.
 - The coding table and its sources stay in `config/`: [sting_traits.tsv](../../../config/sting_traits.tsv) (states, levels, source keys, evidence text and status) and [trait_sources.tsv](../../../config/trait_sources.tsv) (DOI, URL and citation of each source).
 
 ## Sources
 
-All 64 sources of [config/trait_sources.tsv](../../../config/trait_sources.tsv), with their source key. Tomalski et al. (1987) and Billen & Taylor (1993) are no longer cited, since the *Tapinoma* chemistry they supported is now `unknown`.
+All 68 sources of [config/trait_sources.tsv](../../../config/trait_sources.tsv), with their source key. Tomalski et al. (1987) and Billen & Taylor (1993) are no longer cited, since the *Tapinoma* chemistry they supported is now `unknown`.
 
 - Aili SR, Touchard A, Hayward R, Robinson SD, Pineda SS, Lalagüe H, Mrinalini, Vetter I, Undheim EAB, Kini RM, Escoubas P, Padula MP, Myers GSA, Nicholson GM (2020) An integrated proteomic and transcriptomic analysis reveals the venom complexity of the bullet ant Paraponera clavata. Toxins 12(5): 324. [doi:10.3390/toxins12050324](https://doi.org/10.3390/toxins12050324) (`aili_2020`)
 - Amor F, Ortega P (2014) Cataglyphis tartessica sp.n., a new ant species (Hymenoptera: Formicidae) in south-western Spain. Myrmecological News 19: 125-132 (DOI is the Zenodo deposit; worker description read in the Plazi treatment). [doi:10.5281/zenodo.19105](https://doi.org/10.5281/zenodo.19105) · [full text](https://treatment.plazi.org/id/0381406C-3614-484C-FF67-032FE7A9FA82) (`amor_2014`)
 - Ascoët S, Touchard A, Téné N, Lefranc B, Leprince J, Paquet F, Jouvensal L, Barassé V, Treilhou M, Billet A, Bonnafé E (2023) The mechanism underlying toxicity of a venom peptide against insects reveals how ants are master at disrupting membranes. iScience 26(3): 106157. [doi:10.1016/j.isci.2023.106157](https://doi.org/10.1016/j.isci.2023.106157) (`ascoet_2023`)
+- Billen J, Vanelderen N, Ito F (2022) Survey of the exocrine glands in workers of the ant Leptanilla clypeata. Insectes Sociaux 69: 215-228. [doi:10.1007/s00040-022-00861-9](https://doi.org/10.1007/s00040-022-00861-9) (`billen_2022`)
 - Blum MS, Moser JC, Cordero AD (1964) Chemical releasers of social behavior. II. Source and specificity of the odor trail substances in four attine genera (Hymenoptera: Formicidae). Psyche 71(1): 1-7. [doi:10.1155/1964/82896](https://doi.org/10.1155/1964/82896) · [full text](https://archive.org/download/biostor-174661/biostor-174661.pdf) (`blum_1964`)
 - Borowiec M (2016) Generic revision of the ant subfamily Dorylinae (Hymenoptera, Formicidae). ZooKeys 608: 1-280. [doi:10.3897/zookeys.608.9427](https://doi.org/10.3897/zookeys.608.9427) (`borowiec_2016`)
+- Camargo RS, Forti LC, de Matos CAO, Verza SS (2007) Description and morphometry of the sting apparatus in the three worker casts of Acromyrmex subterraneus brunneus (Formicidae, Attini). Sociobiology 50(3): 1097-1105 (read in the copy supplied by the user; the repository record is restricted). [URL](https://acervodigital.unesp.br/handle/11449/69979) (`camargo_2007`)
 - Ceolin Mariano DO, de Oliveira ÚC, Zaharenko AJ, Pimenta DC, Rádis-Baptista G, Prieto-da-Silva ÁRB (2019) Bottom-up proteomic analysis of polypeptide venom components of the giant ant Dinoponera quadriceps. Toxins 11(8): 448. [doi:10.3390/toxins11080448](https://doi.org/10.3390/toxins11080448) (`ceolinmariano_2019`)
 - Chen J (2023) Chemistry and functions of imported fire ant venom. Toxins 15(8): 489. [doi:10.3390/toxins15080489](https://doi.org/10.3390/toxins15080489) (`chen_2023`)
 - Chen J, Rashid T, Feng G, Zhao L, Oi D, Drees BM (2013) Defensive chemicals of tawny crazy ants, Nylanderia fulva (Hymenoptera: Formicidae) and their toxicity to red imported fire ants, Solenopsis invicta (Hymenoptera: Formicidae). Toxicon 76: 160-166. [doi:10.1016/j.toxicon.2013.09.018](https://doi.org/10.1016/j.toxicon.2013.09.018) (`chen_2013`)
@@ -257,6 +260,7 @@ All 64 sources of [config/trait_sources.tsv](../../../config/trait_sources.tsv),
 - Kempraj V, Park SJ, De Faveri S, Taylor PW (2020) Overlooked scents: chemical profile of soma, volatile emissions and trails of the green tree ant, Oecophylla smaragdina. Molecules 25(9): 2112. [doi:10.3390/molecules25092112](https://doi.org/10.3390/molecules25092112) (`kempraj_2020`)
 - Koch L, Andreotti S, Schubert M, Liebhart E, Zürbig AM, Gatzki J, et al., Niedermeyer THJ, Tragust S (2026) Beyond formic acid: peptides in carpenter ant venoms aid in disease protection. Science Advances 12(20): eaed4078. [doi:10.1126/sciadv.aed4078](https://doi.org/10.1126/sciadv.aed4078) (`koch_2026`)
 - Koch L, Niedermeyer THJ, Tragust S (2025) Acid reign: formicine ants and their venoms. Myrmecological News 35: 1-27. [doi:10.25849/myrmecol.news_035:001](https://doi.org/10.25849/myrmecol.news_035:001) (`koch_2025`)
+- Lacau S, Villemant C, Jahyny B, Delabie JHC (2008) Typhlomyrmex Mayr, 1862: un genre méconnu de petites fourmis cryptiques et prédatrices (Ectatomminae: Typhlomyrmecini). In: Jiménez E, Fernández F, Arias TM, Lozano-Zambrano FH (eds) Sistemática, biogeografía y conservación de las hormigas cazadoras de Colombia. Instituto de Investigación de Recursos Biológicos Alexander von Humboldt, Bogotá. ISBN 978-958-8343-18-1 (no DOI; read in the copy supplied by the user). [URL](https://search.worldcat.org/search?q=bn:9789588343181) (`lacau_2008`)
 - Larabee FJ, Suarez AV (2015) Mandible-powered escape jumps in trap-jaw ants increase survival rates during predator-prey encounters. PLOS ONE 10(5): e0124871. [doi:10.1371/journal.pone.0124871](https://doi.org/10.1371/journal.pone.0124871) (`larabee_2015`)
 - Lee CC, Chiu MC, Shih CH, Yang CCS, Liu HC, Lin CC (2021) The role of anthropogenic disturbance and invasion of yellow crazy ant in a recent decline of land crab population. Scientific Reports 11: 12234. [doi:10.1038/s41598-021-91732-z](https://doi.org/10.1038/s41598-021-91732-z) (`lee_2021`)
 - Legakis A (1979) Aspects of chemical communication in Pharaoh's ant, Monomorium pharaonis (L.). PhD thesis, University of Southampton. [URL](https://eprints.soton.ac.uk/id/eprint/402371/1/79154655.pdf) (`legakis_1979`)
@@ -289,6 +293,7 @@ All 64 sources of [config/trait_sources.tsv](../../../config/trait_sources.tsv),
 - Touchard A, Labrière N, Roux O, Petitclerc F, Orivel J, Escoubas P, Koh JMS, Nicholson GM, Dejean A (2014) Venom toxicity and composition in three Pseudomyrmex ant species having different nesting modes. Toxicon 88: 67-76. [doi:10.1016/j.toxicon.2014.05.022](https://doi.org/10.1016/j.toxicon.2014.05.022) (`touchard_2014`)
 - Touchard A, Robinson SD, Lalagüe H, Ascoët S, Billet A, Dejean A, Téné NJ, Petitclerc F, Troispoux V, Treilhou M, Bonnafé E, Vetter I, Vizueta J, Moreau CS, Orivel J, Tysklind N (2024) Adaptive trade-offs between vertebrate defence and insect predation drive Amazonian ant venom evolution. Proceedings of the Royal Society B 291(2035): 20242184. [doi:10.1098/rspb.2024.2184](https://doi.org/10.1098/rspb.2024.2184) · [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11576106/) (`touchard_2024b`)
 - Touchard A, Téné N, Song PCT, Lefranc B, Leprince J, Treilhou M, Bonnafé E (2018) Deciphering the molecular diversity of an ant venom peptidome through a venomics approach. Journal of Proteome Research 17(10): 3503-3516 (abstract only read). [doi:10.1021/acs.jproteome.8b00452](https://doi.org/10.1021/acs.jproteome.8b00452) (`touchard_2018`)
+- Trager JC (2013) Global revision of the dulotic ant genus Polyergus (Hymenoptera: Formicidae, Formicinae, Formicini). Zootaxa 3722(4): 501-548. [doi:10.11646/zootaxa.3722.4.5](https://doi.org/10.11646/zootaxa.3722.4.5) (`trager_2013`)
 - Tragust S, Herrmann C, Häfner J, Braasch R, Tilgen C, Hoock M, Milidakis MA, Gross R, Feldhaar H (2020) Formicine ants swallow their highly acidic poison for gut microbial selection and control. eLife 9: e60287. [doi:10.7554/eLife.60287](https://doi.org/10.7554/eLife.60287) (`tragust_2020`)
 - Traniello JFA (1982) Population structure and social organization in the primitive ant Amblyopone pallipes (Hymenoptera: Formicidae). Psyche 89(1-2): 65-80. [doi:10.1155/1982/79349](https://doi.org/10.1155/1982/79349) · [full text](https://groups.csail.mit.edu/mac/projects/psyche/89/89-065.html) (`traniello_1982`)
 - Wang B, Xiao Q, Li X, Wang J, Zhu J (2023) Proteinaceous venom expression of the yellow meadow ant, Lasius flavus (Hymenoptera: Formicidae). Toxins 15(2): 106. [doi:10.3390/toxins15020106](https://doi.org/10.3390/toxins15020106) (`wang_2023`)

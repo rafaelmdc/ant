@@ -39,7 +39,7 @@ def test_coverage_and_levels():
         == []
     )
     two = [r["species"] for r in TRAITS if "|" in r["sting"]]
-    assert sorted(two) == ["Linepithema humile", "Tapinoma melanocephalum"]
+    assert sorted(two) == ["Acromyrmex echinatior", "Linepithema humile", "Tapinoma melanocephalum"]
     assert not [r for r in TRAITS if "|" in r["chemistry"]]
 
 
@@ -52,7 +52,7 @@ def test_coverage_and_levels():
 )
 def test_states_by_subfamily(character, header):
     states = {
-        "sting": ["functional", "reduced", "lost", "reduced|lost", "unknown"],
+        "sting": ["functional", "reduced", "lost", "functional|reduced", "reduced|lost", "unknown"],
         "chemistry": ["protein", "alkaloid", "formic_acid", "non_venom_defence", "unknown"],
     }[character]
     shown = md_table(TEXT, *header)

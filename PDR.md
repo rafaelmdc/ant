@@ -199,7 +199,7 @@ Decided 23 November 2026, before any run on the real families. Step 8 ([#26](htt
 - **GeneRax** (likelihood, UndatedDL), one run per family and species tree, starting from the Step 6 tree, without reconciliation sampling. One GTR+G model for all sites (decided by the user, 23 November 2026), because GeneRax does not honour partitions: of a partition file it uses only the first model ([check](docs/reports/s08_reconciliation/checks/generax_build.md)). The saturated third positions therefore have no model of their own. GeneRax chooses its own root, so the root comparison is Notung's alone.
 - **Robust events** (decided by the user, 23 November 2026). Duplications and losses are counted per species-tree branch, and a branch is identified by the species below it. The robust count is the lowest over Notung with rearrangement (every root, every optimal rearrangement) and GeneRax, under both species trees. A branch found in only one species tree is never robust. What exceeds the robust count is labelled by what it depends on: the method, the species tree, the root, or only the choice among tied rearrangements. Equal counts on a branch do not prove that both methods mean the same event.
 - **Losses for Step 9.** Every loss inferred by Notung with rearrangement or by GeneRax, robust or not, goes to Step 9 with the species below its branch. Losses seen only on the trees before rearrangement do not.
-- **Figure** (decided by the user, 23 November 2026). The events are drawn as a supplementary figure marked unverified (Fig. S3, redrawn on 23 November 2026 with the same numbers; its key now reads "loss inferred, not yet checked"). Fig. 3 waits for Step 9 (done on 24 November 2026; Fig. 3 is not drawn yet).
+- **Figure** (decided by the user, 23 November 2026). The events are drawn as a supplementary figure marked unverified (Fig. S3, redrawn on 23 November 2026 with the same numbers; its key now reads "loss inferred, not yet checked"). Fig. 3 waited for Step 9 (done on 24 November 2026) and is drawn in Step 10b (26 November 2026).
 
 ## Step 9 rules
 
@@ -315,7 +315,11 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Sting: 24 species-level, 22 genus-level, 3 subfamily-level and 7 `unknown`; three two-state tips (*Linepithema humile* and *Tapinoma melanocephalum*, `reduced|lost`; *Acromyrmex*, `functional|reduced`). Chemistry: 17 species-level, 8 genus-level and 31 `unknown`.
    - The review coded a `functional` sting in *Leptanilla*, *Proceratium*, *Probolomyrmex*, *Mystrium*, *Cerapachys*, *Cardiocondyla* and *Typhlomyrmex*, a `reduced` sting in *Monomorium pharaonis* (species level), `functional|reduced` in *Acromyrmex*, `lost` in *Polyergus*, a `protein` venom in *Leptanilla*, and made *Tapinoma* chemistry `unknown`.
    - Formicinae are well coded (11 of 11 `lost`, 10 of 11 `formic_acid`). No species- or genus-level source calls a dolichoderine sting vestigial, so three dolichoderine stings are coded from the subfamily-wide statement; `reduced` is also coded in *Dorylus*, *Atta*, *Cyphomyrmex* (genus level) and *M. pharaonis*.
-   - The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) is next, as Step 10b; its rules were set on 26 November 2026 ([Step 10b rules](#step-10b-rules)), before it was run.
+   - The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) is done as Step 10b (`s10b_ancestral_states/20261126T195252Z`; [report](docs/reports/s10b_ancestral_states/README.md)), by the rules set on 26 November 2026 before it was run ([Step 10b rules](#step-10b-rules)).
+     - ER is selected in every run; for the sting, the ordered model fits almost as well (ΔAIC 0.08).
+     - The ancestral ant had a functional sting (p = 0.993). The sting was lost once, on the formicine stem, and reduced about four times (median 4, 95% interval 3–5): Dolichoderinae, the attines, *Dorylus* and *M. pharaonis*.
+     - The root and the species tree change nothing. With species-level tips only, the dolichoderine and attine reductions are no longer supported (reductions 2, 1–3): three of the four rest on genus- or subfamily-level evidence.
+     - Fig. 3 (the sting with the Ag5 and PLA1 events) and Fig. S5 (venom chemistry) are drawn. Step 11 is next.
 8. Step 7 ([#16](https://github.com/rafaelmdc/ant/issues/16)–[#18](https://github.com/rafaelmdc/ant/issues/18)) is done (`s07_species_tree/20261122T172112Z`; [report](docs/reports/s07_species_tree/README.md)). It used 1,202 BUSCO genes single-copy in all 60 taxa and took 3 h 17 min on the laptop.
    - The concatenated tree (200 genes) and the ASTRAL tree (1,202 gene trees) differ by 4 of 57 branches (RF 8), in the poneroids and at the base of Myrmicinae. Each differs from the GAGA tree by 2 branches on the 50 shared ants.
    - The disputed branches have gCF 12–27%. Their sites split about equally in the poneroids; at the base of Myrmicinae, genes and sites prefer different arrangements. These data do not resolve them.
@@ -338,7 +342,7 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Four intact missed copies triggered the one rerun (`s09_loss_verification_rerun/20261124T003520Z`): robust Ag5 losses 31 → 38 and duplications 48 → 54, PLA1 19 → 21 and 24 → 30. Most changes are not on the branches of the new copies, so the event counts depend on the gene trees. The rerun replaces nothing.
    - Corrected after results were read, without changing a rule: the sensitivity control; undetermined loci on annotated genes; models over two genes ([Step 9 rules](#step-9-rules)). The first rerun, with three copies, was replaced.
    - Post hoc, the rule "broken = any in-frame stop" being kept: 3 of 56 unannotated broken loci owe their stop to an intron boundary ([check](docs/reports/s09_loss_verification/checks/splice_stops.md)).
-   - Still to do: Fig. 3, and a later pass over all figures.
+   - Still to do: a later pass over all figures.
 
 ## Sources
 

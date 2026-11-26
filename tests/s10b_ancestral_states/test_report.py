@@ -1,0 +1,173 @@
+"""The numbers of the Step 10b report, against its committed tables."""
+
+from collections import Counter
+
+import pytest
+
+from tests.conftest import ROOT, agrees, md_table, report, says, tsv
+
+TEXT = report("s10b_ancestral_states")
+TABLES = "docs/reports/s10b_ancestral_states/tables/"
+FITS = tsv(TABLES + "fits.tsv")
+COUNTS = {(r["run"], r["count"]): r for r in tsv(TABLES + "counts.tsv")}
+AGREEMENT = tsv(TABLES + "agreement.tsv")
+RUNS = {
+    "Sting, main": "sting_main",
+    "Sting, root `functional`": "sting_root",
+    "Sting, species-level tips": "sting_species",
+    "Sting, ASTRAL tree": "sting_astral",
+    "Chemistry, main": "chem_main",
+    "Chemistry, species-level tips": "chem_species",
+    "Chemistry, ASTRAL tree": "chem_astral",
+}
+COUNT_RUNS = {
+    "Main": "sting_main",
+    "Root `functional`": "sting_root",
+    "Species-level tips": "sting_species",
+    "ASTRAL tree": "sting_astral",
+}
+
+
+def nodes(run):
+    return {r["branch"]: r for r in tsv(TABLES + f"nodes_{run}.tsv")}
+
+
+def fit(run, model):
+    [row] = [r for r in FITS if (r["run"], r["model"]) == (run, model)]
+    return row
+
+
+def interval(run, count):
+    r = COUNTS[(run, count)]
+    return f"{r['median']} ({r['low']}–{r['high']})"
+
+
+def test_model_table():
+    for cells in md_table(TEXT, "Run", "ER (AIC)"):
+        run = RUNS[cells[0]]
+        for model, cell in zip(["ER", "ordered", "ARD"], cells[1:4], strict=True):
+            if cell:
+                assert agrees(cell, float(fit(run, model)["AIC"])), (run, model)
+        [selected] = [r["model"] for r in FITS if r["run"] == run and r["selected"] == "yes"]
+        assert cells[4] == selected
+    assert {r["model"] for r in FITS if r["selected"] == "yes"} == {"ER"}
+
+
+def test_er_against_ordered_in_summary():
+    er, ordered = (float(fit("sting_main", m)["AIC"]) for m in ("ER", "ordered"))
+    assert (
+        says(TEXT, f"AIC {er:.2f} against {ordered:.2f}", f"a difference of {ordered - er:.2f}")
+        == []
+    )
+    assert says(TEXT, f"(ΔAIC {ordered - er:.2f})") == []
+
+
+def test_ard_warnings():
+    assert all("rate at lower bound" in r["warning"] for r in FITS if r["model"] == "ARD")
+    assert "upper bound" in fit("sting_species", "ARD")["warning"]
+
+
+@pytest.mark.parametrize(
+    "label, branch",
+    [
+        ("Formicidae (all ants)", "B122"),
+        ("Formicinae", "B113"),
+        ("Dolichoderinae", "B093"),
+        ("*Iridomyrmex* + *Linepithema*", "B072"),
+        ("*Cyphomyrmex* + *Acromyrmex* (attines)", "B105"),
+        ("Dorylinae", "B087"),
+        ("*Monomorium* + *Solenopsis*", "B066"),
+        ("Myrmicinae", "B116"),
+    ],
+)
+def test_node_table(label, branch):
+    [cells] = [c for c in md_table(TEXT, "Node", "Main run") if c[0] == label]
+    for cell, run in zip(cells[1:], ["sting_main", "sting_species"], strict=True):
+        n = nodes(run)[branch]
+        state, p, tier = (x.strip() for x in cell.split(","))
+        assert (state, tier) == (n["top_state"], n["tier"])
+        assert agrees(p, float(n["p"]))
+
+
+def test_all_called_in_main():
+    tiers = Counter(n["tier"] for n in nodes("sting_main").values())
+    assert tiers == {"called": 55}
+    assert says(TEXT, "55 of 55 inner nodes") == []
+
+
+def test_summary_states():
+    main, chem = nodes("sting_main"), nodes("chem_main")
+    assert says(TEXT, f"p = {float(main['B122']['p']):.3f}, with the root left open") == []
+    assert says(TEXT, f"is `lost`, p = {float(main['B113']['p']):.3f}") == []
+    assert says(TEXT, f"`reduced`, p = {float(main['B093']['p']):.3f}") == []
+    assert says(TEXT, f"`reduced`, p = {float(main['B105']['p']):.3f}") == []
+    assert says(TEXT, f"protein venom (called, p = {float(chem['B122']['p']):.3f})") == []
+    assert says(TEXT, f"formicine stem (called, p = {float(chem['B113']['p']):.3f})") == []
+    assert chem["B066"]["top_state"] == "alkaloid" and chem["B066"]["tier"] == "favoured"
+    assert says(TEXT, f"`alkaloid` (p = {float(chem['B066']['p']):.3f})") == []
+    assert chem["B093"]["tier"] == "unresolved"
+    assert says(TEXT, f"`non_venom_defence`, p = {float(chem['B093']['p']):.3f}") == []
+    tiers = Counter(n["tier"] for n in nodes("chem_main").values())
+    assert says(TEXT, f"{tiers['called']} nodes are called, {tiers['favoured']} favoured and "
+                      f"{tiers['unresolved']} unresolved") == []  # fmt: skip
+
+
+def test_counts_table():
+    for cells in md_table(TEXT, "Run", "Losses"):
+        run = COUNT_RUNS[cells[0]]
+        for count, cell in zip(["losses", "reductions", "stepping_stones", "excluded"], cells[1:],
+                               strict=True):  # fmt: skip
+            assert cell == interval(run, count), (run, count)
+    assert (
+        says(TEXT, f"median number of losses is {COUNTS[('sting_main', 'losses')]['median']}") == []
+    )
+    reverse = [
+        r for (run, count), r in COUNTS.items()
+        if run.startswith("sting") and (count.startswith("lost>") or count == "reduced>functional")
+    ]  # fmt: skip
+    assert {r["median"] for r in reverse} == {"0"}
+
+
+def test_chemistry_changes():
+    for state, shown in [("alkaloid", "1–3"), ("formic_acid", "1–3"), ("non_venom_defence", "0–2")]:
+        r = COUNTS[("chem_main", f"protein>{state}")]
+        assert r["median"] == "1" and f"{r['low']}–{r['high']}" == shown
+    assert says(TEXT, "intervals of 1–3, 1–3 and 0–2 in the main run") == []
+
+
+def test_agreement_table():
+    names = {
+        "Sting, root `functional`": "sting_root",
+        "Sting, species-level tips": "sting_species",
+        "Sting, ASTRAL tree": "sting_astral",
+        "Chemistry, species-level tips": "chem_species",
+        "Chemistry, ASTRAL tree": "chem_astral",
+    }
+    for cells in md_table(TEXT, "Check", "Nodes agree"):
+        check = names[cells[0]]
+        n = Counter(r["agrees"] for r in AGREEMENT if (r["check"], r["kind"]) == (check, "node"))
+        c = Counter(r["agrees"] for r in AGREEMENT if (r["check"], r["kind"]) == (check, "count"))
+        expected = [n["yes"], n["no"], n["not in this tree"], n["not tested"]]
+        assert [int(x) for x in cells[1:5]] == expected, check
+        assert cells[5] == f"{c['yes']} of {sum(c.values())}"
+
+
+def test_species_check_disagreements():
+    bad = [r for r in AGREEMENT if r["check"] == "sting_species" and r["agrees"] == "no"]
+    labels = {n["key"]: n["label"] for n in nodes("sting_main").values()}
+    dolicho_marks = ("Iridomyrmex", "Tapinoma", "Dolichoderinae")
+    dolicho = [r for r in bad if any(m in labels.get(r["item"], "") for m in dolicho_marks)]
+    assert len([r for r in bad if r["kind"] == "node"]) == 9 and len(dolicho) == 3
+    assert {r["item"] for r in bad if r["kind"] == "count"} == {"functional>reduced", "reductions"}
+    assert all(r["main"].startswith("called reduced") for r in bad if r["kind"] == "node")
+    reductions = interval("sting_species", "reductions")
+    assert says(TEXT, f"reductions fall to {reductions}") == []
+
+
+def test_parsimony_steps():
+    def steps(run):
+        return (ROOT / TABLES / f"parsimony_{run}.tsv").read_text().splitlines()[0]
+
+    assert [steps(r) for r in ["sting_main", "sting_root", "sting_astral"]] == ["# steps=6"] * 3
+    assert steps("sting_species") == "# steps=4" and steps("chem_main") == "# steps=3"
+    assert says(TEXT, "Parsimony needs 6 steps", "Chemistry needs 3 steps") == []

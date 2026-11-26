@@ -1,0 +1,55 @@
+check	expected	observed	pass
+run status	success	success	yes
+sting_main: tips	56	56	yes
+sting_main: inner nodes	55	55	yes
+sting_main: marginals sum to 1	< 1e-6	5.2e-09	yes
+sting_main: marginals for every inner node	55	55	yes
+sting_main: maps	500	500	yes
+sting_main: one selected model	1	ER	yes
+sting_main: fit warnings	reported	ARD: rate at lower bound	info
+sting_root: tips	56	56	yes
+sting_root: inner nodes	55	55	yes
+sting_root: marginals sum to 1	< 1e-6	4.9e-09	yes
+sting_root: marginals for every inner node	55	55	yes
+sting_root: maps	500	500	yes
+sting_root: one selected model	1	ER	yes
+sting_root: fit warnings	reported	ARD: rate at lower bound	info
+sting_root: root fixed functional	1	1	yes
+sting_species: tips	56	56	yes
+sting_species: inner nodes	55	55	yes
+sting_species: marginals sum to 1	< 1e-6	1.0e-08	yes
+sting_species: marginals for every inner node	55	55	yes
+sting_species: maps	500	500	yes
+sting_species: one selected model	1	ER	yes
+sting_species: fit warnings	reported	ARD: rate at lower bound; rate at upper bound	info
+sting_astral: tips	56	56	yes
+sting_astral: inner nodes	55	55	yes
+sting_astral: marginals sum to 1	< 1e-6	5.2e-09	yes
+sting_astral: marginals for every inner node	55	55	yes
+sting_astral: maps	500	500	yes
+sting_astral: one selected model	1	ER	yes
+sting_astral: fit warnings	reported	ARD: rate at lower bound	info
+chem_main: tips	56	56	yes
+chem_main: inner nodes	55	55	yes
+chem_main: marginals sum to 1	< 1e-6	7.0e-09	yes
+chem_main: marginals for every inner node	55	55	yes
+chem_main: maps	500	500	yes
+chem_main: one selected model	1	ER	yes
+chem_main: fit warnings	reported	ARD: rate at lower bound	info
+chem_species: tips	56	56	yes
+chem_species: inner nodes	55	55	yes
+chem_species: marginals sum to 1	< 1e-6	1.0e-08	yes
+chem_species: marginals for every inner node	55	55	yes
+chem_species: maps	500	500	yes
+chem_species: one selected model	1	ER	yes
+chem_species: fit warnings	reported	ARD: rate at lower bound	info
+chem_astral: tips	56	56	yes
+chem_astral: inner nodes	55	55	yes
+chem_astral: marginals sum to 1	< 1e-6	7.0e-09	yes
+chem_astral: marginals for every inner node	55	55	yes
+chem_astral: maps	500	500	yes
+chem_astral: one selected model	1	ER	yes
+chem_astral: fit warnings	reported	ARD: rate at lower bound	info
+ASTRAL against concatenated: same ants	56	56	yes
+ASTRAL against concatenated: Robinson–Foulds	Step 7: 8	8	info
+agreement: every check compared	chem_astral,chem_species,sting_astral,sting_root,sting_species	chem_astral,chem_species,sting_astral,sting_root,sting_species	yes

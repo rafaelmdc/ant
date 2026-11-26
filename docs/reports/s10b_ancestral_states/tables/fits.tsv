@@ -1,0 +1,19 @@
+run	model	k	lnL	AIC	selected	warning
+sting_main	ER	1	-21.22405798	44.44811596	yes	
+sting_main	ARD	6	-19.13777829	50.27555658	no	rate at lower bound
+sting_main	ordered	1	-21.26564478	44.53128957	no	
+sting_root	ER	1	-20.13280145	42.26560291	yes	
+sting_root	ARD	6	-18.039166	48.07833201	no	rate at lower bound
+sting_root	ordered	1	-20.18220327	42.36440653	no	
+sting_species	ER	1	-11.97505628	25.95011256	yes	
+sting_species	ARD	6	-10.41052986	32.82105972	no	rate at lower bound; rate at upper bound
+sting_species	ordered	1	-13.5185424	29.03708479	no	
+sting_astral	ER	1	-21.23323196	44.46646391	yes	
+sting_astral	ARD	6	-19.14956856	50.29913712	no	rate at lower bound
+sting_astral	ordered	1	-21.27627487	44.55254973	no	
+chem_main	ER	1	-14.72274251	31.44548501	yes	
+chem_main	ARD	12	-13.07230684	50.14461368	no	rate at lower bound
+chem_species	ER	1	-13.98840605	29.9768121	yes	
+chem_species	ARD	12	-12.33545712	48.67091424	no	rate at lower bound
+chem_astral	ER	1	-14.73774504	31.47549009	yes	
+chem_astral	ARD	12	-13.08681714	50.17363428	no	rate at lower bound

@@ -80,7 +80,7 @@ draw <- function(p, layout_file = NULL) {
   lg1 <- legend("topleft", inset = c(0, -0.005), bty = "n", cex = 0.6,
                 title = sub_title, title.adj = 0, legend = used,
                 pch = 15, col = sub_cols[used], pt.cex = 1.1)
-  sting_title <- "Sting state, from the literature (draft)"
+  sting_title <- "Sting state, from the literature"
   sting_text <- c(names(sting_cols), "unknown", "two squares: uncertain between two states",
                   "tip states for the ancestral-state reconstruction")
   lg2 <- legend("topleft", inset = c(0, 0.11), bty = "n", cex = 0.6, title = sting_title,

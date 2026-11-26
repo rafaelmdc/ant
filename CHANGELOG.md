@@ -2,6 +2,16 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-26
+
+### Step 10: the user's review of the sting and venom coding (`s10_trait_evolution/20261126T001754Z`)
+- **Review** (the user, 24–25 November 2026): all 112 judgements (sting and chemistry of 56 ants) were checked against their sources in a review sheet: 70 agreed, 26 fixes, 16 unsure. 47 rows are now `reviewed`; 9 stay `draft`, each waiting for a source the user proposed that could not be opened or did not support the change.
+- **Sources opened before coding.** Each proposed source was read before use; the user supplied the papers that could not be reached online. Only text found in a source is quoted.
+- **Changes:** `functional` stings in *Leptanilla* (Masuko 1990), *Probolomyrmex* (Hita Garcia & Fisher 2014), *Mystrium camillae* (Eguchi et al. 2014), *Cerapachys* (General & Alpert 2012) and *Cardiocondyla* (MacGown 2016); a `reduced` sting in *Monomorium pharaonis* (Legakis 1979), whose `alkaloid` chemistry moves to species level; *Tapinoma* chemistry becomes `unknown`, so Tomalski et al. (1987) and Billen & Taylor (1993) are no longer cited. 64 sources.
+- **Rules applied as written, with the user's decisions (25 November 2026):** poison-gland trail pheromones do not code chemistry; another gland's chemicals code `non_venom_defence` only where the venom gland is shown reduced; subfamily-wide venom statements do not code a tip. A well-developed sting in a taxonomic description is read as `functional` (post hoc). [PDR, Step 10 rules](PDR.md#step-10-rules).
+- **Fig. 1** redrawn with the reviewed sting states (six tips changed); its key no longer says "draft". The trees are unchanged.
+- **Tests:** the Step 10 report test checks the review status against the table.
+
 ## 2026-11-24
 
 ### Documentation of Steps 1–10 checked against the data

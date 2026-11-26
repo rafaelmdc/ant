@@ -1,8 +1,8 @@
 dataset_id	species	character	before_state	before_level	decision	proposed_state	proposed_level	proposed_source	note	after_state	after_level	row_status
 GAGA-0392	Leptanilla sp.	sting	unknown	-	fix	functional	-	https://www.researchgate.net/publication/225459263_Behavior_and_ecology_of_the_enigmatic_antLeptanilla_japonica_Baroni_Urbani_Hymenoptera_Formicidae_Leptanillinae	-	functional	genus	reviewed
 GAGA-0392	Leptanilla sp.	chemistry	unknown	-	fix	protein	species	10.1007/s00040-022-00861-9	-	protein	genus	reviewed
-GAGA-0537	Proceratium cf. bruelheidei	sting	unknown	-	fix	functional	-	https://zookeys.pensoft.net/article/24908/list/9/	-	unknown	-	draft
-GAGA-0537	Proceratium cf. bruelheidei	chemistry	unknown	-	agree	-	-	-	-	unknown	-	draft
+GAGA-0537	Proceratium cf. bruelheidei	sting	unknown	-	fix	functional	-	https://zookeys.pensoft.net/article/24908/list/9/	-	functional	species	reviewed
+GAGA-0537	Proceratium cf. bruelheidei	chemistry	unknown	-	agree	-	-	-	-	unknown	-	reviewed
 GAGA-0580	Probolomyrmex sp.	sting	unknown	-	fix	functional	-	https://dez.pensoft.net/article/1129/	-	functional	genus	reviewed
 GAGA-0580	Probolomyrmex sp.	chemistry	unknown	-	agree	-	-	-	-	unknown	-	reviewed
 GAGA-0391	Stigmatomma sp.	sting	functional	genus	fix	-	-	-	Shouldn't we replace the species name with Stigmatomma pallipes if using its state instead of .sp, or is it to just maintain the NCBI agreement since (I assume) the reference is not sure of what species it is from. Either way, I agree with the states.	functional	genus	reviewed
@@ -55,8 +55,8 @@ GAGA-0336	Oecophylla smaragdina	sting	lost	species	agree	-	-	-	-	lost	species	re
 GAGA-0336	Oecophylla smaragdina	chemistry	formic_acid	species	agree	-	-	-	-	formic_acid	species	reviewed
 GAGA-0354	Cataglyphis aenescens	sting	lost	genus	agree	-	-	-	-	lost	genus	reviewed
 GAGA-0354	Cataglyphis aenescens	chemistry	formic_acid	genus	agree	-	-	-	-	formic_acid	genus	reviewed
-GAGA-0306	Stictoponera bicolor	sting	unknown	-	fix	functional	-	https://academic.oup.com/evolut/article/79/1/80/7811365 and https://digitalcommons.unl.edu/insectamundi/409/	I think you didnt find it because Stictoponera was classified under Gnamptogenys until its reinstatement in 2022, academic literature addresses its sting apparatus across both genus names.	unknown	-	draft
-GAGA-0306	Stictoponera bicolor	chemistry	unknown	-	unsure	-	-	-	Subfamily (Ectatomminae) declares a peptide- and protein-rich profile. https://www.mdpi.com/2072-6651/8/1/30	unknown	-	draft
+GAGA-0306	Stictoponera bicolor	sting	unknown	-	fix	functional	-	https://academic.oup.com/evolut/article/79/1/80/7811365 and https://digitalcommons.unl.edu/insectamundi/409/	I think you didnt find it because Stictoponera was classified under Gnamptogenys until its reinstatement in 2022, academic literature addresses its sting apparatus across both genus names.	unknown	-	reviewed
+GAGA-0306	Stictoponera bicolor	chemistry	unknown	-	unsure	-	-	-	Subfamily (Ectatomminae) declares a peptide- and protein-rich profile. https://www.mdpi.com/2072-6651/8/1/30	unknown	-	reviewed
 GAGA-0234	Typhlomyrmex rogenhoferi	sting	unknown	-	fix	functional	-	\"Typhlomyrmex Mayr, 1862: un genre méconnu de petites fourmis cryptiques et prédatrices (Ectatomminae: Typhlomyrmecini)\" (pp. 241–283)	-	functional	genus	reviewed
 GAGA-0234	Typhlomyrmex rogenhoferi	chemistry	unknown	-	unsure	-	-	-	https://www.biorxiv.org/content/10.64898/2026.09.24.754088v1.full.pdf. Protein profile like the rest of the family?	unknown	-	reviewed
 NCBI-0002	Solenopsis invicta	sting	functional	species	agree	-	-	-	-	functional	species	reviewed

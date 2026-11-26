@@ -23,7 +23,8 @@ def test_coverage_and_levels():
     status = Counter(r["status"] for r in TRAITS)
     assert len(TRAITS) == 56 and set(status) <= {"draft", "reviewed"}
     assert says(TEXT, f"Status: {status['reviewed']} rows reviewed, {status['draft']} draft") == []
-    assert says(TEXT, f"Still open (the {status['draft']} draft rows)") == []
+    if status["draft"]:
+        assert says(TEXT, f"Still open (the {status['draft']} draft rows)") == []
     assert (
         says(
             TEXT,

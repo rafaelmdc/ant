@@ -1,6 +1,6 @@
 """Enforce the layout of the test suite (docs/design_system.md §10): it mirrors scripts/."""
 
-from tests.conftest import ROOT
+from tests.conftest import ROOT, step_dirs
 from tests.layout.test_step_layout import STEP_NAMES
 
 TESTS = ROOT / "tests"
@@ -23,7 +23,7 @@ def test_every_test_folder_is_a_step_or_shared():
 
 
 def test_every_step_with_scripts_has_its_test_folder():
-    steps = {p.name for p in (ROOT / "scripts").glob("s[0-9][0-9]_*") if p.is_dir()}
+    steps = {p.name for p in step_dirs(ROOT / "scripts")}
     assert sorted(steps - set(_folders())) == []
 
 

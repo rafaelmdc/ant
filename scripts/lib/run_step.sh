@@ -5,8 +5,8 @@ set -euo pipefail
 # shellcheck source=common.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/common.sh"
 
-if [[ $# -ne 1 || ! "$1" =~ ^s[0-9]{2}$ ]]; then
-  echo "usage: run_step.sh sNN" >&2
+if [[ $# -ne 1 || ! "$1" =~ ^s[0-9]{2}[a-z]?$ ]]; then
+  echo "usage: run_step.sh sNN (or sNNx, a lettered step)" >&2
   exit 2
 fi
 

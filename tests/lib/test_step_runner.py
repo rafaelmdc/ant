@@ -226,3 +226,20 @@ def test_missing_env_error_names_override_variable(repo):
     result = bash(repo, "in_env no-such-env true")
     assert result.returncode != 0
     assert "ANT_CONDA_ENVS" in result.stderr
+
+
+def test_lettered_step_name_is_accepted(repo):
+    lettered = repo / "scripts" / "s98b_fake"
+    lettered.mkdir()
+    (lettered / "run.sh").write_text((repo / "scripts" / "s98_fake" / "run.sh").read_text())
+    result = run_step(repo, "s98b")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (repo / "results" / "s98b_fake" / ".done").exists()
+    assert not (repo / "results" / "s98_fake").exists()
+
+
+@pytest.mark.parametrize("name", ["s1b", "s98bb", "s98B"])
+def test_bad_step_name_is_rejected(repo, name):
+    result = run_step(repo, name)
+    assert result.returncode == 2
+    assert "usage" in result.stderr

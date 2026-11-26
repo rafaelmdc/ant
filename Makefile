@@ -5,7 +5,7 @@ SHELL := /bin/bash
 # (s10b); s11 is still to come.
 STEPS := $(sort $(foreach d,$(wildcard scripts/s[0-9][0-9]_* scripts/s[0-9][0-9][a-z]_*),$(firstword $(subst _, ,$(notdir $(d))))))
 # Steps with checks.py: make checks-sNN checks the run whose results are in results/ (.done).
-CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08 checks-s09
+CHECKS := checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08 checks-s09 checks-s10b
 ENVS := ant-py ant-phylo ant-generax ant-busco ant-r ant-signalp
 
 .PHONY: help envs check check-signalp $(STEPS) $(CHECKS) checks figures fig-s1 fig-1 fig-2 fig-4 fig-s3 fig-s4 \
@@ -37,7 +37,7 @@ check-signalp: ## Check an installed SignalP 6.0 against UniProt's signal peptid
 $(STEPS):
 	@bash scripts/lib/run_step.sh $@
 
-checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08 checks-s09: ## Check a step's last run into its report's checks/run_checks.tsv
+checks-s03 checks-s04 checks-s05 checks-s06 checks-s07 checks-s08 checks-s09 checks-s10b: ## Check a step's last run into its report's checks/run_checks.tsv
 	@step="$$(basename scripts/$(@:checks-%=%)_*)" && run="$$(cat "results/$$step/.done")" && \
 	  source scripts/lib/common.sh && ant_py "scripts/$$step/checks.py" --root . \
 	  --run "logs/$$step/$$run" --out "docs/reports/$$step/checks/run_checks.tsv"

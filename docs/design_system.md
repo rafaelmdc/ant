@@ -43,7 +43,7 @@ Generated locations:
 
 ## 3. Step contract
 
-Step folders have fixed names: `s00_preparation`, `s01_download`, `s02_busco_qc`, `s03_homologs`, `s04_alignment`, `s05_gene_trees`, `s06_codon_signal`, `s07_species_tree`, `s08_reconciliation`, `s09_loss_verification`, `s10_trait_evolution`, `s11_synthesis`. A folder is created when its step is implemented.
+Step folders have fixed names: `s00_preparation`, `s01_download`, `s02_busco_qc`, `s03_homologs`, `s04_alignment`, `s05_gene_trees`, `s06_codon_signal`, `s07_species_tree`, `s08_reconciliation`, `s09_loss_verification`, `s10_trait_evolution`, `s10b_ancestral_states`, `s11_synthesis`. A folder is created when its step is implemented. A lettered folder (`s10b`) is a separate folder within one proposal step: `s10b_ancestral_states` is part 2 of proposal Step 10, run with `make s10b`.
 
 Each step:
 
@@ -126,7 +126,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 | `ant-phylo` | `s03`–`s09` |
 | `ant-generax` | `s08` (GeneRax only), and `s09`'s rerun of it |
 | `ant-busco` | `s02`, `s03` (FastTree, PLA1) |
-| `ant-r` | `s03` (Fig. S1), `s05` (neighbour-joining; Figs. 2 and S2), `s06` (saturation; Fig. 4), `s07` (Fig. 1), `s08` (Fig. S3), `s09` (Fig. S4); `s10` (planned) |
+| `ant-r` | `s03` (Fig. S1), `s05` (neighbour-joining; Figs. 2 and S2), `s06` (saturation; Fig. 4), `s07` (Fig. 1), `s08` (Fig. S3), `s09` (Fig. S4), `s10b` (Mk models, stochastic maps, parsimony; Figs. 3 and S5–S7) |
 | `ant-signalp` | `s03` (secretion filter) |
 
 `in_env` runs a command as if the environment were activated: `bin/` first on PATH, `CONDA_PREFIX` set, and the environment's `etc/conda/activate.d` hooks sourced. Environments are looked up in `$(conda info --base)/envs/`, or in `ANT_CONDA_ENVS` if set. Specifications, lock files and the Notung fetcher are in `envs/`; installation and the update procedure are in [docs/environments.md](environments.md). Install with `make envs`. Change an environment only by that procedure: edit the `.yml`, recreate it, retest it, re-export its lock file, and record the change in the changelog.
@@ -135,7 +135,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 
 - **Bash** for `run.sh`. `common.sh` sets `set -euo pipefail`. Scripts must pass ShellCheck.
 - **Python 3.13** in `ant-py` for logic: parsing, filtering and building tables. ruff lints and formats it (configuration in `pyproject.toml`).
-- **R** only in `s05` (neighbour-joining), `s06` (saturation) and `s10` (planned), run as scripts from `run.sh` with `in_env ant-r Rscript …`, and for report figures drawn from a step's results (each step's `figure.sh`, such as Step 3's Fig. S1).
+- **R** only in `s05` (neighbour-joining), `s06` (saturation) and `s10b` (ancestral states), run as scripts from `run.sh` with `in_env ant-r Rscript …`, and for report figures drawn from a step's results (each step's `figure.sh`, such as Step 3's Fig. S1).
 - Paths in scripts are relative to the repository root (`$ANT_ROOT`); never absolute or user-specific.
 - Never `source scripts/lib/common.sh` in an interactive terminal: it sets strict mode (`set -euo pipefail`). Use `bash -c 'source scripts/lib/common.sh && …'`.
 

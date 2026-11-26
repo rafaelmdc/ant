@@ -12,6 +12,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "scripts" / "lib"
+STEP_NAME = re.compile(r"s\d{2}[a-z]?_[a-z0-9_]+")
+
+
+def step_dirs(base: Path) -> list[Path]:
+    """Step folders under base: sNN_<name>, or a lettered sNNx_<name> such as s10b."""
+    return sorted(
+        p for p in base.glob("s[0-9][0-9]*_*") if p.is_dir() and STEP_NAME.fullmatch(p.name)
+    )
 
 
 def run_module(module: str, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:

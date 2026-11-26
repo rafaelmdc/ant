@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from tests.conftest import ROOT
+from tests.conftest import ROOT, step_dirs
 
 STEP_NAMES = {
     "s00_preparation",
@@ -18,10 +18,11 @@ STEP_NAMES = {
     "s08_reconciliation",
     "s09_loss_verification",
     "s10_trait_evolution",
+    "s10b_ancestral_states",
     "s11_synthesis",
 }
 HEADINGS = ["## Purpose", "## Inputs", "## Method", "## Decisions", "## Outputs", "## Run"]
-STEP_DIRS = sorted(p for p in (ROOT / "scripts").glob("s[0-9][0-9]_*") if p.is_dir())
+STEP_DIRS = step_dirs(ROOT / "scripts")
 
 
 def test_at_least_one_step_exists():
@@ -46,6 +47,6 @@ def test_step_readme_has_required_headings_in_order(readme):
 
 
 def test_no_scripts_outside_step_lib_or_template():
-    allowed = re.compile(r"^(lib|_template|s\d{2}_[a-z0-9_]+)$")
+    allowed = re.compile(r"^(lib|_template|s\d{2}[a-z]?_[a-z0-9_]+)$")
     strays = [p.name for p in (ROOT / "scripts").iterdir() if not allowed.match(p.name)]
     assert strays == []

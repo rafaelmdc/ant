@@ -9,10 +9,10 @@ import re
 
 import pytest
 
-from tests.conftest import ROOT
+from tests.conftest import ROOT, step_dirs
 
 MAKEFILE = (ROOT / "Makefile").read_text()
-STEP_DIRS = sorted(p for p in (ROOT / "scripts").glob("s[0-9][0-9]_*") if p.is_dir())
+STEP_DIRS = step_dirs(ROOT / "scripts")
 CHECKS_PY = sorted(p for d in STEP_DIRS for p in d.glob("checks.py"))
 SHELL_ENTRIES = sorted(p for d in STEP_DIRS for p in d.rglob("*.sh") if p.name != "run.sh")
 READMES = [ROOT / "README.md"] + [d / "README.md" for d in STEP_DIRS]
@@ -67,6 +67,6 @@ def test_every_step_shell_script_is_called_by_a_make_recipe(script):
 
 @pytest.mark.parametrize("readme", READMES, ids=lambda p: str(p.relative_to(ROOT)))
 def test_readmes_name_the_make_target_not_the_script(readme):
-    hand_run = re.compile(r"(bash|ant_py) scripts/s\d\d_")
+    hand_run = re.compile(r"(bash|ant_py) scripts/s\d\d[a-z]?_")
     lines = [line for line in readme.read_text().splitlines() if hand_run.search(line)]
     assert lines == [], f"{readme.relative_to(ROOT)}: use the make target"

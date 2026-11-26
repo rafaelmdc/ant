@@ -2,12 +2,12 @@
 
 import pytest
 
-from tests.conftest import ROOT
+from tests.conftest import ROOT, step_dirs
 from tests.layout.test_step_layout import STEP_NAMES
 
 HEADINGS = ["## Summary", "## Methods", "## Results", "## Interpretation", "## Files"]
 OPTIONAL_LAST = ["## Sources"]
-REPORT_DIRS = sorted(p for p in (ROOT / "docs/reports").glob("s[0-9][0-9]_*") if p.is_dir())
+REPORT_DIRS = step_dirs(ROOT / "docs/reports")
 
 
 def test_at_least_one_report_exists():

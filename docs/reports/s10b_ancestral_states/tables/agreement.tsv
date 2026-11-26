@@ -1,0 +1,332 @@
+check	kind	item	main	in_check	agrees	note
+sting_root	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0392,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.992647)	called functional (1)	yes	
+sting_root	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999846)	called functional (0.99998)	yes	
+sting_root	node	GAGA-0025,GAGA-0352,GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0552,GAGA-0580,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999997)	called functional (0.999997)	yes	
+sting_root	node	GAGA-0025,GAGA-0352,GAGA-0552,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999956)	called functional (0.999957)	yes	
+sting_root	node	GAGA-0025,GAGA-0352,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999966)	called functional (0.999966)	yes	
+sting_root	node	GAGA-0025,GAGA-0352,NCBI-0009,NCBI-0011	called functional (0.999986)	called functional (0.999986)	yes	
+sting_root	node	GAGA-0025,GAGA-0352,NCBI-0011	called functional (0.999992)	called functional (0.999992)	yes	
+sting_root	node	GAGA-0025,GAGA-0352	called functional (0.999976)	called functional (0.999976)	yes	
+sting_root	node	GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0580	called functional (0.999974)	called functional (0.999974)	yes	
+sting_root	node	GAGA-0391,GAGA-0404	called functional (0.999872)	called functional (0.999873)	yes	
+sting_root	node	GAGA-0537,GAGA-0580	called functional (0.999478)	called functional (0.999484)	yes	
+sting_root	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999918)	called functional (0.999928)	yes	
+sting_root	node	GAGA-0379,GAGA-0534,NCBI-0001	called functional (0.991227)	called functional (0.991269)	yes	
+sting_root	node	GAGA-0379,NCBI-0001	called functional (0.997955)	called functional (0.99797)	yes	
+sting_root	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999915)	called functional (0.999918)	yes	
+sting_root	node	GAGA-0337,GAGA-0343,GAGA-0363,GAGA-0365,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,NCBI-0010	called functional (0.998525)	called functional (0.998535)	yes	
+sting_root	node	GAGA-0337,GAGA-0363,GAGA-0528,NCBI-0010	called reduced (0.994482)	called reduced (0.994506)	yes	
+sting_root	node	GAGA-0337,GAGA-0528	called reduced (0.998543)	called reduced (0.998552)	yes	
+sting_root	node	GAGA-0363,NCBI-0010	called reduced (0.99859)	called reduced (0.998599)	yes	
+sting_root	node	GAGA-0343,GAGA-0365,GAGA-0517,GAGA-0522,GCF_002006095.1	called functional (0.999203)	called functional (0.99921)	yes	
+sting_root	node	GAGA-0343,GAGA-0365,GCF_002006095.1	called functional (0.999839)	called functional (0.999841)	yes	
+sting_root	node	GAGA-0343,GCF_002006095.1	called functional (0.999981)	called functional (0.999981)	yes	
+sting_root	node	GAGA-0517,GAGA-0522	called functional (1)	called functional (1)	yes	
+sting_root	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0341,GAGA-0354,GAGA-0510,GAGA-0515,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.998897)	called functional (0.998904)	yes	
+sting_root	node	GAGA-0024,GAGA-0199,GAGA-0336,GAGA-0341,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.998376)	called lost (0.998382)	yes	
+sting_root	node	GAGA-0024,GAGA-0341,GCF_030444845.1	called lost (0.999921)	called lost (0.999922)	yes	
+sting_root	node	GAGA-0341,GCF_030444845.1	called lost (0.99996)	called lost (0.99996)	yes	
+sting_root	node	GAGA-0199,GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.999977)	called lost (0.999977)	yes	
+sting_root	node	GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.999999)	called lost (0.999999)	yes	
+sting_root	node	GAGA-0336,GCF_025532165.1,NCBI-0005	called lost (0.999987)	called lost (0.999987)	yes	
+sting_root	node	GCF_025532165.1,NCBI-0005	called lost (0.999993)	called lost (0.999994)	yes	
+sting_root	node	GAGA-0354,GCF_021464435.1,GCF_030449975.1,NCBI-0008	called lost (0.999994)	called lost (0.999995)	yes	
+sting_root	node	GAGA-0354,GCF_021464435.1	called lost (0.999997)	called lost (0.999997)	yes	
+sting_root	node	GCF_030449975.1,NCBI-0008	called lost (0.999996)	called lost (0.999996)	yes	
+sting_root	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999533)	called functional (0.999537)	yes	
+sting_root	node	GAGA-0234,GAGA-0306	called functional (0.994128)	called functional (0.994168)	yes	
+sting_root	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999989)	called functional (0.999989)	yes	
+sting_root	node	GAGA-0028,NCBI-0012	called functional (0.999964)	called functional (0.999965)	yes	
+sting_root	node	GAGA-0014,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999851)	called functional (0.999852)	yes	
+sting_root	node	GAGA-0223,GAGA-0224,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0013	called functional (0.999991)	called functional (0.999991)	yes	
+sting_root	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1,NCBI-0013	called functional (0.999763)	called functional (0.999764)	yes	
+sting_root	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1	called functional (0.999997)	called functional (0.999997)	yes	
+sting_root	node	GAGA-0223,GAGA-0224,GCF_003070985.1	called functional (0.999974)	called functional (0.999974)	yes	
+sting_root	node	GAGA-0223,GCF_003070985.1	called functional (1)	called functional (1)	yes	
+sting_root	node	GAGA-0333,GAGA-0515	called functional (0.999966)	called functional (0.999966)	yes	
+sting_root	node	GAGA-0014,GAGA-0080,GAGA-0245,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.995989)	called functional (0.996003)	yes	
+sting_root	node	GAGA-0245,NCBI-0002	called functional (0.98081)	called functional (0.980874)	yes	
+sting_root	node	GAGA-0014,GAGA-0080,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.985453)	called functional (0.9855)	yes	
+sting_root	node	GAGA-0080,NCBI-0014	called functional (0.986233)	called functional (0.986279)	yes	
+sting_root	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0015,NCBI-0016,NCBI-0017	called reduced (0.965581)	called reduced (0.96569)	yes	
+sting_root	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0015,NCBI-0016,NCBI-0017	called reduced (0.974047)	called reduced (0.974131)	yes	
+sting_root	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016,NCBI-0017	called reduced (0.981662)	called reduced (0.98172)	yes	
+sting_root	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016	called reduced (0.984039)	called reduced (0.98409)	yes	
+sting_root	node	GAGA-0014,NCBI-0003,NCBI-0004	called reduced (0.986745)	called reduced (0.986787)	yes	
+sting_root	node	NCBI-0003,NCBI-0004	called reduced (0.999987)	called reduced (0.999987)	yes	
+sting_root	count	functional>reduced	4 (3–5)	4 (3–5)	yes	
+sting_root	count	functional>lost	1 (1–2)	1 (1–2)	yes	
+sting_root	count	reduced>functional	0 (0–1)	0 (0–1)	yes	
+sting_root	count	reduced>lost	0 (0–1)	0 (0–0.525)	yes	
+sting_root	count	lost>functional	0 (0–1)	0 (0–1)	yes	
+sting_root	count	lost>reduced	0 (0–1)	0 (0–1)	yes	
+sting_root	count	losses	1 (1–2)	1 (1–2)	yes	
+sting_root	count	reductions	4 (3–5)	4 (3–5)	yes	
+sting_root	count	stepping_stones	0 (0–0)	0 (0–0)	yes	
+sting_root	count	excluded	0 (0–2)	0 (0–2)	not tested	
+sting_species	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0392,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.992647)	called functional (0.955288)	yes	
+sting_species	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999846)	called functional (0.999068)	yes	
+sting_species	node	GAGA-0025,GAGA-0352,GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0552,GAGA-0580,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999997)	called functional (0.999988)	yes	
+sting_species	node	GAGA-0025,GAGA-0352,GAGA-0552,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999956)	called functional (0.999955)	yes	
+sting_species	node	GAGA-0025,GAGA-0352,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999966)	called functional (0.999953)	yes	
+sting_species	node	GAGA-0025,GAGA-0352,NCBI-0009,NCBI-0011	called functional (0.999986)	called functional (0.999944)	yes	
+sting_species	node	GAGA-0025,GAGA-0352,NCBI-0011	called functional (0.999992)	called functional (0.998761)	yes	
+sting_species	node	GAGA-0025,GAGA-0352	called functional (0.999976)	called functional (0.99849)	yes	
+sting_species	node	GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0580	called functional (0.999974)	called functional (0.999894)	yes	
+sting_species	node	GAGA-0391,GAGA-0404	called functional (0.999872)	called functional (0.995686)	yes	
+sting_species	node	GAGA-0537,GAGA-0580	called functional (0.999478)	called functional (0.995494)	yes	
+sting_species	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999918)	called functional (0.999615)	yes	
+sting_species	node	GAGA-0379,GAGA-0534,NCBI-0001	called functional (0.991227)	called functional (0.99321)	yes	
+sting_species	node	GAGA-0379,NCBI-0001	called functional (0.997955)	called functional (0.993325)	yes	
+sting_species	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999915)	called functional (0.999183)	yes	
+sting_species	node	GAGA-0337,GAGA-0343,GAGA-0363,GAGA-0365,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,NCBI-0010	called functional (0.998525)	called functional (0.998343)	yes	
+sting_species	node	GAGA-0337,GAGA-0363,GAGA-0528,NCBI-0010	called reduced (0.994482)	unresolved functional (0.346097)	no	called→unresolved
+sting_species	node	GAGA-0337,GAGA-0528	called reduced (0.998543)	unresolved functional (0.345339)	no	called→unresolved
+sting_species	node	GAGA-0363,NCBI-0010	called reduced (0.99859)	unresolved lost (0.381745)	no	called→unresolved
+sting_species	node	GAGA-0343,GAGA-0365,GAGA-0517,GAGA-0522,GCF_002006095.1	called functional (0.999203)	called functional (0.999135)	yes	
+sting_species	node	GAGA-0343,GAGA-0365,GCF_002006095.1	called functional (0.999839)	called functional (0.999848)	yes	
+sting_species	node	GAGA-0343,GCF_002006095.1	called functional (0.999981)	called functional (0.999982)	yes	
+sting_species	node	GAGA-0517,GAGA-0522	called functional (1)	called functional (1)	yes	
+sting_species	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0341,GAGA-0354,GAGA-0510,GAGA-0515,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.998897)	called functional (0.995029)	yes	
+sting_species	node	GAGA-0024,GAGA-0199,GAGA-0336,GAGA-0341,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.998376)	called lost (0.998363)	yes	
+sting_species	node	GAGA-0024,GAGA-0341,GCF_030444845.1	called lost (0.999921)	called lost (0.999923)	yes	
+sting_species	node	GAGA-0341,GCF_030444845.1	called lost (0.99996)	called lost (0.999962)	yes	
+sting_species	node	GAGA-0199,GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.999977)	called lost (0.999917)	yes	
+sting_species	node	GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.999999)	called lost (0.999914)	yes	
+sting_species	node	GAGA-0336,GCF_025532165.1,NCBI-0005	called lost (0.999987)	called lost (0.99995)	yes	
+sting_species	node	GCF_025532165.1,NCBI-0005	called lost (0.999993)	called lost (0.999281)	yes	
+sting_species	node	GAGA-0354,GCF_021464435.1,GCF_030449975.1,NCBI-0008	called lost (0.999994)	called lost (0.971204)	yes	
+sting_species	node	GAGA-0354,GCF_021464435.1	called lost (0.999997)	favoured lost (0.93509)	yes	called→favoured
+sting_species	node	GCF_030449975.1,NCBI-0008	called lost (0.999996)	called lost (0.954958)	yes	
+sting_species	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999533)	called functional (0.995471)	yes	
+sting_species	node	GAGA-0234,GAGA-0306	called functional (0.994128)	favoured functional (0.922342)	yes	called→favoured
+sting_species	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999989)	called functional (0.999951)	yes	
+sting_species	node	GAGA-0028,NCBI-0012	called functional (0.999964)	called functional (0.999952)	yes	
+sting_species	node	GAGA-0014,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999851)	called functional (0.999296)	yes	
+sting_species	node	GAGA-0223,GAGA-0224,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0013	called functional (0.999991)	called functional (0.984243)	yes	
+sting_species	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1,NCBI-0013	called functional (0.999763)	called functional (0.976232)	yes	
+sting_species	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1	called functional (0.999997)	favoured functional (0.927646)	yes	called→favoured
+sting_species	node	GAGA-0223,GAGA-0224,GCF_003070985.1	called functional (0.999974)	favoured functional (0.921951)	yes	called→favoured
+sting_species	node	GAGA-0223,GCF_003070985.1	called functional (1)	favoured functional (0.915568)	yes	called→favoured
+sting_species	node	GAGA-0333,GAGA-0515	called functional (0.999966)	called functional (0.975134)	yes	
+sting_species	node	GAGA-0014,GAGA-0080,GAGA-0245,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.995989)	called functional (0.999228)	yes	
+sting_species	node	GAGA-0245,NCBI-0002	called functional (0.98081)	called functional (0.984285)	yes	
+sting_species	node	GAGA-0014,GAGA-0080,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.985453)	called functional (0.998722)	yes	
+sting_species	node	GAGA-0080,NCBI-0014	called functional (0.986233)	called functional (0.998442)	yes	
+sting_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0015,NCBI-0016,NCBI-0017	called reduced (0.965581)	favoured functional (0.946342)	no	called→favoured
+sting_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0015,NCBI-0016,NCBI-0017	called reduced (0.974047)	favoured functional (0.933159)	no	called→favoured
+sting_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016,NCBI-0017	called reduced (0.981662)	favoured functional (0.921887)	no	called→favoured
+sting_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016	called reduced (0.984039)	favoured functional (0.918473)	no	called→favoured
+sting_species	node	GAGA-0014,NCBI-0003,NCBI-0004	called reduced (0.986745)	favoured functional (0.914647)	no	called→favoured
+sting_species	node	NCBI-0003,NCBI-0004	called reduced (0.999987)	favoured functional (0.895573)	no	called→favoured
+sting_species	count	functional>reduced	4 (3–5)	2 (1–3)	no	
+sting_species	count	functional>lost	1 (1–2)	2 (1–3)	yes	
+sting_species	count	reduced>functional	0 (0–1)	0 (0–1)	yes	
+sting_species	count	reduced>lost	0 (0–1)	0 (0–1)	yes	
+sting_species	count	lost>functional	0 (0–1)	0 (0–1)	yes	
+sting_species	count	lost>reduced	0 (0–1)	0 (0–1)	yes	
+sting_species	count	losses	1 (1–2)	2 (1–3)	yes	
+sting_species	count	reductions	4 (3–5)	2 (1–3)	no	
+sting_species	count	stepping_stones	0 (0–0)	0 (0–1)	yes	
+sting_species	count	excluded	0 (0–2)	2 (0–6)	not tested	
+sting_astral	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0392,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.992647)	called functional (0.992695)	yes	
+sting_astral	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999846)	called functional (0.999851)	yes	
+sting_astral	node	GAGA-0025,GAGA-0352,GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0552,GAGA-0580,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999997)	called functional (0.999991)	yes	
+sting_astral	node	GAGA-0025,GAGA-0352,GAGA-0552,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999956)		not in this tree	
+sting_astral	node	GAGA-0025,GAGA-0352,NCBI-0007,NCBI-0009,NCBI-0011	called functional (0.999966)	called functional (0.999964)	yes	
+sting_astral	node	GAGA-0025,GAGA-0352,NCBI-0009,NCBI-0011	called functional (0.999986)	called functional (0.999986)	yes	
+sting_astral	node	GAGA-0025,GAGA-0352,NCBI-0011	called functional (0.999992)	called functional (0.999992)	yes	
+sting_astral	node	GAGA-0025,GAGA-0352	called functional (0.999976)	called functional (0.999976)	yes	
+sting_astral	node	GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0580	called functional (0.999974)		not in this tree	
+sting_astral	node	GAGA-0391,GAGA-0404	called functional (0.999872)	called functional (0.999873)	yes	
+sting_astral	node	GAGA-0537,GAGA-0580	called functional (0.999478)	called functional (0.999454)	yes	
+sting_astral	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999918)	called functional (0.99992)	yes	
+sting_astral	node	GAGA-0379,GAGA-0534,NCBI-0001	called functional (0.991227)	called functional (0.991246)	yes	
+sting_astral	node	GAGA-0379,NCBI-0001	called functional (0.997955)	called functional (0.997959)	yes	
+sting_astral	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999915)	called functional (0.999918)	yes	
+sting_astral	node	GAGA-0337,GAGA-0343,GAGA-0363,GAGA-0365,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,NCBI-0010	called functional (0.998525)	called functional (0.998524)	yes	
+sting_astral	node	GAGA-0337,GAGA-0363,GAGA-0528,NCBI-0010	called reduced (0.994482)	called reduced (0.99449)	yes	
+sting_astral	node	GAGA-0337,GAGA-0528	called reduced (0.998543)	called reduced (0.998546)	yes	
+sting_astral	node	GAGA-0363,NCBI-0010	called reduced (0.99859)	called reduced (0.998593)	yes	
+sting_astral	node	GAGA-0343,GAGA-0365,GAGA-0517,GAGA-0522,GCF_002006095.1	called functional (0.999203)	called functional (0.999203)	yes	
+sting_astral	node	GAGA-0343,GAGA-0365,GCF_002006095.1	called functional (0.999839)	called functional (0.999839)	yes	
+sting_astral	node	GAGA-0343,GCF_002006095.1	called functional (0.999981)	called functional (0.999981)	yes	
+sting_astral	node	GAGA-0517,GAGA-0522	called functional (1)	called functional (1)	yes	
+sting_astral	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0341,GAGA-0354,GAGA-0510,GAGA-0515,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.998897)	called functional (0.998936)	yes	
+sting_astral	node	GAGA-0024,GAGA-0199,GAGA-0336,GAGA-0341,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.998376)	called lost (0.998377)	yes	
+sting_astral	node	GAGA-0024,GAGA-0341,GCF_030444845.1	called lost (0.999921)	called lost (0.999921)	yes	
+sting_astral	node	GAGA-0341,GCF_030444845.1	called lost (0.99996)	called lost (0.99996)	yes	
+sting_astral	node	GAGA-0199,GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.999977)	called lost (0.999977)	yes	
+sting_astral	node	GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called lost (0.999999)	called lost (0.999999)	yes	
+sting_astral	node	GAGA-0336,GCF_025532165.1,NCBI-0005	called lost (0.999987)	called lost (0.999987)	yes	
+sting_astral	node	GCF_025532165.1,NCBI-0005	called lost (0.999993)	called lost (0.999993)	yes	
+sting_astral	node	GAGA-0354,GCF_021464435.1,GCF_030449975.1,NCBI-0008	called lost (0.999994)	called lost (0.999995)	yes	
+sting_astral	node	GAGA-0354,GCF_021464435.1	called lost (0.999997)	called lost (0.999997)	yes	
+sting_astral	node	GCF_030449975.1,NCBI-0008	called lost (0.999996)	called lost (0.999996)	yes	
+sting_astral	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999533)	called functional (0.999562)	yes	
+sting_astral	node	GAGA-0234,GAGA-0306	called functional (0.994128)	called functional (0.994159)	yes	
+sting_astral	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999989)	called functional (0.999976)	yes	
+sting_astral	node	GAGA-0028,NCBI-0012	called functional (0.999964)		not in this tree	
+sting_astral	node	GAGA-0014,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.999851)	called functional (0.999867)	yes	
+sting_astral	node	GAGA-0223,GAGA-0224,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0013	called functional (0.999991)	called functional (0.99999)	yes	
+sting_astral	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1,NCBI-0013	called functional (0.999763)	called functional (0.999774)	yes	
+sting_astral	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1	called functional (0.999997)	called functional (0.999997)	yes	
+sting_astral	node	GAGA-0223,GAGA-0224,GCF_003070985.1	called functional (0.999974)	called functional (0.999974)	yes	
+sting_astral	node	GAGA-0223,GCF_003070985.1	called functional (1)	called functional (1)	yes	
+sting_astral	node	GAGA-0333,GAGA-0515	called functional (0.999966)		not in this tree	
+sting_astral	node	GAGA-0014,GAGA-0080,GAGA-0245,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.995989)	called functional (0.995987)	yes	
+sting_astral	node	GAGA-0245,NCBI-0002	called functional (0.98081)	called functional (0.980879)	yes	
+sting_astral	node	GAGA-0014,GAGA-0080,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called functional (0.985453)	called functional (0.985326)	yes	
+sting_astral	node	GAGA-0080,NCBI-0014	called functional (0.986233)	called functional (0.986126)	yes	
+sting_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0015,NCBI-0016,NCBI-0017	called reduced (0.965581)	called reduced (0.965601)	yes	
+sting_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0015,NCBI-0016,NCBI-0017	called reduced (0.974047)	called reduced (0.974074)	yes	
+sting_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016,NCBI-0017	called reduced (0.981662)	called reduced (0.981677)	yes	
+sting_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016	called reduced (0.984039)	called reduced (0.984052)	yes	
+sting_astral	node	GAGA-0014,NCBI-0003,NCBI-0004	called reduced (0.986745)	called reduced (0.986757)	yes	
+sting_astral	node	NCBI-0003,NCBI-0004	called reduced (0.999987)	called reduced (0.999987)	yes	
+sting_astral	count	functional>reduced	4 (3–5)	4 (3–5)	yes	
+sting_astral	count	functional>lost	1 (1–2)	1 (1–2)	yes	
+sting_astral	count	reduced>functional	0 (0–1)	0 (0–1)	yes	
+sting_astral	count	reduced>lost	0 (0–1)	0 (0–1)	yes	
+sting_astral	count	lost>functional	0 (0–1)	0 (0–1)	yes	
+sting_astral	count	lost>reduced	0 (0–1)	0 (0–1)	yes	
+sting_astral	count	losses	1 (1–2)	1 (1–2)	yes	
+sting_astral	count	reductions	4 (3–5)	4 (3–5)	yes	
+sting_astral	count	stepping_stones	0 (0–0)	0 (0–0)	yes	
+sting_astral	count	excluded	0 (0–2)	0 (0–2)	not tested	
+chem_species	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0392,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.99382)	favoured protein (0.934476)	yes	called→favoured
+chem_species	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.999781)	called protein (0.996593)	yes	
+chem_species	node	GAGA-0025,GAGA-0352,GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0552,GAGA-0580,NCBI-0007,NCBI-0009,NCBI-0011	called protein (0.999691)	called protein (0.997737)	yes	
+chem_species	node	GAGA-0025,GAGA-0352,GAGA-0552,NCBI-0007,NCBI-0009,NCBI-0011	called protein (0.999857)	called protein (0.998419)	yes	
+chem_species	node	GAGA-0025,GAGA-0352,NCBI-0007,NCBI-0009,NCBI-0011	called protein (0.999789)	called protein (0.991233)	yes	
+chem_species	node	GAGA-0025,GAGA-0352,NCBI-0009,NCBI-0011	called protein (0.999378)	called protein (0.977576)	yes	
+chem_species	node	GAGA-0025,GAGA-0352,NCBI-0011	called protein (0.998677)	favoured protein (0.942109)	yes	called→favoured
+chem_species	node	GAGA-0025,GAGA-0352	called protein (0.98746)	favoured protein (0.928783)	yes	called→favoured
+chem_species	node	GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0580	called protein (0.988343)	called protein (0.983191)	yes	
+chem_species	node	GAGA-0391,GAGA-0404	favoured protein (0.881812)	favoured protein (0.849877)	yes	
+chem_species	node	GAGA-0537,GAGA-0580	favoured protein (0.916522)	favoured protein (0.892653)	yes	
+chem_species	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.99937)	called protein (0.9976)	yes	
+chem_species	node	GAGA-0379,GAGA-0534,NCBI-0001	favoured protein (0.888225)	favoured protein (0.857954)	yes	
+chem_species	node	GAGA-0379,NCBI-0001	favoured protein (0.87157)	favoured protein (0.837599)	yes	
+chem_species	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.999607)	called protein (0.998591)	yes	
+chem_species	node	GAGA-0337,GAGA-0343,GAGA-0363,GAGA-0365,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,NCBI-0010	called protein (0.999081)	called protein (0.997942)	yes	
+chem_species	node	GAGA-0337,GAGA-0363,GAGA-0528,NCBI-0010	unresolved non_venom_defence (0.626773)	unresolved non_venom_defence (0.622104)	not tested	
+chem_species	node	GAGA-0337,GAGA-0528	unresolved non_venom_defence (0.60459)	unresolved non_venom_defence (0.594129)	not tested	
+chem_species	node	GAGA-0363,NCBI-0010	favoured non_venom_defence (0.74106)	favoured non_venom_defence (0.737088)	yes	
+chem_species	node	GAGA-0343,GAGA-0365,GAGA-0517,GAGA-0522,GCF_002006095.1	called protein (0.999569)	called protein (0.998875)	yes	
+chem_species	node	GAGA-0343,GAGA-0365,GCF_002006095.1	called protein (0.999906)	called protein (0.9996)	yes	
+chem_species	node	GAGA-0343,GCF_002006095.1	called protein (0.999989)	called protein (0.998561)	yes	
+chem_species	node	GAGA-0517,GAGA-0522	called protein (1)	called protein (0.999725)	yes	
+chem_species	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0341,GAGA-0354,GAGA-0510,GAGA-0515,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.996331)	called protein (0.994276)	yes	
+chem_species	node	GAGA-0024,GAGA-0199,GAGA-0336,GAGA-0341,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called formic_acid (0.998744)	called formic_acid (0.998309)	yes	
+chem_species	node	GAGA-0024,GAGA-0341,GCF_030444845.1	called formic_acid (0.999868)	called formic_acid (0.999765)	yes	
+chem_species	node	GAGA-0341,GCF_030444845.1	called formic_acid (0.998765)	called formic_acid (0.99792)	yes	
+chem_species	node	GAGA-0199,GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called formic_acid (0.999987)	called formic_acid (0.999975)	yes	
+chem_species	node	GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called formic_acid (0.999999)	called formic_acid (0.999996)	yes	
+chem_species	node	GAGA-0336,GCF_025532165.1,NCBI-0005	called formic_acid (0.999992)	called formic_acid (0.999975)	yes	
+chem_species	node	GCF_025532165.1,NCBI-0005	called formic_acid (0.999996)	called formic_acid (0.999006)	yes	
+chem_species	node	GAGA-0354,GCF_021464435.1,GCF_030449975.1,NCBI-0008	called formic_acid (0.999997)	called formic_acid (0.999114)	yes	
+chem_species	node	GAGA-0354,GCF_021464435.1	called formic_acid (0.999999)	favoured formic_acid (0.945384)	yes	called→favoured
+chem_species	node	GCF_030449975.1,NCBI-0008	called formic_acid (0.999998)	called formic_acid (0.999167)	yes	
+chem_species	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.996553)	called protein (0.994565)	yes	
+chem_species	node	GAGA-0234,GAGA-0306	favoured protein (0.914762)	favoured protein (0.891206)	yes	
+chem_species	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.999484)	called protein (0.999018)	yes	
+chem_species	node	GAGA-0028,NCBI-0012	called protein (0.999823)	called protein (0.999598)	yes	
+chem_species	node	GAGA-0014,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.977358)	called protein (0.970846)	yes	
+chem_species	node	GAGA-0223,GAGA-0224,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0013	called protein (0.98001)	called protein (0.974009)	yes	
+chem_species	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1,NCBI-0013	called protein (0.971101)	called protein (0.96265)	yes	
+chem_species	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1	favoured protein (0.91705)	favoured protein (0.894608)	yes	
+chem_species	node	GAGA-0223,GAGA-0224,GCF_003070985.1	favoured protein (0.910713)	favoured protein (0.886731)	yes	
+chem_species	node	GAGA-0223,GCF_003070985.1	favoured protein (0.903608)	favoured protein (0.877926)	yes	
+chem_species	node	GAGA-0333,GAGA-0515	called protein (0.981758)	called protein (0.976148)	yes	
+chem_species	node	GAGA-0014,GAGA-0080,GAGA-0245,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.858838)	favoured protein (0.855184)	yes	
+chem_species	node	GAGA-0245,NCBI-0002	favoured alkaloid (0.927845)	favoured alkaloid (0.907733)	yes	
+chem_species	node	GAGA-0014,GAGA-0080,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.848576)	favoured protein (0.842079)	yes	
+chem_species	node	GAGA-0080,NCBI-0014	favoured protein (0.841293)	favoured protein (0.832817)	yes	
+chem_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.801839)	favoured protein (0.783221)	yes	
+chem_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.790072)	favoured protein (0.768622)	yes	
+chem_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016,NCBI-0017	favoured protein (0.780008)	favoured protein (0.756209)	yes	
+chem_species	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016	favoured protein (0.77696)	favoured protein (0.752462)	yes	
+chem_species	node	GAGA-0014,NCBI-0003,NCBI-0004	favoured protein (0.773543)	favoured protein (0.74827)	yes	
+chem_species	node	NCBI-0003,NCBI-0004	favoured protein (0.756509)	favoured protein (0.727488)	yes	
+chem_species	count	protein>alkaloid	1 (1–3)	1 (1–3)	yes	
+chem_species	count	protein>formic_acid	1 (0–3)	1 (1–3)	yes	
+chem_species	count	protein>non_venom_defence	1 (0–3)	1 (0–3)	yes	
+chem_species	count	alkaloid>protein	0 (0–1)	0 (0–1)	yes	
+chem_species	count	alkaloid>formic_acid	0 (0–1)	0 (0–1)	yes	
+chem_species	count	alkaloid>non_venom_defence	0 (0–1)	0 (0–1)	yes	
+chem_species	count	formic_acid>protein	0 (0–1)	0 (0–1)	yes	
+chem_species	count	formic_acid>alkaloid	0 (0–0)	0 (0–1)	yes	
+chem_species	count	formic_acid>non_venom_defence	0 (0–1)	0 (0–1)	yes	
+chem_species	count	non_venom_defence>protein	0 (0–1)	0 (0–1)	yes	
+chem_species	count	non_venom_defence>alkaloid	0 (0–0)	0 (0–1)	yes	
+chem_species	count	non_venom_defence>formic_acid	0 (0–1)	0 (0–1)	yes	
+chem_species	count	excluded	2 (0–6)	4 (1–9)	not tested	
+chem_astral	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0392,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.99382)	called protein (0.993927)	yes	
+chem_astral	node	GAGA-0014,GAGA-0024,GAGA-0025,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0352,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0391,GAGA-0404,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GAGA-0537,GAGA-0552,GAGA-0580,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0007,NCBI-0008,NCBI-0009,NCBI-0010,NCBI-0011,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.999781)	called protein (0.999832)	yes	
+chem_astral	node	GAGA-0025,GAGA-0352,GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0552,GAGA-0580,NCBI-0007,NCBI-0009,NCBI-0011	called protein (0.999691)	called protein (0.999872)	yes	
+chem_astral	node	GAGA-0025,GAGA-0352,GAGA-0552,NCBI-0007,NCBI-0009,NCBI-0011	called protein (0.999857)		not in this tree	
+chem_astral	node	GAGA-0025,GAGA-0352,NCBI-0007,NCBI-0009,NCBI-0011	called protein (0.999789)	called protein (0.999784)	yes	
+chem_astral	node	GAGA-0025,GAGA-0352,NCBI-0009,NCBI-0011	called protein (0.999378)	called protein (0.999362)	yes	
+chem_astral	node	GAGA-0025,GAGA-0352,NCBI-0011	called protein (0.998677)	called protein (0.998669)	yes	
+chem_astral	node	GAGA-0025,GAGA-0352	called protein (0.98746)	called protein (0.987406)	yes	
+chem_astral	node	GAGA-0391,GAGA-0404,GAGA-0537,GAGA-0580	called protein (0.988343)		not in this tree	
+chem_astral	node	GAGA-0391,GAGA-0404	favoured protein (0.881812)	favoured protein (0.892231)	yes	
+chem_astral	node	GAGA-0537,GAGA-0580	favoured protein (0.916522)	favoured protein (0.922945)	yes	
+chem_astral	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0379,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GAGA-0534,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0001,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.99937)	called protein (0.999419)	yes	
+chem_astral	node	GAGA-0379,GAGA-0534,NCBI-0001	favoured protein (0.888225)	favoured protein (0.888533)	yes	
+chem_astral	node	GAGA-0379,NCBI-0001	favoured protein (0.87157)	favoured protein (0.871947)	yes	
+chem_astral	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0337,GAGA-0341,GAGA-0343,GAGA-0354,GAGA-0363,GAGA-0365,GAGA-0510,GAGA-0515,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0010,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.999607)	called protein (0.999649)	yes	
+chem_astral	node	GAGA-0337,GAGA-0343,GAGA-0363,GAGA-0365,GAGA-0517,GAGA-0522,GAGA-0528,GCF_002006095.1,NCBI-0010	called protein (0.999081)	called protein (0.999114)	yes	
+chem_astral	node	GAGA-0337,GAGA-0363,GAGA-0528,NCBI-0010	unresolved non_venom_defence (0.626773)	unresolved non_venom_defence (0.626799)	not tested	
+chem_astral	node	GAGA-0337,GAGA-0528	unresolved non_venom_defence (0.60459)	unresolved non_venom_defence (0.604688)	not tested	
+chem_astral	node	GAGA-0363,NCBI-0010	favoured non_venom_defence (0.74106)	favoured non_venom_defence (0.741114)	yes	
+chem_astral	node	GAGA-0343,GAGA-0365,GAGA-0517,GAGA-0522,GCF_002006095.1	called protein (0.999569)	called protein (0.999583)	yes	
+chem_astral	node	GAGA-0343,GAGA-0365,GCF_002006095.1	called protein (0.999906)	called protein (0.999907)	yes	
+chem_astral	node	GAGA-0343,GCF_002006095.1	called protein (0.999989)	called protein (0.999989)	yes	
+chem_astral	node	GAGA-0517,GAGA-0522	called protein (1)	called protein (1)	yes	
+chem_astral	node	GAGA-0014,GAGA-0024,GAGA-0028,GAGA-0080,GAGA-0199,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0336,GAGA-0341,GAGA-0354,GAGA-0510,GAGA-0515,GCF_003070985.1,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0005,NCBI-0006,NCBI-0008,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.996331)	called protein (0.996644)	yes	
+chem_astral	node	GAGA-0024,GAGA-0199,GAGA-0336,GAGA-0341,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030444845.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called formic_acid (0.998744)	called formic_acid (0.998747)	yes	
+chem_astral	node	GAGA-0024,GAGA-0341,GCF_030444845.1	called formic_acid (0.999868)	called formic_acid (0.999869)	yes	
+chem_astral	node	GAGA-0341,GCF_030444845.1	called formic_acid (0.998765)	called formic_acid (0.998772)	yes	
+chem_astral	node	GAGA-0199,GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called formic_acid (0.999987)	called formic_acid (0.999987)	yes	
+chem_astral	node	GAGA-0336,GAGA-0354,GCF_021464435.1,GCF_025532165.1,GCF_030449975.1,NCBI-0005,NCBI-0008	called formic_acid (0.999999)	called formic_acid (0.999999)	yes	
+chem_astral	node	GAGA-0336,GCF_025532165.1,NCBI-0005	called formic_acid (0.999992)	called formic_acid (0.999992)	yes	
+chem_astral	node	GCF_025532165.1,NCBI-0005	called formic_acid (0.999996)	called formic_acid (0.999996)	yes	
+chem_astral	node	GAGA-0354,GCF_021464435.1,GCF_030449975.1,NCBI-0008	called formic_acid (0.999997)	called formic_acid (0.999997)	yes	
+chem_astral	node	GAGA-0354,GCF_021464435.1	called formic_acid (0.999999)	called formic_acid (0.999999)	yes	
+chem_astral	node	GCF_030449975.1,NCBI-0008	called formic_acid (0.999998)	called formic_acid (0.999998)	yes	
+chem_astral	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0234,GAGA-0245,GAGA-0306,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.996553)	called protein (0.996912)	yes	
+chem_astral	node	GAGA-0234,GAGA-0306	favoured protein (0.914762)	favoured protein (0.915307)	yes	
+chem_astral	node	GAGA-0014,GAGA-0028,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0012,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.999484)	called protein (0.999804)	yes	
+chem_astral	node	GAGA-0028,NCBI-0012	called protein (0.999823)		not in this tree	
+chem_astral	node	GAGA-0014,GAGA-0080,GAGA-0223,GAGA-0224,GAGA-0245,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0013,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	called protein (0.977358)	called protein (0.977684)	yes	
+chem_astral	node	GAGA-0223,GAGA-0224,GAGA-0333,GAGA-0510,GAGA-0515,GCF_003070985.1,NCBI-0013	called protein (0.98001)	called protein (0.98)	yes	
+chem_astral	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1,NCBI-0013	called protein (0.971101)	called protein (0.972351)	yes	
+chem_astral	node	GAGA-0223,GAGA-0224,GAGA-0510,GCF_003070985.1	favoured protein (0.91705)	favoured protein (0.918656)	yes	
+chem_astral	node	GAGA-0223,GAGA-0224,GCF_003070985.1	favoured protein (0.910713)	favoured protein (0.91232)	yes	
+chem_astral	node	GAGA-0223,GCF_003070985.1	favoured protein (0.903608)	favoured protein (0.905219)	yes	
+chem_astral	node	GAGA-0333,GAGA-0515	called protein (0.981758)		not in this tree	
+chem_astral	node	GAGA-0014,GAGA-0080,GAGA-0245,NCBI-0002,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.858838)	favoured protein (0.858378)	yes	
+chem_astral	node	GAGA-0245,NCBI-0002	favoured alkaloid (0.927845)	favoured alkaloid (0.927829)	yes	
+chem_astral	node	GAGA-0014,GAGA-0080,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0014,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.848576)	favoured protein (0.848045)	yes	
+chem_astral	node	GAGA-0080,NCBI-0014	favoured protein (0.841293)	favoured protein (0.840695)	yes	
+chem_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0006,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.801839)	favoured protein (0.801541)	yes	
+chem_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0015,NCBI-0016,NCBI-0017	favoured protein (0.790072)	favoured protein (0.789796)	yes	
+chem_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016,NCBI-0017	favoured protein (0.780008)	favoured protein (0.779774)	yes	
+chem_astral	node	GAGA-0014,NCBI-0003,NCBI-0004,NCBI-0016	favoured protein (0.77696)	favoured protein (0.776736)	yes	
+chem_astral	node	GAGA-0014,NCBI-0003,NCBI-0004	favoured protein (0.773543)	favoured protein (0.773329)	yes	
+chem_astral	node	NCBI-0003,NCBI-0004	favoured protein (0.756509)	favoured protein (0.756352)	yes	
+chem_astral	count	protein>alkaloid	1 (1–3)	1 (1–3)	yes	
+chem_astral	count	protein>formic_acid	1 (0–3)	1 (1–2)	yes	
+chem_astral	count	protein>non_venom_defence	1 (0–3)	1 (0–2)	yes	
+chem_astral	count	alkaloid>protein	0 (0–1)	0 (0–1)	yes	
+chem_astral	count	alkaloid>formic_acid	0 (0–1)	0 (0–1)	yes	
+chem_astral	count	alkaloid>non_venom_defence	0 (0–1)	0 (0–1)	yes	
+chem_astral	count	formic_acid>protein	0 (0–1)	0 (0–1)	yes	
+chem_astral	count	formic_acid>alkaloid	0 (0–0)	0 (0–0)	yes	
+chem_astral	count	formic_acid>non_venom_defence	0 (0–1)	0 (0–1)	yes	
+chem_astral	count	non_venom_defence>protein	0 (0–1)	0 (0–0)	yes	
+chem_astral	count	non_venom_defence>alkaloid	0 (0–0)	0 (0–0)	yes	
+chem_astral	count	non_venom_defence>formic_acid	0 (0–1)	0 (0–1)	yes	
+chem_astral	count	excluded	2 (0–6)	2 (0–6)	not tested	

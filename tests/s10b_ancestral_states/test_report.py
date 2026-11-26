@@ -86,7 +86,7 @@ def test_node_table(label, branch):
         n = nodes(run)[branch]
         state, p, tier = (x.strip() for x in cell.split(","))
         assert (state, tier) == (n["top_state"], n["tier"])
-        assert agrees(p, float(n["p"]))
+        assert agrees(p, float(n["probability"]))
 
 
 def test_all_called_in_main():

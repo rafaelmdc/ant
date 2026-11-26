@@ -19,7 +19,7 @@ def probs(key, f, r, lost):
 
 
 def node(key, state, tier, p=0.9):
-    return {"key": key, "top_state": state, "tier": tier, "p": f"{p:g}"}
+    return {"key": key, "top_state": state, "tier": tier, "probability": f"{p:g}"}
 
 
 def test_tier_boundaries():
@@ -35,8 +35,8 @@ def test_node_labels_from_step8():
         [probs("B,A", 0.01, 0.02, 0.97)], [probs("B,A", 0, 0.05, 0.95)], BRANCHES, STING
     )
     assert (row["branch"], row["label"]) == ("B007", "Formicinae")
-    assert (row["top_state"], row["tier"], row["p"]) == ("lost", "called", "0.97")
-    assert row["p_reduced"] == "0.02" and row["share_lost"] == "0.95"
+    assert (row["top_state"], row["tier"], row["probability"]) == ("lost", "called", "0.97")
+    assert row["probability_reduced"] == "0.02" and row["share_lost"] == "0.95"
 
 
 def test_node_without_step8_branch():

@@ -56,17 +56,17 @@ def node_table(
             "branch": branch.get("branch", ""),
             "label": branch.get("label", ""),
             "top_state": top,
-            "p": f"{p[top]:g}",
+            "probability": f"{p[top]:g}",
             "tier": tier(p[top], call, favour),
         }
-        row |= {f"p_{s}": f"{p[s]:g}" for s in states}
+        row |= {f"probability_{s}": f"{p[s]:g}" for s in states}
         row |= {f"share_{s}": f"{float(shares[key][s]):g}" for s in states}
         rows.append(row)
     return rows
 
 
 def _node_text(n: dict) -> str:
-    return f"{n['tier']} {n['top_state']} ({n['p']})"
+    return f"{n['tier']} {n['top_state']} ({n['probability']})"
 
 
 def _count_text(c: dict) -> str:

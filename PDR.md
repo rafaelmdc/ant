@@ -92,6 +92,7 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
   - Ag5 is confirmed with Pfam CAP PF00188; PLA1 with Lipase PF00151.
   - Distinguish PLA1 from other lipases using the tree-defined clade, as Step 3 does for Ag5. The rules are in [Step 3 rules](#step-3-rules).
 - **Extension: hyaluronidase and DPP-IV**, taken up after the core is complete. Whether they get the full method comparisons is decided then.
+  - **Deferred** (decided by the user, 26 November 2026): the report is due on 1 December 2026, and Steps 3–9 for two more families would take more than a week, counting the laptop runs (about 1–2 days), the rules, the review and the write-up. The extension is future work. The report says that the same pipeline applies, with the queries and domains already chosen ([#33](https://github.com/rafaelmdc/ant/issues/33)).
   - Hyaluronidase is confirmed with Glyco_hydro_56 PF01630; DPP-IV with DPPIV_N PF00930 plus Peptidase_S9 PF00326.
   - DPP-IV belongs to a large peptidase family with non-venom members, so defining it by clade is essential.
   - The *Dinoponera* hyaluronidase model with a length/domain conflict remains held out of the query sets.

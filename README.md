@@ -3,7 +3,7 @@
 Course project on the duplication and loss of venom allergen genes across ants, and whether they track the loss or reduction of the sting. The plan is the [proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), with the changes in the [decision record](PDR.md):
 
 - **56 ants across 12 subfamilies.** 50 use GAGA study annotations and 6 use RefSeq. Four hymenopteran outgroups: *Vespula*, *Polistes*, *Apis* and *Nasonia*.
-- **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
+- **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, deferred to future work:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
 Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–10 have been run (Step 10 in two parts: the tip states and, in `s10b`, the ancestral states); their reports are in [docs/reports/](docs/reports/README.md).

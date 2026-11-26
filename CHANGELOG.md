@@ -4,6 +4,9 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-26
 
+### Extension deferred
+- **Hyaluronidase and DPP-IV** (#33) are deferred to future work (the user's decision): the report is due on 1 December 2026, and Steps 3–9 for two more families would take more than a week. [PDR, gene-family scope](PDR.md#gene-family-scope).
+
 ### Step 10b: ancestral states of the sting and venom chemistry (`s10b_ancestral_states/20261126T213417Z`)
 - **Rules set before the run** (the user, 26 November 2026; [PDR, Step 10b rules](PDR.md#step-10b-rules)): ER, ARD and an ordered model for the sting (ER and ARD for chemistry), chosen by AIC; an open root, with the root fixed as `functional` as a check; nodes called at a state probability ≥ 0.95 and favoured at 0.70–0.95, from the exact marginals; changes counted over 500 stochastic maps, leaving out branches to tips without one known state; checks with species-level tips only and on the ASTRAL tree. A separate design check led to four of these rules.
 - **New step folder** `scripts/s10b_ancestral_states/` (`make s10b`, `make checks-s10b`, `make fig-3`): a lettered folder within proposal Step 10. `run_step.sh`, the layout tests and the Makefile accept lettered steps, and the design system names it. `stochastic_maps` moved to `[s10b_ancestral_states]`.

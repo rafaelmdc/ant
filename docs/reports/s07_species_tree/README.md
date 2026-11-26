@@ -61,7 +61,7 @@ Under incomplete lineage sorting (ILS) alone, the two alternatives are about equ
 
 ### The trees
 
-[Fig. 1](figures/fig_1/fig_1_concat.png) shows the concatenated tree with branch lengths. [Fig. 1b](figures/fig_1/fig_1_astral.png) shows the ASTRAL topology. Its branch lengths, in coalescent units, are not drawn: ASTRAL gives the terminal branches none, and the concordance run keeps the input lengths, so every branch is drawn the same length. Both panels give support/gCF/sCF beside each node. They also give the sting state of each ant: functional, reduced, lost or unknown, as coded from the literature (draft) for the ancestral-state reconstruction of the sting.
+[Fig. 1](figures/fig_1/fig_1_concat.png) shows the concatenated tree with branch lengths. [Fig. 1b](figures/fig_1/fig_1_astral.png) shows the ASTRAL topology. Its branch lengths, in coalescent units, are not drawn: ASTRAL gives the terminal branches none, and the concordance run keeps the input lengths, so every branch is drawn the same length. Both panels give support/gCF/sCF beside each node. They also give the sting state of each ant: functional, reduced, lost or unknown, as coded from the literature for the ancestral-state reconstruction of the sting ([Step 10](../s10_trait_evolution/README.md)). Fig. 1 was redrawn on 26 November 2026 with the states after the user's review; the trees are unchanged.
 
 | Tree | Data | Internal branches | Weak support | gCF median (range) | Branches with gCF < 50% |
 |---|---|---|---|---|---|

@@ -1,0 +1,69 @@
+{
+  "step": "s10_trait_evolution",
+  "run_id": "20261126T004940Z",
+  "started_utc": "2026-11-26T00:49:40.945950+00:00",
+  "command": [
+    "bash",
+    "scripts/s10_trait_evolution/run.sh"
+  ],
+  "git_commit": "23ce89a74225c629d9ce76bdaacef504f9e5443a",
+  "git_dirty": false,
+  "params_sha256": "19b689e9cbce9231341359a7a062d5cd1689b089d59912802957e76817ca081e",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s10_trait_evolution": {
+      "stochastic_maps": 500
+    }
+  },
+  "finished_utc": "2026-11-26T00:49:41.224599+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "config/sting_traits.tsv",
+      "sha256": "af36d1ab204ad71fb522d3aa78315b25ea5dd5715682ecd032f8e96862c214bd"
+    },
+    {
+      "path": "config/trait_sources.tsv",
+      "sha256": "b8c8fbcfa5c4a4b4e1890a84d24139f7f46e358b7374a5fc2c94120c93027fd9"
+    },
+    {
+      "path": "config/taxa_selection.tsv",
+      "sha256": "a39fa30e53c4149bf5af2f582b1b27569d20d30ed1c62cd55020ba720c251cb1"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/s10_trait_evolution/chemistry_matrix.tsv",
+      "sha256": "3668b64f06fb88eff32d313cebd9eb1c8abfbd17ee92acc12d8c19542f2e38bb"
+    },
+    {
+      "path": "results/s10_trait_evolution/chemistry_matrix_species_only.tsv",
+      "sha256": "5640a0f6f6f766e278e097740636e2a6f10a9db47e37343993ded6392f54165f"
+    },
+    {
+      "path": "results/s10_trait_evolution/sting_matrix.tsv",
+      "sha256": "c45d422d94b7cb3a830411a8db02c4384a5b1156dd74c46a5f54fccf582b6975"
+    },
+    {
+      "path": "results/s10_trait_evolution/sting_matrix_species_only.tsv",
+      "sha256": "d3786e0081a3ad2e406e1f2a94608699fcb8da14c376f0b49ce22440dfac77c8"
+    },
+    {
+      "path": "results/s10_trait_evolution/summary.tsv",
+      "sha256": "a1887d37fb27d4858c5463c782fa6fe319a5019c481131c50e4de93dd048a9e8"
+    }
+  ],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    }
+  ]
+}

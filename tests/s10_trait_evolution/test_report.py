@@ -20,7 +20,11 @@ def levels(character):
 
 def test_coverage_and_levels():
     s, c = levels("sting"), levels("chemistry")
-    assert len(TRAITS) == 56 and {r["status"] for r in TRAITS} == {"draft"}
+    status = Counter(r["status"] for r in TRAITS)
+    assert len(TRAITS) == 56 and set(status) <= {"draft", "reviewed"}
+    assert says(TEXT, f"Status: {status['reviewed']} rows reviewed, {status['draft']} draft") == []
+    if status["draft"]:
+        assert says(TEXT, f"Still open (the {status['draft']} draft rows)") == []
     assert (
         says(
             TEXT,
@@ -31,12 +35,12 @@ def test_coverage_and_levels():
             f"Chemistry: {c['species']} species-level, {c['genus']} genus-level, "
             f"{c['unknown']} unknown",
             f"{s['genus']} sting and {c['genus']} chemistry tips are genus-level",
-            f"the {s['genus'] + c['genus']} genus-level states",
+            f"of the {s['genus'] + c['genus']} genus-level states",
         )
         == []
     )
     two = [r["species"] for r in TRAITS if "|" in r["sting"]]
-    assert sorted(two) == ["Linepithema humile", "Tapinoma melanocephalum"]
+    assert sorted(two) == ["Acromyrmex echinatior", "Linepithema humile", "Tapinoma melanocephalum"]
     assert not [r for r in TRAITS if "|" in r["chemistry"]]
 
 
@@ -49,7 +53,7 @@ def test_coverage_and_levels():
 )
 def test_states_by_subfamily(character, header):
     states = {
-        "sting": ["functional", "reduced", "lost", "reduced|lost", "unknown"],
+        "sting": ["functional", "reduced", "lost", "functional|reduced", "reduced|lost", "unknown"],
         "chemistry": ["protein", "alkaloid", "formic_acid", "non_venom_defence", "unknown"],
     }[character]
     shown = md_table(TEXT, *header)
@@ -107,3 +111,24 @@ def test_matrices():
 def test_every_source_is_listed():
     listed = re.findall(r"\(`([a-z0-9_]+)`\)\s*$", TEXT.split("## Sources")[1], re.M)
     assert sorted(listed) == sorted(r["key"] for r in SOURCES)
+
+
+def test_the_review():
+    rows = tsv("docs/reports/s10_trait_evolution/tables/review.tsv")
+    traits = {r["dataset_id"]: r for r in TRAITS}
+    assert len(rows) == 2 * len(TRAITS)
+    for r in rows:
+        now = traits[r["dataset_id"]]
+        assert r["after_state"] == now[r["character"]], (r["dataset_id"], r["character"])
+        assert r["after_level"] == (now[r["character"] + "_level"] or "-")
+        assert r["row_status"] == now["status"]
+    n = Counter(r["decision"] for r in rows)
+    assert (
+        says(
+            TEXT,
+            f"a character of one ant ({len(rows)} in all)",
+            f"either agreed ({n['agree']}), asked for a fix ({n['fix']}) or was unsure "
+            f"({n['unsure']})",
+        )
+        == []
+    )

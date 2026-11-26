@@ -75,6 +75,7 @@ def test_real_params_file_has_required_keys():
         "s10b_ancestral_states.call": 0.95,
         "s10b_ancestral_states.favour": 0.70,
         "s10b_ancestral_states.aic_tie": 2,
+        "s10b_ancestral_states.fit_starts": 4,
     }
     for key, value in expected.items():
         assert params.get(key, real) == value, key

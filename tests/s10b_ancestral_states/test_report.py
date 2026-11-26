@@ -230,3 +230,23 @@ def test_hemiplasy_changes_avoid_disputed_branches():
 
 def test_earlier_run_named():
     assert says(TEXT, "20261126T195252Z", "1 (1–3) in the earlier run and 2 (1–3) here") == []
+
+
+def test_gene_events_where_traits_changed():
+    s09 = "docs/reports/s09_loss_verification/tables/branch_verdicts.tsv"
+    verdicts = {(r["family"], r["branch"]): r for r in tsv(s09)}
+    ag5 = verdicts[("ag5", "B113")]
+    unresolved = int(ag5["robust"]) - int(ag5["verified"]) - int(ag5["refuted_max"])
+    assert says(TEXT, f"Ag5 has {ag5['robust']} robust losses there: {ag5['verified']} supported "
+                      f"by the genomes, {unresolved} unresolved") == []  # fmt: skip
+    assert ("pla1", "B113") not in verdicts or verdicts[("pla1", "B113")]["robust"] == "0"
+    assert all(verdicts.get((f, "B066"), {"robust": "0"})["robust"] == "0" for f in ("ag5", "pla1"))
+    mph = verdicts[("ag5", "B010")]
+    assert (
+        mph["label"] == "Monomorium pharaonis" and mph["robust"] == "1" and mph["verified"] == "0"
+    )
+    tips = tsv("docs/reports/s10b_ancestral_states/figures/fig_s7/pla1_concat_tips.tsv")
+    form = [int(t["copies"]) for t in tips if t["subfamily"] == "Formicinae"]
+    assert (min(form), max(form)) == (1, 3) and says(TEXT, "keeps 1–3 copies") == []
+    ag5_tips = tsv("docs/reports/s10b_ancestral_states/figures/fig_s7/ag5_concat_tips.tsv")
+    assert {t["copies"] for t in ag5_tips if t["subfamily"] == "Formicinae"} == {"0"}

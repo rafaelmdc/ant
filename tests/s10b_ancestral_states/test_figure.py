@@ -121,3 +121,19 @@ def test_species_tree_figures_are_gene_agnostic(drawn, name, run, states, title)
     assert len(tsv(folder / f"{name}_states.tsv")) == 56
     coded = {r["dataset_id"]: r["state"] for r in tsv(drawn / "fig_3/fig_3_states.tsv")}
     assert coded["NCBI-0010"] == "reduced|lost"
+
+
+def test_chemistry_with_gene_events(drawn):
+    panels = tsv(drawn / "fig_s7/panels.tsv")
+    assert [p["file"] for p in panels] == ["fig_s7_ag5", "fig_s7_pla1"]
+    assert [p["title"][:9] for p in panels] == ["Fig. S7a.", "Fig. S7b."]
+    assert all(p["state_title"].startswith("Venom chemistry") for p in panels)
+    pies = tsv(drawn / "fig_s7/chem_pies.tsv")
+    assert len(pies) == 55
+    assert all(abs(sum(float(p[s]) for s in CHEM) - 1) < 1e-6 for p in pies)
+    s6 = {p["branch"] for p in tsv(drawn / "fig_s6/sting_pies.tsv")}
+    assert {p["branch"] for p in pies} == s6
+    coded = {r["dataset_id"]: r["state"] for r in tsv(drawn / "fig_s7/chem_states.tsv")}
+    assert list(coded.values()).count("unknown") == 31
+    same = tsv(drawn / "fig_s6/ag5_concat_branches.tsv")
+    assert tsv(drawn / "fig_s7/ag5_concat_branches.tsv") == same

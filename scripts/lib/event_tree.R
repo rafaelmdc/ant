@@ -164,8 +164,9 @@ draw_events <- function(p, layout_file = NULL) {
   blocked <- rbind(legend_box(lg1, "subfamilies"), legend_box(lg2, "events"))
   if (with_states) {
     lg3 <- legend("topleft", inset = c(0.16, 0), bty = "n", cex = 0.6, title.adj = 0,
-                  title = "Sting (pie: share of maps; square: coded)",
-                  legend = c(state_cols, "unknown"), pch = 22,
+                  title = if (has_column(p, "state_title")) p$state_title
+                          else "Sting (pie: share of maps; square: coded)",
+                  legend = c(gsub("_", " ", state_cols), "unknown"), pch = 22,
                   pt.bg = c(STATE_COLS[state_cols], "white"), col = "grey20", pt.cex = 1.1)
     blocked <- rbind(blocked, legend_box(lg3, "states"))
   }

@@ -1,4 +1,4 @@
-# Fig. 3, Fig. S5 and Fig. S6 from figure_data.py. Drawn with ape (ant-r).
+# Fig. 3 and Figs. S5-S7 from figure_data.py. Drawn with ape (ant-r).
 #
 #   Rscript figure.R FIGURES
 #
@@ -6,7 +6,7 @@
 # FIGURES/fig_3/fig_3.png and .pdf, FIGURES/fig_s5/fig_s5.png and .pdf. Fig. S6: Fig. S4's drawing
 # (lib/event_tree.R) with the sting reconstruction, one panel per family: FIGURES/fig_s6/
 # fig_s6_<family>.png, their layout tables, fig_s6.pdf (a page per panel) and fig_s6.png (the two
-# panels side by side).
+# panels side by side). Fig. S7: the same for venom chemistry, FIGURES/fig_s7/.
 suppressPackageStartupMessages(library(ape))
 args <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(args) == 1)
@@ -63,10 +63,15 @@ state_figure(file.path(out, "fig_3"), "fig_3", "Sting (pie: share of maps; squar
 state_figure(file.path(out, "fig_s5"), "fig_s5",
              "Venom chemistry (pie: share of maps; square: coded)")
 
-s6 <- file.path(out, "fig_s6")
-panels <- read(file.path(s6, "panels.tsv"))
-draw_panels(s6, panels, "fig_s6.pdf")
-png(file.path(s6, "fig_s6.png"), width = 22, height = 14, units = "in", res = 150)
-par(mfrow = c(1, nrow(panels)))
-for (i in seq_len(nrow(panels))) draw_events(panels[i, ])
-invisible(dev.off())
+# One page per panel, and the panels side by side.
+events_figure <- function(name) {
+  folder <- file.path(out, name)
+  panels <- read(file.path(folder, "panels.tsv"))
+  draw_panels(folder, panels, paste0(name, ".pdf"))
+  png(file.path(folder, paste0(name, ".png")), width = 22, height = 14, units = "in", res = 150)
+  par(mfrow = c(1, nrow(panels)))
+  for (i in seq_len(nrow(panels))) draw_events(panels[i, ])
+  invisible(dev.off())
+}
+events_figure("fig_s6")
+events_figure("fig_s7")

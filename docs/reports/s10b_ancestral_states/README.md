@@ -135,6 +135,17 @@ All nodes are in [nodes_chem_main.tsv](tables/nodes_chem_main.tsv).
 - The maps place one change from protein to each of the other three states: median 1 each, with intervals of 1–3, 0–3 and 0–3 in the main run.
 - With 31 of 56 tips unknown, 19 nodes are only favoured. Every check agrees on every node and count it tests.
 
+### Gene events where the sting and venom changed (Figs. S6 and S7)
+
+Fig. S6 draws the sting reconstruction, and Fig. S7 the venom-chemistry reconstruction, with the Ag5 and PLA1 duplications and losses that every analysis of Steps 8 and 9 infers.
+- **The formicine stem.** On this branch the sting was lost and formic acid arose.
+  - Ag5 has 3 robust losses there: 2 supported by the genomes, 1 unresolved. No formicine keeps an Ag5 copy.
+  - PLA1 has no loss there, and every formicine keeps 1–3 copies.
+  - The sting loss and the switch to formic acid fall on the same branch, so this sample cannot tell which of them, if either, goes with the loss of Ag5.
+- **The ancestor of *Monomorium* and *Solenopsis*, favoured `alkaloid`.** Neither family has a robust loss on this branch. Ag5 has one robust loss on the *M. pharaonis* branch, unresolved by the genomes.
+
+One coincidence on one branch is not a correlation (PDR, interpretation limits), and these figures are descriptive.
+
 ## Interpretation
 
 - **The sting was lost once and reduced about four times in this sample.** This answers the PDR's open question, how many independent events the sample holds: more reductions than the proposal's one per subfamily. Each is a separate lineage: Dolichoderinae, the attines, *Dorylus* and *M. pharaonis*. With so few events, the comparison with the Ag5 and PLA1 events in Fig. 3 stays descriptive; a correlation test is not possible.
@@ -160,6 +171,7 @@ All nodes are in [nodes_chem_main.tsv](tables/nodes_chem_main.tsv).
 | --- | --- |
 | [figures/fig_3/](figures/fig_3/) | Fig. 3: the sting reconstruction on the species tree, and the tables it was drawn from |
 | [figures/fig_s5/](figures/fig_s5/) | Fig. S5: the venom-chemistry reconstruction |
+| [figures/fig_s7/](figures/fig_s7/) | Fig. S7: the venom-chemistry reconstruction with the Ag5 (a) and PLA1 (b) duplications and losses, as separate panels and side by side (`fig_s7.png`) |
 | [figures/fig_s6/](figures/fig_s6/) | Fig. S6: the sting reconstruction with the Ag5 (a) and PLA1 (b) duplications and losses, as separate panels and side by side (`fig_s6.png`) |
 | [tables/fits.tsv](tables/fits.tsv) | Every model fit: parameters, lnL, AIC, selection and warnings |
 | [tables/counts.tsv](tables/counts.tsv) | Each kind of change and the totals: median and 95% interval over the maps |

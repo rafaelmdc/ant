@@ -126,7 +126,7 @@ Commit the provenance record of every run whose outputs are used. Cite a result 
 | `ant-phylo` | `s03`–`s09` |
 | `ant-generax` | `s08` (GeneRax only), and `s09`'s rerun of it |
 | `ant-busco` | `s02`, `s03` (FastTree, PLA1) |
-| `ant-r` | `s03` (Fig. S1), `s05` (neighbour-joining; Figs. 2 and S2), `s06` (saturation; Fig. 4), `s07` (Fig. 1), `s08` (Fig. S3), `s09` (Fig. S4), `s10b` (Mk models, stochastic maps, parsimony; Figs. 3, S5 and S6) |
+| `ant-r` | `s03` (Fig. S1), `s05` (neighbour-joining; Figs. 2 and S2), `s06` (saturation; Fig. 4), `s07` (Fig. 1), `s08` (Fig. S3), `s09` (Fig. S4), `s10b` (Mk models, stochastic maps, parsimony; Figs. 3 and S5–S7) |
 | `ant-signalp` | `s03` (secretion filter) |
 
 `in_env` runs a command as if the environment were activated: `bin/` first on PATH, `CONDA_PREFIX` set, and the environment's `etc/conda/activate.d` hooks sourced. Environments are looked up in `$(conda info --base)/envs/`, or in `ANT_CONDA_ENVS` if set. Specifications, lock files and the Notung fetcher are in `envs/`; installation and the update procedure are in [docs/environments.md](environments.md). Install with `make envs`. Change an environment only by that procedure: edit the `.yml`, recreate it, retest it, re-export its lock file, and record the change in the changelog.

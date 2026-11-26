@@ -4,6 +4,15 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-26
 
+### Step 11: Ag5 against PLA1, and Table 2 (`s11_synthesis/20261126T230732Z`)
+- **Design agreed with the user** (26 November 2026): no new analysis; robust duplications and verified losses only; events on the branches where the sting or chemistry changes; Table 2 as the proposal's method comparisons with their findings (`config/table2_methods.tsv`) and seven conclusions marked *holds* or *depends on*.
+- **Results:** the families differ. Ag5 is lost in Formicinae and PLA1 kept; Ag5 has verified losses on the three stems where the sting changes (Formicinae, Dolichoderinae, attines), PLA1 on *Dorylus*. Five branches have verified losses in both (three attine). Five of eight conclusions hold under every method choice; that most losses are supported depends on the gene set (the rerun's losses were not checked; PLA1 is 10 of 19), and the number of sting reductions and the attine link depend on the evidence level.
+- **Final review** (a fresh reviewer): one false sentence corrected (shared branches have one or two Ag5 losses); C4 reworded and marked *depends*, C7 split into C7a (holds) and C7b (depends), both with the user's approval; close results stated (PLA1 10 of 19; the species-only sting-loss median of two); the ants-only baseline computed (20 of 110 branches) instead of 22 of 119; and the formicine statement limited to annotated copies. The earlier run `20261126T224248Z` is kept.
+- **Correction:** of the five shared-loss branches, three are attine, not four as said when the design was approved; the fifth is *Cardiocondyla obscurior*.
+
+### Extension deferred
+- **Hyaluronidase and DPP-IV** (#33) are deferred to future work (the user's decision): the report is due on 1 December 2026, and Steps 3–9 for two more families would take more than a week. [PDR, gene-family scope](PDR.md#gene-family-scope).
+
 ### Step 10b: ancestral states of the sting and venom chemistry (`s10b_ancestral_states/20261126T213417Z`)
 - **Rules set before the run** (the user, 26 November 2026; [PDR, Step 10b rules](PDR.md#step-10b-rules)): ER, ARD and an ordered model for the sting (ER and ARD for chemistry), chosen by AIC; an open root, with the root fixed as `functional` as a check; nodes called at a state probability ≥ 0.95 and favoured at 0.70–0.95, from the exact marginals; changes counted over 500 stochastic maps, leaving out branches to tips without one known state; checks with species-level tips only and on the ASTRAL tree. A separate design check led to four of these rules.
 - **New step folder** `scripts/s10b_ancestral_states/` (`make s10b`, `make checks-s10b`, `make fig-3`): a lettered folder within proposal Step 10. `run_step.sh`, the layout tests and the Makefile accept lettered steps, and the design system names it. `stochastic_maps` moved to `[s10b_ancestral_states]`.

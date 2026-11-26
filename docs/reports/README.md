@@ -16,6 +16,7 @@ One folder per step, each laid out the same way so that the manuscript can be wr
 | 9: loss verification | [losses checked in the genomes](s09_loss_verification/README.md) | [Fig. S4](s09_loss_verification/figures/fig_s4/), [tables](s09_loss_verification/tables/) | [splice boundaries](s09_loss_verification/checks/splice_stops.md), [hidden models](s09_loss_verification/checks/hidden_models.md) (post hoc), [run checks](s09_loss_verification/checks/run_checks.tsv), [rerun checks](s09_loss_verification/checks/rerun_checks.tsv) | `s09_loss_verification/20261124T002121Z`, `s09_loss_verification_rerun/20261124T003520Z` |
 | 10: trait evolution, tip states | [sting and venom coding (reviewed)](s10_trait_evolution/README.md) | [tables](s10_trait_evolution/tables/) | | `s10_trait_evolution/20261126T010413Z` |
 | 10b: ancestral states | [sting and venom chemistry on the tree](s10b_ancestral_states/README.md) | [Fig. 3](s10b_ancestral_states/figures/fig_3/), [Fig. S5](s10b_ancestral_states/figures/fig_s5/), [Fig. S6](s10b_ancestral_states/figures/fig_s6/), [Fig. S7](s10b_ancestral_states/figures/fig_s7/), [tables](s10b_ancestral_states/tables/) | [run checks](s10b_ancestral_states/checks/run_checks.tsv) | `s10b_ancestral_states/20261126T213417Z` |
+| 11: synthesis | [Ag5 against PLA1, and Table 2](s11_synthesis/README.md) | [tables](s11_synthesis/tables/) | | `s11_synthesis/20261126T230732Z` |
 
 ## Writing the manuscript from these reports
 

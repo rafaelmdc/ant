@@ -3,10 +3,10 @@
 Course project on the duplication and loss of venom allergen genes across ants, and whether they track the loss or reduction of the sting. The plan is the [proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf), with the changes in the [decision record](PDR.md):
 
 - **56 ants across 12 subfamilies.** 50 use GAGA study annotations and 6 use RefSeq. Four hymenopteran outgroups: *Vespula*, *Polistes*, *Apis* and *Nasonia*.
-- **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, after the core:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
+- **Core gene families:** Antigen 5 (Ag5) and phospholipase A1 (PLA1). **Extension, deferred to future work:** hyaluronidase and dipeptidyl peptidase IV (DPP-IV).
 - **Analyses:** a BUSCO species tree (concatenation and ASTRAL), gene trees, reconciliation (Notung and GeneRax), genome checks of inferred losses, and ancestral states of the sting.
 
-Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–10 have been run (Step 10 in two parts: the tip states and, in `s10b`, the ancestral states); their reports are in [docs/reports/](docs/reports/README.md).
+Each proposal step is a scripted folder in `scripts/`, run with `make sNN` and recorded by a provenance log, as set out in the [design system](docs/design_system.md). A **modular Nextflow workflow** may later wrap these steps. Steps 0–11 have been run (Step 10 in two parts: the tip states and, in `s10b`, the ancestral states); their reports are in [docs/reports/](docs/reports/README.md).
 
 ## Start here
 
@@ -69,7 +69,8 @@ Each analysis step is a folder `scripts/sNN_<name>/` with a `run.sh` and a metho
   - Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)): the inferred losses checked in the genomes.
   - Step 10 ([#29](https://github.com/rafaelmdc/ant/issues/29)): sting and venom coding, reviewed by the user.
   - Step 10b ([#30](https://github.com/rafaelmdc/ant/issues/30)): ancestral states of the sting and venom chemistry, and Fig. 3.
-- **Next:** Step 11 ([#30](https://github.com/rafaelmdc/ant/issues/30)): the comparison of Ag5 with PLA1 and the method-sensitivity summary (Table 2).
+  - Step 11 ([#30](https://github.com/rafaelmdc/ant/issues/30)): Ag5 against PLA1, and Table 2 (which conclusions hold under every method choice).
+- **Next:** the figures, report and presentation ([#32](https://github.com/rafaelmdc/ant/issues/32)). The extension to hyaluronidase and DPP-IV ([#33](https://github.com/rafaelmdc/ant/issues/33)) is deferred to future work.
 - **Isoforms:** use GAGA's full gene sets, not the representative-isoform files; see the [decision record](PDR.md#data-and-annotation).
 
 Track work in the [project tracker (#1)](https://github.com/rafaelmdc/ant/issues/1). Its sub-issues follow the proposal's Steps 1–11; the mapping from steps to issues is in the [decision record](PDR.md#work-tracking). Link step READMEs, provenance records and reviewed outputs to the relevant issues.

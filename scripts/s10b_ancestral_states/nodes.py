@@ -101,13 +101,15 @@ def agreement(
     for c in main_counts:
         other = counted[c["count"]]
         inside = float(other["low"]) <= float(c["median"]) <= float(other["high"])
+        # Excluded changes depend on which tips are uncertain, which differs between runs.
+        verdict = "not tested" if c["count"] == "excluded" else ("yes" if inside else "no")
         rows.append(
             {
                 "kind": "count",
                 "item": c["count"],
                 "main": _count_text(c),
                 "check": _count_text(other),
-                "agrees": "yes" if inside else "no",
+                "agrees": verdict,
                 "note": "",
             }
         )

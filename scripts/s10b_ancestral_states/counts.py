@@ -4,10 +4,11 @@
     counts.py --run-dir OUT/<run> --uncertain uncertain_<character>_<tips>.txt --states s1,s2,...
 
 Reads OUT/<run>/edges.tsv (map, key, path) and writes OUT/<run>/counts.tsv (count, median, low,
-high): each kind of change, and for the sting the losses (any change into `lost`), reductions
-(`functional` to `reduced`) and stepping stones (a reduction followed by a loss on the same
-branch). Changes on the branch to a tip without one known state are counted only as `excluded`:
-the map's state at that tip is the model's guess. Standard library only.
+high, and maps_with_any, the number of maps with at least one): each kind of change, and for the
+sting the losses (any change into `lost`), reductions (`functional` to `reduced`) and stepping
+stones (a reduction followed by a loss on the same branch). Changes on the branch to a tip
+without one known state are counted only as `excluded`: the map's state at that tip is the
+model's guess. Standard library only.
 """
 
 import argparse
@@ -17,7 +18,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-FIELDS = ["count", "median", "low", "high"]
+FIELDS = ["count", "median", "low", "high", "maps_with_any"]
 
 
 def changes(path: str) -> list[tuple[str, str]]:
@@ -63,7 +64,7 @@ def per_map(edges: list[dict], uncertain: set[str], states: list[str]) -> list[d
 
 
 def summarise(maps: list[dict[str, int]]) -> list[dict]:
-    """Median and 95% interval (2.5% and 97.5% quantiles, inclusive) of each count over the maps."""
+    """Median, 95% interval (2.5% and 97.5% quantiles, inclusive) and maps with any, per count."""
     rows = []
     for name in maps[0]:
         values = [m[name] for m in maps]
@@ -72,7 +73,8 @@ def summarise(maps: list[dict[str, int]]) -> list[dict]:
         else:
             cuts = statistics.quantiles(values, n=40, method="inclusive")
             low, high = cuts[0], cuts[-1]
-        rows.append({"count": name, "median": statistics.median(values), "low": low, "high": high})
+        rows.append({"count": name, "median": statistics.median(values), "low": low, "high": high,
+                     "maps_with_any": sum(v > 0 for v in values)})  # fmt: skip
     return rows
 
 

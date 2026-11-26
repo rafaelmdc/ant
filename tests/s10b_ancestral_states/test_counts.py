@@ -95,3 +95,9 @@ def test_summarise_by_map(tmp_path):
     per_map = counts.per_map(edges, {"A"}, STING)
     assert [m["reductions"] for m in per_map] == [1, 0]
     assert [m["excluded"] for m in per_map] == [0, 1]
+
+
+def test_maps_with_any():
+    per_map = [{"stepping_stones": v} for v in [0, 0, 1, 2, 0]]
+    [row] = counts.summarise(per_map)
+    assert row["maps_with_any"] == 2

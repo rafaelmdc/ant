@@ -132,3 +132,10 @@ def test_cli_stacks_runs_and_writes_agreement(tmp_path):
         ("sting_root", "node", "yes"),
         ("sting_root", "count", "yes"),
     ]
+
+
+def test_excluded_is_not_a_tested_count():
+    main = [{"count": "excluded", "median": "0", "low": "0", "high": "2"}]
+    check = [{"count": "excluded", "median": "2", "low": "1", "high": "6"}]
+    [row] = nodes.agreement([], [], main, check)
+    assert row["agrees"] == "not tested"

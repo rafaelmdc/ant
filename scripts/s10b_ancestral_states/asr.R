@@ -87,6 +87,16 @@ fit_model <- function(tree, x, model, pi, starts) {
   list(fit = best, warning = paste(warning, collapse = "; "))
 }
 
+# Each allowed change and its fitted rate, "from>to=rate" joined by ";".
+rate_text <- function(fit) {
+  q <- as.Qmatrix(fit)
+  idx <- fit$index.matrix
+  pairs <- which(!is.na(idx) & idx > 0, arr.ind = TRUE)
+  pairs <- pairs[order(pairs[, 1], pairs[, 2]), , drop = FALSE]
+  paste(sprintf("%s>%s=%s", rownames(q)[pairs[, 1]], colnames(q)[pairs[, 2]],
+                signif(q[pairs], 8)), collapse = ";")
+}
+
 # Lowest AIC; within `tie` of it, the fewest parameters, then the lowest AIC.
 select_model <- function(table, tie) {
   close <- table[table$AIC - min(table$AIC) <= tie, ]
@@ -119,6 +129,7 @@ parsimony_table <- function(tree, x, states, character, keys) {
 }
 
 run_one <- function(run, trees, prepared, nsim, seed, tie, starts, force, out) {
+  set.seed(seed)  # the random starts of the fits, then (reset below) the maps
   states <- STATES[[run$character]]
   tree <- trees[[run$tree]]
   tips <- read_tsv(file.path(prepared, sprintf("tips_%s_%s.tsv", run$character, run$tips)))
@@ -136,7 +147,8 @@ run_one <- function(run, trees, prepared, nsim, seed, tie, starts, force, out) {
     k = vapply(fits, function(f) length(f$fit$rates), integer(1)),
     lnL = vapply(fits, function(f) as.numeric(logLik(f$fit)), numeric(1)),
     AIC = vapply(fits, function(f) AIC(f$fit), numeric(1)),
-    warning = vapply(fits, function(f) f$warning, character(1))
+    warning = vapply(fits, function(f) f$warning, character(1)),
+    rates = vapply(fits, function(f) rate_text(f$fit), character(1))
   )
   chosen <- if (is.null(force)) select_model(table, tie) else force
   table$selected <- ifelse(table$model == chosen, "yes", "no")
@@ -147,7 +159,8 @@ run_one <- function(run, trees, prepared, nsim, seed, tie, starts, force, out) {
   dir <- file.path(out, run$run)
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   keys <- node_keys(tree)
-  write_tsv(table[c("model", "k", "lnL", "AIC", "selected", "warning")], file.path(dir, "fits.tsv"))
+  write_tsv(table[c("model", "k", "lnL", "AIC", "selected", "warning", "rates")],
+            file.path(dir, "fits.tsv"))
   write_tsv(probabilities(ancr(fit)$ace, keys, states), file.path(dir, "marginal.tsv"))
 
   set.seed(seed)

@@ -121,3 +121,13 @@ def test_parsimony_steps(main_run):
     rows = tsv(main_run / "parsimony.tsv")
     assert len(rows) == 7
     assert all(set(r["states"].split("|")) <= set(STING) for r in rows)
+
+
+def test_fits_record_the_rates(main_run):
+    fits = {r["model"]: r for r in tsv(main_run / "fits.tsv")}
+    er = dict(pair.split("=") for pair in fits["ER"]["rates"].split(";"))
+    assert len(er) == 6 and len({er[k] for k in er}) == 1  # one shared rate on all six changes
+    ordered = dict(pair.split("=") for pair in fits["ordered"]["rates"].split(";"))
+    assert set(ordered) == {"functional>reduced", "reduced>functional", "reduced>lost",
+                            "lost>reduced"}  # fmt: skip
+    assert all(float(v) >= 0 for v in er.values())

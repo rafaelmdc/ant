@@ -1,0 +1,8 @@
+id	question	statement	holds	depends_on	evidence
+C1	Q1	Ag5 is a multi-copy family that duplicated repeatedly in ants	yes		48 robust duplications: the lowest count over both methods, both species trees and every root
+C2	Q1	Ag5 was lost on the formicine stem, and no formicine keeps a copy	yes		3 robust losses on the formicine stem (4 at most; the count depends on the root), 2 verified; 0 Ag5 copies in all 11 formicines
+C3	Q1	PLA1 is kept in every formicine	yes		1–3 PLA1 copies in each of the 11 formicines
+C4	Q2	Most inferred losses are real: the genomes support them	yes		verified: Ag5 25 of 31, PLA1 10 of 19; refuted: Ag5 0, PLA1 0
+C5	Q3	The sting was lost once and reduced about four times in the sample	depends	the evidence level, for the reductions (lost once holds in every check)	loss count agrees in sting_astral, sting_root, sting_species; reductions disagree in sting_species
+C6	Q3	Ag5's formicine loss coincides with the sting loss and the switch to formic acid, on one branch	yes		Step 10b changes the formicine stem to lost and to formic acid, and every check agrees on that node; C2 holds
+C7	Q3	Ag5 and PLA1 share verified losses only in the attines and in *Temnothorax americanus* and *Cardiocondyla obscurior*	depends	the evidence level, for the link to sting reduction (the attine nodes are `reduced` only with genus-level tips)	5 branches: Temnothorax americanus; Cardiocondyla obscurior; Cyphomyrmex costatus; Trachymyrmex zeteki; MRCA of Trachymyrmex cornetzi + Acromyrmex echinatior

@@ -4,6 +4,11 @@ Project-level record of decisions, data work and documentation changes. Newest e
 
 ## 2026-11-26
 
+### Step 11: Ag5 against PLA1, and Table 2 (`s11_synthesis/20261126T224248Z`)
+- **Design agreed with the user** (26 November 2026): no new analysis; robust duplications and verified losses only; events on the branches where the sting or chemistry changes; Table 2 as the proposal's method comparisons with their findings (`config/table2_methods.tsv`) and seven conclusions marked *holds* or *depends on*.
+- **Results:** the families differ. Ag5 is lost in Formicinae and PLA1 kept; Ag5 has verified losses on the three stems where the sting changes (Formicinae, Dolichoderinae, attines), PLA1 on *Dorylus*. Five branches have verified losses in both (three attine). Five of seven conclusions hold under every method choice; the number of sting reductions and the attine link depend on the evidence level.
+- **Correction:** of the five shared-loss branches, three are attine, not four as said when the design was approved; the fifth is *Cardiocondyla obscurior*.
+
 ### Extension deferred
 - **Hyaluronidase and DPP-IV** (#33) are deferred to future work (the user's decision): the report is due on 1 December 2026, and Steps 3–9 for two more families would take more than a week. [PDR, gene-family scope](PDR.md#gene-family-scope).
 

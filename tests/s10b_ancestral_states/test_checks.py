@@ -56,7 +56,7 @@ def run(tmp_path):
                  for m in (1, 2) for k in ["A", "B", "C", inner[0]]]  # fmt: skip
         write(d / "edges.tsv", ["map", "key", "path"], edges)
     agreement = ["check", "kind", "item", "main", "in_check", "agrees", "note"]
-    node = ["node", "A,B", "called functional (0.9)", ""]
+    node = ["node", "A,B", "strongly supported functional (0.9)", ""]
     rows = [["sting_root", *node, "yes", ""], ["sting_astral", *node, "not in this tree", ""]]
     write(out / "agreement.tsv", agreement, rows)
     record = tmp_path / "logs/s10b_ancestral_states/20261126T000000Z"

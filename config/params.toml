@@ -133,7 +133,7 @@ threads = 1              # threads per search
 [s10b_ancestral_states]  # proposal Step 10, part 2: ancestral states (PDR, Step 10b rules)
 stochastic_maps = 500    # stochastic maps per run (make.simmap via the selected fit)
 iqtree_threads = 4       # IQ-TREE -T for the ASTRAL-topology branch lengths
-call = 0.95              # marginal probability at or above which a node's state is called
-favour = 0.70            # marginal probability at or above which (below call) a state is favoured
+strong = 0.95            # marginal probability at or above which a node's state is strongly supported
+likely = 0.70            # marginal probability at or above which (below strong) a state is most likely; below it, equivocal
 aic_tie = 2              # models within this many AIC units of the lowest: fewest parameters wins
 fit_starts = 4           # random starts per Mk fit besides the default one; the best likelihood is kept

@@ -45,9 +45,9 @@ def test_shared_losses_needs_both_verified():
 
 
 NODES = [
-    {"key": "A,B,C,D", "top_state": "functional", "tier": "called"},
-    {"key": "A,B,C", "top_state": "functional", "tier": "called"},
-    {"key": "A,B", "top_state": "lost", "tier": "unresolved"},
+    {"key": "A,B,C,D", "top_state": "functional", "tier": "strongly supported"},
+    {"key": "A,B,C", "top_state": "functional", "tier": "strongly supported"},
+    {"key": "A,B", "top_state": "lost", "tier": "equivocal"},
 ]
 
 
@@ -55,23 +55,23 @@ def test_change_branches_parent_is_smallest_superset():
     tips = {"A": "lost", "B": "lost", "C": "reduced", "D": "functional"}
     changes = synthesis.change_branches(NODES, tips)
     assert changes == [
-        {"members": "A,B", "from": "functional", "to": "lost", "tier": "unresolved"},
-        {"members": "C", "from": "functional", "to": "reduced", "tier": "called"},
+        {"members": "A,B", "from": "functional", "to": "lost", "tier": "equivocal"},
+        {"members": "C", "from": "functional", "to": "reduced", "tier": "strongly supported"},
     ]
 
 
 def test_uncertain_tip_not_a_change():
     tips = {"A": "lost", "B": None, "C": None, "D": "functional"}
     assert synthesis.change_branches(NODES, tips) == [
-        {"members": "A,B", "from": "functional", "to": "lost", "tier": "unresolved"}
+        {"members": "A,B", "from": "functional", "to": "lost", "tier": "equivocal"}
     ]
 
 
 def test_change_tier_is_the_weaker_end():
-    nodes = [{"key": "A,B,C", "top_state": "functional", "tier": "favoured"},
-             {"key": "A,B", "top_state": "lost", "tier": "called"}]  # fmt: skip
+    nodes = [{"key": "A,B,C", "top_state": "functional", "tier": "most likely"},
+             {"key": "A,B", "top_state": "lost", "tier": "strongly supported"}]  # fmt: skip
     [row] = synthesis.change_branches(nodes, {"A": None, "B": None, "C": None})
-    assert row["tier"] == "favoured"
+    assert row["tier"] == "most likely"
 
 
 def test_branch_baseline():
@@ -106,10 +106,10 @@ def test_formicine_copies_missing_row_raises():
 
 def test_trait_branches_zero_when_absent():
     branches = [{"branch": "B9", "label": "AB", "members": "A,B"}]
-    changes = {"sting": [{"members": "A,B", "from": "functional", "to": "lost", "tier": "called"}]}
+    changes = {"sting": [{"members": "A,B", "from": "functional", "to": "lost", "tier": "strongly supported"}]}
     [row] = synthesis.trait_branches(changes, [], [], branches)
     assert row == {"character": "sting", "branch": "B9", "label": "AB", "from": "functional",
-                   "to": "lost", "tier": "called", "ag5_duplications": 0, "ag5_robust_losses": 0,
+                   "to": "lost", "tier": "strongly supported", "ag5_duplications": 0, "ag5_robust_losses": 0,
                    "ag5_verified_losses": 0, "pla1_duplications": 0, "pla1_robust_losses": 0,
                    "pla1_verified_losses": 0}  # fmt: skip
 
@@ -213,8 +213,8 @@ def test_cli_on_real_results(real):
     trait = {(r["character"], r["branch"]): r for r in read(real / "trait_branches.tsv")}
     assert trait[("sting", "B113")]["ag5_verified_losses"] == "2"
     assert trait[("chemistry", "B113")]["to"] == "formic_acid"
-    assert trait[("chemistry", "B093")]["tier"] == "unresolved"
-    assert trait[("sting", "B030")]["tier"] == "called"
+    assert trait[("chemistry", "B093")]["tier"] == "equivocal"
+    assert trait[("sting", "B030")]["tier"] == "strongly supported"
     assert (
         trait[("sting", "B010")]["ag5_robust_losses"],
         trait[("sting", "B010")]["ag5_verified_losses"],

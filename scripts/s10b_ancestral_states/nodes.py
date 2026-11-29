@@ -2,10 +2,10 @@
 """Node tiers, Step 8 branch labels and the agreement table of s10b_ancestral_states.
 
     nodes.py --runs runs.tsv --asr OUT --branches results/s08_reconciliation/branches.tsv
-        [--call 0.95 --favour 0.70]
+        [--strong 0.95 --likely 0.70]
 
 For each run, reads OUT/<run>/marginal.tsv and map_share.tsv and writes OUT/<run>/nodes.tsv: each
-inner node's top state, its exact marginal probability and tier (called, favoured, unresolved),
+inner node's top state, its exact marginal probability and tier (strongly supported, most likely, equivocal),
 every state's probability and share of maps, and its Step 8 branch where the same ants descend.
 Writes OUT/fits.tsv and OUT/counts.tsv (every run stacked) and OUT/agreement.tsv: each check
 against its main run, by the rules of the PDR (Step 10b rules). Standard library only.
@@ -23,11 +23,11 @@ from prepare import STATES  # noqa: E402
 AGREEMENT = ["check", "kind", "item", "main", "in_check", "agrees", "note"]
 
 
-def tier(p: float, call: float = 0.95, favour: float = 0.70) -> str:
-    """called at p >= call, favoured at favour <= p < call, else unresolved."""
-    if p >= call:
-        return "called"
-    return "favoured" if p >= favour else "unresolved"
+def tier(p: float, strong: float = 0.95, likely: float = 0.70) -> str:
+    """strongly supported at p >= strong, most likely at likely <= p < strong, else equivocal."""
+    if p >= strong:
+        return "strongly supported"
+    return "most likely" if p >= likely else "equivocal"
 
 
 def _members(key: str) -> str:
@@ -39,8 +39,8 @@ def node_table(
     share: list[dict],
     branches: list[dict],
     states: list[str],
-    call: float = 0.95,
-    favour: float = 0.70,
+    strong: float = 0.95,
+    likely: float = 0.70,
 ) -> list[dict]:
     """One row per inner node: top state, p and tier from the marginals, with each share of maps."""
     by_members = {_members(b["members"]): b for b in branches}
@@ -57,7 +57,7 @@ def node_table(
             "label": branch.get("label", ""),
             "top_state": top,
             "probability": f"{p[top]:g}",
-            "tier": tier(p[top], call, favour),
+            "tier": tier(p[top], strong, likely),
         }
         row |= {f"probability_{s}": f"{p[s]:g}" for s in states}
         row |= {f"share_{s}": f"{float(shares[key][s]):g}" for s in states}
@@ -85,12 +85,12 @@ def agreement(
     for n in main_nodes:
         other = checked.get(n["key"])
         row = {"kind": "node", "item": n["key"], "main": _node_text(n), "check": "", "note": ""}
-        if n["tier"] == "unresolved":
+        if n["tier"] == "equivocal":
             row["agrees"] = "not tested"
         elif other is None:
             row["agrees"] = "not in this tree"
         else:
-            same = other["top_state"] == n["top_state"] and other["tier"] != "unresolved"
+            same = other["top_state"] == n["top_state"] and other["tier"] != "equivocal"
             row["agrees"] = "yes" if same else "no"
             if other["tier"] != n["tier"]:
                 row["note"] = f"{n['tier']}→{other['tier']}"
@@ -140,8 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--asr", type=Path, required=True, help="the folder asr.R wrote")
     parser.add_argument("--branches", type=Path, required=True)
-    parser.add_argument("--call", type=float, default=0.95)
-    parser.add_argument("--favour", type=float, default=0.70)
+    parser.add_argument("--strong", type=float, default=0.95)
+    parser.add_argument("--likely", type=float, default=0.70)
     args = parser.parse_args(argv)
     runs = _read(args.runs)
     branches = _read(args.branches)
@@ -150,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
         d = args.asr / run["run"]
         tables[run["run"]] = node_table(
             _read(d / "marginal.tsv"), _read(d / "map_share.tsv"), branches,
-            STATES[run["character"]], args.call, args.favour,
+            STATES[run["character"]], args.strong, args.likely,
         )  # fmt: skip
         _write(d / "nodes.tsv", tables[run["run"]])
         fits += [{"run": run["run"]} | r for r in _read(d / "fits.tsv")]

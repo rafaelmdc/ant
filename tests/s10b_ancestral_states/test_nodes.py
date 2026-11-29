@@ -23,11 +23,11 @@ def node(key, state, tier, p=0.9):
 
 
 def test_tier_boundaries():
-    assert nodes.tier(0.95) == "called"
-    assert nodes.tier(0.9499) == "favoured"
-    assert nodes.tier(0.70) == "favoured"
-    assert nodes.tier(0.6999) == "unresolved"
-    assert nodes.tier(0.8, call=0.9, favour=0.85) == "unresolved"
+    assert nodes.tier(0.95) == "strongly supported"
+    assert nodes.tier(0.9499) == "most likely"
+    assert nodes.tier(0.70) == "most likely"
+    assert nodes.tier(0.6999) == "equivocal"
+    assert nodes.tier(0.8, strong=0.9, likely=0.85) == "equivocal"
 
 
 def test_node_labels_from_step8():
@@ -35,7 +35,7 @@ def test_node_labels_from_step8():
         [probs("B,A", 0.01, 0.02, 0.97)], [probs("B,A", 0, 0.05, 0.95)], BRANCHES, STING
     )
     assert (row["branch"], row["label"]) == ("B007", "Formicinae")
-    assert (row["top_state"], row["tier"], row["probability"]) == ("lost", "called", "0.97")
+    assert (row["top_state"], row["tier"], row["probability"]) == ("lost", "strongly supported", "0.97")
     assert row["probability_reduced"] == "0.02" and row["share_lost"] == "0.95"
 
 
@@ -43,38 +43,38 @@ def test_node_without_step8_branch():
     [row] = nodes.node_table(
         [probs("A,C", 0.5, 0.3, 0.2)], [probs("A,C", 0.5, 0.3, 0.2)], BRANCHES, STING
     )
-    assert (row["branch"], row["label"], row["tier"]) == ("", "", "unresolved")
+    assert (row["branch"], row["label"], row["tier"]) == ("", "", "equivocal")
 
 
 def test_agreement_same_state_lower_tier():
     [row] = nodes.agreement(
-        [node("A,B", "reduced", "called", 0.97)], [node("A,B", "reduced", "favoured", 0.8)], [], []
+        [node("A,B", "reduced", "strongly supported", 0.97)], [node("A,B", "reduced", "most likely", 0.8)], [], []
     )
     assert (row["kind"], row["item"], row["agrees"]) == ("node", "A,B", "yes")
-    assert row["note"] == "called→favoured"
-    assert row["main"] == "called reduced (0.97)" and row["check"] == "favoured reduced (0.8)"
+    assert row["note"] == "strongly supported→most likely"
+    assert row["main"] == "strongly supported reduced (0.97)" and row["check"] == "most likely reduced (0.8)"
 
 
-def test_agreement_other_state_or_unresolved_disagrees():
+def test_agreement_other_state_or_equivocal_disagrees():
     rows = nodes.agreement(
-        [node("A,B", "reduced", "called"), node("C,D", "lost", "favoured")],
-        [node("A,B", "lost", "called"), node("C,D", "lost", "unresolved", 0.6)],
+        [node("A,B", "reduced", "strongly supported"), node("C,D", "lost", "most likely")],
+        [node("A,B", "lost", "strongly supported"), node("C,D", "lost", "equivocal", 0.6)],
         [],
         [],
     )
     assert [r["agrees"] for r in rows] == ["no", "no"]
 
 
-def test_agreement_unresolved_main_not_tested():
+def test_agreement_equivocal_main_not_tested():
     [row] = nodes.agreement(
-        [node("A,B", "reduced", "unresolved", 0.5)], [node("A,B", "reduced", "called")], [], []
+        [node("A,B", "reduced", "equivocal", 0.5)], [node("A,B", "reduced", "strongly supported")], [], []
     )
     assert row["agrees"] == "not tested"
 
 
 def test_agreement_missing_clade():
     [row] = nodes.agreement(
-        [node("A,B", "reduced", "called")], [node("A,C", "x", "called")], [], []
+        [node("A,B", "reduced", "strongly supported")], [node("A,C", "x", "strongly supported")], [], []
     )
     assert row["agrees"] == "not in this tree" and row["check"] == ""
 

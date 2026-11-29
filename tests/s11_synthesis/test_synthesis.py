@@ -106,12 +106,16 @@ def test_formicine_copies_missing_row_raises():
 
 def test_trait_branches_zero_when_absent():
     branches = [{"branch": "B9", "label": "AB", "members": "A,B"}]
-    changes = {"sting": [{"members": "A,B", "from": "functional", "to": "lost", "tier": "strongly supported"}]}
+    changes = {
+        "sting": [
+            {"members": "A,B", "from": "functional", "to": "lost", "tier": "strongly supported"}
+        ]
+    }
     [row] = synthesis.trait_branches(changes, [], [], branches)
     assert row == {"character": "sting", "branch": "B9", "label": "AB", "from": "functional",
-                   "to": "lost", "tier": "strongly supported", "ag5_duplications": 0, "ag5_robust_losses": 0,
-                   "ag5_verified_losses": 0, "pla1_duplications": 0, "pla1_robust_losses": 0,
-                   "pla1_verified_losses": 0}  # fmt: skip
+                   "to": "lost", "tier": "strongly supported", "ag5_duplications": 0,
+                   "ag5_robust_losses": 0, "ag5_verified_losses": 0, "pla1_duplications": 0,
+                   "pla1_robust_losses": 0, "pla1_verified_losses": 0}  # fmt: skip
 
 
 def test_formicine_copies():

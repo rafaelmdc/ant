@@ -5,8 +5,9 @@
         [--strong 0.95 --likely 0.70]
 
 For each run, reads OUT/<run>/marginal.tsv and map_share.tsv and writes OUT/<run>/nodes.tsv: each
-inner node's top state, its exact marginal probability and tier (strongly supported, most likely, equivocal),
-every state's probability and share of maps, and its Step 8 branch where the same ants descend.
+inner node's top state, its exact marginal probability and tier (strongly supported, most likely,
+equivocal), every state's probability and share of maps, and its Step 8 branch where the same ants
+descend.
 Writes OUT/fits.tsv and OUT/counts.tsv (every run stacked) and OUT/agreement.tsv: each check
 against its main run, by the rules of the PDR (Step 10b rules). Standard library only.
 """

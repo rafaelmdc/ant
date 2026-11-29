@@ -104,16 +104,14 @@ def test_summary_states():
     assert says(TEXT, f"is `lost`, probability {float(main['B113']['probability']):.3f}") == []
     assert says(TEXT, f"`reduced`, probability {float(main['B093']['probability']):.3f}") == []
     assert says(TEXT, f"`reduced`, probability {float(main['B105']['probability']):.3f}") == []
-    assert (
-        says(TEXT, f"protein venom (strongly supported, probability {float(chem['B122']['probability']):.3f})")
-        == []
-    )
-    assert (
-        says(TEXT, f"formicine stem (strongly supported, probability {float(chem['B113']['probability']):.3f})")
-        == []
-    )
+    p = float(chem["B122"]["probability"])
+    assert says(TEXT, f"protein venom (strongly supported, probability {p:.3f})") == []
+    p = float(chem["B113"]["probability"])
+    assert says(TEXT, f"formicine stem (strongly supported, probability {p:.3f})") == []
     assert chem["B066"]["top_state"] == "alkaloid" and chem["B066"]["tier"] == "most likely"
-    assert says(TEXT, f"`alkaloid` (probability {float(chem['B066']['probability']):.3f})") == []
+    assert (
+        says(TEXT, f"`alkaloid` venom (probability {float(chem['B066']['probability']):.3f})") == []
+    )
     assert chem["B093"]["tier"] == "equivocal"
     assert (
         says(TEXT, f"`non_venom_defence`, probability {float(chem['B093']['probability']):.3f}")
@@ -173,7 +171,9 @@ def test_species_check_disagreements():
     dolicho = [r for r in bad if any(m in labels.get(r["item"], "") for m in dolicho_marks)]
     assert len([r for r in bad if r["kind"] == "node"]) == 9 and len(dolicho) == 3
     assert {r["item"] for r in bad if r["kind"] == "count"} == {"functional>reduced", "reductions"}
-    assert all(r["main"].startswith("strongly supported reduced") for r in bad if r["kind"] == "node")
+    assert all(
+        r["main"].startswith("strongly supported reduced") for r in bad if r["kind"] == "node"
+    )
     reductions = interval("sting_species", "reductions")
     assert says(TEXT, f"reductions fall to {reductions}") == []
 

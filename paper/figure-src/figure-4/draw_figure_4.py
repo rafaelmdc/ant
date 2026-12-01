@@ -147,7 +147,8 @@ def panel_a(c, fig, fw, fh, ox, oy):
                 c.line([x, x + 4.0], [yy - 0.8] * 2, color=MUTED, lw=0.5, dashes=(2, 1.5))
                 c.text(x + 5.0, yy, k, size=SIZE_SMALL, color=MUTED)
     ly += 3.4
-    return ly + 1.0, ax0 + 2 * pw + gx + sw + 1.2
+    rows = [ay0 + i * (ph + gy) for i in range(2)]   # tops of the Ag5 and PLA1 plots, for panel b
+    return ly + 1.0, ax0 + 2 * pw + gx + sw + 1.2, rows, ph, yb
 
 
 # ---------------------------------------------------------------- panel b
@@ -157,22 +158,21 @@ DATA_LABEL = {'aa': 'Protein', 'nt': 'All nucleotides', 'nt12': 'Positions 1+2'}
 LOSS = LOSS_COL
 
 
-def panel_b(c, x0, y0, width, bottom):
+def panel_b(c, x0, y0, width, rows, ph, yb):
+    """Each family's bars span the height of its plots in panel a; axis, axis title and key share panel a's lines."""
     letter(c, x0 - 3.0, y0, 'b')
     lab_w = 19.0
     px0, px1 = x0 + lab_w, x0 + width - 7.0
     vmax = 350.0
     assert all(int(r['duplications']) + int(r['losses']) < vmax for r in FIT.values())
     px = lambda v: px0 + v / vmax * (px1 - px0)
-    bh, row = 3.0, 4.6
-    y = y0 + 9.0
-    for fam, name in (('ag5', 'Ag5'), ('pla1', 'PLA1')):
-        c.text(x0, y, name, size=SIZE_HEAD, weight='bold')
-        y += 0.8
-        for data in ('aa', 'nt', 'nt12'):
+    bh = 3.0
+    for (fam, name), top in zip((('ag5', 'Ag5'), ('pla1', 'PLA1')), rows):
+        c.text(x0, top + 2.6, name, size=SIZE_HEAD, weight='bold')
+        for k, data in enumerate(('aa', 'nt', 'nt12')):
             r = FIT[(fam, data)]
             dup, loss = int(r['duplications']), int(r['losses'])
-            y += row
+            y = top + 9.5 + k * 6.0
             yc = y - 0.8
             chosen = CHOSEN[fam] == data
             c.text(x0 + 1.5, y, DATA_LABEL[data], size=SIZE_SMALL, weight='bold' if chosen else 'normal')
@@ -184,36 +184,33 @@ def panel_b(c, x0, y0, width, bottom):
                    weight='bold' if chosen else 'normal', color=INK if chosen else MUTED)
         if fam == 'ag5':
             n, a = FIT[('ag5', 'nt')], FIT[('ag5', 'aa')]
-            y += 4.2
-            c.text(x0 + 1.5, y, f"A tie by the pre-set rule: duplication share {float(n['share']):.3f} "
+            c.text(x0 + 1.5, top + ph - 1.5, f"A tie by the pre-set rule: duplication share {float(n['share']):.3f} "
                    f"vs. {float(a['share']):.3f}", size=SIZE_SMALL - 0.5, color=MUTED)
-        y += 6.0
-    # zero-based axis
-    ya = y - 3.0
+    # zero-based axis on panel a's x-axis line, its title on panel a's axis-title line
+    ya = yb
     c.line([px0, px1], [ya, ya], color=INK, lw=0.5)
     for v in (0, 100, 200, 300):
         c.line([px(v)] * 2, [ya, ya + 0.9], color=INK, lw=0.5)
         c.text(px(v), ya + 3.4, str(v), size=SIZE_SMALL, ha='center')
-    c.text((px0 + px1) / 2, ya + 6.6, 'events to fit the species tree (number)', size=SIZE_SMALL, ha='center')
-    # legend, last line aligned with the last line of panel a
-    ly = bottom - 1.0 - 3.4
-    assert ya + 7.0 < ly - 2.0, 'panel b overflows its legend'
+    c.text((px0 + px1) / 2, yb + 6.0, 'events to fit the species tree (number)', size=SIZE_SMALL, ha='center')
+    # key on panel a's two key lines
+    ly = yb + 11.0
     c.rect(x0, ly - 2.0, 3.0, 2.4, facecolor=DUPLICATION, edgecolor='none')
     c.text(x0 + 4.0, ly, 'duplications', size=SIZE_SMALL, color=MUTED)
     c.rect(x0 + 20.0, ly - 2.0, 3.0, 2.4, facecolor=LOSS, edgecolor='none')
     c.text(x0 + 24.0, ly, 'losses', size=SIZE_SMALL, color=MUTED)
     c.text(x0, ly + 3.4, 'Bold: the data used downstream', size=SIZE_SMALL, color=MUTED)
-    return ly + 4.0
+    return ly + 4.4
 
 
 # ---------------------------------------------------------------- assembly
 def render(fig, fw, fh, ox=0.0, oy=0.0):
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, fw); ax.set_ylim(fh, 0); ax.axis('off')
     c = Canvas(ax, ox, oy)
-    ya, xa_end = panel_a(c, fig, fw, fh, ox, oy)
+    ya, xa_end, rows, ph, yb_a = panel_a(c, fig, fw, fh, ox, oy)
     xb = xa_end + 8.0
     c.line([xb - 4.0] * 2, [2.0, ya], color='#b4b4b4', lw=0.5)
-    yb = panel_b(c, xb, 2.0, W - 3.0 - xb, ya)
+    yb = panel_b(c, xb, 2.0, W - 3.0 - xb, rows, ph, yb_a)
     return max(ya, yb)
 
 

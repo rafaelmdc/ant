@@ -1,0 +1,54 @@
+family	dataset_id	species	protein	gene	length_aa	query_start	subject_start	bitscore	flags
+Ag5	GAGA-0080	Pheidole pallidula	Ppal_g10892_i1	Ppal_g10892	205	45	14	178.0	
+Ag5	GAGA-0333	Tetramorium bicarinatum	Tbic_g11150_i2	Tbic_g11150	133	98	1	160.0	
+Ag5	GAGA-0333	Tetramorium bicarinatum	Tbic_g11516_i3	Tbic_g11516	189	45	5	211.0	
+Ag5	GAGA-0343	Pseudomyrmex spinicola	Pspi_g12104_i1	Pspi_g12104	192	38	5	242.0	
+Ag5	GAGA-0392	Leptanilla sp.	Lesp_g04324_i1	Lesp_g04324	224	53	14	160.0	
+Ag5	GAGA-0392	Leptanilla sp.	Lesp_g04886_i1	Lesp_g04886	171	102	27	102.0	
+Ag5	GAGA-0392	Leptanilla sp.	Lesp_g11252_i1	Lesp_g11252	138	96	4	120.0	
+Ag5	GAGA-0392	Leptanilla sp.	Lesp_g11771_i1	Lesp_g11771	202	47	8	158.0	
+Ag5	GAGA-0392	Leptanilla sp.	Lesp_g12283_i1	Lesp_g12283	156	102	11	90.5	
+Ag5	GAGA-0510	Temnothorax nylanderi	Tnyl_g05068_i1	Tnyl_g05068	116	52	27	120.0	fragment
+Ag5	GAGA-0522	Myrmecia croslandi 2n=4	Mcr2_g06731_i1	Mcr2_g06731	239	40	1	127.0	
+Ag5	GAGA-0580	Probolomyrmex sp.	Prsp_g00878_i1	Prsp_g00878	133	98	1	138.0	
+Ag5	GAGA-0580	Probolomyrmex sp.	Prsp_g07795_i1	Prsp_g07795	191	102	3	91.7	
+Ag5	GCF_003070985.1	Temnothorax curvispinosus	XP_024876528.1	GeneID:112457601	132	98	1	151.0	
+Ag5	GCF_003070985.1	Temnothorax curvispinosus	XP_024889111.1	GeneID:112465674	259	45	75	228.0	
+Ag5	GCF_009193385.2	Nasonia vitripennis	XP_032452574.1	GeneID:116738497	175	60	4	158.0	
+Ag5	NCBI-0010	Linepithema humile	Lhum_g08342_i1	Lhum_g08342	132	98	1	164.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	Waur_g13876_i1	Waur_g13876	143	99	13	165.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	Waur_g14454_i1	Waur_g14454	139	102	11	142.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	Waur_g14595_i1	Waur_g14595	157	103	30	162.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	XP_011692193.1	GeneID:105452615	77	157	6	84.7	fragment
+Ag5	NCBI-0014	Wasmannia auropunctata	XP_011704837.1	GeneID:105460092	145	75	1	125.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	XP_011704844.1	GeneID:105460101	128	102	1	164.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	XP_011705280.1	GeneID:105460530	134	45	1	144.0	fragment
+Ag5	NCBI-0014	Wasmannia auropunctata	XP_011705979.1	GeneID:105461196	129	102	1	141.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	XP_011706261.1	GeneID:105461464	129	103	2	161.0	
+Ag5	NCBI-0014	Wasmannia auropunctata	XP_011706334.1	GeneID:105461531	116	102	1	109.0	
+PLA1	GAGA-0014	Acromyrmex echinatior	Aech_g10131_i1	Aech_g10131	306	36	4	184.0	
+PLA1	GAGA-0014	Acromyrmex echinatior	XP_087260549.1	GeneID:105151546	232	58	10	168.0	
+PLA1	GAGA-0025	Megaponera analis	Mana_g04801_i1	Mana_g04801	171	161	1	101.0	
+PLA1	GAGA-0080	Pheidole pallidula	Ppal_g09866_i1	Ppal_g09866	331	33	22	181.0	
+PLA1	GAGA-0223	Temnothorax longispinosus	Tlon_g03776_i1	Tlon_g03776	300	58	10	202.0	
+PLA1	GAGA-0392	Leptanilla sp.	Lesp_g08522_i1	Lesp_g08522	297	59	11	196.0	
+PLA1	GAGA-0517	Myrmecia pilosula	Mpil_g09719_i1	Mpil_g09719	301	58	28	203.0	
+PLA1	GAGA-0522	Myrmecia croslandi 2n=4	Mcr2_g04524_i2	Mcr2_g04524	234	100	3	171.0	
+PLA1	GAGA-0537	Proceratium cf. bruelheidei	Pbru_g12415_i1	Pbru_g12415	252	103	9	175.0	
+PLA1	NCBI-0002	Solenopsis invicta	Sinv_g00065_i2	Sinv_g00065	279	65	2	172.0	
+PLA1	NCBI-0006	Cyphomyrmex costatus	Ccos_g00384_i1	Ccos_g00384	303	58	23	171.0	
+PLA1	NCBI-0007	Dinoponera quadriceps	XP_014477282.1	GeneID:106745833	353	30	80	135.0	fragment
+PLA1	NCBI-0008	Formica exsecta	XP_029669669.1	GeneID:115239339	154	103	2	167.0	fragment
+PLA1	NCBI-0013	Vollenhovia emeryi	Vene_g08372_i2	Vene_g08372	312	58	11	150.0	
+PLA1	NCBI-0013	Vollenhovia emeryi	Vene_g15422_i1	Vene_g15422	241	48	10	193.0	
+PLA1	NCBI-0013	Vollenhovia emeryi	Vene_g15937_i1	Vene_g15937	307	32	1	168.0	
+PLA1	NCBI-0014	Wasmannia auropunctata	Waur_g02220_i1	Waur_g02220	289	38	12	154.0	
+PLA1	NCBI-0014	Wasmannia auropunctata	Waur_g11164_i1	Waur_g11164	300	50	11	149.0	
+PLA1	NCBI-0014	Wasmannia auropunctata	XP_011697490.1	GeneID:105455689	110	150	5	92.0	fragment
+PLA1	NCBI-0014	Wasmannia auropunctata	XP_011698580.1	GeneID:105456326	109	146	1	95.1	fragment
+PLA1	NCBI-0014	Wasmannia auropunctata	XP_011699621.1	GeneID:105456931	313	38	4	162.0	
+PLA1	NCBI-0014	Wasmannia auropunctata	XP_011704829.1	GeneID:105460082	182	164	1	85.1	fragment
+PLA1	NCBI-0015	Trachymyrmex zeteki	Tzet_g00838_i1	Tzet_g00838	299	33	8	166.0	
+PLA1	NCBI-0015	Trachymyrmex zeteki	Tzet_g01932_i2	Tzet_g01932	322	58	10	164.0	
+PLA1	NCBI-0016	Trachymyrmex septentrionalis	Tsep_g05042_i1	Tsep_g05042	288	50	1	189.0	
+PLA1	NCBI-0017	Trachymyrmex cornetzi	Tcor_g13630_i2	Tcor_g13630	314	36	4	186.0	

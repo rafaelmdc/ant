@@ -1,0 +1,1 @@
+Table M4. Key resources. Versions are those pinned in the analysis environments; references are given in full in the reference list.

@@ -170,7 +170,7 @@ draw <- function(p) {
          pch = c(NA, NA, 23, 21, 24), pt.bg = c(NA, NA, "black", family_col, out_col),
          pt.cex = 1.3)
   legend(lim[1] + 0.95 * half, lim[1], yjust = 1, bty = "n", cex = 0.9, ncol = 2,
-         title = "Ring: subfamily of the protein's species (paler: RefSeq comparison copy)",
+         title = "Ring: subfamily (pale for RefSeq comparison copies)",
          title.adj = 0, title.font = 2, legend = names(ring_cols), fill = ring_cols,
          border = NA)
   add.scale.bar(x = lim[2] - 0.3 * half, y = lim[2] - 0.02 * half, length = 0.5, cex = 0.85,

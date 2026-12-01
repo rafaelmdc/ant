@@ -1,0 +1,118 @@
+{
+  "step": "s08_reconciliation",
+  "run_id": "20261123T192753Z",
+  "started_utc": "2026-11-23T19:27:53.988962+00:00",
+  "command": [
+    "bash",
+    "scripts/s08_reconciliation/run.sh"
+  ],
+  "git_commit": "09351dd33d3a2b663e77afc679f27f6aff89fb0f",
+  "git_dirty": false,
+  "params_sha256": "5fc830762f94fac379e7a3a3fcbce3c71b6fab5b6264caf1d0043b5520ae6fa8",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    },
+    "s08_reconciliation": {
+      "notung_threshold": 50,
+      "notung_costdup": 1.5,
+      "notung_costloss": 1.0,
+      "notung_maxtrees": 1000,
+      "generax_model": "GTR+G",
+      "generax_rec_model": "UndatedDL",
+      "generax_spr_radius": 5,
+      "rooting_constraint": "ant_copies_monophyletic",
+      "parallel": 4
+    }
+  },
+  "finished_utc": "2026-11-23T19:35:21.341253+00:00",
+  "status": "failed",
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "config/params.toml",
+      "sha256": "5fc830762f94fac379e7a3a3fcbce3c71b6fab5b6264caf1d0043b5520ae6fa8"
+    },
+    {
+      "path": "config/au_hypotheses.tsv",
+      "sha256": "6fdf8eb251516f15595b88f0e853e272b938e518ba4f01702eba9d9b51ca0839"
+    },
+    {
+      "path": "data/inventory/download_manifest.tsv",
+      "sha256": "98a0ff6a8211b44a259fce8cfe4a7caa608e018711bc62bae4a69937056e9f3f"
+    },
+    {
+      "path": "docs/reports/s03_homologs/tables/step9_queue.tsv",
+      "sha256": "aa7b9e6b4239ca28eefe208e364b8965c722eb4fb41aa2153cf87739b2e68a96"
+    },
+    {
+      "path": "results/s07_species_tree/rooted/astral.tre",
+      "sha256": "77e8ad9fd8bf4505a69ab17d979271c1c69718404eb86ccf79935616e633ad08"
+    },
+    {
+      "path": "results/s07_species_tree/rooted/concat.tre",
+      "sha256": "b2a17f14123ea894abd9ba8b0ff442861419e88ad66935c5ba74b2ea45d77698"
+    },
+    {
+      "path": "results/s07_species_tree/taxa.tsv",
+      "sha256": "87cc901ca931624c2218a3b9e9a7e52b690ca55f0235357672a75d8947d9f3a3"
+    },
+    {
+      "path": "envs/ant-phylo.linux-64.lock.txt",
+      "sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e"
+    },
+    {
+      "path": "envs/ant-generax.linux-64.lock.txt",
+      "sha256": "13e6820ca10b07f5135e25e28c069c6f299c91e7231cfdc6371ade85f0e9f946"
+    },
+    {
+      "path": "tools/notung/Notung-2.9.1.5/Notung-2.9.1.5.jar",
+      "sha256": "95523cd026d9116ef84c4ceea3e6bbaf1cf37d87a0b6f77089386008c2260eb7"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt.treefile",
+      "sha256": "327806e154cbf98449384c530f382b15b5ab9b8fb8f8692941ecc99293861f4d"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/ml_nt.iqtree",
+      "sha256": "faa9d751ac6d7397cf6cd236fb3102c9241d882be9b81c7c37cf50980d5807ca"
+    },
+    {
+      "path": "results/s06_codon_signal/ag5/codon_gappyout.fna",
+      "sha256": "260e43d29dcd90114c501973e3957eaf75ac7f1046bd81485c84e46e26d95b07"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt.treefile",
+      "sha256": "060068046c0f3f6d680c74461fd52439b3ca57dc3c2ca6d4db6e7fa68db22bae"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/ml_nt.iqtree",
+      "sha256": "3832bab597381a94d1ff5607a7f272236025fd7c74d0d7a9a8974eb3140321ba"
+    },
+    {
+      "path": "results/s06_codon_signal/pla1/codon_gappyout.fna",
+      "sha256": "c95c104dae2180a3a806f88467cb03313ffe4957285021fcb19d3f92311ac7a8"
+    }
+  ],
+  "outputs": [],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-phylo",
+      "lock_sha256": "8161ce44080ec73115fc4a6c201fa8d544b3fd456ddac9d1b84254614b115c6e",
+      "matches_lock": true
+    },
+    {
+      "name": "ant-generax",
+      "lock_sha256": "13e6820ca10b07f5135e25e28c069c6f299c91e7231cfdc6371ade85f0e9f946",
+      "matches_lock": true
+    }
+  ]
+}

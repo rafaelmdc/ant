@@ -1,0 +1,14 @@
+species	subfamily	dataset_id	refseq_accession	pct_gaga_bp_identical	shared_assembly	gaga_complete	refseq_complete	complete_difference	gaga_duplicated	refseq_duplicated	gaga_fragmented	refseq_fragmented	gaga_missing	refseq_missing
+Ooceraea biroi	Dorylinae	NCBI-0001	GCF_003672135.2	100.0	yes	98.6	98.5	-0.1	1.9	1.9	0.4	0.4	1.0	1.1
+Camponotus floridanus	Formicinae	NCBI-0005	GCF_003227725.1	100.0	yes	99.3	99.3	0.0	0.9	0.7	0.2	0.1	0.5	0.6
+Formica exsecta	Formicinae	NCBI-0008	GCF_003651465.1	100.0	yes	97.2	97.5	0.3	2.7	2.5	1.4	1.2	1.3	1.4
+Nylanderia fulva	Formicinae	GAGA-0341	GCF_048542155.1	98.7	yes	98.5	99.0	0.5	1.3	1.3	0.4	0.2	1.2	0.8
+Acromyrmex echinatior	Myrmicinae	GAGA-0014	GCF_024713525.1	100.0	yes	99.2	99.4	0.2	0.4	0.3	0.3	0.2	0.5	0.4
+Monomorium pharaonis	Myrmicinae	GAGA-0245	GCF_013373865.1	93.6	yes	98.3	99.1	0.8	2.6	3.0	0.7	0.3	1.1	0.6
+Wasmannia auropunctata	Myrmicinae	NCBI-0014	GCF_000956235.1	100.0	yes	97.7	98.4	0.7	0.4	0.4	1.2	1.1	1.1	0.6
+Dinoponera quadriceps	Ponerinae	NCBI-0007	GCF_001313825.1	100.0	yes	98.1	98.4	0.3	0.4	0.3	0.7	0.9	1.2	0.8
+Harpegnathos saltator	Ponerinae	NCBI-0009	GCF_003227715.2	99.9	yes	98.9	99.2	0.3	1.1	0.8	0.4	0.3	0.7	0.5
+Odontomachus brunneus	Ponerinae	NCBI-0011	GCF_010583005.1	100.0	yes	98.9	98.9	0.0	1.0	0.8	0.3	0.1	0.8	1.0
+Linepithema humile	Dolichoderinae	NCBI-0010	GCF_040581485.1	0.0	no	98.4	99.1	0.7	0.5	0.5	0.7	0.1	0.9	0.8
+Pogonomyrmex barbatus	Myrmicinae	NCBI-0012	GCF_055798465.1	0.0	no	95.0	99.5	4.5	0.3	0.2	3.0	0.2	2.0	0.3
+Solenopsis invicta	Myrmicinae	NCBI-0002	GCF_016802725.1	0.0	no	99.1	99.1	0.0	2.7	0.8	0.4	0.2	0.6	0.7

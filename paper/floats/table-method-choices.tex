@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\caption{Method choices. For each step with alternative methods, the rule set in advance to choose between them and what the step found.\label{tab:method-choices}}
+\footnotesize\tabcolsep=3pt
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}c L{30mm} L{32mm} L{98mm}@{}}
+\toprule
+Step & Comparison & Decision rule & Finding\\
+\midrule
+3 & Gene names vs. homology & Use homology + tree-defined clade & The gene sets (128 Ag5, 108 PLA1 copies) are defined by homology and by the clade around the venom references, not by annotation names. GAGA and RefSeq disagree on 15 of 41 loci in shared assemblies, and no formicine annotation has an Ag5 member.\\
+4 & Untrimmed vs. two trimming settings & Flag; don't interpret alone & Trimming is severe: gappyout keeps 120 Ag5 and 258 PLA1 columns, automated1 78 and 179. Ag5 trees rest on few columns, so its weak nodes are flagged and not interpreted alone.\\
+5 & ML vs. Bayesian vs. NJ & Only nodes recovered by all three are robust & 40 of 125 Ag5 splits and 53 of 105 PLA1 splits are robust. MrBayes did not converge in its 3-hour caps, but its runs agree on 84 of the 93 robust nodes; no conclusion rests on a posterior alone.\\
+5 & ML tree vs. constrained tree (AU) & p < 0.05 rejects the constraint & Of 11 subfamily hypotheses only Ag5 Dorylinae is rejected (p = 0.013). The Ag5 venom lineage is not rejected (p = 0.18) but has no robust node; the PLA1 venom hypothesis is rejected (p = 3 $\times$ 10\textsuperscript{\textminus{}38}).\\
+5 & Outgroup vs. midpoint root & Carry both roots into reconciliation & Ag5 is carried with two roots (midpoint and ant-clade). After rearrangement both give the same duplications; the ant-clade root gives 11 fewer losses, and the formicine branch has 3 or 4 Ag5 losses depending on the root.\\
+6 & Amino acids vs. nucleotides (± 3rd positions) & Use saturation plot + species-tree fit & Third positions are saturated between subfamilies, not within them. By the rule both families use the all-nucleotide trees downstream: PLA1 clearly, Ag5 by less than one duplication.\\
+7 & Concatenation vs. ASTRAL vs. published & Inspect gCF/sCF; reconcile on both & The two species trees differ by 4 of 57 branches (RF 8), among the poneroids and at the base of Myrmicinae (gCF 12–27\%); each differs from the GAGA tree by 2 branches. Everything downstream was run on both; events on the disputed branches are never robust.\\
+8 & Raw vs. rearranged gene tree & Report events after rearrangement & Rearranging weak branches removes most events from gene-tree error: Ag5 80 $\to$ 56 duplications and 175 $\to$ 50 losses (midpoint root, concatenated tree); PLA1 48 $\to$ 32 and 94 $\to$ 31.\\
+8 & Notung vs. GeneRax & Robust = inferred by both & Robust events, the lowest count over both methods, both species trees and every root: Ag5 48 duplications and 31 losses, PLA1 24 and 19. The method is the most frequent reason a count is not robust.\\
+9 & Annotation losses vs. genome-verified & Only verified losses are interpreted & The genomes support 25 of 31 Ag5 and 10 of 19 PLA1 robust losses; none is refuted, 15 are unresolved. Four intact copies missed by the annotations triggered one rerun, which raises the event counts but keeps the formicine branch at three robust Ag5 losses.\\
+10 & Parsimony vs. ML; ER vs. ARD & AIC + stochastic-map frequencies & ER is selected in every run; the ordered model fits almost as well for the sting (ΔAIC 0.08). Parsimony gives the called or favoured state at every sting node. The root and the species tree change nothing; species-level tips alone remove the dolichoderine and attine reductions.\\
+11 & Ag5 vs. PLA1 & Interpret biologically (both outcomes valid) & The patterns differ: Ag5 is lost on the formicine stem, where the sting was lost and formic acid arose, and has verified losses on the dolichoderine and attine stems; PLA1 is kept in every formicine. Verified losses in both families fall on 5 branches, 3 of them attine.\\
+\botrule
+\end{tabular*}
+\end{table*}

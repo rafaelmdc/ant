@@ -10,30 +10,32 @@
 # `a|b` or `unknown`); then the coded state is a square before each name and the pies sit on the
 # nodes. Without them the figure is drawn exactly as before.
 
-# Colour-blind safe on white. Shape and fill say the same as the colour: rings are losses not yet
-# checked or unresolved, solid circles are losses the genomes support.
-col_loss <- "#C2410C"
-col_unresolved <- "#2F6FB0"
-col_duplication <- "#6D4BB5"
-# Fig. 1's sting colours, and Okabe-Ito colours for venom chemistry.
-STATE_COLS <- c(functional = "#1A9641", reduced = "#FDAE61", lost = "#D7191C",
-                protein = "#0072B2", alkaloid = "#E69F00", formic_acid = "#CC79A7",
-                non_venom_defence = "#009E73")
-
+# Colours from palette.R (sourced by figure_layout.R): duplication blue and loss vermilion, used for
+# nothing else. Shape and fill say the same as the colour: open circles are losses not yet checked
+# or unresolved, filled circles are losses the genomes support, triangles are duplications. Sting
+# and venom states are ink, grey, white, hatching or dots (STATE_FILL), never a hue.
 has_column <- function(p, name) {
   !is.null(p[[name]]) && !is.na(p[[name]]) && nzchar(p[[name]])
 }
 
-# Coded tip states as squares at x (two squares for `a|b`, white for unknown), and the node pies.
+# Coded tip states as squares at x (two squares for `a|b`, "?" for unknown), and the node pies.
+# Returns the states drawn (for the legend) and the pie boxes (for the layout).
+PIE_R <- 0.011   # pie radius, as a share of the tree span
 draw_states <- function(p, tree, pp, x, ty, span) {
   states <- read.delim(p$states, colClasses = "character", quote = "")
   state <- states$state[match(tree$tip.label, states$dataset_id)]
   stopifnot(any(!is.na(state)))
+  seen <- character(0)
   for (i in which(!is.na(state))) {  # a tip without a coded state (an outgroup) gets no square
     parts <- strsplit(state[i], "|", fixed = TRUE)[[1]]
     for (k in seq_along(parts)) {
-      fill <- if (parts[k] == "unknown") "white" else STATE_COLS[[parts[k]]]
-      points(x + (k - 1) * 0.012 * span, ty[i], pch = 22, bg = fill, col = "grey20", cex = 0.7)
+      xx <- x + (k - 1) * 0.012 * span
+      if (parts[k] == "unknown") {
+        text(xx, ty[i], "?", cex = 0.5, col = muted, font = 2)
+      } else {
+        fill_square(xx, ty[i], 0.0042 * span, STATE_FILL[[parts[k]]])
+        seen <- c(seen, parts[k])
+      }
     }
   }
   pies <- read.delim(p$pies, colClasses = "character", quote = "")
@@ -41,16 +43,47 @@ draw_states <- function(p, tree, pp, x, ty, span) {
   node <- Ntip(tree) + match(pies[[1]], tree$node.label)
   stopifnot(!anyNA(node))
   share <- sapply(cols, function(s) as.numeric(pies[[s]]))
-  nodelabels(node = node, pie = share, piecol = STATE_COLS[cols], cex = 0.42)
-  cols
+  if (is.null(dim(share))) share <- matrix(share, nrow = 1, dimnames = list(NULL, cols))
+  r <- PIE_R * span
+  asp <- (diff(par("usr")[3:4]) / par("pin")[2]) / (diff(par("usr")[1:2]) / par("pin")[1])
+  boxes <- NULL
+  for (k in seq_along(node)) {
+    s <- share[k, ]
+    if (sum(s) <= 0) next
+    draw_pie(pp$xx[node[k]], pp$yy[node[k]], r, s, STATE_FILL[cols])
+    seen <- c(seen, cols[s > 0])
+    boxes <- rbind(boxes, data.frame(kind = "pie", x0 = pp$xx[node[k]] - r, y0 = pp$yy[node[k]] - r * asp,
+                                     x1 = pp$xx[node[k]] + r, y1 = pp$yy[node[k]] + r * asp,
+                                     text = tree$node.label[node[k] - Ntip(tree)]))
+  }
+  list(states = cols[cols %in% seen], unknown = any(state == "unknown", na.rm = TRUE), pies = boxes)
 }
-ink <- "#1A1A1A"
+
+# A legend of states with their fills (hatching and dots drawn), at the top-left corner (x, y).
+# Returns its box (kind "states") for the layout.
+state_legend <- function(x, y, title, states, unknown, cex = 0.6) {
+  h <- strheight("Ag", cex = cex) * 1.5
+  w0 <- strwidth("m", cex = cex)
+  text(x, y, title, adj = c(0, 1), cex = cex, font = 1)
+  yy <- y - 1.3 * h
+  for (s in states) {
+    fill_square(x + w0, yy - 0.35 * h, 0.45 * w0, STATE_FILL[[s]])
+    text(x + 2.2 * w0, yy - 0.35 * h, gsub("_", " ", s), adj = c(0, 0.5), cex = cex)
+    yy <- yy - h
+  }
+  if (unknown) {
+    text(x + w0, yy - 0.35 * h, "?", cex = cex, col = muted, font = 2)
+    text(x + 2.2 * w0, yy - 0.35 * h, "unknown", adj = c(0, 0.5), cex = cex)
+    yy <- yy - h
+  }
+  data.frame(kind = "states", x0 = x, y0 = yy, x1 = x + strwidth(title, cex = cex), y1 = y, text = "")
+}
 muted <- "#6B6B66"
 plain <- "#B5B5AF"
 faint <- "#D3D3CD"
 LOSSES <- c("inferred", "supported", "unresolved", "refuted")
 LOSS_PCH <- c(inferred = 21, supported = 21, unresolved = 21, refuted = 4)
-LOSS_COL <- c(inferred = col_loss, supported = "white", unresolved = col_unresolved, refuted = ink)
+LOSS_COL <- c(inferred = col_loss, supported = col_loss, unresolved = col_loss, refuted = ink)
 LOSS_BG <- c(inferred = "white", supported = col_loss, unresolved = "white", refuted = NA)
 LOSS_KEY <- c(inferred = "loss inferred, not yet checked",
               supported = "loss supported: no intact copy of the lost lineage found",
@@ -81,8 +114,7 @@ draw_events <- function(p, layout_file = NULL) {
   with_states <- has_column(p, "states")
   shift <- if (with_states) 0.035 * span else 0
   par(mar = c(1, 0.5, 4, 0.5), xpd = NA)
-  edge_col <- ifelse(total > 0, ifelse(losses[, "unresolved"] > 0, col_unresolved, col_loss),
-                     ifelse(absent, faint, plain))
+  edge_col <- ifelse(total > 0, col_loss, ifelse(absent, faint, plain))
   plot(tree, type = "phylogram", x.lim = c(0, 1.5 * span), y.lim = c(-6, n + 1),
        show.tip.label = FALSE, edge.color = edge_col, edge.width = ifelse(total > 0, 2.6, 0.9),
        edge.lty = ifelse(absent, 2, 1), no.margin = FALSE)
@@ -99,7 +131,8 @@ draw_events <- function(p, layout_file = NULL) {
   points(rep(depth + 0.015 * span + shift, n), ty, pch = 15, cex = 0.75, col = sub_cols[group])
   text(depth + 0.03 * span + shift, ty, tips$species, adj = 0, cex = 0.6, font = 3,
        col = ifelse(copies == 0, "#8A8A84", ink))
-  state_cols <- if (with_states) draw_states(p, tree, pp, depth + 0.012 * span, ty, span)
+  st <- if (with_states) draw_states(p, tree, pp, depth + 0.012 * span, ty, span)
+  pie_r <- if (with_states) PIE_R * span else 0
   bar <- depth + 0.22 * span + shift
   unit <- 0.016 * span
   rect(bar, ty - 0.3, bar + copies * unit, ty + 0.3, col = "#8C8C86", border = NA)
@@ -114,20 +147,33 @@ draw_events <- function(p, layout_file = NULL) {
   size <- 1.15
   ry <- 0.5 * size * strheight("0")
   rx <- 0.5 * size * strwidth("0")
-  marks <- NULL
+  marks <- if (with_states) st$pies else NULL
+  # Marks on a branch sit in evenly spaced slots clear of the pies at both of its ends: the
+  # duplication triangle first, then one circle per loss; without a duplication the circles are
+  # centred on the branch.
+  child_pie <- with_states & tree$edge[, 2] > n
+  slots <- function(i, k, dup) {
+    lo <- x0[i] + pie_r + 1.3 * rx
+    hi <- x1[i] - (if (child_pie[i]) pie_r else 0) - 1.3 * rx
+    if (hi < lo) { lo <- hi <- (x0[i] + x1[i]) / 2 }
+    g <- if (k > 1) min(2.4 * rx, (hi - lo) / (k - 1)) else 0
+    if (dup) lo + (seq_len(k) - 1) * g else (x0[i] + x1[i]) / 2 + (seq_len(k) - (k + 1) / 2) * g
+  }
   for (i in which(total > 0)) {
     kinds <- rep(LOSSES, losses[i, ])
-    gap <- 0.27 * (x1[i] - x0[i])
-    at <- (x0[i] + x1[i]) / 2 + (seq_along(kinds) - (length(kinds) + 1) / 2) * gap
+    dup <- duplications[i] > 0
+    at <- slots(i, length(kinds) + dup, dup)
+    if (dup) at <- at[-1]
     points(at, rep(y[i], length(at)), pch = LOSS_PCH[kinds], cex = size, lwd = 1.6,
            col = LOSS_COL[kinds], bg = LOSS_BG[kinds])
     marks <- rbind(marks, data.frame(kind = kinds, x0 = at - rx / 2, y0 = y[i] - ry,
                                      x1 = at + rx / 2, y1 = y[i] + ry, text = ids[i]))
   }
-  # A triangle on the start of a duplicated branch, and its number above it.
+  # A triangle near the start of a duplicated branch, clear of the pie on its parent node (or
+  # before the losses), and its number above it.
   for (i in which(duplications > 0)) {
-    at <- x0[i] + 0.16 * (x1[i] - x0[i])
-    points(at, y[i], pch = 24, cex = 0.95, lwd = 1, col = "white", bg = col_duplication)
+    at <- slots(i, total[i] + 1, TRUE)[1]
+    points(at, y[i], pch = 24, cex = 0.95, lwd = 1, col = col_duplication, bg = col_duplication)
     marks <- rbind(marks, data.frame(kind = "duplications", x0 = at - 0.5 * rx, y0 = y[i] - 0.3,
                                      x1 = at + 0.5 * rx, y1 = y[i] + 0.3, text = ids[i]))
     if (duplications[i] > 1) {
@@ -163,12 +209,11 @@ draw_events <- function(p, layout_file = NULL) {
                 pt.cex = ifelse(key$pch %in% 24, 1, 1.3), pt.lwd = 1.6, seg.len = 1.6)
   blocked <- rbind(legend_box(lg1, "subfamilies"), legend_box(lg2, "events"))
   if (with_states) {
-    lg3 <- legend("topleft", inset = c(0.16, 0), bty = "n", cex = 0.6, title.adj = 0,
-                  title = if (has_column(p, "state_title")) p$state_title
-                          else "Sting (pie: share of maps; square: coded)",
-                  legend = c(gsub("_", " ", state_cols), "unknown"), pch = 22,
-                  pt.bg = c(STATE_COLS[state_cols], "white"), col = "grey20", pt.cex = 1.1)
-    blocked <- rbind(blocked, legend_box(lg3, "states"))
+    usr <- par("usr")
+    lg3 <- state_legend(usr[1] + 0.16 * diff(usr[1:2]), usr[4],
+                        if (has_column(p, "state_title")) p$state_title
+                        else "Sting (pie: share of maps; square: coded)", st$states, st$unknown)
+    blocked <- rbind(blocked, lg3)
   }
 
   segs <- branch_segments(tree, pp, depth)

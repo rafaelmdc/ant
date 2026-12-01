@@ -1,11 +1,16 @@
 # Shared by the species-tree figures (Fig. 1, Fig. S3, Fig. S4): subfamily colours, and node labels placed
 # clear of the branches, the legends and each other. Sourced, not run.
-# The Fig. S1 colours, so a subfamily has the same colour in every figure.
-sub_cols <- c(
-  Myrmicinae = "#E6AB02", Formicinae = "#E7298A", Ponerinae = "#1B9E77",
-  Dolichoderinae = "#7570B3", Dorylinae = "#8C510A", Pseudomyrmecinae = "#56B4E9",
-  "other ant subfamilies" = "#A6A6A6", "outgroups (not ants)" = "black"
-)
+# The shared palette (palette.R, read from palette.tsv): a subfamily has the same colour in every figure.
+local({
+  for (i in rev(seq_len(sys.nframe()))) {
+    f <- sys.frame(i)$ofile
+    if (!is.null(f) && basename(f) == "figure_layout.R") {
+      source(file.path(dirname(f), "palette.R"), local = FALSE)
+      return(invisible())
+    }
+  }
+  source("scripts/lib/palette.R", local = FALSE)
+})
 group_of <- function(subfamily, role) {
   ifelse(role == "outgroup", "outgroups (not ants)",
          ifelse(subfamily %in% names(sub_cols), subfamily, "other ant subfamilies"))

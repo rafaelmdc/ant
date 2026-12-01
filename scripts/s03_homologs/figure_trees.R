@@ -22,18 +22,15 @@ stopifnot(length(args) == 2)
 out_dir <- args[1]
 panels <- read.delim(args[2], stringsAsFactors = FALSE, quote = "")
 
-family_col <- "#0072B2"  # Okabe-Ito blue
-out_col <- "#D55E00"     # Okabe-Ito vermillion
+file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+source(file.path(dirname(sub("^--file=", "", file_arg)), "../lib/palette.R"))
+# Branches and anchors in ink and grey (blue and vermilion mean duplication and loss in this
+# report); the ring carries the shared subfamily colours.
+family_col <- ink
+out_col <- ink
 other_col <- "grey65"
-wedge_col <- adjustcolor(family_col, alpha.f = 0.10)
-# Ring colours: eight hues spread round the colour wheel and in lightness, none of them the
-# family blue or the out-anchor orange. The six largest subfamilies by datasets get their own
-# colour; the six with one or two datasets share one.
-ring_cols <- c(
-  Myrmicinae = "#E6AB02", Formicinae = "#E7298A", Ponerinae = "#1B9E77",
-  Dolichoderinae = "#7570B3", Dorylinae = "#8C510A", Pseudomyrmecinae = "#56B4E9",
-  "other ant subfamilies" = "#A6A6A6", "outgroups (not ants)" = "black"
-)
+wedge_col <- adjustcolor(family_col, alpha.f = 0.06)
+ring_cols <- sub_cols
 comparison_alpha <- 0.35
 
 ring_group <- function(subfamily, role) {
@@ -142,7 +139,8 @@ draw <- function(p) {
   wrapped <- sub("^([^,]*), (.*) \\(([^)]*)\\)$", "\\1 (\\3)\n\\2", label[anchors])
   r <- ring[2] + 0.03 * radius
   radial_text(r * cos(a), r * sin(a), a, wrapped, cex = 0.9, col = col)
-  tiplabels(tip = anchors, pch = ifelse(is_in, 21, 24), bg = col, col = "black", cex = 1.8)
+  tiplabels(tip = anchors[!is_in], pch = 24, bg = ink, col = ink, cex = 1.8)
+  for (k in anchors[is_in]) draw_star(xx[k], yy[k], 0.035 * radius)  # venom reference: a star
 
   # The defining split: the edge into the family's root node. Its label goes away from the family.
   a <- mid + pi
@@ -160,17 +158,18 @@ draw <- function(p) {
         side = 3, adj = 0, line = 0.7, cex = 0.95, col = "grey20")
 
   # Legends below the tree: the lineages (branches and symbols) and the species (ring).
-  legend(lim[1], lim[1], yjust = 1, bty = "n", cex = 0.9, title = "Branches and references",
+  lgb <- legend(lim[1], lim[1], yjust = 1, bty = "n", cex = 0.9, title = "Branches and references",
          title.adj = 0, title.font = 2,
          legend = c(sprintf("%s family: %d proteins", p$name, sum(kind == "member")),
                     sprintf("outside: %d other %s proteins", sum(kind == "other"), p$domain),
                     "defining split", "venom reference (in-anchor)",
                     "non-venom relative (out-anchor)"),
          col = c(family_col, other_col, "black", "black", "black"), lwd = c(3, 3, NA, NA, NA),
-         pch = c(NA, NA, 23, 21, 24), pt.bg = c(NA, NA, "black", family_col, out_col),
+         pch = c(NA, NA, 23, NA, 24), pt.bg = c(NA, NA, "black", NA, out_col),
          pt.cex = 1.3)
+  draw_star(lgb$text$x[4] - 0.6 * strwidth("MM", cex = 0.9), lgb$text$y[4], 0.03 * radius)
   legend(lim[1] + 0.95 * half, lim[1], yjust = 1, bty = "n", cex = 0.9, ncol = 2,
-         title = "Ring: subfamily of the protein's species (paler: RefSeq comparison copy)",
+         title = "Ring: subfamily (pale for RefSeq comparison copies)",
          title.adj = 0, title.font = 2, legend = names(ring_cols), fill = ring_cols,
          border = NA)
   add.scale.bar(x = lim[2] - 0.3 * half, y = lim[2] - 0.02 * half, length = 0.5, cex = 0.85,

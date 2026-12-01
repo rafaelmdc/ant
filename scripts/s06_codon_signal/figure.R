@@ -14,8 +14,12 @@ label <- c(ag5 = "Ag5", pla1 = "PLA1")
 fam_label <- function(f) ifelse(f %in% names(label), label[f], f)
 taxa <- read.delim(file.path(dir, "taxa.tsv"), colClasses = "character", quote = "")
 comparison <- read.delim(file.path(dir, "comparison.tsv"), stringsAsFactors = FALSE)
-class_cols <- c("within a subfamily" = "#1B9E77", "between subfamilies" = "#7570B3",
-                "with an outgroup" = "#D95F02")
+file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+source(file.path(dirname(sub("^--file=", "", file_arg)), "../lib/palette.R"))
+# Pair classes in greys with their own symbol (hues are reserved for subfamilies and events).
+class_cols <- c("within a subfamily" = grey_light, "between subfamilies" = grey_mid,
+                "with an outgroup" = ink)
+class_pch <- c("within a subfamily" = 16, "between subfamilies" = 17, "with an outgroup" = 15)
 
 pair_class <- function(a, b) {
   i <- match(sub("__.*", "", a), taxa$dataset_id)
@@ -34,7 +38,7 @@ saturation <- function() {
     for (k in c("12", "3")) {
       d <- s[s$positions == k, ]
       ok <- !is.na(d$corrected)
-      plot(d$corrected[ok], d$p[ok], pch = 16, cex = 0.35,
+      plot(d$corrected[ok], d$p[ok], pch = class_pch[d$class[ok]], cex = 0.35,
            col = adjustcolor(class_cols[d$class[ok]], alpha.f = 0.35),
            xlim = c(0, xmax), ylim = c(0, max(s$p)), xlab = "TN93 distance",
            ylab = "p-distance (uncorrected)",
@@ -47,7 +51,7 @@ saturation <- function() {
   mtext("Fig. 4a. Saturation by codon position", outer = TRUE, adj = 0, cex = 1, font = 2,
         line = 1)
   par(xpd = NA)
-  legend("bottomright", inset = c(0, 0), bty = "n", cex = 0.7, pch = 16,
+  legend("bottomright", inset = c(0, 0), bty = "n", cex = 0.7, pch = class_pch,
          col = class_cols, legend = names(class_cols), title = "Pairs of sequences")
   par(xpd = FALSE)
 }
@@ -64,8 +68,8 @@ agreement <- function() {
     x <- seq_along(data)
     plot(x, deep, ylim = c(0, 1), xlim = c(0.5, length(data) + 0.5), xaxt = "n", pch = 19,
          xlab = "", ylab = "share of supported nodes that are duplications",
-         main = fam_label(f), col = "#7570B3")
-    points(x, shallow, pch = 1, col = "#1B9E77", cex = 1.2)
+         main = fam_label(f), col = ink)
+    points(x, shallow, pch = 1, col = ink, cex = 1.2)
     counts <- sprintf("\n%d deep, %d shallow", d$deep_nodes, d$shallow_nodes)
     axis(1, at = x, labels = FALSE)
     # mtext, not axis labels: axis() silently drops labels that would touch.

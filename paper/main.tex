@@ -1,0 +1,79 @@
+%% Losing the sting, keeping the toxin? -- report, LaTeX version.
+%% Class: OUP authoring template v1.2 (CTAN), large two-column layout, author-year citations.
+\documentclass[large,contemporary,namedate,webpdf]{oup-authoring-template}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{url}
+\emergencystretch=1em
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Prefer sharing a page with text unless the float fills most of the page.
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.88}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\floatpagefraction}{0.55}
+\renewcommand{\textfraction}{0.08}
+\setcounter{dbltopnumber}{1}
+\setlength{\dbltextfloatsep}{16pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 3pt}
+\raggedbottom
+
+% No journal block (title, pages, date, article type) or copyright line on the first page.
+\makeatletter
+\def\ps@opening{\let\@oddhead\@empty\let\@evenhead\@empty\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+
+\graphicspath{{figures/}{../docs/reports/}}
+\newcommand{\societylogo}{}
+
+% Figures are drawn 160 mm wide and printed at the full text width (178 mm), which
+% enlarges their text by 11% (5.5 pt labels print at 6.1 pt).
+\newcommand{\fig}[1]{\includegraphics[width=\textwidth]{#1}}
+
+\begin{document}
+
+\journaltitle{Research report}
+\DOI{}
+\copyrightyear{2026}
+\pubyear{2026}
+\vol{}
+\issue{}
+\access{Submitted 1 December 2026}
+\appnotes{Research report}
+\firstpage{1}
+
+\title[Duplication and loss of Ag5 and PLA1 across ants]{Losing the sting, keeping the toxin? Duplication and loss of the venom allergen genes antigen~5 and phospholipase~A1 across ants}
+
+\author[1,2,3]{João Moutinho}
+\author[1,2,4,5]{Rafael Correia}
+\author[1,2,4]{Renata Costa}
+
+
+\address[1]{\orgdiv{Department of Biology}, \orgname{Faculty of Sciences, University of Porto}, \orgaddress{\country{Portugal}}}
+\address[2]{\orgdiv{Department of Computer Science}, \orgname{Faculty of Sciences, University of Porto}, \orgaddress{\country{Portugal}}}
+\address[3]{\orgname{Interdisciplinary Centre of Marine and Environmental Research (CIIMAR), University of Porto}, \orgaddress{\country{Portugal}}}
+\address[4]{\orgname{Institute for Research and Innovation in Health (i3S), University of Porto}, \orgaddress{\country{Portugal}}}
+\address[5]{\orgname{School of Health, Polytechnic of Porto}, \orgaddress{\country{Portugal}}}
+
+\abstract{\input{sections/abstract}}
+
+\keywords{venom allergens, antigen 5, phospholipase A1, gene duplication, gene loss, Formicidae, reconciliation}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\bibliographystyle{oup-abbrvnat}
+\bibliography{references}
+
+\input{sections/appendix}
+\input{sections/supplement}
+
+\end{document}

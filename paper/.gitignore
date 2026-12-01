@@ -1,0 +1,6 @@
+build/
+figure-src/*/*.png
+figure-src/*/*.svg
+figure-src/*/*.pdf
+figure-src/*/caption.txt
+__pycache__/

@@ -38,15 +38,14 @@ draw_state_tree <- function(p, legend_title) {
   title(p$subtitle, cex.main = 0.7, font.main = 1, line = 1.2, adj = 0)
   short <- tx < depth
   segments(tx[short], ty[short], depth, ty[short], col = faint, lty = 3, lwd = 0.7)
-  cols <- draw_states(p, tree, pp, depth + 0.012 * span, ty, span)
+  st <- draw_states(p, tree, pp, depth + 0.012 * span, ty, span)
   points(rep(depth + 0.05 * span, n), ty, pch = 15, cex = 0.75, col = sub_cols[group])
   text(depth + 0.065 * span, ty, tips$species, adj = 0, cex = 0.6, font = 3, col = ink)
   used <- names(sub_cols)[names(sub_cols) %in% group]
   legend("topleft", bty = "n", cex = 0.6, title = "Subfamily", title.adj = 0, legend = used,
          pch = 15, col = sub_cols[used], pt.cex = 1.1)
-  legend("bottomleft", bty = "n", cex = 0.65, title.adj = 0, title = legend_title,
-         legend = c(gsub("_", " ", cols), "unknown"), pch = 22,
-         pt.bg = c(STATE_COLS[cols], "white"), col = "grey20", pt.cex = 1.2)
+  usr <- par("usr")
+  state_legend(usr[1], usr[3] + 0.12 * diff(usr[3:4]), legend_title, st$states, st$unknown, cex = 0.65)
 }
 
 state_figure <- function(folder, name, legend_title) {

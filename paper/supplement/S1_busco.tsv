@@ -1,0 +1,74 @@
+dataset_id	role	source	key	species	complete	single	duplicated	fragmented	missing	n	busco_version	lineage	lineage_release	below_threshold	published_complete	published_source	published_busco_version	difference
+GAGA-0392	ant	gaga	GAGA-0392	Leptanilla sp.	93.6	93.3	0.3	2.6	3.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	93.5	GAGA study table		0.1
+GAGA-0537	ant	gaga	GAGA-0537	Proceratium cf. bruelheidei	83.0	82.7	0.4	7.5	9.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	yes	83.3	GAGA study table		-0.3
+GAGA-0580	ant	gaga	GAGA-0580	Probolomyrmex sp.	80.7	80.4	0.3	8.7	10.6	5991	6.1.0	hymenoptera_odb10	2024-01-08	yes	80.7	GAGA study table		0.0
+GAGA-0391	ant	gaga	GAGA-0391	Stigmatomma sp.	96.1	95.4	0.8	0.4	3.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	96.0	GAGA study table		0.1
+GAGA-0404	ant	gaga	GAGA-0404	Mystrium camillae	98.2	97.3	0.9	0.3	1.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.9	GAGA study table		0.3
+GAGA-0552	ant	gaga	GAGA-0552	Paraponera clavata	97.4	96.8	0.6	0.3	2.3	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.2	GAGA study table		0.2
+NCBI-0007	ant	gaga	NCBI-0007	Dinoponera quadriceps	98.1	97.8	0.4	0.7	1.2	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.8	GAGA study table		0.3
+NCBI-0007	refseq_comparison	refseq	GCF_001313825.1	Dinoponera quadriceps	98.4	98.1	0.3	0.9	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.4	NCBI annotation report	4.0.2	0.0
+NCBI-0009	ant	gaga	NCBI-0009	Harpegnathos saltator	98.9	97.8	1.1	0.4	0.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.5	GAGA study table		0.4
+NCBI-0009	refseq_comparison	refseq	GCF_003227715.2	Harpegnathos saltator	99.2	98.4	0.8	0.3	0.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.6	NCBI annotation report	5.7.1	0.6
+NCBI-0011	ant	gaga	NCBI-0011	Odontomachus brunneus	98.9	97.9	1.0	0.3	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.9	GAGA study table		1.0
+NCBI-0011	refseq_comparison	refseq	GCF_010583005.1	Odontomachus brunneus	98.9	98.1	0.8	0.1	1.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.9	NCBI annotation report	4.0.2	0.0
+GAGA-0025	ant	gaga	GAGA-0025	Megaponera analis	98.7	98.0	0.7	0.4	0.9	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.0	GAGA study table		0.7
+GAGA-0352	ant	gaga	GAGA-0352	Leptogenys diminuta	98.9	98.0	0.9	0.4	0.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.4	GAGA study table		0.5
+GAGA-0379	ant	gaga	GAGA-0379	Cerapachys sulcinodis	98.0	97.4	0.6	0.3	1.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.7	GAGA study table		0.3
+GAGA-0534	ant	gaga	GAGA-0534	Dorylus orientalis	98.3	97.8	0.5	0.2	1.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.2	GAGA study table		0.1
+NCBI-0001	ant	gaga	NCBI-0001	Ooceraea biroi	98.6	96.7	1.9	0.4	1.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.2	GAGA study table		0.4
+NCBI-0001	refseq_comparison	refseq	GCF_003672135.2	Ooceraea biroi	98.5	96.6	1.9	0.4	1.1	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.9	NCBI annotation report	5.7.1	0.6
+GAGA-0343	ant	gaga	GAGA-0343	Pseudomyrmex spinicola	98.5	98.1	0.4	0.2	1.3	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.2	GAGA study table		0.3
+GAGA-0365	ant	gaga	GAGA-0365	Tetraponera rufonigra	97.7	97.1	0.6	0.4	1.9	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.6	GAGA study table		0.1
+GAGA-0517	ant	gaga	GAGA-0517	Myrmecia pilosula	98.8	98.4	0.4	0.4	0.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.9	GAGA study table		-0.1
+GAGA-0522	ant	gaga	GAGA-0522	Myrmecia croslandi 2n=4	99.1	98.8	0.3	0.3	0.6	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	99.0	GAGA study table		0.1
+NCBI-0010	ant	gaga	NCBI-0010	Linepithema humile	98.4	97.9	0.5	0.7	0.9	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.1	GAGA study table		0.3
+NCBI-0010	refseq_comparison	refseq	GCF_040581485.1	Linepithema humile	99.1	98.6	0.5	0.1	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.5	NCBI annotation report	5.7.1	0.6
+GAGA-0337	ant	gaga	GAGA-0337	Tapinoma melanocephalum	98.2	97.7	0.5	0.3	1.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.7	GAGA study table		0.5
+GAGA-0363	ant	gaga	GAGA-0363	Iridomyrmex anceps	96.6	96.1	0.5	0.2	3.2	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	96.4	GAGA study table		0.2
+GAGA-0528	ant	gaga	GAGA-0528	Liometopum microcephalum	97.9	97.3	0.7	0.2	1.9	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.6	GAGA study table		0.3
+NCBI-0005	ant	gaga	NCBI-0005	Camponotus floridanus	99.3	98.4	0.9	0.2	0.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.9	GAGA study table		0.4
+NCBI-0005	refseq_comparison	refseq	GCF_003227725.1	Camponotus floridanus	99.3	98.6	0.7	0.1	0.6	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	99.3	NCBI annotation report	4.0.2	0.0
+GAGA-0024	ant	gaga	GAGA-0024	Lasius flavus s1	99.1	98.4	0.7	0.2	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.8	GAGA study table		0.3
+NCBI-0008	ant	gaga	NCBI-0008	Formica exsecta	97.2	94.6	2.7	1.4	1.3	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	96.7	GAGA study table		0.5
+NCBI-0008	refseq_comparison	refseq	GCF_003651465.1	Formica exsecta	97.5	94.9	2.5	1.2	1.4	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.6	NCBI annotation report	4.0.2	-0.1
+GAGA-0341	ant	gaga	GAGA-0341	Nylanderia fulva	98.5	97.1	1.3	0.4	1.2	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.0	GAGA study table		0.5
+GAGA-0341	refseq_comparison	refseq	GCF_048542155.1	Nylanderia fulva	99.0	97.8	1.3	0.2	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.5	NCBI annotation report	5.7.1	0.5
+GAGA-0336	ant	gaga	GAGA-0336	Oecophylla smaragdina	98.6	98.1	0.5	0.2	1.2	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.3	GAGA study table		0.3
+GAGA-0354	ant	gaga	GAGA-0354	Cataglyphis aenescens	98.9	97.8	1.1	0.2	1.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.7	GAGA study table		0.2
+GAGA-0306	ant	gaga	GAGA-0306	Stictoponera bicolor	97.8	97.3	0.6	0.4	1.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.5	GAGA study table		0.3
+GAGA-0234	ant	gaga	GAGA-0234	Typhlomyrmex rogenhoferi	91.7	91.3	0.4	3.9	4.4	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	91.8	GAGA study table		-0.1
+NCBI-0002	ant	gaga	NCBI-0002	Solenopsis invicta	99.1	96.4	2.7	0.4	0.6	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.1	GAGA study table		1.0
+NCBI-0002	refseq_comparison	refseq	GCF_016802725.1	Solenopsis invicta	99.1	98.3	0.8	0.2	0.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	99.1	NCBI annotation report	4.0.2	0.0
+NCBI-0012	ant	gaga	NCBI-0012	Pogonomyrmex barbatus	95.0	94.7	0.3	3.0	2.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	94.5	GAGA study table		0.5
+NCBI-0012	refseq_comparison	refseq	GCF_055798465.1	Pogonomyrmex barbatus	99.5	99.3	0.2	0.2	0.3	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	99.0	NCBI annotation report	5.7.1	0.5
+GAGA-0028	ant	gaga	GAGA-0028	Myrmica rubra	96.4	95.0	1.4	0.6	3.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	96.0	GAGA study table		0.4
+GAGA-0333	ant	gaga	GAGA-0333	Tetramorium bicarinatum	98.8	96.0	2.8	0.2	1.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.6	GAGA study table		0.2
+GAGA-0245	ant	gaga	GAGA-0245	Monomorium pharaonis	98.3	95.7	2.6	0.7	1.1	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.3	GAGA study table		0.0
+GAGA-0245	refseq_comparison	refseq	GCF_013373865.1	Monomorium pharaonis	99.1	96.1	3.0	0.3	0.6	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	99.1	NCBI annotation report	4.0.2	0.0
+NCBI-0014	ant	gaga	NCBI-0014	Wasmannia auropunctata	97.7	97.3	0.4	1.2	1.1	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.6	GAGA study table		0.1
+NCBI-0014	refseq_comparison	refseq	GCF_000956235.1	Wasmannia auropunctata	98.4	98.0	0.4	1.1	0.6	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.4	NCBI annotation report	4.0.2	0.0
+GAGA-0080	ant	gaga	GAGA-0080	Pheidole pallidula	98.3	97.4	0.9	0.6	1.1	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.1	GAGA study table		0.2
+GAGA-0014	ant	gaga	GAGA-0014	Acromyrmex echinatior	99.2	98.8	0.4	0.3	0.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.6	GAGA study table		0.6
+GAGA-0014	refseq_comparison	refseq	GCF_024713525.1	Acromyrmex echinatior	99.4	99.1	0.3	0.2	0.4	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.9	NCBI annotation report	5.7.1	0.5
+NCBI-0003	ant	gaga	NCBI-0003	Atta cephalotes	93.4	93.3	0.1	3.3	3.3	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	93.3	GAGA study table		0.1
+NCBI-0004	ant	gaga	NCBI-0004	Atta colombica	98.4	98.2	0.3	0.8	0.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.7	GAGA study table		0.7
+NCBI-0017	ant	gaga	NCBI-0017	Trachymyrmex cornetzi	97.9	97.5	0.3	1.2	1.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.5	GAGA study table		0.4
+NCBI-0016	ant	gaga	NCBI-0016	Trachymyrmex septentrionalis	98.8	98.5	0.3	0.5	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.2	GAGA study table		0.6
+NCBI-0015	ant	gaga	NCBI-0015	Trachymyrmex zeteki	98.3	98.1	0.2	0.9	0.9	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.9	GAGA study table		0.4
+NCBI-0006	ant	gaga	NCBI-0006	Cyphomyrmex costatus	98.3	97.6	0.7	0.9	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.0	GAGA study table		0.3
+GAGA-0515	ant	gaga	GAGA-0515	Cardiocondyla obscurior	99.1	98.6	0.5	0.2	0.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.8	GAGA study table		0.3
+GAGA-0224	ant	gaga	GAGA-0224	Temnothorax americanus	97.3	96.8	0.5	0.3	2.4	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	96.9	GAGA study table		0.4
+GAGA-0223	ant	gaga	GAGA-0223	Temnothorax longispinosus	96.5	95.6	0.9	0.4	3.1	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	95.9	GAGA study table		0.6
+GAGA-0510	ant	gaga	GAGA-0510	Temnothorax nylanderi	96.3	95.4	0.9	0.5	3.2	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	95.9	GAGA study table		0.4
+NCBI-0013	ant	gaga	NCBI-0013	Vollenhovia emeryi	98.4	97.9	0.5	0.8	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.3	GAGA study table		0.1
+GAGA-0199	ant	gaga	GAGA-0199	Anoplolepis gracilipes	99.4	98.8	0.6	0.1	0.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	99.1	GAGA study table		0.3
+GCF_003070985.1	ant	refseq	GCF_003070985.1	Temnothorax curvispinosus	94.4	88.3	6.0	2.4	3.2	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	94.4	NCBI annotation report	4.0.2	0.0
+GCF_025532165.1	ant	refseq	GCF_025532165.1	Camponotus vicinus	99.3	98.7	0.6	0.1	0.6	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.7	NCBI annotation report	5.7.1	0.6
+GCF_021464435.1	ant	refseq	GCF_021464435.1	Cataglyphis hispanica	99.4	98.9	0.5	0.1	0.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	99.4	NCBI annotation report	4.1.4	0.0
+GCF_030449975.1	ant	refseq	GCF_030449975.1	Polyergus mexicanus	97.5	96.8	0.7	0.5	2.0	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	96.9	NCBI annotation report	5.7.1	0.6
+GCF_030444845.1	ant	refseq	GCF_030444845.1	Prenolepis imparis	98.9	98.2	0.7	0.3	0.8	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.4	NCBI annotation report	5.7.1	0.5
+GCF_002006095.1	ant	refseq	GCF_002006095.1	Pseudomyrmex gracilis	98.4	97.9	0.5	0.6	1.1	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.4	NCBI annotation report	4.0.2	0.0
+GCF_905475345.1	outgroup	refseq	GCF_905475345.1	Vespula vulgaris	98.1	97.8	0.3	0.2	1.7	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.1	NCBI annotation report	4.1.4	0.0
+GCF_001313835.1	outgroup	refseq	GCF_001313835.1	Polistes canadensis	97.9	97.5	0.5	0.6	1.5	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	97.9	NCBI annotation report	4.0.2	0.0
+GCF_003254395.2	outgroup	refseq	GCF_003254395.2	Apis mellifera	98.8	98.6	0.2	0.3	0.9	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	98.8	NCBI annotation report	4.0.2	0.0
+GCF_009193385.2	outgroup	refseq	GCF_009193385.2	Nasonia vitripennis	95.4	94.2	1.2	0.5	4.1	5991	6.1.0	hymenoptera_odb10	2024-01-08	no	95.3	NCBI annotation report	4.0.2	0.1

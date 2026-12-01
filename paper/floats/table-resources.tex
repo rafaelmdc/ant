@@ -1,0 +1,30 @@
+\begin{table*}[!tp]
+\caption{Key resources. Versions are those pinned in the analysis environments.\label{tab:resources}}
+\footnotesize\tabcolsep=3pt
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l p{36mm} l p{50mm} p{42mm}@{}}
+\toprule
+Step & Resource & Version & Used for & Reference\\
+\midrule
+Data & GAGA genome annotations & – & proteomes, CDS and assemblies of 50 ants & \citet{vizueta2025}\\
+ & NCBI RefSeq & – & 6 ants, 4 outgroups; 13 comparison annotations & \citet{oleary2016}\\
+ & UniProt (reviewed) & – & the eight reference proteins (Table~\ref{tab:refs}) & \citet{uniprot2025}\\
+Completeness & BUSCO, hymenoptera\_odb10 & 6.1.0 & annotation completeness; single-copy genes & \citet{tegenfeldt2025,manni2021}\\
+Homologues & BLAST+ (BLASTp, tblastn) & 2.17.0 & similarity and genome searches & \citet{camacho2009}\\
+ & HMMER, Pfam & 3.4, Pfam 39.0 & family domains (PF00188, PF00151) & \citet{eddy2011,mistry2021}\\
+ & SignalP & 6.0 & signal peptides & \citet{teufel2022}\\
+Alignment & MAFFT & 7.525 & protein alignments & \citet{katoh2013}\\
+ & trimAl & 1.5.1 & alignment trimming & \citet{capellagutierrez2009}\\
+Trees & IQ-TREE (ModelFinder, UFBoot, SH-aLRT) & 2.4.0 & ML gene, family and species trees; AU tests; concordance factors & \citet{minh2020a,kalyaanamoorthy2017,hoang2018}\\
+ & FastTree & 2.2.0 & PLA1 family-delimitation tree & \citet{price2010}\\
+ & ASTRAL-III & 5.7.8 & coalescent species tree & \citet{zhang2018}\\
+ & MrBayes & 3.2.9 & Bayesian gene trees & \citet{ronquist2012}\\
+ & phangorn, ape (R) & 2.12.1, 5.8-1 & neighbour-joining trees; distances; parsimony & \citet{schliep2011,paradis2019}\\
+Codons & PAL2NAL & 14.1 & codon alignments & \citet{suyama2006}\\
+Reconciliation & Notung & 2.9.1.5 & parsimony reconciliation & \citet{chen2000,stolzer2012}\\
+ & GeneRax & 2.1.3 & likelihood reconciliation (UndatedDL) & \citet{morel2020}\\
+Genome checks & miniprot & 0.18 & protein-to-genome gene models & \citet{li2023}\\
+Traits & phytools (R) & 2.5-2 & Mk models, stochastic character maps & \citet{revell2024}\\
+Environment & R; Python, Biopython & 4.5.3; 3.13, 1.88 & analysis scripts & \citet{rcore2025,cock2009}\\
+\botrule
+\end{tabular*}
+\end{table*}

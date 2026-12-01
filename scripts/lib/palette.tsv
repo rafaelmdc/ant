@@ -1,0 +1,14 @@
+key	hex	meaning
+formicinae	#dc61b4	Formicinae
+myrmicinae	#c9a64a	Myrmicinae
+ponerinae	#1f9175	Ponerinae
+dolichoderinae	#885af5	Dolichoderinae
+dorylinae	#83461b	Dorylinae
+pseudomyrmecinae	#0eb0fd	Pseudomyrmecinae
+other_ants	#bdbdbd	other ant subfamilies
+outgroups	#555555	outgroups (not ants)
+duplication	#114fba	gene duplication
+loss	#db551d	gene loss
+ink	#1a1a1a	ink: text, lines, functional sting, protein
+grey_mid	#8a8a8a	reduced sting, alkaloid
+grey_light	#c8c8c8	lost-sting branches

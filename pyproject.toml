@@ -15,3 +15,5 @@ select = ["E", "F", "I", "B", "UP"]
 # Legacy s00 helpers contain long string literals that are written into generated tables;
 # splitting them by hand risks changing committed outputs. Formatting and all other rules apply.
 "scripts/s00_preparation/*.py" = ["E501"]
+# The report's figure and table scripts (paper/) keep their authors' long drawing calls and captions.
+"paper/**/*.py" = ["E501", "E731", "E402", "B007", "B905", "UP031"]

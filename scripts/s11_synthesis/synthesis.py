@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 FAMILIES = ("ag5", "pla1")
-TIERS = ["called", "favoured", "unresolved"]
+TIERS = ["strongly supported", "most likely", "equivocal"]
 NAMES = {"ag5": "Ag5", "pla1": "PLA1"}
 CHARACTERS = {"sting": "sting_main", "chemistry": "chem_main"}
 STATES = {
@@ -80,8 +80,8 @@ def change_branches(nodes: list[dict], tips: dict[str, str | None]) -> list[dict
 
     A node's state is its top state; a tip's, its coded state if it has one (None for two-state
     or unknown tips, which are never counted). Rows: members (sorted, joined by ","), from, to,
-    and tier: the weaker of the two ends' tiers in Step 10b (called, favoured, unresolved); a
-    coded tip counts as called.
+    and tier: the weaker of the two ends' tiers in Step 10b (strongly supported, most likely,
+    equivocal); a coded tip counts as strongly supported.
     """
     sets = {r["key"]: frozenset(r["key"].split(",")) for r in nodes}
     state = {r["key"]: r["top_state"] for r in nodes}
@@ -92,7 +92,7 @@ def change_branches(nodes: list[dict], tips: dict[str, str | None]) -> list[dict
         parent = _parent(frozenset(key.split(",")), sets)
         if parent is not None and state[parent] != end:
             members = ",".join(sorted(key.split(",")))
-            ends = (tier[parent], tier.get(key, "called"))
+            ends = (tier[parent], tier.get(key, "strongly supported"))
             rows.append({"members": members, "from": state[parent], "to": end,
                          "tier": max(ends, key=TIERS.index)})  # fmt: skip
     return rows

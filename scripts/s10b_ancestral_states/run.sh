@@ -41,7 +41,7 @@ while IFS=$'\t' read -r run character _ tips _; do
     --uncertain "$inputs/uncertain_${character}_${tips}.txt" --states "$states"
 done < <(tail -n +2 "$inputs/runs.tsv")
 ant_py "$here/nodes.py" --runs "$inputs/runs.tsv" --asr "$OUT_DIR" \
-  --branches "$ANT_ROOT/results/s08_reconciliation/branches.tsv" --call "$(p call)" \
-  --favour "$(p favour)"
+  --branches "$ANT_ROOT/results/s08_reconciliation/branches.tsv" --strong "$(p strong)" \
+  --likely "$(p likely)"
 
 step_output "$OUT_DIR"

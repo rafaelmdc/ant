@@ -2,6 +2,14 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-11-29
+
+### Ancestral-state tiers renamed (`s10b_ancestral_states/20261129T163044Z`, `s11_synthesis/20261129T165456Z`)
+- **Decision** (the user, 29 November 2026): the Step 10b tiers *called*, *favoured* and *unresolved* become *strongly supported* (probability ≥ 0.95), *most likely* (0.70 to < 0.95) and *equivocal* (< 0.70), the terms evolutionary biologists use for ancestral states. Thresholds unchanged. *Equivocal* also stops an ancestral state sharing "unresolved" with Step 9's loss verdicts. [PDR, Step 10b rules](PDR.md#step-10b-rules).
+- **Code:** `nodes.py` and `synthesis.py` write the new labels; `params.toml` keys `call`/`favour` become `strong`/`likely`; Table 2 row 10 (`config/table2_methods.tsv`) reworded. Tests updated.
+- **Reruns:** s10b and s11. Every model, probability, count and table value is identical to the previous runs (`20261126T213417Z`, `20261126T230732Z`); only the tier labels differ. A first s10b rerun (`20261129T161505Z`) was stopped from outside (exit 143) when the editor closed; its provenance record is kept.
+- **Reports:** the s10b and s11 reports, their tables and the reports index use the new terms and runs.
+
 ## 2026-11-26
 
 ### Step 11: Ag5 against PLA1, and Table 2 (`s11_synthesis/20261126T230732Z`)

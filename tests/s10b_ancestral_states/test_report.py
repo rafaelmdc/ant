@@ -89,9 +89,9 @@ def test_node_table(label, branch):
         assert agrees(p, float(n["probability"]))
 
 
-def test_all_called_in_main():
+def test_all_strongly_supported_in_main():
     tiers = Counter(n["tier"] for n in nodes("sting_main").values())
-    assert tiers == {"called": 55}
+    assert tiers == {"strongly supported": 55}
     assert says(TEXT, "55 of 55 inner nodes") == []
 
 
@@ -104,24 +104,23 @@ def test_summary_states():
     assert says(TEXT, f"is `lost`, probability {float(main['B113']['probability']):.3f}") == []
     assert says(TEXT, f"`reduced`, probability {float(main['B093']['probability']):.3f}") == []
     assert says(TEXT, f"`reduced`, probability {float(main['B105']['probability']):.3f}") == []
+    p = float(chem["B122"]["probability"])
+    assert says(TEXT, f"protein venom (strongly supported, probability {p:.3f})") == []
+    p = float(chem["B113"]["probability"])
+    assert says(TEXT, f"formicine stem (strongly supported, probability {p:.3f})") == []
+    assert chem["B066"]["top_state"] == "alkaloid" and chem["B066"]["tier"] == "most likely"
     assert (
-        says(TEXT, f"protein venom (called, probability {float(chem['B122']['probability']):.3f})")
-        == []
+        says(TEXT, f"`alkaloid` venom (probability {float(chem['B066']['probability']):.3f})") == []
     )
-    assert (
-        says(TEXT, f"formicine stem (called, probability {float(chem['B113']['probability']):.3f})")
-        == []
-    )
-    assert chem["B066"]["top_state"] == "alkaloid" and chem["B066"]["tier"] == "favoured"
-    assert says(TEXT, f"`alkaloid` (probability {float(chem['B066']['probability']):.3f})") == []
-    assert chem["B093"]["tier"] == "unresolved"
+    assert chem["B093"]["tier"] == "equivocal"
     assert (
         says(TEXT, f"`non_venom_defence`, probability {float(chem['B093']['probability']):.3f}")
         == []
     )
     tiers = Counter(n["tier"] for n in nodes("chem_main").values())
-    assert says(TEXT, f"{tiers['called']} nodes are called, {tiers['favoured']} favoured and "
-                      f"{tiers['unresolved']} unresolved") == []  # fmt: skip
+    assert says(TEXT, f"{tiers['strongly supported']} nodes are strongly supported, "
+                      f"{tiers['most likely']} most likely and {tiers['equivocal']} equivocal"
+                ) == []  # fmt: skip
 
 
 def test_counts_table():
@@ -172,7 +171,9 @@ def test_species_check_disagreements():
     dolicho = [r for r in bad if any(m in labels.get(r["item"], "") for m in dolicho_marks)]
     assert len([r for r in bad if r["kind"] == "node"]) == 9 and len(dolicho) == 3
     assert {r["item"] for r in bad if r["kind"] == "count"} == {"functional>reduced", "reductions"}
-    assert all(r["main"].startswith("called reduced") for r in bad if r["kind"] == "node")
+    assert all(
+        r["main"].startswith("strongly supported reduced") for r in bad if r["kind"] == "node"
+    )
     reductions = interval("sting_species", "reductions")
     assert says(TEXT, f"reductions fall to {reductions}") == []
 
@@ -212,7 +213,7 @@ def test_tapinoma_is_two_state():
 
 
 def test_hemiplasy_changes_avoid_disputed_branches():
-    """No called change of state sits on a clade the ASTRAL tree lacks."""
+    """No strongly supported change of state sits on a clade the ASTRAL tree lacks."""
     missing = {r["item"] for r in AGREEMENT
                if r["check"] == "sting_astral" and r["agrees"] == "not in this tree"}  # fmt: skip
     rows = {r["key"]: r for r in nodes("sting_main").values()}

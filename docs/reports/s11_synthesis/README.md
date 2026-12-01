@@ -1,8 +1,10 @@
 # Step 11: Ag5 against PLA1, and which conclusions hold (Table 2)
 
-**Run.** Produced by run `s11_synthesis/20261126T230732Z` (commit `7d30795`, clean working tree, status success), from the results of Steps 7–10b. Its provenance record is [logs/s11_synthesis/20261126T230732Z/provenance.json](../../../logs/s11_synthesis/20261126T230732Z/provenance.json). No new analysis was run.
+**Run.** Produced by run `s11_synthesis/20261129T165456Z` (commit `53bb1f4`, clean working tree, status success), from the results of Steps 7–10b. Its provenance record is [logs/s11_synthesis/20261129T165456Z/provenance.json](../../../logs/s11_synthesis/20261129T165456Z/provenance.json). No new analysis was run.
 
-**Earlier run, not used.** `20261126T224248Z` (commit `32ba113`; [provenance record](../../../logs/s11_synthesis/20261126T224248Z/provenance.json)). A final review found that some of its conclusions said more than Steps 9 and 10b support. With the user's approval, C4 was reworded and marked *depends*, and C7 was split in two. The baseline of ant branches is now computed, and a change takes the weaker tier of its two ends.
+**Earlier runs, not used.**
+- `20261126T230732Z` (commit `7d30795`; [provenance record](../../../logs/s11_synthesis/20261126T230732Z/provenance.json)) used Step 10b's old tier names (*called*, *favoured*, *unresolved*). Its tables are otherwise identical to this run's.
+- `20261126T224248Z` (commit `32ba113`; [provenance record](../../../logs/s11_synthesis/20261126T224248Z/provenance.json)). A final review found that some of its conclusions said more than Steps 9 and 10b support. With the user's approval, C4 was reworded and marked *depends*, and C7 was split in two. The baseline of ant branches is now computed, and a change takes the weaker tier of its two ends.
 
 **Method:** the [s11 README](../../../scripts/s11_synthesis/README.md). The design was agreed with the user on 26 November 2026; the extension to hyaluronidase and DPP-IV is deferred ([PDR, gene-family scope](../../../PDR.md#gene-family-scope)).
 
@@ -25,7 +27,7 @@
 
 Events are Step 8's robust duplications (the lowest count over Notung and GeneRax, both species trees and every root) and Step 9's verified losses. Only verified losses are interpreted, by the proposal's decision rule.
 
-A branch counts as a change of the sting or of venom chemistry when the state at its end in Step 10b's main run differs from the state at its start. At a tip, the coded state is used, and only when it is a single state. Each change is given with its end node's tier (called, favoured, unresolved). The comparison is descriptive: the sample holds one loss and about four reductions of the sting, too few for a test (PDR, interpretation limits).
+A branch counts as a change of the sting or of venom chemistry when the state at its end in Step 10b's main run differs from the state at its start. At a tip, the coded state is used, and only when it is a single state. Each change is given with its end node's tier (strongly supported, most likely, equivocal; named called, favoured and unresolved until 29 November 2026). The comparison is descriptive: the sample holds one loss and about four reductions of the sting, too few for a test (PDR, interpretation limits).
 
 A conclusion *holds* when it is true under every analysis the project ran: both gene-tree roots, both reconciliation methods, both species trees, the genome check with its triggered rerun, and Step 10b's checks. Otherwise it *depends* on the named choice. The rerun's added losses were not checked against the genomes, so no conclusion on verified losses can hold across both gene sets. A change counts at a tip only when the tip has one coded state; the two-state tips (*Linepithema*, *Tapinoma*, *Acromyrmex*) are left out. Each change takes the weaker tier of its two ends.
 
@@ -50,16 +52,16 @@ From [trait_branches.tsv](tables/trait_branches.tsv); these are the branches of 
 
 | Character | Branch | Change | Tier | Ag5 duplications | Ag5 losses (robust/verified) | PLA1 duplications | PLA1 losses (robust/verified) |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| Sting | Formicinae stem | functional → lost | called | 0 | 3/2 | 0 | 0/0 |
-| Sting | Attine stem (*Cyphomyrmex* + *Acromyrmex*) | functional → reduced | called | 1 | 1/1 | 2 | 0/0 |
-| Sting | Dolichoderinae stem | functional → reduced | called | 0 | 1/1 | 0 | 0/0 |
-| Sting | *Monomorium pharaonis* | functional → reduced | called | 0 | 1/0 | 0 | 0/0 |
-| Sting | *Dorylus orientalis* | functional → reduced | called | 0 | 0/0 | 0 | 1/1 |
-| Chemistry | Formicinae stem | protein → formic acid | called | 0 | 3/2 | 0 | 0/0 |
-| Chemistry | Dolichoderinae stem | protein → non-venom defence | unresolved | 0 | 1/1 | 0 | 0/0 |
-| Chemistry | *Monomorium* + *Solenopsis* | protein → alkaloid | favoured | 0 | 0/0 | 0 | 0/0 |
+| Sting | Formicinae stem | functional → lost | strongly supported | 0 | 3/2 | 0 | 0/0 |
+| Sting | Attine stem (*Cyphomyrmex* + *Acromyrmex*) | functional → reduced | strongly supported | 1 | 1/1 | 2 | 0/0 |
+| Sting | Dolichoderinae stem | functional → reduced | strongly supported | 0 | 1/1 | 0 | 0/0 |
+| Sting | *Monomorium pharaonis* | functional → reduced | strongly supported | 0 | 1/0 | 0 | 0/0 |
+| Sting | *Dorylus orientalis* | functional → reduced | strongly supported | 0 | 0/0 | 0 | 1/1 |
+| Chemistry | Formicinae stem | protein → formic acid | strongly supported | 0 | 3/2 | 0 | 0/0 |
+| Chemistry | Dolichoderinae stem | protein → non-venom defence | equivocal | 0 | 1/1 | 0 | 0/0 |
+| Chemistry | *Monomorium* + *Solenopsis* | protein → alkaloid | most likely | 0 | 0/0 | 0 | 0/0 |
 
-The dolichoderine chemistry change ends in an unresolved node, so it is only the reconstruction's most likely state there. *Dorylus*'s reduction is coded at genus level and becomes `unknown` with species-level tips only (Step 10b). *M. pharaonis* has one robust Ag5 loss that the genomes leave unresolved.
+The dolichoderine chemistry change ends in an equivocal node, so it is only the reconstruction's most likely state there. *Dorylus*'s reduction is coded at genus level and becomes `unknown` with species-level tips only (Step 10b). *M. pharaonis* has one robust Ag5 loss that the genomes leave unresolved.
 
 **Baseline** ([baseline.tsv](tables/baseline.tsv)). Of the 110 ant branches of the tree (54 inner, 56 tips), Ag5 has a verified loss on 20: 7 inner and 13 tips. PLA1 has one on 10: 2 inner and 8 tips.
 
@@ -83,7 +85,7 @@ The proposal's method comparisons (§6), with what each step found ([table2_meth
 | 8 | Raw vs. rearranged gene tree | Report events after rearrangement | Rearranging weak branches removes most events from gene-tree error: Ag5 80 → 56 duplications and 175 → 50 losses (midpoint root, concatenated tree); PLA1 48 → 32 and 94 → 31. |
 | 8 | Notung vs. GeneRax | Robust = inferred by both | Robust events, the lowest count over both methods, both species trees and every root: Ag5 48 duplications and 31 losses, PLA1 24 and 19. The method is the most frequent reason a count is not robust. |
 | 9 | Annotation losses vs. genome-verified | Only verified losses are interpreted | The genomes support 25 of 31 Ag5 and 10 of 19 PLA1 robust losses; none is refuted, 15 are unresolved. Four intact copies missed by the annotations triggered one rerun, which raises the event counts but keeps the formicine branch at three robust Ag5 losses. |
-| 10 | Parsimony vs. ML; ER vs. ARD | AIC + stochastic-map frequencies | ER is selected in every run; the ordered model fits almost as well for the sting (ΔAIC 0.08). Parsimony gives the called or favoured state at every sting node. The root and the species tree change nothing; species-level tips alone remove the dolichoderine and attine reductions. |
+| 10 | Parsimony vs. ML; ER vs. ARD | AIC + stochastic-map frequencies | ER is selected in every run; the ordered model fits almost as well for the sting (ΔAIC 0.08). Parsimony gives the strongly supported or most likely state at every sting node. The root and the species tree change nothing; species-level tips alone remove the dolichoderine and attine reductions. |
 | 11 | Ag5 vs. PLA1 | Interpret biologically (both outcomes valid) | The patterns differ: Ag5 is lost on the formicine stem, where the sting was lost and formic acid arose, and has verified losses on the dolichoderine and attine stems; PLA1 is kept in every formicine. Verified losses in both families fall on 5 branches, 3 of them attine. |
 
 ### Table 2B: which conclusions hold

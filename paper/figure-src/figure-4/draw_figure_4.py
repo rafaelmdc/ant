@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import (ACCENT, INK, MM, MUTED, NAVY, RAMP, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT,  # noqa: E402
+from figstyle import (DUPLICATION, INK, LOSS as LOSS_COL, MM, MUTED, RAMP, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT,  # noqa: E402
                       Canvas, letter, lerp_hex, plt)
 
 OUT = Path(__file__).parent
@@ -25,7 +25,7 @@ W, H = 160.0, 99.0
 
 CLASSES = ['within a subfamily', 'between subfamilies', 'with an outgroup']
 COLOR = {'within a subfamily': lerp_hex(*RAMP, 0.38), 'between subfamilies': lerp_hex(*RAMP, 0.7),
-         'with an outgroup': '#0b2238'}
+         'with an outgroup': INK}
 XMAX, YMAX = 3.0, 0.8
 
 
@@ -154,7 +154,7 @@ def panel_a(c, fig, fw, fh, ox, oy):
 DATA_LABEL = {'aa': 'Protein', 'nt': 'All nucleotides', 'nt12': 'Positions 1+2'}
 
 
-LOSS = '#b9cde0'
+LOSS = LOSS_COL
 
 
 def panel_b(c, x0, y0, width, bottom):
@@ -176,7 +176,7 @@ def panel_b(c, x0, y0, width, bottom):
             yc = y - 0.8
             chosen = CHOSEN[fam] == data
             c.text(x0 + 1.5, y, DATA_LABEL[data], size=SIZE_SMALL, weight='bold' if chosen else 'normal')
-            c.rect(px(0), yc - bh / 2, px(dup) - px(0) - 0.2, bh, facecolor=NAVY, edgecolor='none')
+            c.rect(px(0), yc - bh / 2, px(dup) - px(0) - 0.2, bh, facecolor=DUPLICATION, edgecolor='none')
             c.rect(px(dup) + 0.2, yc - bh / 2, px(dup + loss) - px(dup) - 0.2, bh, facecolor=LOSS, edgecolor='none')
             c.text((px(0) + px(dup)) / 2, y - 0.2, str(dup), size=SIZE_SMALL - 0.5, ha='center', color='white')
             c.text((px(dup) + px(dup + loss)) / 2, y - 0.2, str(loss), size=SIZE_SMALL - 0.5, ha='center', color=INK)
@@ -198,7 +198,7 @@ def panel_b(c, x0, y0, width, bottom):
     # legend, last line aligned with the last line of panel a
     ly = bottom - 1.0 - 3.4
     assert ya + 7.0 < ly - 2.0, 'panel b overflows its legend'
-    c.rect(x0, ly - 2.0, 3.0, 2.4, facecolor=NAVY, edgecolor='none')
+    c.rect(x0, ly - 2.0, 3.0, 2.4, facecolor=DUPLICATION, edgecolor='none')
     c.text(x0 + 4.0, ly, 'duplications', size=SIZE_SMALL, color=MUTED)
     c.rect(x0 + 20.0, ly - 2.0, 3.0, 2.4, facecolor=LOSS, edgecolor='none')
     c.text(x0 + 24.0, ly, 'losses', size=SIZE_SMALL, color=MUTED)

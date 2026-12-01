@@ -15,7 +15,7 @@ from pathlib import Path
 from Bio import Phylo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import (INK, MUTED, NAVY, RAMP, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, WEDGE, export, letter,  # noqa: E402
+from figstyle import (INK, MUTED, RAMP, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, WEDGE, export, letter,  # noqa: E402
                       lerp_hex, species)
 
 OUT = Path(__file__).parent

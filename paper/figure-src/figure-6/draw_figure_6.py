@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import INK, MUTED, NAVY, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export, letter, p_text, wilson  # noqa: E402
+from figstyle import DUPLICATION, GREY_MID, INK, LOSS, MUTED, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export, letter, p_text, wilson  # noqa: E402
 from scipy.stats import wilcoxon  # noqa: E402
 
 OUT = Path(__file__).parent
@@ -89,7 +89,7 @@ def panel_a(c, x0, y0, x1):
     c.text(x1, y0 + 6.2, 'changed', size=SIZE_SMALL - 0.5, ha='right', color=MUTED)
     rows = []
     for f, name in (('ag5', 'Ag5'), ('pla1', 'PLA1')):
-        for e, col in (('duplications', NAVY), ('losses', INK)):
+        for e, col in (('duplications', DUPLICATION), ('losses', LOSS)):
             r = COMP[(f, f'robust {e}')]
             rows.append((name, e, int(r['main']), int(r['rerun']), col, CHANGED.get((f, e), 0)))
     y = y0 + 6.2
@@ -142,7 +142,7 @@ def panel_b(c, x0, y0, bottom):
         c.text(x0, y, title, size=SIZE_SMALL, weight='bold')
         ks = {}
         ytop = y
-        for f, name, col in (('ag5', 'Ag5', NAVY), ('pla1', 'PLA1', '#7a7a7a')):
+        for f, name, col in (('ag5', 'Ag5', INK), ('pla1', 'PLA1', GREY_MID)):
             y += 4.0
             yc = y - 0.8
             k, n = frac(CL[f])

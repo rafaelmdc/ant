@@ -9,14 +9,14 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import INK, MUTED, NAVY, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export, letter  # noqa: E402
+from figstyle import GREY_MID, INK, MUTED, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export, letter  # noqa: E402
 # Sparse figure: larger type than the house minimum, so it stays readable when printed.
 SIZE_HEAD, SIZE_TEXT, SIZE_SMALL = 7.5, 7.5, 6.5
 
 OUT = Path(__file__).parent
 S03 = Path(__file__).resolve().parents[3] / 'docs/reports/s03_homologs'
 W = 160.0
-GREY = '#6a6a6a'
+GREY = GREY_MID
 
 # filters in the order they are applied; each removes the hits whose status names it
 STEPS = [('BLASTp hits, all isoforms', None),
@@ -59,7 +59,7 @@ def render(c):
     vmax = 3000.0
     px = lambda v: px0 + v / vmax * (px1 - px0)
     y = 4.0
-    c.text(px0, y, 'Ag5', size=SIZE_SMALL, weight='bold', color=NAVY)
+    c.text(px0, y, 'Ag5', size=SIZE_SMALL, weight='bold', color=INK)
     c.text(px0 + 8.0, y, 'PLA1', size=SIZE_SMALL, weight='bold', color=GREY)
     y += 2.0
     for i in range(len(F['ag5'])):
@@ -74,7 +74,7 @@ def render(c):
             y += 3.2
         y += 1.2
         c.text(4.0, y + 2.4, name, size=SIZE_SMALL, weight='bold' if i in (3, 5) else 'normal')
-        for k, (v, col) in enumerate(((a, NAVY), (p, GREY))):
+        for k, (v, col) in enumerate(((a, INK), (p, GREY))):
             yy = y + k * 2.5
             c.rect(px0, yy, max(px(v) - px0, 0.3), 2.0, facecolor=col, edgecolor='none')
             c.text(px(v) + 1.0, yy + 1.6, f'{v:,}', size=SIZE_SMALL - 0.5, color=INK)
@@ -91,7 +91,7 @@ def render(c):
 def caption():
     a, p = F['ag5'], F['pla1']
     return (
-        "Figure M2. Homologue identification: the proteins remaining after each filter, for Ag5 (navy) and PLA1 "
+        "Figure M2. Homologue identification: the proteins remaining after each filter, for Ag5 (black) and PLA1 "
         "(grey). BLASTp searches with Sol i 3 and Sol i 1 were run against all isoforms of the 60 sampled species "
         "and the 13 RefSeq comparison annotations. Filters were applied in the order shown; each protein is "
         "removed at the first filter it fails (step-3 decision log). Proteins without a signal peptide were kept "

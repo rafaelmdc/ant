@@ -15,16 +15,31 @@ plt.rcParams.update({
     'pdf.fonttype': 42, 'svg.fonttype': 'none',
 })
 
-INK = '#1a1a1a'
+# One palette for every figure, main and supplementary: scripts/lib/palette.tsv (read by R too).
+# Each hue has one meaning everywhere (docs/superpowers/specs/2026-12-01-figure-palette-design.md).
+import csv as _csv
+from pathlib import Path as _Path
+with open(_Path(__file__).resolve().parents[3] / 'scripts/lib/palette.tsv', newline='') as _fh:
+    PALETTE = {r['key']: r['hex'] for r in _csv.DictReader(_fh, delimiter='\t')}
+INK = PALETTE['ink']
 MUTED = '#454545'
 FAINT = '#8f8f8f'
 ABSENT = '#f1f1f1'
 BAND = '#ececec'
-ACCENT = '#c2452d'             # venom-allergen proteins and their species only
-NAVY = '#1d4e79'               # dark end of the support / agreement ramp
-RAMP = ('#e6eef6', NAVY)
-DUPLICATION = '#006b5f'
-LOSS = '#96366f'
+GREY_MID = PALETTE['grey_mid']
+GREY_LIGHT = PALETTE['grey_light']
+SUBFAMILY = {
+    'Formicinae': PALETTE['formicinae'], 'Myrmicinae': PALETTE['myrmicinae'], 'Ponerinae': PALETTE['ponerinae'],
+    'Dolichoderinae': PALETTE['dolichoderinae'], 'Dorylinae': PALETTE['dorylinae'],
+    'Pseudomyrmecinae': PALETTE['pseudomyrmecinae'], 'other ant subfamilies': PALETTE['other_ants'],
+    'outgroups (not ants)': PALETTE['outgroups'],
+}
+DUPLICATION = PALETTE['duplication']    # triangles; nothing else is this blue
+LOSS = PALETTE['loss']                  # circles; filled = supported by the genome, open = unresolved
+RAMP = ('#eeeeee', INK)                 # support / agreement: grey, so blue means duplication only
+STING_FILL = {'functional': INK, 'reduced': GREY_MID, 'lost': 'white'}
+STING_BRANCH = {'functional': INK, 'reduced': GREY_MID, 'lost': GREY_LIGHT}
+CHEM_FILL = {'protein': INK, 'alkaloid': GREY_MID, 'formic_acid': 'hatch', 'non_venom_defence': 'dots'}
 WEDGE = '#bdbdbd'
 SIZE_LETTER, SIZE_HEAD, SIZE_TEXT, SIZE_SMALL = 8.5, 6.5, 6.5, 5.5
 UPRIGHT = {'sp.', 'cf.', 'nr.', 'aff.', 's1', 's2'}
@@ -44,6 +59,11 @@ def species(name):
         upright = tok in UPRIGHT or any(ch.isdigit() or ch == '=' for ch in tok)
         out.append(tok if upright else f'*{tok}*')
     return ' '.join(out).replace('* *', ' ')
+
+
+def tint(h, t):
+    """A tint of a palette colour: t is the share of the colour, the rest white (keeps its meaning)."""
+    return lerp_hex('#ffffff', h, t)
 
 
 def lerp_hex(a, b, t):
@@ -74,6 +94,19 @@ class Canvas:
 
     def circle(self, x, y, r, **kw):
         self.ax.add_patch(Circle((self.ox + x, self.oy + y), r, **kw))
+
+    def star(self, x, y, r, color=INK, **kw):
+        """Five-pointed star (allergen references); drawn, since Liberation Sans has no star glyph."""
+        import math
+        pts = [(x + (r if i % 2 == 0 else 0.45 * r) * math.sin(math.pi * i / 5),
+                y - (r if i % 2 == 0 else 0.45 * r) * math.cos(math.pi * i / 5)) for i in range(10)]
+        self.poly(pts, facecolor=color, edgecolor='none', **kw)
+
+    def patch(self, x, y, w, h, fill, edge=INK, lw=0.4, **kw):
+        """Rectangle filled with a hex colour, 'hatch' (diagonal lines) or 'dots', with an ink edge."""
+        hatch = {'hatch': '//////', 'dots': '....'}.get(fill)
+        self.ax.add_patch(Rectangle((self.ox + x, self.oy + y), w, h, facecolor='white' if hatch else fill,
+                                    edgecolor=edge, lw=lw, hatch=hatch, **kw))
 
     def marker(self, x, y, m, size, **kw):
         self.ax.plot([self.ox + x], [self.oy + y], marker=m, markersize=size, linestyle='none', **kw)

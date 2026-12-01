@@ -15,13 +15,13 @@ from pathlib import Path
 from Bio import Phylo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import (ABSENT, ACCENT, BAND, FAINT, INK, MUTED, NAVY, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, WEDGE,  # noqa: E402
+from figstyle import (ABSENT, BAND, FAINT, GREY_LIGHT, INK, MUTED, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, WEDGE,  # noqa: E402
                       export, letter, species)
 
 OUT = Path(__file__).parent
 REP = Path(__file__).resolve().parents[3] / 'docs/reports'
 W = 160.0
-LIGHT = '#b9cde0'  # disagreement segments
+LIGHT = GREY_LIGHT  # disagreement segments
 # short names for the human out-anchors (UniProt accession -> gene symbol / name used in the report)
 SYMBOL = {'P48060': 'GLIPR1', 'Q9H4G4': 'GAPR-1', 'P16233': 'PNLIP', 'P06858': 'LPL'}
 
@@ -123,7 +123,7 @@ def panel_a(c, taxa, tree, order, copies, legend_y):
         sp = taxa[name]['species']
         c.text(x_name, y + 0.68, species(sp), size=SIZE_SMALL)
         if sp in allergen_species:
-            c.marker(x_name - 1.4, y, 'D', 2.2, color=ACCENT, markeredgewidth=0)
+            c.star(x_name - 1.4, y, 0.92)
         for fam, x0 in (('ag5', x_ag5), ('pla1', x_pla)):
             n = copies[(name, fam)]
             if n == 0:
@@ -154,7 +154,7 @@ def panel_a(c, taxa, tree, order, copies, legend_y):
     ly = yend + 5.0
     c.marker(x_name + 0.5, ly - 0.7, 'o', 2.55, color=INK, markeredgewidth=0)
     c.text(x_name + 1.8, ly, 'one copy', size=SIZE_SMALL, color=MUTED)
-    c.marker(x_name + 13.0, ly - 0.7, 'D', 2.2, color=ACCENT, markeredgewidth=0)
+    c.star(x_name + 13.0, ly - 0.7, 0.92)
     c.text(x_name + 14.3, ly, 'source of the venom-allergen references', size=SIZE_SMALL, color=MUTED)
     ly += 3.4
     c.text(x_name, ly, 'none annotated, genome search:', size=SIZE_SMALL, color=MUTED)
@@ -177,7 +177,7 @@ def panel_b(c, x0, y0, split):
         wout, win = s['outside'] * scale, s['inside'] * scale
         c.text(x0, y - 3.2, name, size=SIZE_HEAD, weight='bold')
         c.poly([(xe0, y), (xe0 - wout, y - h / 2), (xe0 - wout, y + h / 2)], facecolor=WEDGE, edgecolor='none')
-        c.poly([(xe1, y), (xe1 + win, y - h / 2), (xe1 + win, y + h / 2)], facecolor=NAVY, edgecolor='none')
+        c.poly([(xe1, y), (xe1 + win, y - h / 2), (xe1 + win, y + h / 2)], facecolor=INK, edgecolor='none')
         c.line([xe0, xe1], [y, y], color=INK, lw=1.15)
         sup = f"UFBoot {s['support']:.0f}" if fam == 'ag5' else f"SH-like {s['support']:.2f}"
         c.text((xe0 + xe1) / 2, y - 2.6, sup, size=SIZE_SMALL, ha='center')
@@ -185,7 +185,7 @@ def panel_b(c, x0, y0, split):
         c.text(xe0 - 1.0, y + h / 2 + 5.6, f"incl. human {', '.join(sorted(s['out_anchors']))}",
                size=SIZE_SMALL, ha='right', color=MUTED)
         c.text(xe1 + 1.0, y + h / 2 + 3.0, f"{s['inside']} {name} copies", size=SIZE_SMALL, weight='bold')
-        c.marker(xe1 + 1.6, y + h / 2 + 4.9, 'D', 2.2, color=ACCENT, markeredgewidth=0)
+        c.star(xe1 + 1.6, y + h / 2 + 4.9, 0.92)
         c.text(xe1 + 2.8, y + h / 2 + 5.6, ', '.join(sorted(s['in_anchors'], reverse=True)), size=SIZE_SMALL,
                color=MUTED)
         y += 19.0
@@ -211,7 +211,7 @@ def glyph(c, x, y, n_gaga, n_ref):
             continue
         w = (GW - 0.3 * (n - 1)) / n
         for k in range(n):
-            c.rect(x + k * (w + 0.3), yy, w, GH, facecolor=NAVY, edgecolor='none')
+            c.rect(x + k * (w + 0.3), yy, w, GH, facecolor=INK, edgecolor='none')
 
 
 def panel_c(c, x0, y0, counts, locus, matrix):
@@ -313,7 +313,7 @@ def caption():
         f"but share no locus: GAGA splits RefSeq gene {split_r['refseq_genes']} into two models ({g1}, {g2}) and has "
         f"no model for {only_r['refseq_genes']}. Of the {sum(VERDICTS.values())} loci that differ, the genome "
         f"supports GAGA at {VERDICTS['gaga_right']}, RefSeq at {VERDICTS['refseq_right']} and neither clearly at "
-        f"{VERDICTS['unresolved']}. Red diamonds mark the venom-allergen references and the species they come from."
+        f"{VERDICTS['unresolved']}. Black stars mark the venom-allergen references and the species they come from."
     )
 
 

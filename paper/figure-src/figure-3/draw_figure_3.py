@@ -30,12 +30,10 @@ plt.rcParams.update({
     'mathtext.bf': f'{FONT}:bold', 'mathtext.default': 'regular',
     'pdf.fonttype': 42, 'svg.fonttype': 'none',
 })
-INK = '#1a1a1a'
-MUTED = '#454545'
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
+from figstyle import ABSENT, INK, MUTED, RAMP, Canvas as _HouseCanvas  # noqa: E402  (grey support ramp)
 RULE = '#707070'
-ABSENT = '#f1f1f1'
-ACCENT = '#c2452d'          # venom-allergen models only
-RAMP = ('#e6eef6', '#1d4e79')  # support 0 -> 100, single hue
 SIZE_LETTER, SIZE_HEAD, SIZE_TEXT, SIZE_SMALL = 8.5, 6.5, 6.5, 5.5
 
 BR_ROBUST = dict(color=INK, lw=1.15)
@@ -78,6 +76,9 @@ class Canvas:
 
     def marker(self, x, y, m, size, **kw):
         self.ax.plot([self.ox + x], [self.oy + y], marker=m, markersize=size, linestyle='none', **kw)
+
+
+Canvas.star = _HouseCanvas.star
 
 
 def letter(c, x, y, s):
@@ -209,8 +210,8 @@ def panel_ab(c, x0, y0, fams):
     bottom = y - 2.0
     # alpha line and axis
     xa = px(0.05)
-    c.line([xa, xa], [top_rows - 0.5, bottom], color=ACCENT, lw=0.6, dashes=(2, 1.5))
-    c.text(xa, top_rows - 1.2, 'p = 0.05', size=SIZE_SMALL, ha='center', color=ACCENT)
+    c.line([xa, xa], [top_rows - 0.5, bottom], color=INK, lw=0.6, dashes=(2, 1.5))
+    c.text(xa, top_rows - 1.2, 'p = 0.05', size=SIZE_SMALL, ha='center', color=INK)
     c.line([ax0, ax1], [bottom + 1.0] * 2, color=INK, lw=0.5)
     for p, lab in [(1e-3, '0.001'), (1e-2, '0.01'), (1e-1, '0.1'), (1, '1')]:
         c.line([px(p)] * 2, [bottom + 1.0, bottom + 1.9], color=INK, lw=0.5)
@@ -347,7 +348,7 @@ def draw_tree(c, root, x0, y0, row, label_w):
                 h = min(1.15, 0.45 + 0.12 * math.log2(n.n))
                 c.poly([(xleaf - 2.6, n.y), (xleaf, n.y - h), (xleaf, n.y + h)], facecolor='#bdbdbd', edgecolor='none')
             if n.allergen:
-                c.marker(tx + 0.6, n.y, 'D', 2.6, color=ACCENT, markeredgewidth=0)
+                c.star(tx + 0.6, n.y, 1.09)
                 tx += 2.2
             c.text(tx, n.y + 0.85, n.label, size=SIZE_TEXT, weight='bold' if n.allergen else 'normal',
                    color=INK if (n.outgroup or n.allergen) else MUTED)
@@ -425,7 +426,7 @@ def panel_cd(c, x0, y0):
             (lambda x, y: c.rect(x, y - 2.2, 4.0, 2.8, facecolor=BAND, edgecolor='none'), 'outgroup copies', 4.0),
             (lambda x, y: c.circle(x + 0.6, y - 0.8, 0.55, facecolor='white', edgecolor=INK, lw=0.6), 'root', 1.2)]):
         item(col2, ly0 + i * step, key, lab, kw)
-    item(xd, last, lambda x, y: c.marker(x + 0.9, y - 0.8, 'D', 2.6, color=ACCENT, markeredgewidth=0),
+    item(xd, last, lambda x, y: c.star(x + 0.9, y - 0.8, 1.09),
          'venom-allergen model', 1.8)
     c.text(col2, last, 'numbers: UFBoot', size=SIZE_SMALL, color=MUTED)
     return last + 1.0

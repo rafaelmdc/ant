@@ -12,7 +12,7 @@ from pathlib import Path
 from matplotlib.patches import FancyBboxPatch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import INK, MUTED, NAVY, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export  # noqa: E402
+from figstyle import INK, MUTED, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export  # noqa: E402
 # Sparse figure: larger type than the house minimum, so it stays readable when printed.
 SIZE_HEAD, SIZE_TEXT, SIZE_SMALL = 7.5, 7.5, 6.5
 
@@ -52,7 +52,7 @@ LC, V, AB = counts()
 
 
 # ---------------------------------------------------------------- panel a: locus classes as gene models
-EXON = NAVY
+EXON = INK
 SCAF = '#707070'
 
 
@@ -108,7 +108,7 @@ def panel_a(c, x0, y0, w):
             c.text(q0, ym + 9.2 + k * 2.6, ln, size=SIZE_SMALL - 0.5, color=MUTED)
     yb = ym + 9.2 + 2.6 + 4.8
     c.text(x0 + 3.0, yb, 'Loci found by the genome search and contained in no annotation, in the 60 sampled genomes. '
-           'Grey bar: the query protein; navy: exons.', size=SIZE_SMALL - 0.5, color=MUTED)
+           'Grey bar: the query protein; black: exons.', size=SIZE_SMALL - 0.5, color=MUTED)
     return yb
 
 
@@ -135,7 +135,7 @@ def panel_b(c, x0, y0):
     y += 1.3
     for i, (verdict, rule, na, npl) in enumerate(rows):
         y += 4.2
-        c.text(cv, y, verdict, size=SIZE_SMALL, weight='bold', color=NAVY if i == 2 else INK)
+        c.text(cv, y, verdict, size=SIZE_SMALL, weight='bold', color=INK)
         for k, ln in enumerate(rule):
             c.text(cr, y + k * 2.6, ln, size=SIZE_SMALL - 0.5, color=INK if k == 0 else MUTED)
         c.text(ca, y, str(na), size=SIZE_SMALL, ha='right', weight='bold' if i == 2 else 'normal')
@@ -164,7 +164,7 @@ def render(c):
 def caption():
     return (
         "Figure M3. Verdicts on inferred losses from the genome search. (a) Classes of the loci that the genome "
-        "search assigned to a family and that no annotation contained, drawn as gene models (exons in navy) against "
+        "search assigned to a family and that no annotation contained, drawn as gene models (exons in black) against "
         "the query protein: intact, broken by a frameshift or a premature stop codon (a putative pseudogene), or "
         "unresolved because partial or next to an assembly gap. (b) Each inferred loss was tested in every species "
         "below its branch against the lost lineage, the copies sister to the lost one in the gene tree. The rules "

@@ -14,13 +14,14 @@ from pathlib import Path
 from Bio import Phylo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import (DUPLICATION, INK, LOSS, MUTED, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export, letter, lerp_hex)  # noqa: E402
+from figstyle import (DUPLICATION, INK, LOSS, MUTED, SUBFAMILY, tint, SIZE_HEAD, SIZE_SMALL, SIZE_TEXT, export, letter, lerp_hex)  # noqa: E402
 
 OUT = Path(__file__).parent
 REP = Path(__file__).resolve().parents[3] / 'docs/reports'
 W = 160.0
 NOCOPY = '#777777'
-INTERNAL = lerp_hex('#ffffff', DUPLICATION, 0.52)
+INTERNAL = tint(DUPLICATION, 0.52)
+FORMICINAE_BAND = tint(SUBFAMILY['Formicinae'], 0.13)
 # Ag5's two deepest robust duplications: equal counts in every analysis, but different copies (s08 README, post hoc)
 UNSETTLED = {('ag5', 'B119'), ('ag5', 'B121')}
 
@@ -106,7 +107,7 @@ def draw_tree(c, fam, x_root, x_leaf, ys):
         for (kind, val), w in zip(items, widths):
             if kind == 'dup':
                 open_ = (fam, b) in UNSETTLED
-                c.marker(x, y, 's', 3.0, markerfacecolor='white' if open_ else DUPLICATION, markeredgecolor=DUPLICATION,
+                c.marker(x, y, '^', 3.4, markerfacecolor='white' if open_ else DUPLICATION, markeredgecolor=DUPLICATION,
                          markeredgewidth=0.6, zorder=6)
                 if val > 1:
                     c.text(x + sign * 0.9, y + 0.75, str(val), size=SIZE_SMALL - 0.5,
@@ -155,7 +156,7 @@ def panel_a(c):
     form = [n for n in order if TAXA[n]['subfamily'] == 'Formicinae']
     fy0, fy1 = ys[form[0]] - row / 2, ys[form[-1]] + row / 2
     assert len(form) == 11 and order.index(form[-1]) - order.index(form[0]) == 10  # contiguous block
-    c.rect(0.3, fy0, W - 0.6, fy1 - fy0, facecolor='#f0ece6', edgecolor='none')
+    c.rect(0.3, fy0, W - 0.6, fy1 - fy0, facecolor=FORMICINAE_BAND, edgecolor='none')
     for n in order:
         sp = TAXA[n]['species']
         c.text(xc, ys[n] + 0.7, _species(sp), size=SIZE_SMALL, ha='center')
@@ -174,8 +175,8 @@ def panel_a(c):
     # legend
     ly = yend + 4.2
     x = xl_root
-    items = [('s', DUPLICATION, DUPLICATION, 'duplication (number if more than one)'),
-             ('s', 'white', DUPLICATION, 'duplication, copies differ between analyses'),
+    items = [('^', DUPLICATION, DUPLICATION, 'duplication (number if more than one)'),
+             ('^', 'white', DUPLICATION, 'duplication, copies differ between analyses'),
              ('o', LOSS, LOSS, 'loss supported by the genome'),
              ('o', 'white', LOSS, 'loss unresolved by the genome')]
     for i, (m, fc, ec, lab) in enumerate(items):
@@ -185,7 +186,7 @@ def panel_a(c):
     xx = x + 124.0
     c.line([xx, xx + 4.0], [ly - 0.75] * 2, color=NOCOPY, lw=0.45, dashes=(1.2, 0.8))
     c.text(xx + 5.0, ly, 'lineage without a copy', size=SIZE_SMALL, color=MUTED)
-    c.rect(xx, ly + 3.4 - 2.2, 4.0, 2.8, facecolor='#f0ece6', edgecolor='none')
+    c.rect(xx, ly + 3.4 - 2.2, 4.0, 2.8, facecolor=FORMICINAE_BAND, edgecolor='none')
     c.text(xx + 5.0, ly + 3.4, 'Formicinae', size=SIZE_SMALL, color=MUTED)
     n, v = stem
     c.marker(x + 0.8, ly + 6.8, 'o', 5.4, color=HALO, markeredgewidth=0)
@@ -280,7 +281,7 @@ def caption():
         "Formicinae, a loss the genomes support. (a) Robust duplications and losses of Ag5 (left) and PLA1 (right) on "
         "the species tree built from concatenated genes, drawn as mirrored cladograms around the shared species "
         "column (same order as Fig. 1a). An event is robust when every analysis, across reconciliation methods, "
-        "species trees and roots, places it on that branch. Squares are duplications; Ag5's two deepest are open "
+        "species trees and roots, places it on that branch. Triangles are duplications; Ag5's two deepest are open "
         "because the analyses agree on their number but not on the copies involved. Circles are losses, filled when "
         "the genome holds no intact copy of the lost lineage and open when the genome search was unresolved; no loss "
         "was refuted. Grey halos mark the five branches where both families have a supported loss. These are the primary verdicts: three losses are doubtful on other evidence, among them the "

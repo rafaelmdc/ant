@@ -177,7 +177,7 @@ branch	0.23536629595	57	0.23536629595	58.75
 branch	0.23807555875	58	0.23807555875	59.5	
 branch	0.25185248845	59	0.25185248845	60	
 scale	0	-3.6	0.1	-1	scale
-legend	-0.0321497632296	56.086875862069	0.0697124967988775	62.6786	Subfamily (tip label); Myrmicinae; Formicinae; Ponerinae; Dolichoderinae; Dorylinae; Pseudomyrmecinae; other ant subfamilies; outgroups (not ants)
+legend	-0.0321497632296	56.086875862069	0.114000435941694	62.6786	Subfamily (square before the name); Myrmicinae; Formicinae; Ponerinae; Dolichoderinae; Dorylinae; Pseudomyrmecinae; other ant subfamilies; outgroups (not ants)
 legend	-0.0321497632296	50.0774206896552	0.171574756827355	55.3508	Sting state, from the literature; functional; reduced; lost; unknown; two squares: uncertain between two states; tip states for the ancestral-state reconstruction
 label	0.0180351683685961	1.54129396551724	0.0432792936800014	1.78848362068966	100/84/59
 label	0.0471545719028835	2.83651637931034	0.0741702147800014	3.08370603448276	73.4/38/35

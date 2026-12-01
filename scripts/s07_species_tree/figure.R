@@ -25,7 +25,8 @@ panels <- read.delim(args[2], stringsAsFactors = FALSE)
 file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
 source(file.path(dirname(sub("^--file=", "", file_arg)), "../lib/figure_layout.R"))
 
-sting_cols <- c(functional = "#1A9641", reduced = "#FDAE61", lost = "#D7191C")
+# Sting states in ink, grey and white (STATE_FILL, palette.R); hues mean subfamilies and events.
+sting_cols <- STATE_FILL[c("functional", "reduced", "lost")]
 
 draw <- function(p, layout_file = NULL) {
   tree <- ladderize(read.tree(p$tree), right = FALSE)
@@ -42,12 +43,14 @@ draw <- function(p, layout_file = NULL) {
   par(mar = c(3, 0.5, 4, 0.5), xpd = NA)
   plot(tree, type = "phylogram", cex = 0.6, font = 3, align.tip.label = TRUE,
        use.edge.length = TRUE, label.offset = 0.09 * span, x.lim = c(0, 1.2 * span),
-       tip.color = sub_cols[group], edge.width = 0.8, no.margin = FALSE,
+       tip.color = ink, edge.width = 0.8, no.margin = FALSE,
        show.node.label = FALSE)
   pp <- get("last_plot.phylo", envir = .PlotPhyloEnv)
   depth <- max(pp$xx[1:n])
 
-  # Sting state: one square per coded state (two for an uncertain a|b), open when unknown.
+  # Subfamily: a square just before the name (ink names; gold and sky are too light for text).
+  points(rep(depth + 0.077 * depth, n), pp$yy[1:n], pch = 15, cex = 0.75, col = sub_cols[group])
+  # Sting state: one square per coded state (two for an uncertain a|b), "?" when unknown.
   for (i in seq_len(n)) {
     s <- tips$sting[i]
     if (s == "outgroup") next
@@ -55,9 +58,9 @@ draw <- function(p, layout_file = NULL) {
     for (k in seq_along(states)) {
       x <- depth + (0.02 + 0.03 * (k - 1)) * depth
       if (states[k] == "unknown") {
-        points(x, pp$yy[i], pch = 22, bg = "white", col = "grey40", cex = 0.9)
+        text(x, pp$yy[i], "?", cex = 0.6, col = "grey40", font = 2)
       } else {
-        points(x, pp$yy[i], pch = 22, bg = sting_cols[states[k]], col = "grey20", cex = 0.9)
+        points(x, pp$yy[i], pch = 22, bg = sting_cols[states[k]], col = ink, cex = 0.9)
       }
     }
   }
@@ -76,7 +79,7 @@ draw <- function(p, layout_file = NULL) {
   title(p$subtitle, cex.main = 0.7, font.main = 1, line = 1.2, adj = 0)
 
   used <- names(sub_cols)[names(sub_cols) %in% group]
-  sub_title <- "Subfamily (tip label)"
+  sub_title <- "Subfamily (square before the name)"
   lg1 <- legend("topleft", inset = c(0, -0.005), bty = "n", cex = 0.6,
                 title = sub_title, title.adj = 0, legend = used,
                 pch = 15, col = sub_cols[used], pt.cex = 1.1)
@@ -85,8 +88,10 @@ draw <- function(p, layout_file = NULL) {
                   "tip states for the ancestral-state reconstruction")
   lg2 <- legend("topleft", inset = c(0, 0.11), bty = "n", cex = 0.6, title = sting_title,
                 title.adj = 0, legend = sting_text,
-                pch = c(22, 22, 22, 22, NA, NA), pt.bg = c(sting_cols, "white", NA, NA),
-                col = c(rep("grey20", 3), "grey40", NA, NA), pt.cex = 1.1)
+                pch = c(22, 22, 22, NA, NA, NA), pt.bg = c(sting_cols, NA, NA, NA),
+                col = c(rep(ink, 3), NA, NA, NA), pt.cex = 1.1)
+  text(lg2$rect$left + 0.5 * (lg2$text$x[1] - lg2$rect$left), lg2$text$y[4], "?", cex = 0.6,
+       col = "grey40", font = 2)
   blocked <- rbind(blocked, legend_box(lg1, paste(c(sub_title, used), collapse = "; ")),
                    legend_box(lg2, paste(c(sting_title, sting_text), collapse = "; ")))
 

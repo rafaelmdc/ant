@@ -15,14 +15,16 @@ from pathlib import Path
 from Bio import Phylo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared'))
-from figstyle import (DUPLICATION, INK, LOSS, MUTED, SIZE_SMALL, SIZE_TEXT, export, letter, species,  # noqa: E402
+from figstyle import (DUPLICATION, INK, LOSS, MUTED, STING_BRANCH, STING_FILL, SUBFAMILY, tint, SIZE_SMALL, SIZE_TEXT, export, letter, species,  # noqa: E402
                       wilson)
 
 OUT = Path(__file__).parent
 REP = Path(__file__).resolve().parents[3] / 'docs/reports'
 W = 160.0
-STING = {'functional': '#4a4a4a', 'reduced': '#c47a1c', 'lost': '#8f3412'}
-UNKNOWN = '#8a8a8a'
+STING = STING_BRANCH          # branch colours; boxes and chips use STING_FILL with an ink edge
+UNKNOWN = INK                 # equivocal branches: thin dotted ink (dashed is the outgroup)
+EQUIVOCAL = dict(dashes=(0.5, 0.8))
+SMALL = 0.65                  # weaker evidence = smaller mark
 CHEM = {'protein': 'o', 'formic_acid': '^', 'alkaloid': 'D', 'non_venom_defence': 'x'}
 CHEM_LABEL = {'protein': 'protein', 'formic_acid': 'formic acid', 'alkaloid': 'alkaloid',
               'non_venom_defence': 'non-venom defence'}
@@ -125,7 +127,8 @@ def panel_a(c):
         return OUTCOL if s == 'outgroup' else (STING[s] if s else UNKNOWN)
 
     def dash(cl):
-        return dict(dashes=(1.4, 0.9)) if node_state(cl) == 'outgroup' else {}
+        st = node_state(cl)
+        return dict(dashes=(1.4, 0.9)) if st == 'outgroup' else (EQUIVOCAL if not st else {})
 
     tag_pos = {}
     change_keys = {b: branch_key(b) for b in CHANGES}
@@ -136,7 +139,7 @@ def panel_a(c):
             xc = x_leaf if ch.is_terminal() else x + step
             yc = ypos(ch)
             cc = col(ch)
-            lw = 1.0 if cc in (STING['reduced'], STING['lost']) else 0.63
+            lw = 0.8
             c.line([x, x], [y, yc], color=col(cl), lw=0.63, solid_capstyle='projecting', **dash(cl))
             c.line([x, xc], [yc, yc], color=cc, lw=lw, **dash(ch))
             k = frozenset(t.name for t in ch.get_terminals())
@@ -158,7 +161,7 @@ def panel_a(c):
     # tip rows
     form = [n for n in order if TAXA[n]['subfamily'] == 'Formicinae']
     fy0, fy1 = ys[form[0]] - row / 2, ys[form[-1]] + row / 2
-    c.rect(x_name - 1.0, fy0, x_pl + 3.0 - (x_name - 1.0), fy1 - fy0, facecolor='#f0ece6', edgecolor='none', zorder=0)
+    c.rect(x_name - 1.0, fy0, x_pl + 3.0 - (x_name - 1.0), fy1 - fy0, facecolor=tint(SUBFAMILY['Formicinae'], 0.13), edgecolor='none', zorder=0)
     for n in order:
         y = ys[n]
         c.text(x_name, y + 0.68, species(TAXA[n]['species']), size=SIZE_SMALL + 0.3)
@@ -169,7 +172,7 @@ def panel_a(c):
                 v = COPIES[(n, fam)]
                 c.text(x, y + 0.68, str(v), size=SIZE_SMALL, ha='center', color=INK if v else '#707070')
             continue
-        # sting box: filled at species level, outlined from a congener or the subfamily
+        # sting box: fill = state; full size at species level, smaller from a congener or the subfamily
         s, lev = TIPS[(n, 'sting')]
         states = [x for x in s.split('|') if x in STING]
         if not states:
@@ -177,10 +180,9 @@ def panel_a(c):
         for k, st in enumerate(states):
             w = 2.2 / len(states)
             xx = x_st - 1.1 + k * w
-            if lev == 'species':
-                c.rect(xx, y - 0.75, w, 1.5, facecolor=STING[st], edgecolor='none')
-            else:
-                c.rect(xx + 0.15, y - 0.6, w - 0.3, 1.2, facecolor='white', edgecolor=STING[st], lw=0.6)
+            k_ = 1.0 if lev == 'species' else SMALL
+            c.rect(xx + w * (1 - k_) / 2, y - 0.75 * k_, w * k_, 1.5 * k_, facecolor=STING_FILL[st], edgecolor=INK,
+                   lw=0.4)
         # chemistry glyph
         s, lev = TIPS[(n, 'chemistry')]
         chems = [x for x in s.split('|') if x in CHEM]
@@ -188,8 +190,8 @@ def panel_a(c):
             c.line([x_ch - 0.5, x_ch + 0.5], [y, y], color=UNKNOWN, lw=0.6)
         for k, ch in enumerate(chems):
             xx = x_ch + (k - (len(chems) - 1) / 2) * 1.6
-            filled = lev == 'species'
-            c.marker(xx, y, CHEM[ch], 2.6 if ch != 'x' else 2.4, markerfacecolor=INK if filled else 'white',
+            k_ = 1.0 if lev == 'species' else SMALL
+            c.marker(xx, y, CHEM[ch], (2.6 if ch != 'x' else 2.4) * k_, markerfacecolor=INK,
                      markeredgecolor=INK, markeredgewidth=0.6)
         for fam, x in (('ag5', x_ag), ('pla1', x_pl)):
             v = COPIES[(n, fam)]
@@ -206,18 +208,19 @@ def panel_a(c):
     ly = ys[order[-1]] + 5.0
     x = x_root
     for st in ('functional', 'reduced', 'lost'):
-        c.line([x, x + 4.0], [ly - 0.8] * 2, color=STING[st], lw=0.9)
+        c.line([x, x + 4.0], [ly - 0.8] * 2, color=STING[st], lw=0.8)
         c.text(x + 5.0, ly, st, size=SIZE_SMALL, color=MUTED)
         x += 5.0 + len(st) * 1.0 + 3.0
-    c.line([x, x + 4.0], [ly - 0.8] * 2, color=UNKNOWN, lw=0.9)
+    c.line([x, x + 4.0], [ly - 0.8] * 2, color=UNKNOWN, lw=0.8, **EQUIVOCAL)
     c.text(x + 5.0, ly, 'equivocal or unknown', size=SIZE_SMALL, color=MUTED)
     x += 5.0 + 21.0
     c.line([x, x + 4.0], [ly - 0.8] * 2, color=OUTCOL, lw=0.5, dashes=(1.4, 0.9))
     c.text(x + 5.0, ly, 'outgroup (root)', size=SIZE_SMALL, color=MUTED)
     ly2 = ly + 3.4
-    c.rect(x_root, ly2 - 1.55, 2.2, 1.5, facecolor=STING['functional'], edgecolor='none')
+    c.rect(x_root, ly2 - 1.55, 2.2, 1.5, facecolor=STING_FILL['functional'], edgecolor=INK, lw=0.4)
     c.text(x_root + 3.2, ly2, 'state documented for the species', size=SIZE_SMALL, color=MUTED)
-    c.rect(x_root + 42.15, ly2 - 1.4, 1.9, 1.2, facecolor='white', edgecolor=STING['functional'], lw=0.6)
+    c.rect(x_root + 42.4, ly2 - 1.3, 2.2 * SMALL, 1.5 * SMALL, facecolor=STING_FILL['functional'], edgecolor=INK,
+           lw=0.4)
     c.text(x_root + 45.2, ly2, 'from a congener or the subfamily', size=SIZE_SMALL, color=MUTED)
     ly3 = ly2 + 3.4
     x = x_root
@@ -281,22 +284,20 @@ def events(c, x, y, dups, robust, verified):
 
 
 def chip(c, x, y, state, called=True):
-    """A small sting-state chip; outlined when the change is not strongly supported."""
+    """A small sting-state chip: fill = state; smaller when the change is not strongly supported."""
     if state not in STING:
         c.text(x + 1.0, y + 0.75, '?', size=SIZE_SMALL, ha='center', color=MUTED)
         return
-    if called:
-        c.rect(x, y - 0.8, 2.0, 1.6, facecolor=STING[state], edgecolor='none')
-    else:
-        c.rect(x + 0.15, y - 0.65, 1.7, 1.3, facecolor='white', edgecolor=STING[state], lw=0.6)
+    k_ = 1.0 if called else SMALL
+    c.rect(x + 1.0 * (1 - k_), y - 0.8 * k_, 2.0 * k_, 1.6 * k_, facecolor=STING_FILL[state], edgecolor=INK, lw=0.4)
 
 
 def chem(c, x, y, state, called=True):
     if state not in CHEM:
         c.text(x, y + 0.75, '?', size=SIZE_SMALL, ha='center', color=MUTED)
         return
-    c.marker(x, y, CHEM[state], 2.6 if state != 'non_venom_defence' else 2.4,
-             markerfacecolor=INK if called else 'white', markeredgecolor=INK, markeredgewidth=0.6)
+    c.marker(x, y, CHEM[state], (2.6 if state != 'non_venom_defence' else 2.4) * (1.0 if called else SMALL),
+             markerfacecolor=INK, markeredgecolor=INK, markeredgewidth=0.6)
 
 
 def arrow(c, x, y):
@@ -364,7 +365,7 @@ def panel_b(c, x0, y0, numbered):
     y += 3.2
     c.text(x0, y, '† not recovered with species-level codes only', size=SIZE_SMALL - 0.5, color=MUTED)
     y += 3.2
-    c.text(x0, y, 'outlined or open: not strongly supported;  ? equivocal', size=SIZE_SMALL - 0.5, color=MUTED)
+    c.text(x0, y, 'smaller: not strongly supported;  ? equivocal', size=SIZE_SMALL - 0.5, color=MUTED)
     return y + 1.0
 
 
@@ -468,13 +469,13 @@ def caption():
         "(concatenated genes, branch lengths not drawn). The tree is rooted on the four outgroups, drawn dashed. "
         "Their sting and venom were not scored, so they were excluded from the reconstruction and serve only to "
         "root the tree; their Ag5 and PLA1 copies are shown as for the ants. Each branch takes the most probable "
-        "state of the node it leads to under the equal-rates model; grey marks nodes not resolved at probability "
+        "state of the node it leads to under the equal-rates model; dotted branches mark nodes not resolved at probability "
         f"0.95 or above (formicine ancestor: lost, probability {float(fs['probability']):.3f}). Beside each species: "
-        "its sting code, filled when documented for the species itself and outlined when taken from a congener or "
+        "its sting code (black: functional, grey: reduced, white: lost), full size when documented for the species itself and smaller when taken from a congener or "
         "the subfamily (split boxes are codes ambiguous between two states); its venom chemistry, with the same "
         "convention; and its annotated Ag5 and PLA1 copies. Numbered tags mark the branches where the "
         "reconstruction changes the sting or the venom. (b) For each tagged branch, the change in sting state "
-        "(chips) and venom chemistry (symbols), outlined or open when not strongly supported, the robust "
+        "(chips) and venom chemistry (symbols), drawn smaller when not strongly supported, the robust "
         "duplications and losses of each family with the genome verdicts of Fig. 5, and whether the sting change "
         "holds when only species-level codes are used (†; with them the fungus-growing ancestor is most likely "
         f"functional, probability {float(SP_FUNGUS['probability']):.3f}). (c) Share of branches carrying at least "

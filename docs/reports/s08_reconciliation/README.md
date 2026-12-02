@@ -1,10 +1,12 @@
-# Step 8: duplications and losses of Ag5 and PLA1 on the species trees
+# Reconciliation (report step 8): duplications and losses of Ag5 and PLA1 on the species trees
 
-**Run.** Produced by run `s08_reconciliation/20261123T193704Z` (commit `a164249`, clean working tree, status success), from the Step 6 gene trees and the Step 7 species trees. It took 7 minutes on the laptop. An earlier attempt (`20261123T192753Z`) stopped while reading GeneRax's tables, which leave out branches that no gene copy reaches. Only the reading was corrected; no rule changed.
+Pipeline step `s08_reconciliation` · In the report: Figs. 8, A7–A10; Table S7 · [Guide and glossary](../../README.md#glossary)
 
-**Method and decisions:** [PDR, Step 8 rules](../../../PDR.md#step-8-rules), set before any run on the real families, and the [s08 README](../../../scripts/s08_reconciliation/README.md).
+**Run.** Produced by run `s08_reconciliation/20261123T193704Z` (commit `a164249`, clean working tree, status success), from the gene trees chosen by the protein-or-nucleotide test and the species trees. It took 7 minutes on the laptop. An earlier attempt (`20261123T192753Z`) stopped while reading GeneRax's tables, which leave out branches that no gene copy reaches. Only the reading was corrected; no rule changed.
 
-**The losses below are as inferred by this step, before the genomes were checked.** [Step 9](../s09_loss_verification/README.md) checked them: 35 of the 50 robust losses are supported and 15 unresolved; by the rules none is refuted, but three are doubtful on other evidence. Step 9's rerun with four more copies changes several robust counts.
+**Method and decisions:** [PDR, rules for reconciliation](../../../PDR.md#step-8-rules), set before any run on the real families, and the [s08 README](../../../scripts/s08_reconciliation/README.md).
+
+**The losses below are as inferred by this step, before the genomes were checked.** [The genome check](../s09_loss_verification/README.md) checked them: 35 of the 50 robust losses are supported and 15 unresolved; by the rules none is refuted, but three are doubtful on other evidence. The genome check's rerun with four more copies changes several robust counts.
 
 ## Summary
 
@@ -14,11 +16,11 @@
 - **Deep events.** All analyses count at least one Ag5 duplication in the ancestor of all ants except *Leptanilla*, one in the ancestor of the formicoids except Dorylinae, and one PLA1 loss on that second branch. A post hoc comparison shows that the two Ag5 duplications are not the same duplication in all analyses, so neither is established; whether the loss is the same was not compared.
 - **Rearranging weak gene-tree branches** removes 28–33% of the duplications and 66–78% of the losses.
 - **Ag5's root is unresolved.** The tree in which the ant copies form one clade is not rejected (AU p = 0.498) and is 0.6 log-likelihood units worse than the ML tree.
-- **For Step 9:** 87 branches with a loss, which concern 117 pairs of species and family. Most rows are for species that still have copies (316 of 365).
+- **For the genome check:** 87 branches with a loss, which concern 117 pairs of species and family. Most rows are for species that still have copies (316 of 365).
 
 ## Methods
 
-**Gene trees and species trees.** The all-nucleotide maximum-likelihood tree of each family (128 Ag5 and 107 PLA1 copies; Step 6) was reconciled with the concatenated and the ASTRAL species tree (Step 7).
+**Gene trees and species trees.** The all-nucleotide maximum-likelihood tree of each family (128 Ag5 and 107 PLA1 copies; the protein-or-nucleotide test) was reconciled with the concatenated and the ASTRAL species tree (The species trees).
 
 **Roots.** Each gene tree was rooted on the copies of the outgroup species (*Vespula*, *Polistes*, *Nasonia*) when they formed one side of a split, and at the midpoint when that differed or the outgroup copies were split. For a split outgroup, the best tree in which all ant copies form one clade was inferred with IQ-TREE 2.4.0 (Minh et al. 2020) and compared with the ML tree by the approximately unbiased test (Shimodaira 2002). If it was not rejected at p < 0.05, it was rooted on the outgroup copies and used as well.
 
@@ -54,11 +56,11 @@
 
 No single analysis infers as many events as the last column, which adds the highest counts of different analyses.
 
-**(iii) Concatenated against ASTRAL.** Each species tree has four branches that the other lacks, all among the poneroids and at the base of Myrmicinae (Step 7); their events are never robust. Between the two trees, totals differ by at most one duplication, and by up to ten losses on the raw gene trees and two otherwise.
+**(iii) Concatenated against ASTRAL.** Each species tree has four branches that the other lacks, all among the poneroids and at the base of Myrmicinae (The species trees); their events are never robust. Between the two trees, totals differ by at most one duplication, and by up to ten losses on the raw gene trees and two otherwise.
 
 **(iv) Roots (Ag5, Notung only).** Both roots give the same number of duplications after rearrangement. The ant-clade root gives 11 fewer losses. The midpoint root puts four copies lost on the formicine branch, the ant-clade root three, as GeneRax does (eight on the trees before rearrangement, at either root). GeneRax, which chooses its own root, puts it between the outgroup copies and the ant copies in both Ag5 runs, like the ant-clade root. The ancestor of all ants has one copy with the ant-clade root and by GeneRax on the ASTRAL tree, and two with the midpoint root and by GeneRax on the concatenated tree.
 
-**Where the robust events are** ([Fig. S3](figures/fig_s3/fig_s3_events.pdf); [robust.tsv](tables/robust.tsv)).
+**Where the robust events are** ([Figs. A7–A10 (pipeline Fig. S3)](figures/fig_s3/fig_s3_events.pdf); [robust.tsv](tables/robust.tsv)).
 The counts below are the lowest over the analyses.
 - **Ag5 duplications.** On terminal branches: *Leptanilla* 12, *Nasonia* 5, *Wasmannia* 4, *Myrmica*, *Tetramorium* and *Stictoponera* 3 each, and one or two in nine other species. On internal branches: Myrmeciinae 2, and one each in the fungus-growing ants (*Cyphomyrmex* to *Acromyrmex*), *Tapinoma* with *Liometopum*, the formicoids except Dorylinae, and all ants except *Leptanilla*.
 - **Ag5 losses.** On internal branches: Formicinae 3, and one each on the branches to Myrmicinae, Dolichoderinae, Ectatomminae, Pseudomyrmecinae with Myrmeciinae, *Temnothorax*, the myrmicine clade from *Monomorium* to *Acromyrmex*, and three nested groups of fungus-growing ants. The other 19 are on terminal branches.
@@ -67,15 +69,15 @@ The counts below are the lowest over the analyses.
 
 **Do the analyses duplicate the same copies? (post hoc)** ([check](checks/duplication_identity.md)). This comparison was added after the results were seen; it changes no count. All 24 robust PLA1 duplications, and 38 of 48 in Ag5, have the same copies below them in every analysis. Eight of the other ten in Ag5 are on terminal branches (*Leptanilla*, *Nasonia*, *Vollenhovia*, *Wasmannia*), where only the pairing of one species' copies differs. The last two are the deepest: the duplications counted in all ants except *Leptanilla*, and in the formicoids except Dorylinae, involve different copies in Notung and GeneRax, and the first also differs between roots and species trees. Losses were not compared.
 
-**Losses sent to Step 9** ([losses_to_verify.tsv](tables/losses_to_verify.tsv)). The list has 365 rows, one per species below a branch with a loss; 151 of them rest on a robust loss ([queue_summary.tsv](tables/queue_summary.tsv)). In 49 the species has no copy of the family; in the other 316 it still has some, and the table does not say which copy was lost; Step 9 found it from the gene trees. In 92, Step 3 had already queued the species for that family. A loss on an internal branch sends every species below it, so all 60 species are listed for Ag5 and 57 for PLA1.
+**Losses sent to the genome check** ([losses_to_verify.tsv](tables/losses_to_verify.tsv)). The list has 365 rows, one per species below a branch with a loss; 151 of them rest on a robust loss ([queue_summary.tsv](tables/queue_summary.tsv)). In 49 the species has no copy of the family; in the other 316 it still has some, and the table does not say which copy was lost; the genome check found it from the gene trees. In 92, the homologue search had already queued the species for that family. A loss on an internal branch sends every species below it, so all 60 species are listed for Ag5 and 57 for PLA1.
 
 ## Interpretation
 
-- **Where Ag5 was lost.** Since no formicine has an Ag5 copy, reconciliation places the whole loss on the single branch leading to them. That the analyses agree on the branch is therefore not extra evidence; they differ in how many copies were lost (three or four, or eight on the trees before rearrangement). Ten of the 11 are coded as having lost the sting (Step 10, draft); whether the two changes fall on the same branch depends on the reconstruction of the sting, which is not done. The same branch would not show that one caused the other. The absence itself was not verified in this step. *Outcome ([Step 9](../s09_loss_verification/README.md)):* nine of the 11 formicine genomes hold no locus that could be Ag5, and two hold an undetermined one; of the three robust losses on this branch, two are supported and one is unresolved.
+- **Where Ag5 was lost.** Since no formicine has an Ag5 copy, reconciliation places the whole loss on the single branch leading to them. That the analyses agree on the branch is therefore not extra evidence; they differ in how many copies were lost (three or four, or eight on the trees before rearrangement). Ten of the 11 are coded as having lost the sting (The trait coding, draft); whether the two changes fall on the same branch depends on the reconstruction of the sting, which is not done. The same branch would not show that one caused the other. The absence itself was not verified in this step. *Outcome ([the genome check](../s09_loss_verification/README.md)):* nine of the 11 formicine genomes hold no locus that could be Ag5, and two hold an undetermined one; of the three robust losses on this branch, two are supported and one is unresolved.
 - **The two families differ in Formicinae.** PLA1 is kept there as one copy, with no loss inferred after rearrangement or by GeneRax (on the raw trees: two duplications and two losses).
-- **Most duplications are specific to one lineage.** They are on terminal branches, which are not dated and need not be recent: *Leptanilla* is sister to all the other sampled ants, so its branch is as old as their split. The 12 robust duplications of *Leptanilla* are on its own branch, so its 13 Ag5 copies arose within that lineage, if they are 13 genes. Tandem copies, unmerged haplotypes and split gene models cannot be told apart here. *Outcome ([Step 9](../s09_loss_verification/README.md)):* each of the 13 has its own locus in the genome, ten intact and three with one in-frame stop, and five lie in two tandem clusters. Unmerged haplotypes and split gene models were not tested: a locus counts as intact against its own copy, however short.
+- **Most duplications are specific to one lineage.** They are on terminal branches, which are not dated and need not be recent: *Leptanilla* is sister to all the other sampled ants, so its branch is as old as their split. The 12 robust duplications of *Leptanilla* are on its own branch, so its 13 Ag5 copies arose within that lineage, if they are 13 genes. Tandem copies, unmerged haplotypes and split gene models cannot be told apart here. *Outcome ([the genome check](../s09_loss_verification/README.md)):* each of the 13 has its own locus in the genome, ten intact and three with one in-frame stop, and five lie in two tandem clusters. Unmerged haplotypes and split gene models were not tested: a locus counts as intact against its own copy, however short.
 - **Ag5 in the ancestor of ants.** One or two copies, depending on the root, the method and the species tree.
-- **Losses are the weaker evidence.** Most of those on the raw trees disappear once weak branches may move. Of the branches with a loss, all analyses agree on 18 of 54 in Ag5 and 13 of 33 in PLA1 (duplications: 16 of 37 and 13 of 30). They were candidates until checked. *Outcome ([Step 9](../s09_loss_verification/README.md)):* 35 of the 50 robust ones are supported and 15 are unresolved.
+- **Losses are the weaker evidence.** Most of those on the raw trees disappear once weak branches may move. Of the branches with a loss, all analyses agree on 18 of 54 in Ag5 and 13 of 33 in PLA1 (duplications: 16 of 37 and 13 of 30). They were candidates until checked. *Outcome ([the genome check](../s09_loss_verification/README.md)):* 35 of the 50 robust ones are supported and 15 are unresolved.
 
 ### Limitations
 
@@ -84,10 +86,10 @@ The counts below are the lowest over the analyses.
 - **Equal counts do not prove the same event.** Two methods can agree on the number of events on a branch and differ on which copies were duplicated or lost. The robust rule compares counts only. For Ag5's two deepest robust duplications they do differ ([check](checks/duplication_identity.md), post hoc).
 - **Wrong but well-supported branches stay.** Rearrangement moves weak branches only, and the root's branch not at all. Ag5's signal comes from 120 codons.
 - **Tied rearrangements.** Notung reported one optimum in every run. Its count may merge arrangements that differ only in which copies of one species are paired.
-- **One starting tree.** GeneRax searched from the Step 6 ML tree only, and its uncertainty was not sampled.
+- **One starting tree.** GeneRax searched from the protein-or-nucleotide test ML tree only, and its uncertainty was not sampled.
 - **No incomplete lineage sorting.** Neither method models it, so gene-tree discordance becomes duplications and losses.
-- **A *Polistes* copy is missing.** Step 6 left out one frameshift-corrected *Polistes* PLA1 model, so PLA1 has 107 copies here against 108 in the gene set, and the *Polistes* counts in the tables and Fig. S3 do not include it.
-- **Annotations.** A copy missing from an annotation counts as a loss. GAGA and RefSeq disagree on 15 of 41 loci in the shared assemblies (Step 3), which bounds how far copy numbers can be read.
+- **A *Polistes* copy is missing.** The protein-or-nucleotide test left out one frameshift-corrected *Polistes* PLA1 model, so PLA1 has 107 copies here against 108 in the gene set, and the *Polistes* counts in the tables and Figs. A7–A10 do not include it.
+- **Annotations.** A copy missing from an annotation counts as a loss. GAGA and RefSeq disagree on 15 of 41 loci in the shared assemblies (The homologue search), which bounds how far copy numbers can be read.
 
 ## Files
 
@@ -99,10 +101,10 @@ The counts below are the lowest over the analyses.
 | [tables/copy_numbers.tsv](tables/copy_numbers.tsv) | Copy number at the end of each branch, lowest and highest. |
 | [tables/events.tsv](tables/events.tsv) | Every analysis, branch by branch. |
 | [tables/branches.tsv](tables/branches.tsv) | The branches: label, trees and species below. |
-| [tables/losses_to_verify.tsv](tables/losses_to_verify.tsv) | The losses for Step 9. |
+| [tables/losses_to_verify.tsv](tables/losses_to_verify.tsv) | The losses for the genome check. |
 | [tables/roots_ag5.tsv](tables/roots_ag5.tsv), [tables/roots_pla1.tsv](tables/roots_pla1.tsv), [tables/au_ag5.tsv](tables/au_ag5.tsv) | Roots and the AU test. |
 | [trees/](trees/) | Rooted, rearranged and GeneRax gene trees, and the constrained Ag5 tree. |
-| [figures/fig_s3/](figures/fig_s3/) | Fig. S3, the robust events on the species trees before the genome check, and the tables it was drawn from. Redrawn on 23 November 2026 (the numbers are the same; highest counts are in robust.tsv). |
+| [figures/fig_s3/](figures/fig_s3/) | Figs. A7–A10, the robust events on the species trees before the genome check, and the tables it was drawn from. Redrawn on 23 November 2026 (the numbers are the same; highest counts are in robust.tsv). |
 | [checks/generax_build.md](checks/generax_build.md) | The GeneRax build, its models and its root. |
 | [checks/duplication_identity.md](checks/duplication_identity.md) | Post hoc: whether the analyses duplicate the same copies. |
 | [checks/run_checks.tsv](checks/run_checks.tsv) | Checks on the run. |

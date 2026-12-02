@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "Antigen 5 and venom-gene evolution across ants"
+title: "Losing the sting, keeping the toxin? Duplication and loss of the venom allergen genes antigen 5 and phospholipase A1 across ants"
 type: software
 authors:
   - family-names: Moutinho
@@ -11,5 +11,5 @@ authors:
     given-names: Renata
 license: MIT
 repository-code: "https://github.com/rafaelmdc/ant"
-version: 0.1.0
-date-released: 2026-11-17
+version: 1.0.0
+date-released: 2026-12-01

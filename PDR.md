@@ -55,7 +55,7 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 † in both the proposal and Rafael's 38-ant GAGA sample. ‡ from the proposal only. Unmarked: from the GAGA sample only. GAGA lists *Mycetomoellerius zeteki* as *Trachymyrmex zeteki*.
 
 - **Outgroups (RefSeq):** *Vespula vulgaris* GCF_905475345.1, *Polistes canadensis* GCF_001313835.1, *Apis mellifera* GCF_003254395.2 and *Nasonia vitripennis* GCF_009193385.2. *Drosophila* is no longer used.
-- **Quality exceptions:** see [inventory findings](docs/gaga_inventory.md#quality-exceptions-and-identity-checks). These are the Proceratiinae (protein BUSCO 81–84%), the fragmented *Leptanilla* and *Typhlomyrmex*, and provisional names. They stay in the sample. The Step 2 rule (BUSCO below 90% means absences are unreliable until verified) applies to them. Step 2 found exactly two datasets below 90%, *Proceratium* GAGA-0537 (83.0%) and *Probolomyrmex* GAGA-0580 (80.7%); all others are at 91.7% or above ([report](docs/reports/s02_busco_qc/README.md)).
+- **Quality exceptions:** see [inventory findings](docs/development/gaga_inventory.md#quality-exceptions-and-identity-checks). These are the Proceratiinae (protein BUSCO 81–84%), the fragmented *Leptanilla* and *Typhlomyrmex*, and provisional names. They stay in the sample. The Step 2 rule (BUSCO below 90% means absences are unreliable until verified) applies to them. Step 2 found exactly two datasets below 90%, *Proceratium* GAGA-0537 (83.0%) and *Probolomyrmex* GAGA-0580 (80.7%); all others are at 91.7% or above ([report](docs/reports/s02_busco_qc/README.md)).
 - **Effect on the proposal's limitations:**
   - Myrmeciinae, Ectatomminae and the poneroid subfamilies are now represented.
   - Dolichoderinae has 4 species instead of 1, which strengthens the Formicinae-vs-Dolichoderinae comparison in Q3.
@@ -64,7 +64,7 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 
 ## Data and annotation
 
-- **GAGA (50 ants).** Per-species bundles in the study archive on ERDA ([access and layout](docs/gaga_inventory.md#original-study-annotations-on-erda)). Each bundle holds proteins, CDS, GFF3 and the soft-masked genome.
+- **GAGA (50 ants).** Per-species bundles in the study archive on ERDA ([access and layout](docs/development/gaga_inventory.md#original-study-annotations-on-erda)). Each bundle holds proteins, CDS, GFF3 and the soft-masked genome.
   - GAGA re-annotated the NCBI-derived genomes with its own pipeline, so these 50 ants share one annotation method.
   - Use each bundle's genome together with its own annotation, both in Step 9 and for gene positions.
 - **RefSeq (6 ants + 4 outgroups).** From the NCBI FTP server, with NCBI's original filenames and MD5 checksums (decided 17 November 2026, instead of the proposal's NCBI Datasets tool, which renames files; see the [s01 README](scripts/s01_download/README.md)).

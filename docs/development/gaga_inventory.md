@@ -1,6 +1,6 @@
 # GAGA data inventory and proposed sample
 
-> **Scope update, 16 November 2026:** the project now follows proposal v2 with 56 ants (GAGA annotations where available), hymenopteran outgroups (*Drosophila* dropped), and Ag5 and PLA1 as the core families. See the [decision record](../PDR.md). The 38-ant sample, six-ant pilot and *Drosophila* records below are kept as the 5 November working record.
+> **Scope update, 16 November 2026:** the project now follows proposal v2 with 56 ants (GAGA annotations where available), hymenopteran outgroups (*Drosophila* dropped), and Ag5 and PLA1 as the core families. See the [decision record](../../PDR.md). The 38-ant sample, six-ant pilot and *Drosophila* records below are kept as the 5 November working record.
 
 Checked on 5 November 2026 for issue #2 and its sub-issues #6–#8.
 
@@ -8,7 +8,7 @@ The metadata inventory is complete: **163 study datasets**, each matched by iden
 
 The inventory and proposed-sample scope of #2 and #6–#8 is complete, with unavailable resources recorded as required by their completion criteria. The original study annotations are **available from ERDA**. The share link and published archive page timed out on 5 November but returned HTTP 200 on 16 November 2026 ([#19](https://github.com/rafaelmdc/ant/issues/19)). All 38 proposed ants have a per-species bundle; see [Original study annotations on ERDA](#original-study-annotations-on-erda). Closing the inventory does not mean the selected genomes or annotations have been downloaded.
 
-Endpoint checks verified **all 85 URLs** on 16 November, up from 83 of 85 on 5 November. They cover at least one genome endpoint for **all 38 proposed ants**, protein/CDS/GFF/genome endpoints for **13 alternative RefSeq ant datasets plus Drosophila**, and the two ERDA archive pages. Results, timestamps and URL provenance are in [url_checks.tsv](../data/inventory/url_checks.tsv). A successful HEAD request establishes endpoint availability, not file integrity, sample identity or gene-model equivalence.
+Endpoint checks verified **all 85 URLs** on 16 November, up from 83 of 85 on 5 November. They cover at least one genome endpoint for **all 38 proposed ants**, protein/CDS/GFF/genome endpoints for **13 alternative RefSeq ant datasets plus Drosophila**, and the two ERDA archive pages. Results, timestamps and URL provenance are in [url_checks.tsv](../../data/inventory/url_checks.tsv). A successful HEAD request establishes endpoint availability, not file integrity, sample identity or gene-model equivalence.
 
 During verification, an earlier filename-suffix match was found to select CDS URLs for some genome fields: `_cds_from_genomic.fna.gz` also ends in `_genomic.fna.gz`. The historical candidate manifests and new alternative records were corrected, the builder now rejects transcript/CDS URLs in genome fields, and the 83 successful checks above were repeated against the corrected URLs. All successful endpoints reported `application/x-gzip`.
 
@@ -22,10 +22,10 @@ During verification, an earlier filename-suffix match was found to select CDS UR
 | Orthology metadata and methods | [Orthology directory](https://github.com/schraderL/GAGA/tree/2b6280c41a6600b69bbbbb87991b963811f9510e/06_Analyses/Orthology) | Retrieved the 163-ID species list and methods README. Scripts are available, but the actual deposited orthogroup sequence files have not been located or downloaded. |
 | Original study assemblies and annotations | [ERDA share link](https://sid.erda.dk/sharelink/fU0yBp3NH5), [published archive](https://erda.ku.dk/archives/f31d56990b121c4a320b789d33e2810c/published-archive.html), [data DOI](https://doi.org/10.17894/ucph.79f0417a-4e15-44de-91db-3f150e59a5fc) | Reachable on 16 November 2026, after timing out on 5 November. A per-species bundle exists for all 38 proposed ants (HEAD checks), and one bundle's contents were listed. No bundle has been downloaded. See [below](#original-study-annotations-on-erda). |
 | Deposited NCBI assemblies | [PRJNA1172379](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1172379), [PRJNA1159026](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1159026) | Retrieved complete current Datasets metadata responses: 146 and 1 records respectively. Current database counts are not the study's sample count. No genome payloads downloaded. |
-| RefSeq alternatives | [Download manifest](../data/inventory/download_manifest.tsv) | Thirteen selected ants have alternative annotated RefSeq datasets with verified listings and HEAD checks, including newly checked Ooceraea biroi and Acromyrmex echinatior. These can differ from the study assemblies and models. |
+| RefSeq alternatives | [Download manifest](../../data/inventory/download_manifest.tsv) | Thirteen selected ants have alternative annotated RefSeq datasets with verified listings and HEAD checks, including newly checked Ooceraea biroi and Acromyrmex echinatior. These can differ from the study assemblies and models. |
 | Drosophila | [GCF_000001215.4](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001215.4/) | NCBI metadata and listings for protein, CDS, GFF and genome files verified. Annotation: NCBI-hosted FlyBase Release 6.54. This is a pinned available release, not a claim that it is the latest FlyBase release. |
 
-Small metadata snapshots, source URLs, versions and SHA-256 checksums are stored in [data/sources/gaga](../data/sources/gaga). The authors' repository is pinned at commit `2b6280c41a6600b69bbbbb87991b963811f9510e`. Source attribution and the upstream repository's GPL-3.0 license are available in the [original repository](https://github.com/schraderL/GAGA).
+Small metadata snapshots, source URLs, versions and SHA-256 checksums are stored in [data/sources/gaga](../../data/sources/gaga). The authors' repository is pinned at commit `2b6280c41a6600b69bbbbb87991b963811f9510e`. Source attribution and the upstream repository's GPL-3.0 license are available in the [original repository](https://github.com/schraderL/GAGA).
 
 ## How the inventory was assembled
 
@@ -43,7 +43,7 @@ The three agreed criteria remain: broad evolutionary coverage, usable annotated 
 
 The four living subfamilies absent from this GAGA sample are Agroecomyrmecinae, Aneuretinae, Apomyrminae and Martialinae, using the 16-subfamily classification in the project planning. The proposed sample is representative of the available GAGA lineages, not all ant diversity.
 
-The editable choices are in [taxa_selection.tsv](../config/taxa_selection.tsv). Their generated review table, with quality values and reasons for inclusion, is [proposed_taxa.tsv](../data/inventory/proposed_taxa.tsv). The proposal is ready for group review, not a claim of final biological character scoring.
+The editable choices are in [taxa_selection.tsv](../../config/taxa_selection.tsv). Their generated review table, with quality values and reasons for inclusion, is [proposed_taxa.tsv](../../data/inventory/proposed_taxa.tsv). The proposal is ready for group review, not a claim of final biological character scoring.
 
 ## Quality exceptions and identity checks
 
@@ -68,7 +68,7 @@ Published evidence motivates several inclusions:
 - *Lasius flavus*: [venom-gland study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9961005/) provides context for venom-associated gene expression in a formicine. The GAGA sample/population identity still needs checking.
 - *Solenopsis invicta*: the project retains it as the characterised Sol i 3 reference species, as recorded in the original proposal. Reference accession validation belongs to #9.
 
-These observations do not validate every genomic relative as a venom protein. A species-level sting and chemistry matrix has not yet been compiled. (**Update, 21 November 2026:** a draft is in [config/sting_traits.tsv](../config/sting_traits.tsv); see the [Step 10 report](reports/s10_trait_evolution/README.md).) Broad planning comparisons must not be used as a scored character matrix: Dorylinae vary, and myrmicine membership alone does not establish a functional sting. *Acromyrmex* is deliberately included as a fungus-growing lineage for which delivery traits require care.
+These observations do not validate every genomic relative as a venom protein. A species-level sting and chemistry matrix has not yet been compiled. (**Update, 21 November 2026:** a draft is in [config/sting_traits.tsv](../../config/sting_traits.tsv); see the [Step 10 report](../reports/s10_trait_evolution/README.md).) Broad planning comparisons must not be used as a scored character matrix: Dorylinae vary, and myrmicine membership alone does not establish a functional sting. *Acromyrmex* is deliberately included as a fungus-growing lineage for which delivery traits require care.
 
 ## Original study annotations on ERDA
 
@@ -87,17 +87,17 @@ Take exact filenames from the share listing. Some follow the species label liter
   - the soft-masked genome assembly and the repeat GFF.
 - The archive README describes the same layout for every species, and how each representative isoform was chosen. Other folders hold functional annotations, orthogroups (including a set with eight Apoidea outgroups), species trees, BUSCO alignments and the dated phylogeny.
 
-The other bundles' contents have not been listed. **Update, 17 November 2026:** the bundles of all 50 GAGA-annotated ants in the agreed sample, including the 12 added from the proposal, are in the [download manifest](../data/inventory/download_manifest.tsv), with sizes from the ERDA listing (90–223 MB, 6.86 GB in total); all answered HTTP 200. See the [sample datasets report](reports/s00_preparation/README.md).
+The other bundles' contents have not been listed. **Update, 17 November 2026:** the bundles of all 50 GAGA-annotated ants in the agreed sample, including the 12 added from the proposal, are in the [download manifest](../../data/inventory/download_manifest.tsv), with sizes from the ERDA listing (90–223 MB, 6.86 GB in total); all answered HTTP 200. See the [sample datasets report](../reports/s00_preparation/README.md).
 
 ## Remaining retrieval work
 
-**Update, 24 November 2026:** item 1 is done ([Step 1](reports/s01_download/README.md), 17 November), and item 2's rule was applied in [Step 3](reports/s03_homologs/README.md). The list is kept as written.
+**Update, 24 November 2026:** item 1 is done ([Step 1](../reports/s01_download/README.md), 17 November), and item 2's rule was applied in [Step 3](../reports/s03_homologs/README.md). The list is kept as written.
 
 1. Download the bundles for the 50 GAGA-annotated ants (Step 1, [#13](https://github.com/rafaelmdc/ant/issues/13)). Bundle paths are in the manifest; record internal filenames and SHA-256 checksums, and check that annotation and genome identifiers match.
-2. Use the **full** gene set, not the representative-isoform files (decided 16 November 2026; see the [decision record](../PDR.md#data-and-annotation)). The representative set drops partial copies and pseudogenes of some families, which can hide exactly the absences Step 9 is meant to classify. In *Solenopsis invicta* (NCBI-0002) it also picked the wrong isoform for both core genes: a truncated 198-aa Ag5 model (`Sinv_g12585_i1`) and a 577-aa PLA1 model (`Sinv_g04017_i1`). The full set contains `Sinv_g12585_i2`, 234 aa and 98.3% identical to Sol i 3, and `Sinv_g04017_i3`, 346 aa and identical to Sol i 1 (EMBOSS `needle`). The NCBI-0002 annotation comes from GAGA's own pipeline (GeMoMa, StringTie and AUGUSTUS), not from RefSeq.
+2. Use the **full** gene set, not the representative-isoform files (decided 16 November 2026; see the [decision record](../../PDR.md#data-and-annotation)). The representative set drops partial copies and pseudogenes of some families, which can hide exactly the absences Step 9 is meant to classify. In *Solenopsis invicta* (NCBI-0002) it also picked the wrong isoform for both core genes: a truncated 198-aa Ag5 model (`Sinv_g12585_i1`) and a 577-aa PLA1 model (`Sinv_g04017_i1`). The full set contains `Sinv_g12585_i2`, 234 aa and 98.3% identical to Sol i 3, and `Sinv_g04017_i3`, 346 aa and identical to Sol i 1 (EMBOSS `needle`). The NCBI-0002 annotation comes from GAGA's own pipeline (GeMoMa, StringTie and AUGUSTUS), not from RefSeq.
 3. Resolve sample/accession details for records that do not match the two NCBI projects by isolate. Do not silently equate a newer assembly or a species-name match with the study sample.
 4. Review the proposed sample with classmates, including low-completeness representatives and provisional species names.
 
-Rebuild and validate the tables with `make s00` (see the [s00 README](../scripts/s00_preparation/README.md)). This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
+Rebuild and validate the tables with `make s00` (see the [s00 README](../../scripts/s00_preparation/README.md)). This uses only the committed snapshots and Python's standard library; it does not download the selected genomes or run sequence searches.
 
 Run `make check-urls` to refresh the endpoint checks. ERDA connection attempts failed throughout 5 November and succeeded on 16 November. The older `https://db.cngb.org/antbase/` and `/antbase/project` links served a general CNGBdb application shell and are no longer needed as an alternative route.

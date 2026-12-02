@@ -26,7 +26,7 @@ All scripts use only the Python standard library and ran in `ant-py`. `check_inv
 - Four default queries, one per family: Sol i 3 P35778, Sol i 1 Q68KK0, Api m 2 Q08169 and Ves v 3 B1A4F7. Supporting references are kept separate.
 - Step 3 anchors: Ves v 5 Q05110 joins Sol i 3 as an Ag5 in-anchor, and Ves v 1 P49369 joins Sol i 1 for PLA1. Human GLIPR1 P48060 and GAPR-1 Q9H4G4 (CAP), and pancreatic lipase P16233 and lipoprotein lipase P06858, are the out-anchors. They are vertebrate proteins outside the venom families, chosen from the literature cited in the [PDR](../../PDR.md#step-3-rules).
 - The partial *Dinoponera* PLA1 model and the conflicting *Dinoponera* hyaluronidase model are excluded from all query sets and kept for audit.
-- Findings: [sample datasets report](../../docs/reports/s00_preparation/README.md), [docs/gaga_inventory.md](../../docs/gaga_inventory.md) and [data/references/README.md](../../data/references/README.md).
+- Findings: [sample datasets report](../../docs/reports/s00_preparation/README.md), [docs/development/gaga_inventory.md](../../docs/development/gaga_inventory.md) and [data/references/README.md](../../data/references/README.md).
 
 ## Outputs
 - `data/inventory/`: `gaga_species_inventory.tsv`, `proposed_taxa.tsv`, `subfamily_summary.tsv`, `download_manifest.tsv`, `gaga_refseq_comparison.tsv`; plus `url_checks.tsv` from the URL check.

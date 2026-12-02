@@ -15,4 +15,7 @@ Third-party material keeps its original terms and is not covered by either licen
   whose code repository is licensed GPL-3.0, and NCBI metadata;
 - data/sources/references/: NCBI RefSeq and UniProt records, under their providers' terms;
 - docs/proposals/: the project proposal, © its authors.
+- docs/assets/ant-portrait.jpg: "Portrait of an ant, profile view" by Retro Lenses,
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Portrait_of_an_ant,_profile_view.jpg), resized.
 Genome data downloaded by the analysis (GAGA/ERDA, NCBI RefSeq) is never redistributed here.

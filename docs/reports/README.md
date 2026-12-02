@@ -1,4 +1,6 @@
-# Reviewed analysis results
+# Index of detailed reports
+
+The [guide to the repository](../README.md) maps the report's twelve Methods steps to these reports; start there. This index lists, for each pipeline step, its report, its supplementary material, its method checks and the run it uses.
 
 One folder per step, each laid out the same way so that the manuscript can be written from them. The run each report uses is named by step and `run_id`; its provenance record in `logs/<step>/<run_id>/provenance.json` gives the commit, parameters, environments and input checksums ([design system](../design_system.md#6-provenance)).
 
@@ -49,4 +51,4 @@ docs/reports/<step>/
 
 `tests/layout/test_report_layout.py` enforces this layout. Bulk outputs stay in the ignored `results/` directory, and downloaded or intermediate data never belongs here.
 
-Planning documents and data findings are in [gaga_inventory.md](../gaga_inventory.md) and the [project decision record](../../PDR.md).
+Planning documents and data findings are in [gaga_inventory.md](../development/gaga_inventory.md) and the [project decision record](../../PDR.md).

@@ -473,9 +473,9 @@ All three group members agree on the following.
 - Analysis status: no genomes downloaded, BUSCO not run, no searches run (software environments are now set up). In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 
 ### Updated
-- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and `analysis/test_run/README.md` (retired 17 Nov).
+- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/development/gaga_inventory.md](docs/development/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and `analysis/test_run/README.md` (retired 17 Nov).
 - [PDR.md](PDR.md), [README.md](README.md), the [proposal note](docs/proposals/README.md) and [config/families.tsv](config/families.tsv) now describe the agreed scope: proposal v2, 56 ants with GAGA annotations where available, hymenopteran outgroups, and Ag5 and PLA1 as the core.
-- The test-run guide and template, the workflow plan and the archived-candidates note give updated instructions. [data/inventory/README.md](data/inventory/README.md), [data/references/README.md](data/references/README.md) and [docs/gaga_inventory.md](docs/gaga_inventory.md) get a dated scope note; their 5 Nov records of the 38-ant sample, six-ant pilot and *Drosophila* checks are kept as history.
+- The test-run guide and template, the workflow plan and the archived-candidates note give updated instructions. [data/inventory/README.md](data/inventory/README.md), [data/references/README.md](data/references/README.md) and [docs/development/gaga_inventory.md](docs/development/gaga_inventory.md) get a dated scope note; their 5 Nov records of the 38-ant sample, six-ant pilot and *Drosophila* checks are kept as history.
 - **Issue tree restructured around the proposal's Steps 1–11** (summary comment on #1):
   - #1 is now the project tracker.
   - Re-scoped: #4 (Steps 1–2 stage), #13 (Step 1, downloads), #14 (Step 3, homologs), #15 (Steps 4–5), #5 (Step 7 stage), and #16, #17 and #18 (Step 7a–c).
@@ -487,7 +487,7 @@ All three group members agree on the following.
 
 ### Added
 - Project decision record, archived initial 14-ant RefSeq candidate shortlist with wasp/bee outgroups (`38d1f98`, Rafael).
-- **GAGA inventory.** All 163 study datasets, matched to the dated reference tree and the orthology species list. Includes assembly statistics, the authors' protein BUSCO values and links to the NCBI projects. Proposed a 38-ant sample covering all 12 available subfamilies and a 6-ant pilot (`b088349`, `79b49c7`, `1a38a63`, Rafael). See [docs/gaga_inventory.md](docs/gaga_inventory.md).
+- **GAGA inventory.** All 163 study datasets, matched to the dated reference tree and the orthology species list. Includes assembly statistics, the authors' protein BUSCO values and links to the NCBI projects. Proposed a 38-ant sample covering all 12 available subfamilies and a 6-ant pilot (`b088349`, `79b49c7`, `1a38a63`, Rafael). See [docs/development/gaga_inventory.md](docs/development/gaga_inventory.md).
 - **Download-link checks.** 83 of 85 links work. Every proposed ant has a working genome download, and 13 ants plus *Drosophila* have full protein, CDS, annotation and genome downloads. The two failures are the ERDA archive links (#19).
 - **Reference proteins.** Four default search queries, one per family (Sol i 3 P35778, Sol i 1 Q68KK0, Api m 2 Q08169, Ves v 3 B1A4F7), plus four optional supporting references, with checksums and quality checks. Two incomplete or conflicting *Dinoponera* models are excluded and kept for audit (`132aa73`, Rafael). See [data/references/README.md](data/references/README.md).
 - Ad hoc pilot guide and run template; plan for a later modular Nextflow workflow (`3ed1718`, Rafael).

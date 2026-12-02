@@ -58,7 +58,10 @@ def test_the_sequences_that_lack_a_cysteine():
         fragments = sum("fragment" in r["flags"] for r in lacking)
         assert fragments == (4 if family == "ag5" else 0), name
     assert (
-        says(TEXT, "4 of them are the fragments flagged in the homologue search",
-        "none is flagged in the homologue search")
+        says(
+            TEXT,
+            "4 of them are the fragments flagged in the homologue search",
+            "none is flagged in the homologue search",
+        )
         == []
     )

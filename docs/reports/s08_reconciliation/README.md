@@ -4,7 +4,7 @@ Pipeline step `s08_reconciliation` · In the report: Figs. 8, A7–A10; Table S7
 
 **Run.** Produced by run `s08_reconciliation/20261123T193704Z` (commit `a164249`, clean working tree, status success), from the gene trees chosen by the protein-or-nucleotide test and the species trees. It took 7 minutes on the laptop. An earlier attempt (`20261123T192753Z`) stopped while reading GeneRax's tables, which leave out branches that no gene copy reaches. Only the reading was corrected; no rule changed.
 
-**Method and decisions:** [PDR, rules for reconciliation](../../../PDR.md#step-8-rules), set before any run on the real families, and the [s08 README](../../../scripts/s08_reconciliation/README.md).
+**Method and decisions:** [PDR, rules for reconciliation](../../../PDR.md#reconciliation-rules-report-step-8-pipeline-s08), set before any run on the real families, and the [s08 README](../../../scripts/s08_reconciliation/README.md).
 
 **The losses below are as inferred by this step, before the genomes were checked.** [The genome check](../s09_loss_verification/README.md) checked them: 35 of the 50 robust losses are supported and 15 unresolved; by the rules none is refuted, but three are doubtful on other evidence. The genome check's rerun with four more copies changes several robust counts.
 

@@ -11,7 +11,7 @@ Four earlier runs led to it, each with a committed provenance record:
 - `20261120T103611Z` stopped at the family rule: its FastTree Ag5 tree failed the validation.
 - `20261120T144042Z` ran with the per-family trees and the flat 0.8 domain rule.
 
-The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain coverage report](checks/domain_coverage.md) give the reasons. Method and decisions: [rules for the homologue search](../../../PDR.md#step-3-rules) and the [s03 README](../../../scripts/s03_homologs/README.md).
+The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain coverage report](checks/domain_coverage.md) give the reasons. Method and decisions: [rules for the homologue search](../../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03) and the [s03 README](../../../scripts/s03_homologs/README.md).
 
 ## Summary
 
@@ -28,7 +28,7 @@ The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain
 
 ## Methods
 
-Every keep or drop follows a rule written before the run, and is logged with that rule ([PDR](../../../PDR.md#step-3-rules)). No case was decided by hand.
+Every keep or drop follows a rule written before the run, and is logged with that rule ([PDR](../../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)). No case was decided by hand.
 
 1. **Search.** BLASTp 2.17.0 (Camacho et al. 2009) of Sol i 3 (P35778) for Ag5 and Sol i 1 (Q68KK0) for PLA1. It ran against all 73 proteomes of the download: the 60 sample datasets and the RefSeq annotations of the 13 comparison ants. Settings: E ≤ 1e-5, every protein of every gene model, no low-complexity filter, one thread.
 2. **Domains.** HMMER 3.4 `hmmscan --cut_ga` (Eddy 2011) against Pfam 39.0 (Mistry et al. 2021).

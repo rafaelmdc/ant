@@ -6,10 +6,10 @@ Pipeline step `s09_loss_verification` · In the report: Figs. 3, 9, A11–A14; T
 
 **Earlier runs, not used.**
 - `20261123T210236Z`: the sensitivity control kept a species' own hits when it opened the search regions.
-- `20261123T224633Z`: the control was corrected, and it reported 44 of 50 robust losses as supported. The final review, after these results were read, found that the code departed from what was set before the run. It ignored undetermined loci on annotated genes, and it let one model stand for two neighbouring genes. Both were corrected; no rule changed ([PDR](../../../PDR.md#step-9-rules)).
+- `20261123T224633Z`: the control was corrected, and it reported 44 of 50 robust losses as supported. The final review, after these results were read, found that the code departed from what was set before the run. It ignored undetermined loci on annotated genes, and it let one model stand for two neighbouring genes. Both were corrected; no rule changed ([PDR](../../../PDR.md#genome-check-rules-report-step-9-pipeline-s09)).
 - `s09_loss_verification_rerun/20261123T231623Z`: the rerun with three missed copies. The corrected search finds four, and the rerun was to hold all of them, so it was redone.
 
-**Method and decisions:** [PDR, rules for genome check](../../../PDR.md#step-9-rules), set before any search result was read, and the [s09 README](../../../scripts/s09_loss_verification/README.md).
+**Method and decisions:** [PDR, rules for genome check](../../../PDR.md#genome-check-rules-report-step-9-pipeline-s09), set before any search result was read, and the [s09 README](../../../scripts/s09_loss_verification/README.md).
 
 ## Summary
 

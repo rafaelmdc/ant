@@ -1,6 +1,6 @@
 # Species-tree timing: the stopped pilot and the follow-up measurement
 
-This file holds the run times measured before the full run. They are the reason for each choice in the [PDR, rules for species trees](../../../../PDR.md#step-7-rules).
+This file holds the run times measured before the full run. They are the reason for each choice in the [PDR, rules for species trees](../../../../PDR.md#species-tree-rules-report-step-5-pipeline-s07).
 
 All of them were measured on the only machine available: a laptop with a Ryzen 7 3700U (4 physical cores, 8 hardware threads), about 9 GB of memory, and the desktop running. Times are wall-clock.
 

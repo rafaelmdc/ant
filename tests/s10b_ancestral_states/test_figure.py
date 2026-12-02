@@ -46,7 +46,7 @@ def drawn(tmp_path_factory):
 def test_panels(drawn):
     panels = tsv(drawn / "fig_s6/panels.tsv")
     assert [p["file"] for p in panels] == ["fig_s6_ag5", "fig_s6_pla1"]
-    assert [p["title"][:9] for p in panels] == ["Fig. S6a.", "Fig. S6b."]
+    assert [p["title"][:3] for p in panels] == ["a. ", "b. "]
     assert all(p["pies"] and p["states"] for p in panels)
 
 
@@ -106,8 +106,8 @@ def test_chemistry_tree_is_the_ant_tree(drawn):
 
 
 @pytest.mark.parametrize("name, run, states, title", [
-    ("fig_3", "sting_main", STING, "Fig. 3."),
-    ("fig_s5", "chem_main", CHEM, "Fig. S5."),
+    ("fig_3", "sting_main", STING, "The sting: ancestral states"),
+    ("fig_s5", "chem_main", CHEM, "Venom chemistry: ancestral states"),
 ])  # fmt: skip
 def test_species_tree_figures_are_gene_agnostic(drawn, name, run, states, title):
     folder = drawn / name
@@ -126,7 +126,7 @@ def test_species_tree_figures_are_gene_agnostic(drawn, name, run, states, title)
 def test_chemistry_with_gene_events(drawn):
     panels = tsv(drawn / "fig_s7/panels.tsv")
     assert [p["file"] for p in panels] == ["fig_s7_ag5", "fig_s7_pla1"]
-    assert [p["title"][:9] for p in panels] == ["Fig. S7a.", "Fig. S7b."]
+    assert [p["title"][:3] for p in panels] == ["a. ", "b. "]
     assert all(p["state_title"].startswith("Venom chemistry") for p in panels)
     pies = tsv(drawn / "fig_s7/chem_pies.tsv")
     assert len(pies) == 55

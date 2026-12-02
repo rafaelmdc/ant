@@ -26,7 +26,7 @@ FIELDS = ["branch", "dataset_id", "supported", "unresolved", "refuted", "absent"
 
 def title(letter: str, family: str, verdicts: list[dict]) -> str:
     supported, robust = (sum(int(v[k]) for v in verdicts) for k in ("verified", "robust"))
-    return (f"Fig. S4{letter}. {NAMES[family]}: {supported} of {robust} losses supported by the "
+    return (f"{letter}. {NAMES[family]}: {supported} of {robust} losses supported by the "
             "genomes")  # fmt: skip
 
 

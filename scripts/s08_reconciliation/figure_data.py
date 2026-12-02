@@ -35,7 +35,7 @@ def title(letter: str, family: str, events: dict) -> str:
         n = sum(r for (f, _, e), (r, _) in events.items() if (f, e) == (family, event))
         return f"{n} {word if n == 1 else plural}"
 
-    return (f"Fig. S3{letter}. {NAMES[family]}: "
+    return (f"{letter}. {NAMES[family]}: "
             f"{counted('duplications', 'duplication', 'duplications')} and "
             f"{counted('losses', 'loss', 'losses')} inferred, before the genome check")  # fmt: skip
 

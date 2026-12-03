@@ -4,3 +4,14 @@ figure-src/*/*.svg
 figure-src/*/*.pdf
 figure-src/*/caption.txt
 __pycache__/
+# The LaTeX build of the report is kept locally only; the submitted PDF is in the
+# v1.0-submitted release.
+main.tex
+sections/
+floats/
+references.bib
+oup-authoring-template.cls
+oup-abbrvnat.bst
+Makefile
+tools/
+PLAN.md

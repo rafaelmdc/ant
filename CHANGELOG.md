@@ -8,6 +8,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Submission:** the report as submitted is tagged `v1.0-submitted` (commit `4194edf`) and its PDF and supplementary archive are attached to the [release](https://github.com/rafaelmdc/ant/releases/tag/v1.0-submitted); `paper/` is frozen at that state.
 - **Front page and guide:** a short [README](README.md) and a [guide to the repository](docs/README.md) that follows the report's twelve Methods steps, mapping each to its figures and tables, detailed report, code and runs, with a glossary of the report's terms. Working documents moved to [docs/development/](docs/development/README.md).
 - **Wording:** the step reports, methods READMEs and decision-record headings use the report's step names and figure and table numbers; pipeline labels are kept at first mention. Report figures carry no pipeline number in their drawn titles.
+- **LaTeX kept locally:** the report's LaTeX source (`main.tex`, `sections/`, `floats/`, `references.bib`, the OUP template, its Makefile and tools) is no longer tracked; the figure scripts, figure PDFs, captions and supplementary tables stay in `paper/`.
 - **Figures:** one colour-blind-safe palette for the main and supplementary figures, and a robustness box in the overview figure (PR #64).
 
 ## 2026-11-29

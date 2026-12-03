@@ -23,7 +23,7 @@ Each step was run as one or more scripted pipeline steps (`s00` to `s11`, with `
 
 The key resources (Table 3) are listed in [config/](../config/) and the environment files in [envs/](../envs/). Each run's record, `logs/<step>/<run>/provenance.json`, gives the code version, parameters, software environments and input checksums. Earlier or failed runs are recorded too and are named in each detailed report; two superseded species-tree runs of 22 November (`s07_species_tree/20261122T134945Z` and `20261122T171102Z`) are not committed because their records exceed the repository's file-size limit. The [index of detailed reports](reports/README.md) gives the method checks of each step and how every report is laid out.
 
-The report itself is built from [paper/](../paper/README.md), frozen as submitted: its main Figures 1–10 are drawn by the scripts in [paper/figure-src/](../paper/figure-src/) (folders `methods-1` to `methods-3` are the report's Figures 1–3, and `figure-1` to `figure-7` its Figures 4–10), and the full supplementary tables S1–S13 are the TSV files in [paper/supplement/](../paper/supplement/README.md). The appendix figures A1–A18 are the step figures in `docs/reports/*/figures/`.
+The report's main Figures 1–10 are drawn by the scripts in [paper/figure-src/](../paper/figure-src/) ([guide to paper/](../paper/README.md)) (folders `methods-1` to `methods-3` are the report's Figures 1–3, and `figure-1` to `figure-7` its Figures 4–10), and the full supplementary tables S1–S13 are the TSV files in [paper/supplement/](../paper/supplement/README.md). The appendix figures A1–A18 are the step figures in `docs/reports/*/figures/`.
 
 ## Glossary
 
@@ -64,7 +64,7 @@ data/                     inventory/ and references/ (tables built by s00), sour
 logs/                     Run records (provenance.json is tracked)
 docs/                     This guide; reports/ (one detailed report per pipeline step);
                           design_system.md; environments.md; assets/; development/
-paper/                    LaTeX source of the report, frozen as submitted
+paper/                    The report's figure scripts, figure PDFs, captions and supplementary tables
 workflow/                 Plan for a later Nextflow implementation
 tools/                    Fetched third-party tools (ignored by Git)
 ```

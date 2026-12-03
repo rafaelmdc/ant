@@ -99,7 +99,7 @@ On 16 November 2026, on Linux (4 cores, 8 hardware threads, 9 GB RAM):
 
 - **GeneRax (23 November 2026):** the build in `ant-phylo` crashes on every input, so `ant-generax` pins one that works ([check](reports/s08_reconciliation/checks/generax_build.md), `make generax-build-s08`).
 
-All analyses so far ran on one laptop (4 cores, 8 hardware threads, about 9 GB of memory). The concatenated species tree (`s07`) and MrBayes (`s05`), once expected to need 16-core PCs, were sized to it; there are no such PCs for the project ([PDR](../PDR.md#computing-and-feasibility)).
+All analyses so far ran on one laptop (4 cores, 8 hardware threads, about 9 GB of memory). The concatenated species tree (`s07`) and MrBayes (`s05`), once expected to need 16-core PCs, were sized to it; there are no such PCs for the project ([PDR](decision-record.md#computing-and-feasibility)).
 
 ## Updating an environment
 
@@ -107,6 +107,6 @@ All analyses so far ran on one laptop (4 cores, 8 hardware threads, about 9 GB o
 2. Recreate the environment: `conda env remove -n <env>`, then create it from the `.yml` as above.
 3. Rerun the checks in "What was tested".
 4. Regenerate the lock file: `conda list -n <env> --explicit --md5 > envs/<env>.linux-64.lock.txt`. Keep its two header comment lines.
-5. Record the change in [CHANGELOG.md](../CHANGELOG.md).
+5. Record the change in [CHANGELOG.md](changelog.md).
 
 Environment versions do not replace input-data provenance, which stays in `data/sources/`, `data/checksums/` and each run's `provenance.json`.

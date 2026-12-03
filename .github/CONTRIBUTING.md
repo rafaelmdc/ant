@@ -1,6 +1,6 @@
 # Contributing
 
-How changes reach `main`. The analysis rules (step folders, parameters, provenance, raw data) are in the [design system](docs/design_system.md).
+How changes reach `main`. The analysis rules (step folders, parameters, provenance, raw data) are in the [design system](../docs/design_system.md).
 
 ## Branches and pull requests
 
@@ -16,13 +16,13 @@ How changes reach `main`. The analysis rules (step folders, parameters, provenan
   ```
 
   The repository owner can enable GitHub's "Automatically delete head branches" setting (Settings → General → Pull Requests) so that the GitHub copy is removed on merge. The local copy still needs deleting by hand.
-- Record decisions and notable changes in [CHANGELOG.md](CHANGELOG.md).
+- Record decisions and notable changes in [CHANGELOG.md](../docs/changelog.md).
 
 ## Before opening a PR
 
 - [ ] `make check` passes (pre-commit hooks and the test suite).
 - [ ] Every step you changed has its `README.md` updated (Method and Decisions).
 - [ ] New or changed values are in `config/params.toml`, not hard-coded.
-- [ ] `CHANGELOG.md` records the change.
+- [ ] `docs/changelog.md` records the change.
 - [ ] Every check or comparison you report is a committed script, with its finding written up in `docs/reports/<step>/` (design system §1).
 - [ ] Nothing under `data/raw/`, `data/interim/` or `results/` is committed; provenance records of reported runs are.

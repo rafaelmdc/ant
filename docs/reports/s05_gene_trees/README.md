@@ -13,7 +13,7 @@ Pipeline step `s05_gene_trees` · In the report: Figs. 6, A5–A6 · [Guide and 
 - `20261121T131849Z` added the Ag5 venom hypothesis (the Sol i 3 lineage).
 - This run adds the PLA1 venom hypothesis (the Ves v 1 model in the Sol i 1 lineage), and reads the Ag5 clade from a clade file (the same constraint, reused from the cache). Its trees and tables are identical to those of `20261121T131849Z` except the PLA1 AU table.
 
-**Method and decisions:** [PDR, rules for the alignment and gene trees](../../../PDR.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05) and the [s05 README](../../../scripts/s05_gene_trees/README.md).
+**Method and decisions:** [PDR, rules for the alignment and gene trees](../../decision-record.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05) and the [s05 README](../../../scripts/s05_gene_trees/README.md).
 
 ## Summary
 

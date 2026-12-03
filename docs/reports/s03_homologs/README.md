@@ -11,7 +11,7 @@ Four earlier runs led to it, each with a committed provenance record:
 - `20261120T103611Z` stopped at the family rule: its FastTree Ag5 tree failed the validation.
 - `20261120T144042Z` ran with the per-family trees and the flat 0.8 domain rule.
 
-The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain coverage report](checks/domain_coverage.md) give the reasons. Method and decisions: [rules for the homologue search](../../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03) and the [s03 README](../../../scripts/s03_homologs/README.md).
+The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain coverage report](checks/domain_coverage.md) give the reasons. Method and decisions: [rules for the homologue search](../../decision-record.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03) and the [s03 README](../../../scripts/s03_homologs/README.md).
 
 ## Summary
 
@@ -28,7 +28,7 @@ The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain
 
 ## Methods
 
-Every keep or drop follows a rule written before the run, and is logged with that rule ([PDR](../../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)). No case was decided by hand.
+Every keep or drop follows a rule written before the run, and is logged with that rule ([PDR](../../decision-record.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)). No case was decided by hand.
 
 1. **Search.** BLASTp 2.17.0 (Camacho et al. 2009) of Sol i 3 (P35778) for Ag5 and Sol i 1 (Q68KK0) for PLA1. It ran against all 73 proteomes of the download: the 60 sample datasets and the RefSeq annotations of the 13 comparison ants. Settings: E ≤ 1e-5, every protein of every gene model, no low-complexity filter, one thread.
 2. **Domains.** HMMER 3.4 `hmmscan --cut_ga` (Eddy 2011) against Pfam 39.0 (Mistry et al. 2021).
@@ -62,7 +62,7 @@ The exploratory tree settles it by ancestry. It holds every candidate from all 7
 
 The family is the smallest clade that holds both venom references and neither non-venom relative. Each candidate is then in or out by where it sits, and one rule decides all of them at once. The support of the edge that defines the family measures how sure that boundary is.
 
-The tree has no other use. It is not the gene tree analysed later. The alignment and gene trees align the family members of the 60 sample datasets again, alone and with MAFFT L-INS-i, and build the gene trees from that alignment ([PDR](../../../PDR.md)).
+The tree has no other use. It is not the gene tree analysed later. The alignment and gene trees align the family members of the 60 sample datasets again, alone and with MAFFT L-INS-i, and build the gene trees from that alignment ([PDR](../../decision-record.md)).
 
 ## Results
 
@@ -88,7 +88,7 @@ In the ten shared-assembly ants, the members were also paired by genomic locus (
 | PLA1 | 22 | 16 | 5 | 1 | 0 | 0 |
 | Both | 41 | 26 (63%) | 9 | 4 | 1 | 1 |
 
-So **37% of loci (15 of 41) differ between the two annotations of the same genome.** Most of these are a copy that only one annotation has: 9 in RefSeq only and 4 in GAGA only. Equal counts can hide this: an ant can have the same count in both annotations with different loci. As decided, GAGA remains the annotation analysed for all 13 ants ([PDR](../../../PDR.md#data-and-annotation)). The RefSeq-only loci (9) and the RefSeq surplus in the different-assembly ants (8 PLA1 members) are queued for the genome search of the genome check.
+So **37% of loci (15 of 41) differ between the two annotations of the same genome.** Most of these are a copy that only one annotation has: 9 in RefSeq only and 4 in GAGA only. Equal counts can hide this: an ant can have the same count in both annotations with different loci. As decided, GAGA remains the annotation analysed for all 13 ants ([PDR](../../decision-record.md#data-and-annotation)). The RefSeq-only loci (9) and the RefSeq surplus in the different-assembly ants (8 PLA1 members) are queued for the genome search of the genome check.
 
 The *S. invicta* checks confirm the isoform rule. In both annotations, the venom references' own genes were kept with full-length models: Sol i 3 as `Sinv_g12585_i2` and NP_001291520.1 (234 aa), and Sol i 1 as `Sinv_g04017_i3` and NP_001291510.1 (346 aa). GAGA's representative-protein file would have given a 198-aa Ag5 and a 577-aa PLA1 model ([checks](checks/run_checks.tsv)).
 

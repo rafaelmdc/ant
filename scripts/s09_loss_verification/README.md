@@ -22,7 +22,7 @@ Checks every loss inferred in reconciliation against the genomes, settles the di
 **Post hoc checks.** `splice_stops.py` sorted the broken loci by whether every in-frame stop lay within two codons of an intron boundary. `hidden_models.py` looked, at each unannotated locus that is broken or incomplete, for intact models sharing its place and lying on no annotated gene, and listed their number, the best-scoring one and the losses it would contradict. Neither changes a class or a verdict.
 
 ## Decisions
-The rules and their reasons are in the [decision record](../../PDR.md#genome-check-rules-report-step-9-pipeline-s09). Also:
+The rules and their reasons are in the [decision record](../../docs/decision-record.md#genome-check-rules-report-step-9-pipeline-s09). Also:
 
 - Regions are extracted and searched with miniprot, not the whole genomes — miniprot reports only its best locus per query by default, and every locus is wanted.
 - The genome of an annotation's absence is searched in GAGA's when the assembly is shared — the same sequence.

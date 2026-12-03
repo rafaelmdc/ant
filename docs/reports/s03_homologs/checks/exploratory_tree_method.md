@@ -2,7 +2,7 @@
 
 **Question.** Which method can build each family's exploratory tree within the project's time, and does it give the same family as a full IQ-TREE search?
 
-**Answer.** Ag5 keeps the full IQ-TREE search (12 h 16 min; defining split UFBoot 97). None of six faster variants reproduced it: five placed the out-anchor GAPR-1 inside the family, and the sixth left the defining split at SH-like 0.127. For PLA1 (1,035 sequences), IQ-TREE was projected at 12–21 h even on a trimmed alignment. PLA1 therefore uses FastTree on an alignment without its near-empty columns. Its checks are in [family_boundary.md](family_boundary.md). Decided by the user on 20 November 2026 ([PDR, rules for homologue search](../../../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)).
+**Answer.** Ag5 keeps the full IQ-TREE search (12 h 16 min; defining split UFBoot 97). None of six faster variants reproduced it: five placed the out-anchor GAPR-1 inside the family, and the sixth left the defining split at SH-like 0.127. For PLA1 (1,035 sequences), IQ-TREE was projected at 12–21 h even on a trimmed alignment. PLA1 therefore uses FastTree on an alignment without its near-empty columns. Its checks are in [family_boundary.md](family_boundary.md). Decided by the user on 20 November 2026 ([PDR, rules for homologue search](../../../decision-record.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)).
 
 **Script and data.** In [exploratory_tree_method/](exploratory_tree_method/): the first run's tree and alignment summaries, the second run's progress lines, and the Ag5 tree variants. Scripts: `tree_runtime.py`, `tree_variants.sh` and `compare_trees.py`.
 

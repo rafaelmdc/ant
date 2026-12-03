@@ -314,7 +314,10 @@ def test_the_extra_domain_criterion():
     phrase = (
         "criterion decided 13 PLA1 isoforms of nine genes, none of them in the family, and no Ag5"
     )
-    assert says(TEXT, phrase) == [] and says((ROOT / "PDR.md").read_text(), phrase) == []
+    assert (
+        says(TEXT, phrase) == []
+        and says((ROOT / "docs/decision-record.md").read_text(), phrase) == []
+    )
 
 
 def test_the_outcomes_of_step_9():

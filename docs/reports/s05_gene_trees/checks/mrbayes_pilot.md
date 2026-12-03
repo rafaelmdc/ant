@@ -1,6 +1,6 @@
 # Gene-tree check: the MrBayes pilot
 
-**Question** (20 November 2026): how long does each stage of the agreed the alignment and gene trees method take per family, and how many MrBayes generations fit in the 3-hour budget per family ([PDR, rules for the alignment and gene trees](../../../../PDR.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05))?
+**Question** (20 November 2026): how long does each stage of the agreed the alignment and gene trees method take per family, and how many MrBayes generations fit in the 3-hour budget per family ([PDR, rules for the alignment and gene trees](../../../decision-record.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05))?
 
 **Answer.** MrBayes ran at 0.0154 s per generation for Ag5 and 0.0202 s for PLA1, with 8 chains in parallel and BEAGLE. The 3-hour caps are therefore 700,000 generations for Ag5 and 530,000 for PLA1 (`mrbayes_ngen`). After 50,000 generations, ASDSF was 0.058 for Ag5, falling steadily, and 0.081 for PLA1, not yet falling. **Neither family is likely to reach ASDSF < 0.01 within its cap**, so the runs will probably stop at the cap and their posterior probabilities will be secondary support to the ML trees, as agreed. Two findings affect the method choice:
 

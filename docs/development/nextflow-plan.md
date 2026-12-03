@@ -1,8 +1,8 @@
 # Later phase: modular Nextflow
 
-Implementation is deferred until the step scripts in `scripts/sNN_*/` (see the [design system](../docs/design_system.md)) have established working commands, data formats and curation decisions. Nextflow modules will wrap those `run.sh` steps rather than reimplement them. This directory currently contains the migration plan only; there is no runnable Nextflow entry point or configuration.
+Implementation is deferred until the step scripts in `scripts/sNN_*/` (see the [design system](../design_system.md)) have established working commands, data formats and curation decisions. Nextflow modules will wrap those `run.sh` steps rather than reimplement them. This note is the migration plan only; there is no runnable Nextflow entry point or configuration.
 
-The intended layout, when implemented, is:
+The intended layout, when implemented, is a top-level `workflow/` directory:
 
 ```text
 workflow/

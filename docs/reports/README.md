@@ -33,7 +33,7 @@ Each step report (`<step>/README.md`) has the same sections, so each part of the
 | `## Files` | Where each table, figure and data file is. |
 | `## Sources` | References cited by the step. |
 
-Decisions that changed the plan, with their reasons, are in the [project decision record](../../PDR.md). A method check's opening gives its question and answer, which is enough for a supplementary note or a reply to a reviewer.
+Decisions that changed the plan, with their reasons, are in the [project decision record](../decision-record.md). A method check's opening gives its question and answer, which is enough for a supplementary note or a reply to a reviewer.
 
 ## Layout of a step folder
 
@@ -51,4 +51,4 @@ docs/reports/<step>/
 
 `tests/layout/test_report_layout.py` enforces this layout. Bulk outputs stay in the ignored `results/` directory, and downloaded or intermediate data never belongs here.
 
-Planning documents and data findings are in [gaga_inventory.md](../development/gaga_inventory.md) and the [project decision record](../../PDR.md).
+Planning documents and data findings are in [gaga_inventory.md](../development/gaga_inventory.md) and the [project decision record](../decision-record.md).

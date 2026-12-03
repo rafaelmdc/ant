@@ -8,7 +8,7 @@ Pipeline step `s11_synthesis` · In the report: Tables 4, 5, S9, S10, S11a, S11b
 - `20261126T230732Z` (commit `7d30795`; [provenance record](../../../logs/s11_synthesis/20261126T230732Z/provenance.json)) used the ancestral-state reconstruction's old tier names (*called*, *favoured*, *unresolved*). Its tables are otherwise identical to this run's.
 - `20261126T224248Z` (commit `32ba113`; [provenance record](../../../logs/s11_synthesis/20261126T224248Z/provenance.json)). A final review found that some of its conclusions said more than the genome check and the ancestral-state reconstruction support. With the user's approval, C4 was reworded and marked *depends*, and C7 was split in two. The baseline of ant branches is now computed, and a change takes the weaker tier of its two ends.
 
-**Method:** the [s11 README](../../../scripts/s11_synthesis/README.md). The design was agreed with the user on 26 November 2026; the extension to hyaluronidase and DPP-IV is deferred ([PDR, gene-family scope](../../../PDR.md#gene-family-scope)).
+**Method:** the [s11 README](../../../scripts/s11_synthesis/README.md). The design was agreed with the user on 26 November 2026; the extension to hyaluronidase and DPP-IV is deferred ([PDR, gene-family scope](../../decision-record.md#gene-family-scope)).
 
 ## Summary
 

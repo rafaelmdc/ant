@@ -10,7 +10,7 @@ Pipeline step `s07_species_tree` · In the report: Figs. 5, A3–A4 · [Guide an
 
 The provenance records of the two earlier runs are 85 MB each, because they list every one of those files. They are kept locally but not committed.
 
-**Method and decisions:** [PDR, rules for species trees](../../../PDR.md#species-tree-rules-report-step-5-pipeline-s07) and the [s07 README](../../../scripts/s07_species_tree/README.md). The analysis is the smallest one the user judged scientifically acceptable on the only machine available, a 4-core laptop (22 November 2026). The run times behind each choice are in [checks/pilot.md](checks/pilot.md).
+**Method and decisions:** [PDR, rules for species trees](../../decision-record.md#species-tree-rules-report-step-5-pipeline-s07) and the [s07 README](../../../scripts/s07_species_tree/README.md). The analysis is the smallest one the user judged scientifically acceptable on the only machine available, a 4-core laptop (22 November 2026). The run times behind each choice are in [checks/pilot.md](checks/pilot.md).
 
 ## Summary
 

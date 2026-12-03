@@ -185,7 +185,7 @@ def test_step9_queue():
         count = Counter(r["reason"] for r in rows if r["family"] == FAMILIES[name])
         assert [int(c) for c in cells] == [count[r] for r in reasons]
         assert int(total) == sum(count.values())
-    assert says(TEXT, f"Step 9 receives {len(rows)} items") == []
+    assert says(TEXT, f"The genome check receives {len(rows)} items") == []
 
 
 def test_formicine_hits_and_the_weakest_member():

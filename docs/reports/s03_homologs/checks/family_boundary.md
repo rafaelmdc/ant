@@ -1,4 +1,4 @@
-# Step 3 check: how robust each family's boundary is
+# Homologue search check: how robust each family's boundary is
 
 **Question** (20 November 2026): PLA1's exploratory tree is FastTree with no IQ-TREE reference. On Ag5, fast trees erred at one spot: GAPR-1, an out-anchor, sat just outside the family and flipped inside ([validation](exploratory_tree_method.md#validation-on-ag5)). This check asks whether either family's final tree has such a fragile spot.
 

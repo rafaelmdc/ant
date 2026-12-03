@@ -56,7 +56,7 @@ def test_a_robust_event_off_the_tree_is_an_error():
 
 def test_the_title_gives_the_counts_and_says_unchecked():
     found = figure_data.title("a", "ag5", {**EVENTS, ("ag5", "B1", "duplications"): (4, 4)})
-    assert found == "Fig. S3a. Ag5: 5 duplications and 1 loss inferred, before the genome check"
+    assert found == "a. Ag5: 5 duplications and 1 loss inferred, before the genome check"
 
 
 def test_no_figure_text_names_a_pipeline_step():

@@ -259,7 +259,7 @@ def test_losses_sent_to_the_genome_check():
             f"The list has {len(rows)} rows",
             f"{both('robust_rows')} of them rest on a robust loss",
             f"In {both('no_copies')} the species has no copy",
-            f"In {both('in_step3_queue')}, Step 3",
+            f"In {both('in_step3_queue')}, the homologue search",
             f"all {summary['ag5']['species']} species are listed for Ag5 and "
             f"{summary['pla1']['species']} for PLA1",
         )

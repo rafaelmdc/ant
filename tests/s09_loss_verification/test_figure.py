@@ -62,7 +62,7 @@ def test_a_robust_loss_off_the_tree_is_an_error():
 
 def test_the_title_gives_the_familys_result():
     found = figure_data.title("a", "ag5", [verdict("B6", 3, 2), verdict("B2", 1, 1)])
-    assert found == "Fig. S4a. Ag5: 3 of 4 losses supported by the genomes"
+    assert found == "a. Ag5: 3 of 4 losses supported by the genomes"
 
 
 def test_no_figure_text_names_a_pipeline_step():

@@ -284,7 +284,7 @@ def test_comparison_ants_and_queue():
             TEXT,
             f"of the {g + r + u} disagreements, the genome agrees with GAGA in {g} and with "
             f"RefSeq in {r}, and {u} are unresolved",
-            f"wrong at {r} to {r + u} of the 41 loci compared in Step 3, "
+            f"wrong at {r} to {r + u} of the 41 loci compared in the homologue search, "
             f"and RefSeq at {g} to {g + u}",
         )
         == []

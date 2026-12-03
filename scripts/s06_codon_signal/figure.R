@@ -48,7 +48,7 @@ saturation <- function() {
             side = 3, line = 0.2, cex = 0.6)
     }
   }
-  mtext("Fig. 4a. Saturation by codon position", outer = TRUE, adj = 0, cex = 1, font = 2,
+  mtext("a. Saturation by codon position", outer = TRUE, adj = 0, cex = 1, font = 2,
         line = 1)
   par(xpd = NA)
   legend("bottomright", inset = c(0, 0), bty = "n", cex = 0.7, pch = class_pch,
@@ -75,7 +75,7 @@ agreement <- function() {
     # mtext, not axis labels: axis() silently drops labels that would touch.
     mtext(paste0(data, counts), side = 1, line = 0.8, at = x, padj = 1, cex = 0.62)
   }
-  mtext("Fig. 4b. Gene trees against the concatenated species tree", outer = TRUE, adj = 0,
+  mtext("b. Gene trees against the concatenated species tree", outer = TRUE, adj = 0,
         font = 2, line = 1.4)
   mtext(paste("Filled: deep nodes (spanning more than one subfamily).",
               "Open: shallow nodes (within one subfamily). Supported nodes under each label."),

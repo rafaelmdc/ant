@@ -1,8 +1,8 @@
-# s10_trait_evolution
+# s10_trait_evolution: Sting and venom (report step 10)
 
 ## Purpose
 
-Proposal Step 10, part 1: the tip states of the sting and of venom chemistry for the 56 ants, read from the literature and checked, as the input to the ancestral-state reconstruction on the species tree (part 2, still to come). The step turns the coding table into one probability matrix per character.
+The proposal's trait coding, part 1: the tip states of the sting and of venom chemistry for the 56 ants, read from the literature and checked, as the input to the ancestral-state reconstruction on the species tree (part 2, still to come). The step turns the coding table into one probability matrix per character.
 
 ## Inputs
 
@@ -12,7 +12,7 @@ Proposal Step 10, part 1: the tip states of the sting and of venom chemistry for
 
 ## Method
 
-The coding rules are in the [PDR, Step 10 rules](../../PDR.md#step-10-rules). Sting is `functional`, `reduced` or `lost`; chemistry is `protein`, `alkaloid`, `formic_acid` or `non_venom_defence`. A state comes from evidence on the species or on its genus, with the level recorded (`species`, `genus`, or, for one case, `subfamily`). A tip is `unknown`, one state, or two uncertain states `a|b`. The user decided on 21 November 2026 that the 20 genus-level states coded from a congener without a statement that the genus is uniform stay, labelled `genus`, and that the sting of Dolichoderinae, and only that, may be coded from a subfamily-wide statement, labelled `subfamily` (`SUBFAMILY_EXCEPTIONS` in `traits.py`); the state definitions were confirmed.
+The coding rules are in the [PDR, rules for the trait coding](../../PDR.md#sting-and-venom-coding-rules-report-step-10-pipeline-s10). Sting is `functional`, `reduced` or `lost`; chemistry is `protein`, `alkaloid`, `formic_acid` or `non_venom_defence`. A state comes from evidence on the species or on its genus, with the level recorded (`species`, `genus`, or, for one case, `subfamily`). A tip is `unknown`, one state, or two uncertain states `a|b`. The user decided on 21 November 2026 that the 20 genus-level states coded from a congener without a statement that the genus is uniform stay, labelled `genus`, and that the sting of Dolichoderinae, and only that, may be coded from a subfamily-wide statement, labelled `subfamily` (`SUBFAMILY_EXCEPTIONS` in `traits.py`); the state definitions were confirmed.
 
 `traits.py` (Python 3.13.18, from the `ant-py` lock file; standard library only) first checked both tables: each has the expected columns, every ant of the sample has exactly one row, `species` and `subfamily` match the sample, a known state has a level, a source and an evidence text, an `unknown` has none of them, every source key is defined and cited, and every source has a DOI or URL. Any error stopped the step, with one line per error. Then it wrote, for each character, a matrix of one row per tip in table order. A tip with *k* known states gave 1/*k* to each of them; an `unknown` tip gave 1/*n* to each of the *n* states of the character. The `_species_only` matrices treated a genus-level or subfamily-level state as `unknown`, so that the reconstruction can be repeated on species-level evidence alone. The summary counted tips by character, subfamily, state and level.
 

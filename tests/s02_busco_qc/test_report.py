@@ -134,7 +134,7 @@ def test_the_outcomes_of_later_steps():
     assert (
         says(
             TEXT,
-            "the one robust PLA1 loss on that branch (Step 9: supported by both genomes)",
+            "the one robust PLA1 loss on that branch (the genome check: supported by both genomes)",
             "the two robust PLA1 losses shared by Atta cephalotes and A. colombica are unresolved",
         )
         == []

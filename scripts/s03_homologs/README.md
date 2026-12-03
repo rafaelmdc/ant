@@ -1,7 +1,7 @@
-# s03_homologs
+# s03_homologs: Homologue search and family delimitation (report steps 3–4)
 
 ## Purpose
-Builds the Ag5 and PLA1 gene sets that Steps 4–11 analyse, defined by sequence, Pfam domain and tree rather than by gene names. It also measures how much the annotation method changes the counts, using the 13 ants annotated by both GAGA and RefSeq. Implements proposal Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)) under the rules in [PDR § Step 3 rules](../../PDR.md#step-3-rules). Every decision is made by a written rule: no case is judged by hand.
+Builds the Ag5 and PLA1 gene sets that the later steps analyse, defined by sequence, Pfam domain and tree rather than by gene names. It also measures how much the annotation method changes the counts, using the 13 ants annotated by both GAGA and RefSeq. Implements the proposal's homologue search ([#14](https://github.com/rafaelmdc/ant/issues/14)) under the rules in [PDR § rules for the homologue search](../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03). Every decision is made by a written rule: no case is judged by hand.
 
 ## Inputs
 - `data/raw/` (from `s01_download`), verified against `data/checksums/raw.sha256` before use:
@@ -30,15 +30,15 @@ For each family in `s03_homologs.families`:
    - If an out-anchor fell among the in-anchors, the step stopped and named it.
    - The support of the defining split was recorded, and flagged as weak below the method's threshold: `min_ufboot` (95) for IQ-TREE, `min_sh_support` (0.95) for FastTree. A member was *uncertain* when it lay in no clade at or above that threshold that sits within the family and holds an in-anchor.
 7. **After the tree.**
-   - A member with an extra domain was left out of the analysed set (the proposal's single-domain rule), but counted separately and listed for Step 9.
-   - A member with a repeated domain stayed in, counted once, and was listed for Step 9.
+   - A member with an extra domain was left out of the analysed set (the proposal's single-domain rule), but counted separately and listed for the genome check.
+   - A member with a repeated domain stayed in, counted once, and was listed for the genome check.
    - A member with an incomplete domain stayed in as a fragment.
 8. **Comparison and tables.** Members were counted per dataset. For the ants with both annotations, counts were compared, and in those sharing an assembly (≥ `shared_assembly_min_pct`, 90%, of the GAGA genome in identical RefSeq sequences, from `s01`), loci were compared.
    - Scaffolds were paired by identical sequence digest.
    - Two genes were linked when on paired scaffolds, on the same strand and overlapping.
    - Each linked group was classed as a match, a split or merge in GAGA, complex, GAGA-only, RefSeq-only or not comparable.
-   - No count was changed: GAGA's is the one analysed, and RefSeq-only loci go to Step 9.
-   - In the ants with a different RefSeq assembly, loci cannot be paired. When RefSeq had more members than GAGA, every RefSeq member was listed for Step 9, and in every comparison ant a GAGA fragment beside a complete RefSeq copy was listed too (PDR: a copy absent or fragmented in GAGA but intact in RefSeq goes to Step 9).
+   - No count was changed: GAGA's is the one analysed, and RefSeq-only loci go to the genome check.
+   - In the ants with a different RefSeq assembly, loci cannot be paired. When RefSeq had more members than GAGA, every RefSeq member was listed for the genome check, and in every comparison ant a GAGA fragment beside a complete RefSeq copy was listed too (PDR: a copy absent or fragmented in GAGA but intact in RefSeq goes to the genome check).
 
 Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were cached in `data/cache/s03_homologs/` and reused only when every result-affecting input was unchanged (design system §3). The rules ran in `ant-py` (Python 3.13, standard library only), the tools in `ant-phylo` and `ant-signalp`.
 
@@ -52,7 +52,7 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 - **Exploratory tree per family: IQ-TREE for Ag5, FastTree for PLA1** (decided by the user, 20 November 2026). [Evidence and literature](../../docs/reports/s03_homologs/checks/exploratory_tree_method.md).
   - IQ-TREE 2 with LG/WAG/JTT + G and 1000 ultrafast bootstraps took 12 h 16 min for Ag5's 342 sequences (975 iterations; UFBoot never converged). Even after trimming, PLA1's 1,035 sequences projected to 12–21 h.
   - Six faster trees of Ag5 were checked against the IQ-TREE family, and all failed. Five put the out-anchor GAPR-1 just inside the in-anchors' group, and the sixth left the defining split at SH-like 0.127, although they kept the family's members together (the sixth lost six of the 151). Ag5 therefore keeps its IQ-TREE tree.
-  - PLA1 uses FastTree, and has no full IQ-TREE reference, a stated limitation. Four other fast trees give the same 138 members: FastTree on the untrimmed alignment, FastTree's slower search on both alignments, and IQ-TREE's fast search. On Ag5, every fast tree disagreed. PLA1's boundary has no out-anchor or named PLA1 nearby ([check](../../docs/reports/s03_homologs/checks/family_boundary.md)), and an out-anchor inside the family would stop the step. This tree only decides membership: Steps 4–5 build the analysed trees with IQ-TREE and MrBayes.
+  - PLA1 uses FastTree, and has no full IQ-TREE reference, a stated limitation. Four other fast trees give the same 138 members: FastTree on the untrimmed alignment, FastTree's slower search on both alignments, and IQ-TREE's fast search. On Ag5, every fast tree disagreed. PLA1's boundary has no out-anchor or named PLA1 nearby ([check](../../docs/reports/s03_homologs/checks/family_boundary.md)), and an out-anchor inside the family would stop the step. This tree only decides membership: the alignment and gene trees build the analysed trees with IQ-TREE and MrBayes.
   - Only near-empty columns are removed for FastTree (Ag5: 2,262 to 359 columns, keeping 94% of residues), because aggressive filtering often worsens single-gene trees. SH-like supports run higher than bootstraps, so the 0.95 threshold is strict.
 - **Pinned threads:** MAFFT and FastTree run on one thread, and IQ-TREE on a fixed 8 (`exploratory_threads`), because their results can depend on the thread count.
 - **BLAST and RefSeq genes:** BLAST is single-threaded (ties broken in a fixed order). RefSeq genes are grouped by NCBI GeneID, as the proposal says, not by gene symbol.
@@ -66,7 +66,7 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 - `results/s03_homologs/copy_number.tsv`: members per dataset and family, with fragments, uncertain, repeated-domain and extra-domain counts, and BUSCO completeness.
 - `results/s03_homologs/names_vs_homology.tsv`: RefSeq product names against family status.
 - `results/s03_homologs/annotation_comparison.tsv` and `locus_comparison.tsv`: the GAGA vs RefSeq comparison.
-- `results/s03_homologs/step9_queue.tsv`: what the Step 9 genome search must check, with a reason: `absent`, `extra_domain_in_family`, `repeated_domain`, `refseq_only_locus` (shared assembly), `refseq_surplus` (different assembly, RefSeq has more members) or `fragment_in_gaga` (a GAGA fragment beside a complete RefSeq copy).
+- `results/s03_homologs/step9_queue.tsv`: what the genome search of the genome check must check, with a reason: `absent`, `extra_domain_in_family`, `repeated_domain`, `refseq_only_locus` (shared assembly), `refseq_surplus` (different assembly, RefSeq has more members) or `fragment_in_gaga` (a GAGA fragment beside a complete RefSeq copy).
 - `data/cache/s03_homologs/<key>/`: the tool jobs (ignored by Git).
 
 ## Run
@@ -75,7 +75,7 @@ Tool jobs (BLAST per proteome, Pfam pressing, hmmscan, SignalP, the tree) were c
 After a run, from the repository root:
 
 - `make checks-s03` (the run in `results/`, by its `.done`) checks the outputs: anchors, support, the decision log, the FASTA, the copy-number table and the *S. invicta* reference models. It exits 1 on any failure.
-- `make fig-s1` (`figure.sh` into `docs/reports/s03_homologs/figures/fig_s1`) draws supplementary Fig. S1: one PNG per family and a PDF with one panel per page (`figure_tips.py`, then `figure_trees.R` in `ant-r`).
+- `make fig-s1` (`figure.sh` into `docs/reports/s03_homologs/figures/fig_s1`) draws supplementary Figs. A1–A2 (pipeline Fig. S1): one PNG per family and a PDF with one panel per page (`figure_tips.py`, then `figure_trees.R` in `ant-r`).
 
 Checks of method choices, each with its report:
 
@@ -83,4 +83,4 @@ Checks of method choices, each with its report:
 - [Domain coverage](../../docs/reports/s03_homologs/checks/domain_coverage.md): `domain_coverage.sh` and `domain_coverage.py` (`make domain-coverage-s03`), and `compare_family_genes.py` for the family before and after the rule change.
 - [Family boundary](../../docs/reports/s03_homologs/checks/family_boundary.md): `boundary_margin.py`.
 
-Results of the run used: [Step 3 report](../../docs/reports/s03_homologs/README.md) (`s03_homologs/20261120T150035Z`).
+Results of the run used: [report of the homologue search](../../docs/reports/s03_homologs/README.md) (`s03_homologs/20261120T150035Z`).

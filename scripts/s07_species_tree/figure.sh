@@ -15,8 +15,8 @@ out="$(realpath -m "$1")" here="$ANT_ROOT/scripts/s07_species_tree"
 results="$ANT_ROOT/results/s07_species_tree"
 mkdir -p "$out"
 rel() { realpath --relative-to="$ANT_ROOT" "$1"; }
-declare -A title=([concat]="Fig. 1. Species tree (concatenation)"
-  [astral]="Fig. 1b. Species tree (ASTRAL)")
+declare -A title=([concat]="a. Species tree (concatenation)"
+  [astral]="b. Species tree (ASTRAL)")
 declare -A support=([concat]="SH-aLRT" [astral]="local posterior probability")
 n_trees="$(wc -l <"$results/genetrees.nwk")"
 n_concat="$(wc -l <"$results/concat_genes.txt")"

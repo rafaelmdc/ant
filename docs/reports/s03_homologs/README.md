@@ -1,4 +1,6 @@
-# Step 3: the Ag5 and PLA1 gene sets
+# Homologue search and family delimitation (report steps 3–4): the Ag5 and PLA1 gene sets
+
+Pipeline step `s03_homologs` · In the report: Figs. 2, 4, A1–A2; Tables 2, S3, S4, S5, S12 · [Guide and glossary](../../README.md#glossary)
 
 Produced by run `s03_homologs/20261120T150035Z` (commit `77de960`, clean working tree, status success). Its provenance record is [logs/s03_homologs/20261120T150035Z/provenance.json](../../../logs/s03_homologs/20261120T150035Z/provenance.json). All 34 [checks](checks/run_checks.tsv) pass (`scripts/s03_homologs/checks.py`).
 
@@ -9,7 +11,7 @@ Four earlier runs led to it, each with a committed provenance record:
 - `20261120T103611Z` stopped at the family rule: its FastTree Ag5 tree failed the validation.
 - `20261120T144042Z` ran with the per-family trees and the flat 0.8 domain rule.
 
-The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain coverage report](checks/domain_coverage.md) give the reasons. Method and decisions: [Step 3 rules](../../../PDR.md#step-3-rules) and the [s03 README](../../../scripts/s03_homologs/README.md).
+The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain coverage report](checks/domain_coverage.md) give the reasons. Method and decisions: [rules for the homologue search](../../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03) and the [s03 README](../../../scripts/s03_homologs/README.md).
 
 ## Summary
 
@@ -19,16 +21,16 @@ The [exploratory tree report](checks/exploratory_tree_method.md) and the [domain
 - **Absences from the annotations.**
   - Ag5: all 11 Formicinae and *Leptogenys diminuta*; outgroups *Polistes canadensis* and *Apis mellifera*.
   - PLA1: *Paraponera clavata* and *Harpegnathos saltator*; outgroups *Apis mellifera* and *Nasonia vitripennis*.
-  - Every one of these datasets is at least 95.4% BUSCO-complete. Each absence stays an annotation absence until the Step 9 genome search ([outcome](../s09_loss_verification/README.md#absences-table-1)).
+  - Every one of these datasets is at least 95.4% BUSCO-complete. Each absence stays an annotation absence until the genome search of the genome check ([outcome](../s09_loss_verification/README.md#absences-table-s13-in-the-report)).
 - **Names do not track homology.** Of the RefSeq proteins named for a family, 66% (Ag5) and 60% (PLA1) fall outside it.
-- **Step 9** receives 51 items to check in the genomes ([outcome](../s09_loss_verification/README.md#comparison-ants-and-step-3s-queue)).
+- **The genome check** receives 51 items to check in the genomes ([outcome](../s09_loss_verification/README.md#comparison-ants-and-the-homologue-searchs-queue)).
 - All 34 checks on the run pass.
 
 ## Methods
 
-Every keep or drop follows a rule written before the run, and is logged with that rule ([PDR](../../../PDR.md#step-3-rules)). No case was decided by hand.
+Every keep or drop follows a rule written before the run, and is logged with that rule ([PDR](../../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)). No case was decided by hand.
 
-1. **Search.** BLASTp 2.17.0 (Camacho et al. 2009) of Sol i 3 (P35778) for Ag5 and Sol i 1 (Q68KK0) for PLA1. It ran against all 73 proteomes of Step 1: the 60 sample datasets and the RefSeq annotations of the 13 comparison ants. Settings: E ≤ 1e-5, every protein of every gene model, no low-complexity filter, one thread.
+1. **Search.** BLASTp 2.17.0 (Camacho et al. 2009) of Sol i 3 (P35778) for Ag5 and Sol i 1 (Q68KK0) for PLA1. It ran against all 73 proteomes of the download: the 60 sample datasets and the RefSeq annotations of the 13 comparison ants. Settings: E ≤ 1e-5, every protein of every gene model, no low-complexity filter, one thread.
 2. **Domains.** HMMER 3.4 `hmmscan --cut_ga` (Eddy 2011) against Pfam 39.0 (Mistry et al. 2021).
    - A candidate needs the family's domain: CAP PF00188 for Ag5, Lipase PF00151 for PLA1.
    - A domain is complete when it covers at least 0.8 times the lowest coverage among the family's in-anchors, scanned the same way. This gives 0.8 for Ag5 and 0.424 for PLA1, because Sol i 1 covers only 53% of the Lipase model ([check](checks/domain_coverage.md)).
@@ -41,7 +43,7 @@ Every keep or drop follows a rule written before the run, and is logged with tha
    - **Ag5 tree:** IQ-TREE 2 (Minh et al. 2020) with ModelFinder (Kalyaanamoorthy et al. 2017), limited to LG, WAG and JTT with gamma rates, and 1000 ultrafast bootstraps (Hoang et al. 2018). The defining split needs UFBoot ≥ 95.
    - **PLA1 tree:** FastTree 2 (Price et al. 2010), LG + gamma, after trimAl `-gt 0.1` (Capella-Gutiérrez et al. 2009). The defining split needs SH-like support ≥ 0.95.
    - The reason for using two methods, and the checks on the PLA1 tree, are in the [exploratory tree report](checks/exploratory_tree_method.md) and the [family boundary report](checks/family_boundary.md).
-6. **Single-domain rule.** A family member with an extra domain is left out of the analysed set but counted and queued for Step 9.
+6. **Single-domain rule.** A family member with an extra domain is left out of the analysed set but counted and queued for the genome check.
 
 Only the 60 sample datasets enter the gene sets. The RefSeq annotations of the 13 comparison ants are used only to measure how much the annotation method changes the counts.
 
@@ -60,7 +62,7 @@ The exploratory tree settles it by ancestry. It holds every candidate from all 7
 
 The family is the smallest clade that holds both venom references and neither non-venom relative. Each candidate is then in or out by where it sits, and one rule decides all of them at once. The support of the edge that defines the family measures how sure that boundary is.
 
-The tree has no other use. It is not the gene tree analysed later. Steps 4–5 align the family members of the 60 sample datasets again, alone and with MAFFT L-INS-i, and build the gene trees from that alignment ([PDR](../../../PDR.md)).
+The tree has no other use. It is not the gene tree analysed later. The alignment and gene trees align the family members of the 60 sample datasets again, alone and with MAFFT L-INS-i, and build the gene trees from that alignment ([PDR](../../../PDR.md)).
 
 ## Results
 
@@ -86,7 +88,7 @@ In the ten shared-assembly ants, the members were also paired by genomic locus (
 | PLA1 | 22 | 16 | 5 | 1 | 0 | 0 |
 | Both | 41 | 26 (63%) | 9 | 4 | 1 | 1 |
 
-So **37% of loci (15 of 41) differ between the two annotations of the same genome.** Most of these are a copy that only one annotation has: 9 in RefSeq only and 4 in GAGA only. Equal counts can hide this: an ant can have the same count in both annotations with different loci. As decided, GAGA remains the annotation analysed for all 13 ants ([PDR](../../../PDR.md#data-and-annotation)). The RefSeq-only loci (9) and the RefSeq surplus in the different-assembly ants (8 PLA1 members) are queued for the Step 9 genome search.
+So **37% of loci (15 of 41) differ between the two annotations of the same genome.** Most of these are a copy that only one annotation has: 9 in RefSeq only and 4 in GAGA only. Equal counts can hide this: an ant can have the same count in both annotations with different loci. As decided, GAGA remains the annotation analysed for all 13 ants ([PDR](../../../PDR.md#data-and-annotation)). The RefSeq-only loci (9) and the RefSeq surplus in the different-assembly ants (8 PLA1 members) are queued for the genome search of the genome check.
 
 The *S. invicta* checks confirm the isoform rule. In both annotations, the venom references' own genes were kept with full-length models: Sol i 3 as `Sinv_g12585_i2` and NP_001291520.1 (234 aa), and Sol i 1 as `Sinv_g04017_i3` and NP_001291510.1 (346 aa). GAGA's representative-protein file would have given a 198-aa Ag5 and a 577-aa PLA1 model ([checks](checks/run_checks.tsv)).
 
@@ -104,7 +106,7 @@ The 60 sample datasets are 56 ants and 4 outgroups ([copy_number.tsv](tables/cop
   - Among the outgroups, Ag5 is absent from *Polistes canadensis* and *Apis mellifera*.
   - The formicine BLAST hits do not fail on score: the best reach bitscore 139, and included ant members go down to 87. They fail because they fall outside the anchored clade, lack a signal peptide or lack the CAP domain.
 - **PLA1 is absent from *Paraponera clavata* and *Harpegnathos saltator*** (both annotations for *H. saltator*). Among the outgroups, it is absent from *Apis mellifera* and *Nasonia vitripennis*.
-- **None of these datasets is below the BUSCO threshold:** all are at 95.4–99.4% complete. Every absence goes to Step 9 as an annotation absence to be checked in the genome, not as a loss.
+- **None of these datasets is below the BUSCO threshold:** all are at 95.4–99.4% complete. Every absence goes to the genome check as an annotation absence to be checked in the genome, not as a loss.
 - **Annotation status within the family:**
   - Fragments, with a domain below the completeness bar, occur only in Ag5: 4 members in the sample.
   - Repeated-domain members, possible merges of neighbouring copies, number 3 for Ag5 and 6 for PLA1.
@@ -121,9 +123,9 @@ RefSeq product names, crossed with family membership ([names_vs_homology.tsv](ta
 
 **Names do not track homology.** Of the RefSeq proteins named for the family, 66% (Ag5) and 60% (PLA1) fall outside it by the step's rules. Most sit elsewhere in the tree; the rest are not secreted or are other isoforms of a kept gene. A few family members are only "uncharacterized". The [family boundary report](checks/family_boundary.md) shows that the named PLA1s left out are not near the family boundary.
 
-### Step 9 queue
+### Queue for the genome check
 
-51 items ([step9_queue.tsv](tables/step9_queue.tsv); their verdicts are in the [Step 9 report](../s09_loss_verification/README.md#comparison-ants-and-step-3s-queue)):
+51 items ([step9_queue.tsv](tables/step9_queue.tsv); their verdicts are in the [genome-check report](../s09_loss_verification/README.md#comparison-ants-and-the-homologue-searchs-queue)):
 
 | Family | Absent | RefSeq-only locus | RefSeq surplus (different assembly) | Repeated domain | Total |
 | --- | --- | --- | --- | --- | --- |
@@ -132,13 +134,13 @@ RefSeq product names, crossed with family membership ([names_vs_homology.tsv](ta
 
 "Absent" counts a dataset without members, including the RefSeq annotations of the comparison ants (for example the three formicines among the 13). The repeated-domain items include those in the comparison annotations.
 
-### Supplementary Fig. S1
+### Appendix Figs. A1–A2 (pipeline Fig. S1)
 
-![Fig. S1A. Ag5 exploratory tree](figures/fig_s1/fig_s1a_ag5.png)
+![Fig. A1. Ag5 exploratory tree](figures/fig_s1/fig_s1a_ag5.png)
 
-![Fig. S1B. PLA1 exploratory tree](figures/fig_s1/fig_s1b_pla1.png)
+![Fig. A2. PLA1 exploratory tree](figures/fig_s1/fig_s1b_pla1.png)
 
-**Fig. S1. The exploratory trees that define the Ag5 and PLA1 families.**
+**Figs. A1–A2. The exploratory trees that define the Ag5 and PLA1 families.**
 
 - **(A) Ag5:** IQ-TREE (LG/WAG/JTT + G by ModelFinder, 1000 ultrafast bootstraps) on 338 candidates and 4 anchors.
 - **(B) PLA1:** FastTree (LG + gamma) on 1,031 candidates and 4 anchors, after removing alignment columns with residues in fewer than 10% of sequences.
@@ -165,10 +167,10 @@ The figure was drawn with ape 5.8-1 (Paradis & Schliep 2019) by `scripts/s03_hom
 
 ## Interpretation
 
-- These gene sets are homologs by sequence, domain, secretion signal and tree position. **A retained gene is not evidence that its protein is in venom or active there.** An absence here is an absence from an annotation, not a gene loss, until Step 9 has searched the genome. *Outcome ([Step 9](../s09_loss_verification/README.md)):* of the 18 absences in the sample, 11 are deletions, one is a pseudogene and six are unresolved.
+- These gene sets are homologs by sequence, domain, secretion signal and tree position. **A retained gene is not evidence that its protein is in venom or active there.** An absence here is an absence from an annotation, not a gene loss, until the genome check has searched the genome. *Outcome ([the genome check](../s09_loss_verification/README.md)):* of the 18 absences in the sample, 11 are deletions, one is a pseudogene and six are unresolved.
 - **The annotation method changes the counts.** In the same genome, GAGA and RefSeq disagree on about a third of loci. Copy-number differences between species of this size must therefore be read against annotation error, which is why the comparison is reported first.
-- **The Formicinae pattern needs Step 9 before any reading.** No formicine annotation has an Ag5 member, in eleven species from both sources. The pattern is consistent across sources and well-assembled genomes, but it is only an annotation pattern until then. *Outcome ([Step 9](../s09_loss_verification/README.md)):* nine of the 11 formicine genomes hold no locus that could be Ag5, and two (*Nylanderia fulva* and *Camponotus vicinus*) hold an undetermined one.
-- **Ag5 copy number varies more than PLA1** (0–13 against 0–6). The 13 Ag5 copies of *Leptanilla* sp., from a fragmented genome, are a case for checking merged or split models in Step 9 before reading them as duplications. *Outcome ([Step 9](../s09_loss_verification/README.md)):* each of the 13 has its own locus in the genome, ten intact and three with one in-frame stop, and five lie in two tandem clusters. Unmerged haplotypes and split gene models were not tested: a locus counts as intact against its own copy, however short.
+- **The Formicinae pattern needs the genome check before any reading.** No formicine annotation has an Ag5 member, in eleven species from both sources. The pattern is consistent across sources and well-assembled genomes, but it is only an annotation pattern until then. *Outcome ([the genome check](../s09_loss_verification/README.md)):* nine of the 11 formicine genomes hold no locus that could be Ag5, and two (*Nylanderia fulva* and *Camponotus vicinus*) hold an undetermined one.
+- **Ag5 copy number varies more than PLA1** (0–13 against 0–6). The 13 Ag5 copies of *Leptanilla* sp., from a fragmented genome, are a case for checking merged or split models in the genome check before reading them as duplications. *Outcome ([the genome check](../s09_loss_verification/README.md)):* each of the 13 has its own locus in the genome, ten intact and three with one in-frame stop, and five lie in two tandem clusters. Unmerged haplotypes and split gene models were not tested: a locus counts as intact against its own copy, however short.
 
 ## Files
 
@@ -182,7 +184,7 @@ The figure was drawn with ape 5.8-1 (Paradis & Schliep 2019) by `scripts/s03_hom
   - [annotation_comparison.tsv](tables/annotation_comparison.tsv) and [locus_comparison.tsv](tables/locus_comparison.tsv): GAGA against RefSeq in the 13 comparison ants.
   - [names_vs_homology.tsv](tables/names_vs_homology.tsv): RefSeq product names against family status.
   - [step9_queue.tsv](tables/step9_queue.tsv): what the genome search must check.
-- [figures/fig_s1/](figures/fig_s1/): supplementary Fig. S1 (one PNG per panel, a PDF with both) and the tables it was drawn from.
+- [figures/fig_s1/](figures/fig_s1/): supplementary Figs. A1–A2 (one PNG per panel, a PDF with both) and the tables it was drawn from.
 - [checks/](checks/): the checks on the run and on the method, each with its data in a folder of the same name.
   - [run_checks.tsv](checks/run_checks.tsv): the 34 checks on this run (`checks.py`).
   - [exploratory_tree_method.md](checks/exploratory_tree_method.md): why Ag5 uses IQ-TREE and PLA1 FastTree, with runtimes and the tree variants.

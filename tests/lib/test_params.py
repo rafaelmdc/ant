@@ -72,8 +72,8 @@ def test_real_params_file_has_required_keys():
         "s09_loss_verification.threads": 1,
         "s10b_ancestral_states.stochastic_maps": 500,
         "s10b_ancestral_states.iqtree_threads": 4,
-        "s10b_ancestral_states.call": 0.95,
-        "s10b_ancestral_states.favour": 0.70,
+        "s10b_ancestral_states.strong": 0.95,
+        "s10b_ancestral_states.likely": 0.70,
         "s10b_ancestral_states.aic_tie": 2,
         "s10b_ancestral_states.fit_starts": 4,
     }

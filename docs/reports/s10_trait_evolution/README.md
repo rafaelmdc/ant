@@ -1,6 +1,8 @@
-# Step 10: sting and venom tip states
+# Sting and venom (report step 10): sting and venom tip states
 
-**Run.** Produced by run `s10_trait_evolution/20261126T010413Z` (commit `9a27e28`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv` after the user's review. Its provenance record is [logs/s10_trait_evolution/20261126T010413Z/provenance.json](../../../logs/s10_trait_evolution/20261126T010413Z/provenance.json). This is part 1 of Step 10: the tip states. The ancestral-state reconstruction (part 2) comes next.
+Pipeline step `s10_trait_evolution` · In the report: Table S8 · [Guide and glossary](../../README.md#glossary)
+
+**Run.** Produced by run `s10_trait_evolution/20261126T010413Z` (commit `9a27e28`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv` after the user's review. Its provenance record is [logs/s10_trait_evolution/20261126T010413Z/provenance.json](../../../logs/s10_trait_evolution/20261126T010413Z/provenance.json). In the proposal this was part 1 of its trait-evolution step: the tip states. The report treats it as step 10, and the ancestral-state reconstruction as step 11 ([report](../s10b_ancestral_states/README.md)).
 
 **Earlier runs.**
 - `20261126T004940Z` (commit `23ce89a`, status success) produced the five tables with 2 rows still `draft`; its [provenance record](../../../logs/s10_trait_evolution/20261126T004940Z/provenance.json) stays committed.
@@ -9,7 +11,7 @@
 - `20261121T194252Z` (commit `0f4276e`, status success) produced the five tables from the table before the user's review decisions of 21 November (no dolichoderine sting state, 19 uniform sting tips); its [provenance record](../../../logs/s10_trait_evolution/20261121T194252Z/provenance.json) stays committed.
 - `20261121T192557Z` (commit `c3560ae`, status success) produced the same five tables from the table before the final-review fixes; its [provenance record](../../../logs/s10_trait_evolution/20261121T192557Z/provenance.json) stays committed.
 
-**Method and decisions:** [PDR, Step 10 rules](../../../PDR.md#step-10-rules) and the [s10 README](../../../scripts/s10_trait_evolution/README.md).
+**Method and decisions:** [PDR, rules for trait coding](../../../PDR.md#sting-and-venom-coding-rules-report-step-10-pipeline-s10) and the [s10 README](../../../scripts/s10_trait_evolution/README.md).
 
 **Status: 56 rows reviewed, 0 draft.** The user checked every state against its sources (24–25 November 2026; see Review below). Every row is `reviewed`.
 
@@ -36,7 +38,7 @@
 
 ## Methods
 
-**Coding rules.** The rules were decided by the user on 21 November 2026 ([PDR, Step 10 rules](../../../PDR.md#step-10-rules)).
+**Coding rules.** The rules were decided by the user on 21 November 2026 ([PDR, rules for trait coding](../../../PDR.md#sting-and-venom-coding-rules-report-step-10-pipeline-s10)).
 - Sting: `functional`, the sting is present and used to pierce and inject; `reduced`, the sting is present but vestigial, or cannot pierce, or is used only to smear or daub; `lost`, there is no sting (for example an acidopore in its place).
 - Chemistry: `protein`, venom mainly peptides and proteins; `alkaloid`, venom dominated by alkaloids (piperidines, pyrrolidines, indolizidines, and others); `formic_acid`, venom dominated by formic acid; `non_venom_defence`, the venom gland is reduced and the main chemical defence comes from another gland (for example pygidial-gland iridoids). The fourth chemistry state was added by user decision on 21 November 2026.
 - Level: each state comes from evidence on the species (`species`) or on a congener (`genus`), and the level is recorded. The first rule asked for a congener's state only when the literature describes the genus as uniform. That uniformity condition was not applied to 24 of the 30 genus-level states; the user decided to keep them (21 November 2026), so all 30 are labelled `genus` and the species-only matrices leave them out.

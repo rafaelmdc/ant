@@ -5,6 +5,8 @@ Status: Scope agreed by all three group members. Professor review pending.
 
 The plan is the [project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf) with the changes recorded below. Where this record and the PDF differ, this record applies. The [changelog](CHANGELOG.md) records when and why each decision was made. A rule in this record does not by itself mean that its analysis has been run; what has been run is in [Next steps](#next-steps).
 
+This record was kept while the work ran and uses the proposal's numbering: "Step N" is pipeline step `sNN` ("Step 10b" is `s10b`), and "Fig. 1–4" and "Fig. S1–S7" are pipeline figure labels. The section headings give the report's step names, and the [glossary of the guide](docs/README.md#glossary) maps both numberings to the report's.
+
 ## Changes to the proposal
 
 | Topic | Proposal v2 | Agreed |
@@ -13,7 +15,7 @@ The plan is the [project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf) w
 | Annotation source | RefSeq only | **GAGA study annotations for the 50 ants that have them**; RefSeq for the other 6 ants and the outgroups |
 | Gene families | Ag5; PLA1 optional | **Core: Ag5 and PLA1.** Extension, after the core: hyaluronidase and DPP-IV |
 | One protein per gene | Longest isoform per gene | **Choose by domain completeness and match to the reference**, using the full gene set (see below) |
-| Family definition (Step 3) | The clade containing Sol i 3 and Ves v 5 "plus its close relatives" | **The smallest group with all in-anchors and no out-anchors**, decided by written rules only, with no case judged by hand ([Step 3 rules](#step-3-rules)) |
+| Family definition (Step 3) | The clade containing Sol i 3 and Ves v 5 "plus its close relatives" | **The smallest group with all in-anchors and no out-anchors**, decided by written rules only, with no case judged by hand ([Step 3 rules](#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)) |
 | Outgroups, methods, other steps | As written | Unchanged |
 
 ## Questions
@@ -55,7 +57,7 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 † in both the proposal and Rafael's 38-ant GAGA sample. ‡ from the proposal only. Unmarked: from the GAGA sample only. GAGA lists *Mycetomoellerius zeteki* as *Trachymyrmex zeteki*.
 
 - **Outgroups (RefSeq):** *Vespula vulgaris* GCF_905475345.1, *Polistes canadensis* GCF_001313835.1, *Apis mellifera* GCF_003254395.2 and *Nasonia vitripennis* GCF_009193385.2. *Drosophila* is no longer used.
-- **Quality exceptions:** see [inventory findings](docs/gaga_inventory.md#quality-exceptions-and-identity-checks). These are the Proceratiinae (protein BUSCO 81–84%), the fragmented *Leptanilla* and *Typhlomyrmex*, and provisional names. They stay in the sample. The Step 2 rule (BUSCO below 90% means absences are unreliable until verified) applies to them. Step 2 found exactly two datasets below 90%, *Proceratium* GAGA-0537 (83.0%) and *Probolomyrmex* GAGA-0580 (80.7%); all others are at 91.7% or above ([report](docs/reports/s02_busco_qc/README.md)).
+- **Quality exceptions:** see [inventory findings](docs/development/gaga_inventory.md#quality-exceptions-and-identity-checks). These are the Proceratiinae (protein BUSCO 81–84%), the fragmented *Leptanilla* and *Typhlomyrmex*, and provisional names. They stay in the sample. The Step 2 rule (BUSCO below 90% means absences are unreliable until verified) applies to them. Step 2 found exactly two datasets below 90%, *Proceratium* GAGA-0537 (83.0%) and *Probolomyrmex* GAGA-0580 (80.7%); all others are at 91.7% or above ([report](docs/reports/s02_busco_qc/README.md)).
 - **Effect on the proposal's limitations:**
   - Myrmeciinae, Ectatomminae and the poneroid subfamilies are now represented.
   - Dolichoderinae has 4 species instead of 1, which strengthens the Formicinae-vs-Dolichoderinae comparison in Q3.
@@ -64,7 +66,7 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 
 ## Data and annotation
 
-- **GAGA (50 ants).** Per-species bundles in the study archive on ERDA ([access and layout](docs/gaga_inventory.md#original-study-annotations-on-erda)). Each bundle holds proteins, CDS, GFF3 and the soft-masked genome.
+- **GAGA (50 ants).** Per-species bundles in the study archive on ERDA ([access and layout](docs/development/gaga_inventory.md#original-study-annotations-on-erda)). Each bundle holds proteins, CDS, GFF3 and the soft-masked genome.
   - GAGA re-annotated the NCBI-derived genomes with its own pipeline, so these 50 ants share one annotation method.
   - Use each bundle's genome together with its own annotation, both in Step 9 and for gene positions.
 - **RefSeq (6 ants + 4 outgroups).** From the NCBI FTP server, with NCBI's original filenames and MD5 checksums (decided 17 November 2026, instead of the proposal's NCBI Datasets tool, which renames files; see the [s01 README](scripts/s01_download/README.md)).
@@ -74,13 +76,13 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 - **Use of the comparison set (decided 19 November 2026).** BUSCO counts conserved single-copy genes, which every pipeline annotates well. Ag5 and PLA1 are fast-evolving multi-copy families, often in tandem, where pipelines differ most: they merge neighbouring copies, split one gene, or miss a copy. BUSCO's agreement between GAGA and RefSeq therefore does not show that they agree on these two families; only counting them in both does.
   - GAGA's annotation stays the one analysed for all 13 ants. Switching some of them to RefSeq would confound annotation method with lineage, and BUSCO gives no completeness reason to switch ([s02 report](docs/reports/s02_busco_qc/README.md)).
   - Step 3's first deliverable is Ag5 and PLA1 counted in both annotations of the 13 ants, before the search of all 73 proteomes.
-  - In the ten ants that share an assembly, both annotations lie on the same sequences, so each disagreement is classified at the locus, by rule, as a matching, split, merged or missing copy. No count is changed by hand ([Step 3 rules](#step-3-rules)): GAGA's count is the one analysed, a copy found only in RefSeq goes to Step 9 as a possible GAGA miss, and the disagreement rate estimates the annotation error in the 37 GAGA-only ants and how far the 6 RefSeq-only ants differ by method.
+  - In the ten ants that share an assembly, both annotations lie on the same sequences, so each disagreement is classified at the locus, by rule, as a matching, split, merged or missing copy. No count is changed by hand ([Step 3 rules](#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)): GAGA's count is the one analysed, a copy found only in RefSeq goes to Step 9 as a possible GAGA miss, and the disagreement rate estimates the annotation error in the 37 GAGA-only ants and how far the 6 RefSeq-only ants differ by method.
   - In *S. invicta*, *L. humile* and *P. barbatus* a disagreement mixes assembly and annotation, so it is a warning, not a correction. A copy absent or fragmented in GAGA but intact in RefSeq goes to Step 9. This matters most for *P. barbatus*, whose GAGA gene set is 95.0% complete with 3.0% fragmented, against 99.5% in RefSeq.
 - **Datasets:** 73 in total (50 GAGA bundles, 23 RefSeq assemblies), listed with URLs in the [download manifest](data/inventory/download_manifest.tsv).
 - **Isoforms.** Use the **full** GAGA gene set, not GAGA's `*_noparpse_representative.*` files.
   - In *S. invicta*, the representative file picked a truncated Ag5 model (198 aa) and an extended PLA1 model (577 aa). The full set also contains models matching Sol i 3 (234 aa, 98.3% identical) and Sol i 1 (346 aa, identical).
   - The longest-isoform rule would also have picked the 577-aa PLA1 model.
-  - Step 3 therefore keeps one isoform per gene, chosen by complete target domain and best match to the reference, and records the choice ([Step 3 rules](#step-3-rules)).
+  - Step 3 therefore keeps one isoform per gene, chosen by complete target domain and best match to the reference, and records the choice ([Step 3 rules](#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)).
 - **Reference queries** ([validated](data/references/README.md); family scope in [config/families.tsv](config/families.tsv)).
   - Core: Sol i 3 P35778 (identical to the proposal's NP_001291520.1) and Sol i 1 Q68KK0 (identical to NP_001291510.1).
   - Extension: Api m 2 Q08169 and Ves v 3 B1A4F7.
@@ -90,14 +92,14 @@ A species is not required to have an initial Ag5 hit. A missing hit stays **not 
 
 - **Core: Ag5 and PLA1** go through proposal Steps 3–11 with every method comparison.
   - Ag5 is confirmed with Pfam CAP PF00188; PLA1 with Lipase PF00151.
-  - Distinguish PLA1 from other lipases using the tree-defined clade, as Step 3 does for Ag5. The rules are in [Step 3 rules](#step-3-rules).
+  - Distinguish PLA1 from other lipases using the tree-defined clade, as Step 3 does for Ag5. The rules are in [Step 3 rules](#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03).
 - **Extension: hyaluronidase and DPP-IV**, taken up after the core is complete. Whether they get the full method comparisons is decided then.
   - **Deferred** (decided by the user, 26 November 2026): the report is due on 1 December 2026, and Steps 3–9 for two more families would take more than a week, counting the laptop runs (about 1–2 days), the rules, the review and the write-up. The extension is future work. The report says that the same pipeline applies, with the queries and domains already chosen ([#33](https://github.com/rafaelmdc/ant/issues/33)).
   - Hyaluronidase is confirmed with Glyco_hydro_56 PF01630; DPP-IV with DPPIV_N PF00930 plus Peptidase_S9 PF00326.
   - DPP-IV belongs to a large peptidase family with non-venom members, so defining it by clade is essential.
   - The *Dinoponera* hyaluronidase model with a length/domain conflict remains held out of the query sets.
 
-## Step 3 rules
+## Homologue search and family delimitation rules (report steps 3–4; pipeline s03)
 
 Decided 19 November 2026. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/14)) defines the Ag5 and PLA1 gene sets by rules written in advance, and records every keep or drop with the rule that made it. **No case is decided by hand.** This guarantees the gene sets are reproducible, and nobody in the group has the expertise to judge odd cases one by one. A case the rules cannot settle is reported as unresolved, not judged. Thresholds go in `[s03_homologs]` in `config/params.toml`; details beyond these rules are left to the Step 3 design.
 
@@ -144,7 +146,7 @@ Decided 19 November 2026. Step 3 ([#14](https://github.com/rafaelmdc/ant/issues/
   - a GAGA fragment beside a complete RefSeq copy.
 - **Names vs homology.** GAGA and RefSeq names are tabulated against the families, as the proposal asks, to show that names do not track homology.
 
-## Steps 4–5 rules
+## Alignment and gene-tree rules (report step 6; pipeline s04, s05)
 
 Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/issues/15)) align each family's gene set and build its gene trees.
 
@@ -166,7 +168,7 @@ Decided 20 November 2026. Steps 4–5 ([#15](https://github.com/rafaelmdc/ant/is
   - a venom hypothesis, chosen from Fig. 2 (decided by the user, 21 November 2026; post hoc: chosen after seeing the trees and tested on the same data, so its p-value is read descriptively): for Ag5, the 12 myrmicine copies outside the main myrmicine clade, which hold the Sol i 3 model, form one clade (`sol_i_3_lineage_monophyletic`, listed in a file of `config/au_clades/`). The alternative, that the Sol i 3 and Ves v 5 models group apart from the *Nasonia* copies, was not chosen, because it rests on Ag5's uncertain root. For PLA1, the Ves v 1 model forms one clade with lineage A, the ant copies that hold the Sol i 1 model (`ves_v_1_in_sol_i_1_lineage`; its root is stable). Both are reported whatever their result (decided by the user, 21 November 2026).
 - **Rooting.** The proposal roots on the *Apis*/*Nasonia* copies, but *Apis* has neither family and *Nasonia* has no PLA1 (Step 3). The outgroup copies are therefore all members from the four outgroup species (Ag5: *Vespula* and *Nasonia*; PLA1: *Vespula* and *Polistes*). The tree is rooted on them when they form one side of a split, and compared with the midpoint root; if the two differ, or the outgroup copies are split, both roots go to Step 8. When the ML tree splits them and the AU test does not reject "all ant copies form one clade" (`rooting_constraint`), that constrained tree is also rooted on the outgroup copies and goes to Step 8 (decided by the user, 21 November 2026, after the run had shown Ag5's outgroup copies split: post hoc). As run: a split outgroup gives the ML tree no outgroup root, so Ag5's two roots are the ML tree's midpoint and the constrained tree's outgroup root. Where each outgroup species' copies sit is tabulated (`outgroup_placement.tsv`).
 
-## Step 6 rules
+## Protein-or-nucleotide rules (report step 7; pipeline s06)
 
 Decided 22 November 2026. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)) asks whether amino acids or nucleotides suit the Ag5 and PLA1 gene trees, sized like Step 7 to the 4-core laptop.
 
@@ -177,7 +179,7 @@ Decided 22 November 2026. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/
 - **Agreement with the species tree** (decided by the user, 22 November 2026). Each gene tree is reconciled with each Step 7 species tree by mapping every node to the smallest species clade holding its copies (LCA), rooted where it implies the fewest duplications. A gene tree that conflicts with the species tree needs extra duplications. Duplications are counted at supported nodes (both child branches resolved: UFBoot ≥ 95 and SH-aLRT ≥ 80), separately for deep nodes (mapped to a species clade spanning more than one subfamily) and shallow nodes (within one subfamily).
 - **Decision rule** (agreed by the user, 22 November 2026). Amino acids stay unless a nucleotide tree has a lower share of duplications among its supported nodes than the protein tree, under both species trees. A share, not a count: the nucleotide trees have three times the sites and resolve more nodes.
 
-## Step 7 rules
+## Species-tree rules (report step 5; pipeline s07)
 
 Decided 22 November 2026. The only machine is a 4-core laptop (Ryzen 7 3700U, 8 hardware threads, about 9 GB of memory); the group has no 16-core PCs for this project. The user asked for the analysis that is scientifically acceptable and nothing more, with run time as the deciding factor, and stopped the timing pilot of 21 November 2026 once its partial results showed that the full design would take days to weeks. The measurements behind each rule are in the Step 7 report (`checks/pilot.md`).
 
@@ -189,7 +191,7 @@ Decided 22 November 2026. The only machine is a 4-core laptop (Ryzen 7 3700U, 8 
 - **Threads.** 4: IQ-TREE on the 8 hardware threads was 10× slower than on the 4 cores.
 - **Not done**, each a stated limitation: the genes present in 90–99% of taxa, partitioned or mixture models, UFBoot, gene-tree support and collapsing weak gene-tree branches, dating.
 
-## Step 8 rules
+## Reconciliation rules (report step 8; pipeline s08)
 
 Decided 23 November 2026, before any run on the real families. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) reconciles the gene trees with the species trees.
 
@@ -202,7 +204,7 @@ Decided 23 November 2026, before any run on the real families. Step 8 ([#26](htt
 - **Losses for Step 9.** Every loss inferred by Notung with rearrangement or by GeneRax, robust or not, goes to Step 9 with the species below its branch. Losses seen only on the trees before rearrangement do not.
 - **Figure** (decided by the user, 23 November 2026). The events are drawn as a supplementary figure marked unverified (Fig. S3, redrawn on 23 November 2026 with the same numbers; its key now reads "loss inferred, not yet checked"). Fig. 3 waited for Step 9 (done on 24 November 2026) and is drawn in Step 10b (26 November 2026).
 
-## Step 9 rules
+## Genome-check rules (report step 9; pipeline s09)
 
 Decided 23 November 2026, before any search result was read. While planning, the tools were timed on one genome with the output discarded. Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)) checks the losses of Step 8 in the genomes.
 
@@ -221,7 +223,7 @@ Decided 23 November 2026, before any search result was read. While planning, the
 - **Sensitivity control.** Every annotated copy must be found in its own genome by queries of other species only. If a family's recovery is below 90%, its deleted calls are low confidence. Reported whatever it shows.
 - **Gene positions** (decided by the user, 23 November 2026). All genomes, by scaffold: copies with at most 5 annotated genes between neighbours are a tandem cluster. N50 is reported and copies near scaffold ends are marked. Only two ants are recorded as chromosome-level, both formicines, which have no Ag5.
 
-## Step 10 rules
+## Sting and venom coding rules (report step 10; pipeline s10)
 
 Decided 21 November 2026. Step 10 reconstructs the evolution of the sting and of venom chemistry on the species tree. The tip states come from the literature, in `config/sting_traits.tsv`, and are never inferred from our own data.
 
@@ -239,7 +241,7 @@ Decided 21 November 2026. Step 10 reconstructs the evolution of the sting and of
   - A taxonomic description of the worker's sting as well developed, large or relatively large is read as `functional`. Post hoc: decided after the evidence was seen. It is not extended to a sting a source only measures (*Stictoponera* stays `unknown`, user decision, 26 November 2026).
 - **No fabrication.** A state with no source stays `unknown`. A state is never filled in from memory or from a model's guess, nor from a subfamily-wide statement outside the dolichoderine-sting exception.
 
-## Step 10b rules
+## Ancestral-state rules (report step 11; pipeline s10b)
 
 Decided 26 November 2026, before any reconstruction was run. Step 10b (`scripts/s10b_ancestral_states/`, `make s10b`; [#30](https://github.com/rafaelmdc/ant/issues/30)) reconstructs the ancestral states of the sting and of venom chemistry from the Step 10 tip states. It is part 2 of proposal Step 10, in a folder of its own (decided by the user). Rules marked *executor's call* were proposed by Claude and accepted with the rest.
 
@@ -249,10 +251,10 @@ Decided 26 November 2026, before any reconstruction was run. Step 10b (`scripts/
 - **Root** (decided by the user). In the main runs every state starts equally likely at the root of the ants. A check fixes the sting root as `functional`, because ants descend from stinging wasps; chemistry has no root check, since no sourced state exists for it.
 - **Tips.** Each tip row is rescaled to the usual ambiguity coding (1 for every possible state) before fitting (executor's call); estimates are unchanged.
 - **Stochastic maps.** 500 per run, drawn from the selected model's own fit and root (executor's call).
-- **Tiers** (decided by the user). A node's state is *called* when its exact marginal probability is at least 0.95, *favoured* from 0.70 to below 0.95, and *unresolved* below 0.70. The probabilities of every node are reported. A favoured state is not a called one, and the report says so. The marginal probabilities, not the share of maps, set the tier, so that the tier does not depend on the random seed (decided by the user after a check of the design).
+- **Tiers** (decided by the user; renamed by the user on 29 November 2026, thresholds unchanged). A node's state is *strongly supported* when its exact marginal probability is at least 0.95, *most likely* from 0.70 to below 0.95, and the node is *equivocal* below 0.70. The probabilities of every node are reported. A most likely state is not a strongly supported one, and the report says so. The tiers were first named *called*, *favoured* and *unresolved*; they were renamed to the words evolutionary biologists use for ancestral states ("equivocal" as in parsimony reconstructions), and so that an ancestral state no longer shares "unresolved" with Step 9's loss verdicts. The marginal probabilities, not the share of maps, set the tier, so that the tier does not depend on the random seed (decided by the user after a check of the design).
 - **Counts** (decided by the user after a check of the design). Each kind of change is counted in every map and reported as the median and 95% interval. A *loss* is any change into `lost`; a *reduction* is a change from `functional` to `reduced`. A reduction followed by a loss on the same branch is also counted as a stepping stone, since under the ordered model every loss goes through `reduced`. Changes on the branch to a tip without one known state (unknown or two-state) are not counted with the rest: the map's state at that tip is the model's guess. They are reported on a line of their own. Figures show the coded tip states.
 - **Parsimony.** As a comparison, a Sankoff reconstruction with the same ordering for the sting (functional ↔ lost costs 2) and equal costs for chemistry (executor's call).
-- **Checks** (decided by the user, except the ASTRAL check: executor's call). Each main run is compared with: the root fixed as `functional` (sting only); the species-level tips only; the ASTRAL topology. Each check refits all models and selects by the same rule. A node agrees when the same state is called or favoured in the check (a change of tier is reported); a node unresolved in the main run is not tested; a clade missing from the check's tree is "not in this tree". A count agrees when the main median lies inside the check's 95% interval.
+- **Checks** (decided by the user, except the ASTRAL check: executor's call). Each main run is compared with: the root fixed as `functional` (sting only); the species-level tips only; the ASTRAL topology. Each check refits all models and selects by the same rule. A node agrees when the same state is strongly supported or most likely in the check (a change of tier is reported); a node equivocal in the main run is not tested; a clade missing from the check's tree is "not in this tree". A count agrees when the main median lies inside the check's 95% interval.
 - **Not done.** No correlation test between the sting and gene events (the comparison stays descriptive), no dated tree, no hidden-rates model, no Bayesian sampling of the rates.
 
 ## Interpretation limits
@@ -267,18 +269,22 @@ The project remains informative if Ag5 is retained in stingless lineages.
 
 ## Computing and feasibility
 
-- All computing is on one 4-core laptop (Ryzen 7 3700U, 8 hardware threads, about 9 GB of memory); there are no 16-core PCs for this project (22 November 2026). Step 7 is sized to it ([Step 7 rules](#step-7-rules)). Step 2 gives the first runtime figure: BUSCO took 13–15 minutes per proteome with 8 threads, about 16 hours for all 73.
+- All computing is on one 4-core laptop (Ryzen 7 3700U, 8 hardware threads, about 9 GB of memory); there are no 16-core PCs for this project (22 November 2026). Step 7 is sized to it ([Step 7 rules](#species-tree-rules-report-step-5-pipeline-s07)). Step 2 gives the first runtime figure: BUSCO took 13–15 minutes per proteome with 8 threads, about 16 hours for all 73.
 - The 73 downloaded datasets take 16.3 GB on disk, 13.7 GB of it the 50 GAGA datasets with their unpacked bundles (Step 1).
 - With 56 ants and 4 outgroups, the Ag5 and PLA1 alignments might have exceeded the roughly 200 sequences for which the proposal chose MAFFT L-INS-i. Step 3 gives 128 Ag5 and 108 PLA1 sequences, so L-INS-i stands. MrBayes takes 0.0154 s (Ag5) and 0.0202 s (PLA1) per generation, which set its 3-hour caps in Step 5 ([pilot](docs/reports/s05_gene_trees/checks/mrbayes_pilot.md)).
 - Step 3's exploratory trees had 342 (Ag5) and 1,035 (PLA1) sequences, both annotations of the 13 comparison ants included. IQ-TREE with 1000 ultrafast bootstraps took 12 h 16 min for Ag5 on 8 threads, which is why PLA1's exploratory tree is FastTree; it took seconds ([report](docs/reports/s03_homologs/checks/exploratory_tree_method.md)).
 
-## Implementation phases
+## Project history (as planned in November 2026)
+
+These sections record how the work was planned and tracked while it ran; they are kept as written. Their step numbers are the pipeline's, mapped to the report's steps in the [guide to the repository](docs/README.md#the-twelve-steps).
+
+### Implementation phases
 
 - Each proposal step is a scripted folder `scripts/sNN_<name>/` with a methods-style README, run with `make sNN` and recorded by a provenance log. The rules are in the [design system](docs/design_system.md).
 - A small subset of ants can be used to test each step before the full run.
 - After the steps and file formats work, implement the **modular Nextflow workflow** in the [migration plan](workflow/README.md). Its modules wrap the existing `scripts/sNN_*/run.sh` steps and keep the manual curation provenance.
 
-## Work tracking
+### Work tracking
 
 The issue tree follows the proposal's steps; the root is the project tracker [#1](https://github.com/rafaelmdc/ant/issues/1). Weeks are the proposal's timeline.
 
@@ -294,7 +300,7 @@ The issue tree follows the proposal's steps; the root is the project tracker [#1
 
 Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2), references [#3](https://github.com/rafaelmdc/ant/issues/3) and archive access [#19](https://github.com/rafaelmdc/ant/issues/19).
 
-## Next steps
+### Next steps
 
 1. Confirm the revised scope with the professor.
 2. Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)) is done: all 73 datasets are in `data/raw/`, verified, read-only and pinned in `data/checksums/raw.sha256`, and pass the ID consistency checks (`s01_download/20261117T212152Z`; [report](docs/reports/s01_download/README.md)).
@@ -316,7 +322,7 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Sting: 24 species-level, 22 genus-level, 3 subfamily-level and 7 `unknown`; three two-state tips (*Linepithema humile* and *Tapinoma melanocephalum*, `reduced|lost`; *Acromyrmex*, `functional|reduced`). Chemistry: 17 species-level, 8 genus-level and 31 `unknown`.
    - The review coded a `functional` sting in *Leptanilla*, *Proceratium*, *Probolomyrmex*, *Mystrium*, *Cerapachys*, *Cardiocondyla* and *Typhlomyrmex*, a `reduced` sting in *Monomorium pharaonis* (species level), `functional|reduced` in *Acromyrmex*, `lost` in *Polyergus*, a `protein` venom in *Leptanilla*, and made *Tapinoma* chemistry `unknown`.
    - Formicinae are well coded (11 of 11 `lost`, 10 of 11 `formic_acid`). No species- or genus-level source calls a dolichoderine sting vestigial, so three dolichoderine stings are coded from the subfamily-wide statement; `reduced` is also coded in *Dorylus*, *Atta*, *Cyphomyrmex* (genus level) and *M. pharaonis*.
-   - The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) is done as Step 10b (`s10b_ancestral_states/20261126T213417Z`; [report](docs/reports/s10b_ancestral_states/README.md)), by the rules set on 26 November 2026 before it was run ([Step 10b rules](#step-10b-rules)).
+   - The ancestral-state reconstruction ([#30](https://github.com/rafaelmdc/ant/issues/30)) is done as Step 10b (`s10b_ancestral_states/20261126T213417Z`; [report](docs/reports/s10b_ancestral_states/README.md)), by the rules set on 26 November 2026 before it was run ([Step 10b rules](#ancestral-state-rules-report-step-11-pipeline-s10b)).
      - ER is selected in every run; for the sting, the ordered model fits almost as well (ΔAIC 0.08).
      - The ancestral ant had a functional sting (probability 0.993). The sting was lost once, on the formicine stem, and reduced about four times (median 4, 95% interval 3–5): Dolichoderinae, the attines, *Dorylus* and *M. pharaonis*.
      - The root and the species tree change nothing. With species-level tips only, the dolichoderine and attine reductions are no longer supported (reductions 2, 1–3): three of the four rest on genus- or subfamily-level evidence.
@@ -330,7 +336,7 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 9. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)) is done (`s06_codon_signal/20261122T234812Z`; [report](docs/reports/s06_codon_signal/README.md)). It took 7 minutes on the laptop.
    - Third codon positions are saturated between subfamilies, not within them; positions 1+2 are not saturated.
    - By the Step 6 rule, both families use the all-nucleotide trees downstream: PLA1 clearly, Ag5 by a margin of less than one duplication.
-   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Step 8 reconciles the nucleotide trees only (user decision, 23 November 2026; [Step 8 rules](#step-8-rules)).
+   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Step 8 reconciles the nucleotide trees only (user decision, 23 November 2026; [reconciliation rules](#reconciliation-rules-report-step-8-pipeline-s08)).
 10. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) is done (`s08_reconciliation/20261123T193704Z`; [report](docs/reports/s08_reconciliation/README.md)). It took 7 minutes on the laptop. Its losses are checked by Step 9 (item 11).
    - Robust counts (reached by both methods, under both species trees and every root; not necessarily the same events): 48 duplications and 31 losses in Ag5, 24 and 19 in PLA1. Most robust duplications are on terminal branches.
    - Post hoc, 38 of Ag5's 48 and all 24 of PLA1's robust duplications have the same copies in every analysis. Ag5's two deepest do not, so they are not established ([check](docs/reports/s08_reconciliation/checks/duplication_identity.md)).
@@ -342,14 +348,14 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
    - Three losses are doubtful on other evidence: a supported Ag5 loss in *Tetraponera*, contradicted by the rerun's tree, and two unresolved PLA1 losses, contradicted by intact models hidden behind a broken one (post hoc, [check](docs/reports/s09_loss_verification/checks/hidden_models.md)).
    - Formicines: nine genomes are Ag5 deletions and two unresolved; two of the three robust losses on their branch are supported.
    - Four intact missed copies triggered the one rerun (`s09_loss_verification_rerun/20261124T003520Z`): robust Ag5 losses 31 → 38 and duplications 48 → 54, PLA1 19 → 21 and 24 → 30. Most changes are not on the branches of the new copies, so the event counts depend on the gene trees. The rerun replaces nothing.
-   - Corrected after results were read, without changing a rule: the sensitivity control; undetermined loci on annotated genes; models over two genes ([Step 9 rules](#step-9-rules)). The first rerun, with three copies, was replaced.
+   - Corrected after results were read, without changing a rule: the sensitivity control; undetermined loci on annotated genes; models over two genes ([Step 9 rules](#genome-check-rules-report-step-9-pipeline-s09)). The first rerun, with three copies, was replaced.
    - Post hoc, the rule "broken = any in-frame stop" being kept: 3 of 56 unannotated broken loci owe their stop to an intron boundary ([check](docs/reports/s09_loss_verification/checks/splice_stops.md)).
    - Still to do: a later pass over all figures.
 
 ## Sources
 
 - [Project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf).
-- Literature for the [Step 3 rules](#step-3-rules):
+- Literature for the [Step 3 rules](#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03):
   - Aoki J, Inoue A, Makide K, Saiki N, Arai H (2007). Structure and function of extracellular phospholipase A1 belonging to the pancreatic lipase gene family. *Biochimie* 89:197–204. [doi:10.1016/j.biochi.2006.09.021](https://doi.org/10.1016/j.biochi.2006.09.021)
   - Baumann K, Dashevsky D, Sunagar K, Fry BG (2018). Scratching the surface of an itch: molecular evolution of Aculeata venom allergens. *J Mol Evol* 86:484–500. [doi:10.1007/s00239-018-9860-x](https://doi.org/10.1007/s00239-018-9860-x)
   - Blank S, Bazon ML, Grosch J, Schmidt-Weber CB, Brochetto-Braga MR, Bilò MB, Jakob T (2020). Antigen 5 allergens of Hymenoptera venoms and their role in diagnosis and therapy of venom allergy. *Curr Allergy Asthma Rep* 20:58. [doi:10.1007/s11882-020-00954-0](https://doi.org/10.1007/s11882-020-00954-0)

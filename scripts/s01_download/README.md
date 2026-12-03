@@ -1,7 +1,7 @@
-# s01_download
+# s01_download: Sample (report step 1)
 
 ## Purpose
-Downloads the genome, proteins, CDS and gene annotation of every dataset in the sample, unchanged and verified, and checks that each annotation matches its genome. Implements proposal Step 1 ([#13](https://github.com/rafaelmdc/ant/issues/13)).
+Downloads the genome, proteins, CDS and gene annotation of every dataset in the sample, unchanged and verified, and checks that each annotation matches its genome. Implements the proposal's download ([#13](https://github.com/rafaelmdc/ant/issues/13)).
 
 ## Inputs
 - `data/inventory/download_manifest.tsv` (from `s00_preparation`): 73 genome datasets with their URLs, ERDA bundle sizes and the RefSeq annotation release recorded on 17 November 2026, the BUSCO gene set used by `s02` (`hymenoptera_odb10`, release 2024-01-08, with its published MD5), and the Pfam library used by `s03` (release 39.0: profile models and clan table, with their published MD5s).

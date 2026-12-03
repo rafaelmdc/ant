@@ -1,0 +1,418 @@
+{
+  "step": "s11_synthesis",
+  "run_id": "20261129T165456Z",
+  "started_utc": "2026-11-29T16:54:56.030969+00:00",
+  "command": [
+    "bash",
+    "scripts/s11_synthesis/run.sh"
+  ],
+  "git_commit": "53bb1f4249aa7dc5402277ab405b8b22a871366a",
+  "git_dirty": false,
+  "params_sha256": "567eb8ca48236bdf20db7d7dac42533bd1cfd180f8a9ee8862f9aaccb91743c7",
+  "params": {
+    "global": {
+      "seed": 20261117,
+      "threads": 8
+    }
+  },
+  "finished_utc": "2026-11-29T16:54:56.373500+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "results/s07_species_tree/taxa.tsv",
+      "sha256": "87cc901ca931624c2218a3b9e9a7e52b690ca55f0235357672a75d8947d9f3a3"
+    },
+    {
+      "path": "results/s08_reconciliation/robust.tsv",
+      "sha256": "95d3e3c6eb09334630b4bf82a61a19bc26d8c7026a110ae7cb652354dd248893"
+    },
+    {
+      "path": "results/s08_reconciliation/copy_numbers.tsv",
+      "sha256": "98ac88f28e627d952f0b0c0caf1cae8c2c8b97eb4b59b6875bacab571e0fe384"
+    },
+    {
+      "path": "results/s08_reconciliation/branches.tsv",
+      "sha256": "51d582b805ac68c7770210d3c909a60a31f8a4fce19733a5f84ddf348509d664"
+    },
+    {
+      "path": "results/s09_loss_verification/branch_verdicts.tsv",
+      "sha256": "08c109fece6e7ea2eaed513e5044e28e32062409b8c3850371b8d4ab5e44ad22"
+    },
+    {
+      "path": "results/s09_loss_verification/losses.tsv",
+      "sha256": "6688567e6009aba9a42a6ba54965b2a3c96c39ad30357253b25042b61130002e"
+    },
+    {
+      "path": "results/s09_loss_verification_rerun/comparison.tsv",
+      "sha256": "36ed8fb3de3ad548f07ea571fd16c9d554c72576c1da56d45e699a7db4fc2fba"
+    },
+    {
+      "path": "results/s10_trait_evolution/sting_matrix.tsv",
+      "sha256": "4922e79987ad4cda73274936f0f8a72ec1dc670150a227c67efc205afd90feec"
+    },
+    {
+      "path": "results/s10_trait_evolution/chemistry_matrix.tsv",
+      "sha256": "3668b64f06fb88eff32d313cebd9eb1c8abfbd17ee92acc12d8c19542f2e38bb"
+    },
+    {
+      "path": "results/s10b_ancestral_states/.done",
+      "sha256": "14efcac4369574b785db9212cb76ab671c9c343a68b6ea610be21b924b74335a"
+    },
+    {
+      "path": "results/s10b_ancestral_states/agreement.tsv",
+      "sha256": "f0c0bfb185d38f415d56370c2483e3fc9570eec877f0fc6fe873a97c32c8f9bf"
+    },
+    {
+      "path": "results/s10b_ancestral_states/astral_lengths.nwk",
+      "sha256": "8b95b9209bb0bf9a6619655482697d225291a87b98a02e82cb28fcad731c172e"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/counts.tsv",
+      "sha256": "660cd4de223e7fa83dff1d2547690df1a40ae253a7defaff916fc4e4abea56c7"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/edges.tsv",
+      "sha256": "b320ecc3c066119a514b866f341cccf6525fe831f10474c79140a0f48a7a9382"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/fits.tsv",
+      "sha256": "073df1a304cf85b98e6f2080519015aceef9ba9e54087f2cfdcf321f22921d70"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/map_share.tsv",
+      "sha256": "188d274fd8bcee737276c515dbddb9a422a4317d0ebdf55e1f03739958283dc1"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/marginal.tsv",
+      "sha256": "0e58b72dd8bfa956af1af197369a222c2459a3fb70bd132b704db4e7a634e5de"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/node_keys.tsv",
+      "sha256": "56ec10887a4a2f696f018c6c7d8d62a217f39d5e24d47ef25b05e2077c06478c"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/nodes.tsv",
+      "sha256": "0a7191444f06fd2b5a65c145c7f68d774d456baf192c17c6ccbbf5a6239be30c"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/parsimony.tsv",
+      "sha256": "70d819831832ab5e11416c8d8a09c7f9cc70afe8b21599b7097928cdb13415e2"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_astral/tree.nwk",
+      "sha256": "8c4bf69270f918f9cd02ac8c361934c1c31a60cc46a9934a043676f4cb045dd7"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/counts.tsv",
+      "sha256": "febd5e49271e46c0ab9e0cd840d184e66e9a082c6c9aa9df7d7126b1f997422e"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/edges.tsv",
+      "sha256": "8d8b850dfda257cdeb0c5982b6dfa891f16d17b95a842a02c5fa38f653edf865"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/fits.tsv",
+      "sha256": "04a26e3f8254e5b2af47e553f00a0d2e590870357f34b32e45670fc8f57ccbc4"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/map_share.tsv",
+      "sha256": "6d79b9e93158eb9aabe50dbc222e3876d6c4a9feef95b976d0e79c4c1d4c0402"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/marginal.tsv",
+      "sha256": "fe51d8dc3afa73c904e3e27e1e5dc5c0cf9cc0b808ae71b6c233461a849464fc"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/node_keys.tsv",
+      "sha256": "25bb303cc85201132be3ed5dde811ab5b055d0442aacd03d6c456f3d4c4fd48f"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/nodes.tsv",
+      "sha256": "e52efe35ce18c47a0c790db3e71f23d4ea7d11af4b1cc20be162f9247e72bac2"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/parsimony.tsv",
+      "sha256": "5f7fe2dac40dca8a477ff51dd7c1013e4ed0b93e2d8fa398b411033496c6b44c"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_main/tree.nwk",
+      "sha256": "aa280359838e8200765645128ae1f6b5a740a4902def26cc65ee504cd1b1a54d"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/counts.tsv",
+      "sha256": "16c2c700e28a1919650ab8eacea2bd1663bd85085762de95c0c65b493e765547"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/edges.tsv",
+      "sha256": "e8a79817e89bdbd98b86f6e69be61b607b31616bb7004f2e2c5216b7d70f2347"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/fits.tsv",
+      "sha256": "578f6b6d3570f8869ba4efab6e52c55964c239eda8506ffb6df2578945b8d1b7"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/map_share.tsv",
+      "sha256": "c27be7336a327cc9baa3aebcd99c338ac625b23717bf6346e643346c8f97c11b"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/marginal.tsv",
+      "sha256": "2bf159522dbdf4f2712c1cf7364a9d53edf5fa052d27a6b419c15975dd8fa836"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/node_keys.tsv",
+      "sha256": "25bb303cc85201132be3ed5dde811ab5b055d0442aacd03d6c456f3d4c4fd48f"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/nodes.tsv",
+      "sha256": "5f4066a35f67d118f7a6f41ca71c63bebd292c7273acdf0c783807743ceb34b3"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/parsimony.tsv",
+      "sha256": "5f7fe2dac40dca8a477ff51dd7c1013e4ed0b93e2d8fa398b411033496c6b44c"
+    },
+    {
+      "path": "results/s10b_ancestral_states/chem_species/tree.nwk",
+      "sha256": "aa280359838e8200765645128ae1f6b5a740a4902def26cc65ee504cd1b1a54d"
+    },
+    {
+      "path": "results/s10b_ancestral_states/counts.tsv",
+      "sha256": "a50539f369149259e4dbf27d994090fba586c5a8d5be48f34245dafdc8f6a306"
+    },
+    {
+      "path": "results/s10b_ancestral_states/fits.tsv",
+      "sha256": "5ba06899d95ed682dac130f1b8641a4d80dfc9bfab12887e3f21db68206132f6"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/outgroups.txt",
+      "sha256": "daa0658d3e15c8bfabdfa709640f2aa68b66fe14c63c99722e1ad59f89bcbb88"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/runs.tsv",
+      "sha256": "20f517f3257ab491e5a6076db7d2bdb6bc2f7d7cd595ff93b8036f507758e7ee"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/tips_chemistry_full.tsv",
+      "sha256": "80041810e0a7722ba19e9b322c538aed6306d2d3fe64ed4642875431626f86b6"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/tips_chemistry_species.tsv",
+      "sha256": "f4d2cc659c55286ad5542248dcf8daa5c75887e64d1805d5558ca7d51f7ee790"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/tips_sting_full.tsv",
+      "sha256": "7676ff4c11f229586ca0aecbda4ace49160ca9a9689c8600c090e5f1dfe18f92"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/tips_sting_species.tsv",
+      "sha256": "fa724eca4ba51afc33d110de7b040ed444a0a4123db20fecc7887d69a681e48a"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/uncertain_chemistry_full.txt",
+      "sha256": "29e19a7933518b910c47c3c5ec82825810f31537ab9a36b635cd44cee5db9792"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/uncertain_chemistry_species.txt",
+      "sha256": "8ba207136709b87f6b56893f8801e7743a17a3f190d1a19169d03f9861b681af"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/uncertain_sting_full.txt",
+      "sha256": "7c7c065667dd6dd24fa616cf9870e32cda1595c775664e51f268cc168a0e419f"
+    },
+    {
+      "path": "results/s10b_ancestral_states/inputs/uncertain_sting_species.txt",
+      "sha256": "5ea13198b92776d2707fb18ebda0e67617022ff112598978797a109d0dff50b9"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/counts.tsv",
+      "sha256": "8a575aab368ab5da347d2107dc5b88ae6c5f5e91023a12866c0d54219890074f"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/edges.tsv",
+      "sha256": "fa65bd2edd69de665f9679cffde6a48b24b337c9e2b25ab21ee6c87f8f6392a7"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/fits.tsv",
+      "sha256": "5541487cb9ed685c5277e886234684cce08498a0de2728965c79968f53c09c71"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/map_share.tsv",
+      "sha256": "82886a22088c738190df639f4bfae466e16d246f1b6dabd4f007c644b5b94455"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/marginal.tsv",
+      "sha256": "04eec0893c9976c2d82146b3720885d95e95cb2ac02b931e465fb904b0c5004e"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/node_keys.tsv",
+      "sha256": "56ec10887a4a2f696f018c6c7d8d62a217f39d5e24d47ef25b05e2077c06478c"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/nodes.tsv",
+      "sha256": "b74b7f41022fb42f9a086fabd91e4afe7b6ccb36d8e811eb865b31630d257243"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/parsimony.tsv",
+      "sha256": "db3c029068d3dcf097b9c94ccd7deb33b2b82a114c02f97170cdea0065d49b9e"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_astral/tree.nwk",
+      "sha256": "8c4bf69270f918f9cd02ac8c361934c1c31a60cc46a9934a043676f4cb045dd7"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/counts.tsv",
+      "sha256": "30632ebb48b8363924f6b80627283e25f3bef188f7129a8a1b266fdf9bfe356b"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/edges.tsv",
+      "sha256": "e36ec4339465746175165805015a55bca9a2bc8c5d60bd1c21ead1a5730a51f5"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/fits.tsv",
+      "sha256": "f89423e1dad3836a7fafc72ccdd5df0ebf2c653791dca82c3bd07aa4cc8d981c"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/map_share.tsv",
+      "sha256": "9ab56226d3bcf23b5aa18d7683e89640f6f30af100cd3fb4f1670112e4761584"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/marginal.tsv",
+      "sha256": "e0cb4f6b382d55a6c7813b03b4059e251e918ccfa95bdea319a8cc34f58dac50"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/node_keys.tsv",
+      "sha256": "25bb303cc85201132be3ed5dde811ab5b055d0442aacd03d6c456f3d4c4fd48f"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/nodes.tsv",
+      "sha256": "9fa60d2312c295648fa24d678ab03ae8651d2a8f9f4efcdab36bcd2c695d08aa"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/parsimony.tsv",
+      "sha256": "0b3c29fa686841a1ac311f16cbb810b2a4c1682e947b3864c88f55e1a6b2c966"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_main/tree.nwk",
+      "sha256": "aa280359838e8200765645128ae1f6b5a740a4902def26cc65ee504cd1b1a54d"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/counts.tsv",
+      "sha256": "df9258f793813cffa642e7b1845329bbc1b3db00cf83fb727b9ae55364ccb368"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/edges.tsv",
+      "sha256": "6d8926b1ef176a2a3921c48d0d499dea4a36ec2eec89d6a8cfdcdd4ad1d31c15"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/fits.tsv",
+      "sha256": "fc9c8437ae0d5ccf52291fcedc3bbb9b03ca11dc00dbb42486491fe9a03b754b"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/map_share.tsv",
+      "sha256": "2fe2ed730df456e997c6fd8acc682a2bbda036e30b04b67a689b7fa7b054c0bd"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/marginal.tsv",
+      "sha256": "13d7d6d2c4ea98ec40c65f749d43f4ddf63f5fab6dd462b711a5014cd0d02a2b"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/node_keys.tsv",
+      "sha256": "25bb303cc85201132be3ed5dde811ab5b055d0442aacd03d6c456f3d4c4fd48f"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/nodes.tsv",
+      "sha256": "32ba1eebb1f5e1f50e6430b57cc7b1cca81158e574d1e2f8dd4cd5483c7641c3"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/parsimony.tsv",
+      "sha256": "0b3c29fa686841a1ac311f16cbb810b2a4c1682e947b3864c88f55e1a6b2c966"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_root/tree.nwk",
+      "sha256": "aa280359838e8200765645128ae1f6b5a740a4902def26cc65ee504cd1b1a54d"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/counts.tsv",
+      "sha256": "85773b64019e37d33feec42b0a8b809c6e0ceabeb0f98dd2ae85521e1fa715aa"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/edges.tsv",
+      "sha256": "d63c51ed14bbc7f7d1ffbd78429cea869acc486684ec76bd9b02fdf1a5639c25"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/fits.tsv",
+      "sha256": "3f529ee8babe449a114c536a96466aafb0bd91a7b839aaa450e91d2b400c2172"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/map_share.tsv",
+      "sha256": "c148b3ab17cf9be7ccb7d5ac7b1a1406c59273bf05c3aa1610ccbc203eb67105"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/marginal.tsv",
+      "sha256": "e469ab257f4e1e96cc5c9fb1e1a06e68854d96264de34c9d25cbfc28a6c6ea42"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/node_keys.tsv",
+      "sha256": "25bb303cc85201132be3ed5dde811ab5b055d0442aacd03d6c456f3d4c4fd48f"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/nodes.tsv",
+      "sha256": "e3c01c41f85fcd713a95ff25e5f0e115b914ebfd423e8a46bd7173db6a750b61"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/parsimony.tsv",
+      "sha256": "1b2d81f4287423391d6ee717f240b167291c77ffd1e1a080b224ec0fa35c8954"
+    },
+    {
+      "path": "results/s10b_ancestral_states/sting_species/tree.nwk",
+      "sha256": "aa280359838e8200765645128ae1f6b5a740a4902def26cc65ee504cd1b1a54d"
+    },
+    {
+      "path": "config/table2_methods.tsv",
+      "sha256": "aa4d24ce8383980f4c7fae8062a986906cd7d0ca5cf9d0d06cafb492975c2aef"
+    },
+    {
+      "path": "config/taxa_selection.tsv",
+      "sha256": "a39fa30e53c4149bf5af2f582b1b27569d20d30ed1c62cd55020ba720c251cb1"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/s11_synthesis/baseline.tsv",
+      "sha256": "1b48a13b5394b1c73764455dc65996c8c6010fdffce84f8a485dda8374155ba1"
+    },
+    {
+      "path": "results/s11_synthesis/conclusions.tsv",
+      "sha256": "863c82d7f1e18aa65f3103e45f003fc75ece0b3d41641670b0599313e6277379"
+    },
+    {
+      "path": "results/s11_synthesis/formicine_copies.tsv",
+      "sha256": "9fac8f587dec4c2b5b2c239727367b942929bc5d704f9568c3916fae8ecf958d"
+    },
+    {
+      "path": "results/s11_synthesis/shared_losses.tsv",
+      "sha256": "6976ea6ef2f270dda871fe7083737d09294b7869ce38d0e3c0a28c1b4044ba70"
+    },
+    {
+      "path": "results/s11_synthesis/table2_methods.tsv",
+      "sha256": "aa4d24ce8383980f4c7fae8062a986906cd7d0ca5cf9d0d06cafb492975c2aef"
+    },
+    {
+      "path": "results/s11_synthesis/totals.tsv",
+      "sha256": "15baf7130ab4fd81aecf3a6f2899c8fde130f1c9211c19b802e4193fe771ef94"
+    },
+    {
+      "path": "results/s11_synthesis/trait_branches.tsv",
+      "sha256": "b6b2fa770b6e582bd185e862669be61a88c9d5466029cf1b9ce349e5b43f58af"
+    }
+  ],
+  "missing_inputs": [],
+  "missing_outputs": [],
+  "environments": [
+    {
+      "name": "ant-py",
+      "lock_sha256": "b546e9e64d2e8db763aead1256a0ac36669e01cbb3286b7d088c10c5ec69fced",
+      "matches_lock": true
+    }
+  ]
+}

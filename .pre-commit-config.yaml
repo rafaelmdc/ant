@@ -22,11 +22,10 @@ repos:
     hooks:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
-        # Report TSVs keep empty trailing fields (stripping them drops a column); the journal's
-        # LaTeX template (paper/oup-*) stays byte-identical to its CTAN copy.
-        exclude: '^(data/sources/|data/(inventory|references|archive)/.*(?<!\.md)$|docs/proposals/.*\.pdf$|docs/reports/.*\.tsv$|paper/supplement/.*\.tsv$|paper/oup-)'
+        # Report TSVs keep empty trailing fields (stripping them drops a column).
+        exclude: '^(data/sources/|data/(inventory|references|archive)/.*(?<!\.md)$|docs/proposals/.*\.pdf$|docs/reports/.*\.tsv$|paper/supplement/.*\.tsv$)'
       - id: end-of-file-fixer
-        exclude: '^(data/sources/|data/(inventory|references|archive)/.*(?<!\.md)$|docs/proposals/.*\.pdf$|paper/oup-)'
+        exclude: '^(data/sources/|data/(inventory|references|archive)/.*(?<!\.md)$|docs/proposals/.*\.pdf$)'
       - id: check-yaml
       - id: check-toml
       - id: check-added-large-files

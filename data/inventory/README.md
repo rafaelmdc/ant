@@ -20,4 +20,4 @@ Limitations:
 - GAGA quality metrics describe the study's datasets, not RefSeq assemblies. Ten of the 13 comparison ants share the RefSeq assembly (eight by scaffold N50; two settled by sequence in [Step 1](../../docs/reports/s01_download/README.md)); three do not.
 - Sting and venom coding is in [config/sting_traits.tsv](../../config/sting_traits.tsv), reviewed by the user ([#29](https://github.com/rafaelmdc/ant/issues/29)); selection reasons are not a trait matrix.
 
-Rafael's 5 November working record (the 38-ant sample, six-ant pilot and *Drosophila* outgroup) is in the Git history of these files and in [docs/gaga_inventory.md](../../docs/gaga_inventory.md).
+Rafael's 5 November working record (the 38-ant sample, six-ant pilot and *Drosophila* outgroup) is in the Git history of these files and in [docs/development/gaga_inventory.md](../../docs/development/gaga_inventory.md).

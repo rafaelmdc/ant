@@ -16,8 +16,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 out="$(realpath -m "$1")" here="$ANT_ROOT/scripts/s05_gene_trees"
 results="$ANT_ROOT/results/s05_gene_trees" manifest="$ANT_ROOT/data/inventory/download_manifest.tsv"
 mkdir -p "$out"
-declare -A file=([ag5]=fig_2_ag5 [pla1]=fig_s2_pla1) title=([ag5]="Fig. 2. Ag5 gene tree" \
-  [pla1]="Fig. S2. PLA1 gene tree")
+declare -A file=([ag5]=fig_2_ag5 [pla1]=fig_s2_pla1) title=([ag5]="a. Ag5 gene tree" \
+  [pla1]="b. PLA1 gene tree")
 declare -A root_text=([outgroup]="rooted on the outgroup copies" [midpoint]="midpoint-rooted")
 rel() { realpath --relative-to="$ANT_ROOT" "$1"; }
 printf 'file\ttitle\tsubtitle\ttree\ttips\trobust\tsensitive\n' >"$out/panels.tsv"

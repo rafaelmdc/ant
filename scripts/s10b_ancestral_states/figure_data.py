@@ -145,7 +145,7 @@ def _events_figure(folder: Path, fig: str, character: str, run_dir: Path, matrix
         s09.write_tsv(Path(f"{stem}_tips.tsv"), e["tips"])
         panels.append({
             "file": f"fig_{fig}_{family}",
-            "title": f"Fig. {fig.upper()}{'ab'[i]}. {NAMES[family]} on {on}: {e['dups']} "
+            "title": f"{'ab'[i]}. {NAMES[family]} on {on}: {e['dups']} "
                      f"duplications, {e['supported']} of {e['losses']} losses supported by the "
                      "genomes",
             "subtitle": subtitle, "tree": f"{stem}.tre", "branches": f"{stem}_branches.tsv",
@@ -174,9 +174,9 @@ def main(argv: list[str] | None = None) -> int:
                 "model); squares: the state coded from the literature")  # fmt: skip
 
     _state_tree(fig3, "fig_3", out / "sting_main", "sting", s10 / "sting_matrix.tsv", taxa,
-                "Fig. 3. The sting: ancestral states", subtitle("sting_main"))  # fmt: skip
+                "The sting: ancestral states", subtitle("sting_main"))  # fmt: skip
     _state_tree(s5, "fig_s5", out / "chem_main", "chemistry", s10 / "chemistry_matrix.tsv", taxa,
-                "Fig. S5. Venom chemistry: ancestral states", subtitle("chem_main"))  # fmt: skip
+                "Venom chemistry: ancestral states", subtitle("chem_main"))  # fmt: skip
 
     # Fig. S6 (sting) and Fig. S7 (venom chemistry): Fig. S4's tree with the reconstruction's pies
     # (branch ids at the nodes) and the Ag5 and PLA1 events.

@@ -2,6 +2,23 @@
 
 Project-level record of decisions, data work and documentation changes. Newest entries first. Commit hashes link each entry to the Git history; the [decision record](PDR.md) and [issue tree](https://github.com/rafaelmdc/ant/issues/1) hold the detail.
 
+## 2026-12-01
+
+### Report submitted, and the repository organised around it
+- **Submission:** the report as submitted is tagged `v1.0-submitted` (commit `4194edf`) and its PDF and supplementary archive are attached to the [release](https://github.com/rafaelmdc/ant/releases/tag/v1.0-submitted); `paper/` is frozen at that state.
+- **Front page and guide:** a short [README](README.md) and a [guide to the repository](docs/README.md) that follows the report's twelve Methods steps, mapping each to its figures and tables, detailed report, code and runs, with a glossary of the report's terms. Working documents moved to [docs/development/](docs/development/README.md).
+- **Wording:** the step reports, methods READMEs and decision-record headings use the report's step names and figure and table numbers; pipeline labels are kept at first mention. Report figures carry no pipeline number in their drawn titles.
+- **LaTeX kept locally:** the report's LaTeX source (`main.tex`, `sections/`, `floats/`, `references.bib`, the OUP template, its Makefile and tools) is no longer tracked; the figure scripts, figure PDFs, captions and supplementary tables stay in `paper/`.
+- **Figures:** one colour-blind-safe palette for the main and supplementary figures, and a robustness box in the overview figure (PR #64).
+
+## 2026-11-29
+
+### Ancestral-state tiers renamed (`s10b_ancestral_states/20261129T163044Z`, `s11_synthesis/20261129T165456Z`)
+- **Decision** (the user, 29 November 2026): the Step 10b tiers *called*, *favoured* and *unresolved* become *strongly supported* (probability ≥ 0.95), *most likely* (0.70 to < 0.95) and *equivocal* (< 0.70), the terms evolutionary biologists use for ancestral states. Thresholds unchanged. *Equivocal* also stops an ancestral state sharing "unresolved" with Step 9's loss verdicts. [PDR, Step 10b rules](PDR.md#ancestral-state-rules-report-step-11-pipeline-s10b).
+- **Code:** `nodes.py` and `synthesis.py` write the new labels; `params.toml` keys `call`/`favour` become `strong`/`likely`; Table 2 row 10 (`config/table2_methods.tsv`) reworded. Tests updated.
+- **Reruns:** s10b and s11. Every model, probability, count and table value is identical to the previous runs (`20261126T213417Z`, `20261126T230732Z`); only the tier labels differ. A first s10b rerun (`20261129T161505Z`) was stopped from outside (exit 143) when the editor closed; its provenance record is kept.
+- **Reports:** the s10b and s11 reports, their tables and the reports index use the new terms and runs.
+
 ## 2026-11-26
 
 ### Step 11: Ag5 against PLA1, and Table 2 (`s11_synthesis/20261126T230732Z`)
@@ -14,7 +31,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Hyaluronidase and DPP-IV** (#33) are deferred to future work (the user's decision): the report is due on 1 December 2026, and Steps 3–9 for two more families would take more than a week. [PDR, gene-family scope](PDR.md#gene-family-scope).
 
 ### Step 10b: ancestral states of the sting and venom chemistry (`s10b_ancestral_states/20261126T213417Z`)
-- **Rules set before the run** (the user, 26 November 2026; [PDR, Step 10b rules](PDR.md#step-10b-rules)): ER, ARD and an ordered model for the sting (ER and ARD for chemistry), chosen by AIC; an open root, with the root fixed as `functional` as a check; nodes called at a state probability ≥ 0.95 and favoured at 0.70–0.95, from the exact marginals; changes counted over 500 stochastic maps, leaving out branches to tips without one known state; checks with species-level tips only and on the ASTRAL tree. A separate design check led to four of these rules.
+- **Rules set before the run** (the user, 26 November 2026; [PDR, Step 10b rules](PDR.md#ancestral-state-rules-report-step-11-pipeline-s10b)): ER, ARD and an ordered model for the sting (ER and ARD for chemistry), chosen by AIC; an open root, with the root fixed as `functional` as a check; nodes called at a state probability ≥ 0.95 and favoured at 0.70–0.95, from the exact marginals; changes counted over 500 stochastic maps, leaving out branches to tips without one known state; checks with species-level tips only and on the ASTRAL tree. A separate design check led to four of these rules.
 - **New step folder** `scripts/s10b_ancestral_states/` (`make s10b`, `make checks-s10b`, `make fig-3`): a lettered folder within proposal Step 10. `run_step.sh`, the layout tests and the Makefile accept lettered steps, and the design system names it. `stochastic_maps` moved to `[s10b_ancestral_states]`.
 - **Results:** ER in every run. The ancestral ant had a functional sting. One loss (Formicinae) and about four reductions (Dolichoderinae, attines, *Dorylus*, *M. pharaonis*); three of the four reductions rest on genus- or subfamily-level evidence. Protein venom is ancestral and formic acid arose once (both called); most maps place one origin of alkaloids, whose node is only favoured. Node tables name the state probability `probability`, not `p` (the user's decision: it is not a p-value).
 - **Figures:** Fig. 3 (the sting reconstruction on the species tree alone), Fig. S5 (chemistry) Fig. S6 (the sting with the Ag5 and PLA1 duplications and losses, side by side; the user's layout) and Fig. S7 (the same for venom chemistry; the user's request). `scripts/lib/event_tree.R` draws node pies and coded tip states when a panel gives them; Figs. S3 and S4 are unchanged.
@@ -25,7 +42,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Review** (the user, 24–26 November 2026): all 112 judgements (sting and chemistry of 56 ants) were checked against their sources in a review sheet: 70 agreed, 26 fixes, 16 unsure. All 56 rows are now `reviewed`. The reruns `20261126T001754Z` and `20261126T004940Z` had 9 and 2 draft rows; the user then supplied the papers, or decided (*Liometopum* chemistry and *Stictoponera* sting stay `unknown`).
 - **Sources opened before coding.** Each proposed source was read before use; the user supplied the papers that could not be reached online. Only text found in a source is quoted.
 - **Changes:** `functional` stings in *Leptanilla* (Masuko 1990), *Probolomyrmex* (Hita Garcia & Fisher 2014), *Mystrium camillae* (Eguchi et al. 2014), *Cerapachys* (General & Alpert 2012), *Cardiocondyla* (MacGown 2016), *Typhlomyrmex* (Lacau et al. 2008) and *Proceratium* (Staab et al. 2018); `functional|reduced` in *Acromyrmex* (Camargo et al. 2007); `lost` in *Polyergus* (Trager 2013); `protein` venom in *Leptanilla* (Billen et al. 2022); a `reduced` sting in *Monomorium pharaonis* (Legakis 1979), whose `alkaloid` chemistry moves to species level; *Tapinoma* chemistry becomes `unknown`, so Tomalski et al. (1987) and Billen & Taylor (1993) are no longer cited. 69 sources. *Harpegnathos*, *Iridomyrmex* and *Liometopum* chemistry stay `unknown` (the sources did not support a state; *Liometopum* by the user's decision).
-- **Rules applied as written, with the user's decisions (25 November 2026):** poison-gland trail pheromones do not code chemistry; another gland's chemicals code `non_venom_defence` only where the venom gland is shown reduced; subfamily-wide venom statements do not code a tip. A well-developed sting in a taxonomic description is read as `functional` (post hoc). [PDR, Step 10 rules](PDR.md#step-10-rules).
+- **Rules applied as written, with the user's decisions (25 November 2026):** poison-gland trail pheromones do not code chemistry; another gland's chemicals code `non_venom_defence` only where the venom gland is shown reduced; subfamily-wide venom statements do not code a tip. A well-developed sting in a taxonomic description is read as `functional` (post hoc). [PDR, Step 10 rules](PDR.md#sting-and-venom-coding-rules-report-step-10-pipeline-s10).
 - **Fig. 1** redrawn with the reviewed sting states (ten tips changed); its key no longer says "draft". The trees are unchanged.
 - **Tests:** the Step 10 report test checks the review status against the table.
 
@@ -61,7 +78,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 ## 2026-11-23
 
 ### Step 9: loss verification (`s09_loss_verification/20261124T002121Z`)
-- **[Step 9 rules](PDR.md#step-9-rules)** (decided by the user, 23 November 2026, before any search result was read): feedback by the loss map only; one rerun of the alignments, all-nucleotide trees and Step 8 if a sample genome holds an intact missed copy; losses tested by their lineage.
+- **[Step 9 rules](PDR.md#genome-check-rules-report-step-9-pipeline-s09)** (decided by the user, 23 November 2026, before any search result was read): feedback by the loss map only; one rerun of the alignments, all-nucleotide trees and Step 8 if a sample genome holds an intact missed copy; losses tested by their lineage.
 - **[Report](docs/reports/s09_loss_verification/README.md):**
   - Of the 50 robust losses, 35 supported (Ag5 25 of 31, PLA1 10 of 19) and 15 unresolved; none refuted by the rules. One supported Ag5 loss (*Tetraponera*) is contradicted by the rerun's tree.
   - The control finds 127 of 128 Ag5 and 108 of 108 PLA1 copies by other species' queries.
@@ -75,7 +92,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Make:** `make s09`, `make checks-s09`, `make summary-s09`, `make fig-s4`, `make rerun-s09`, `make splice-stops-s09`, `make hidden-models-s09`.
 
 ### Step 8: reconciliation (`s08_reconciliation/20261123T193704Z`)
-- **[Step 8 rules](PDR.md#step-8-rules)** (decided by the user, 23 November 2026, before any run on the real families): nucleotide gene trees, both species trees; Notung with rearrangement, on the roots Step 5's rule gives; GeneRax with one GTR+G model; robust events = the lowest count per branch over both methods, both species trees and every root; Fig. S3 is marked unverified and Fig. 3 waits for Step 9.
+- **[Step 8 rules](PDR.md#reconciliation-rules-report-step-8-pipeline-s08)** (decided by the user, 23 November 2026, before any run on the real families): nucleotide gene trees, both species trees; Notung with rearrangement, on the roots Step 5's rule gives; GeneRax with one GTR+G model; robust events = the lowest count per branch over both methods, both species trees and every root; Fig. S3 is marked unverified and Fig. 3 waits for Step 9.
 - **Found while writing the code, before the run:** Notung moves a weakly supported root to reduce events, so the root's branch is never rearranged.
 - **[Report](docs/reports/s08_reconciliation/README.md):**
   - Robust: 48 duplications and 31 losses in Ag5, 24 and 19 in PLA1. Most duplications are on terminal branches (*Leptanilla* 12).
@@ -98,7 +115,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **PDR** (Steps 4–5 and Step 10 rules) says the same.
 
 ### Step 6: protein vs nucleotide signal (`s06_codon_signal/20261122T234812Z`)
-- **[Step 6 rules](PDR.md#step-6-rules)** (decided by the user, 22 November 2026): PAL2NAL codon alignments of the `gappyout` columns, so the protein tree compared is Step 5's; codons that encode another residue gapped and the one frameshifted CDS left out; nucleotide trees with Step 5's settings, partitioned by codon position; agreement with the species tree as LCA duplications at supported nodes, deep and shallow; amino acids stay unless a nucleotide tree has a lower share of duplications under both species trees.
+- **[Step 6 rules](PDR.md#protein-or-nucleotide-rules-report-step-7-pipeline-s06)** (decided by the user, 22 November 2026): PAL2NAL codon alignments of the `gappyout` columns, so the protein tree compared is Step 5's; codons that encode another residue gapped and the one frameshifted CDS left out; nucleotide trees with Step 5's settings, partitioned by codon position; agreement with the species tree as LCA duplications at supported nodes, deep and shallow; amino acids stay unless a nucleotide tree has a lower share of duplications under both species trees.
 - **[Report](docs/reports/s06_codon_signal/README.md):**
   - 235 of 236 CDS encode their protein; 7 codons gapped, 1 *Polistes* PLA1 copy left out ([check](docs/reports/s06_codon_signal/checks/cds_match.md)).
   - Third codon positions are saturated between subfamilies (TN93 undefined for 29% of Ag5 and 19% of PLA1 pairs) but not within them; positions 1+2 are not saturated (Fig. 4a).
@@ -108,7 +125,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **Tests that need a conda environment** skip when it is missing (`has_env` in `tests/conftest.py`).
 
 ### Step 7: the BUSCO species tree (`s07_species_tree/20261122T172112Z`)
-- **[Step 7 rules](PDR.md#step-7-rules)** (decided by the user, 22 November 2026): the timing pilot was stopped once it showed the full design would take days to weeks on the only machine, a 4-core laptop (there are no 16-core PCs for the project). The analysis is the smallest the user judged scientifically acceptable:
+- **[Step 7 rules](PDR.md#species-tree-rules-report-step-5-pipeline-s07)** (decided by the user, 22 November 2026): the timing pilot was stopped once it showed the full design would take days to weeks on the only machine, a 4-core laptop (there are no 16-core PCs for the project). The analysis is the smallest the user judged scientifically acceptable:
   - genes single-copy in all 60 taxa;
   - fixed-model (LG+G4) fast gene trees;
   - a 200-gene unpartitioned LG+F+G4 concatenation with SH-aLRT;
@@ -129,7 +146,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 ## 2026-11-21
 
 ### Step 10, part 1: sting and venom tip states, draft with the user's review decisions (`s10_trait_evolution/20261121T201742Z`)
-- **[Step 10 rules](PDR.md#step-10-rules)** (decided by the user, 21 November 2026): sting `functional`, `reduced` or `lost`; chemistry `protein`, `alkaloid`, `formic_acid` or `non_venom_defence`; evidence on the species or its genus, never the subfamily; a tip is `unknown`, one state or two states `a|b`; every known state has a source and an evidence text. The uniformity condition for genus-level states was not applied to 20 of 23; the user decided to keep them, labelled `genus` (21 November 2026), and confirmed the state definitions. For the sting of Dolichoderinae only, a subfamily-wide statement may code a state, labelled `subfamily`; the species-only matrices leave out genus- and subfamily-level states.
+- **[Step 10 rules](PDR.md#sting-and-venom-coding-rules-report-step-10-pipeline-s10)** (decided by the user, 21 November 2026): sting `functional`, `reduced` or `lost`; chemistry `protein`, `alkaloid`, `formic_acid` or `non_venom_defence`; evidence on the species or its genus, never the subfamily; a tip is `unknown`, one state or two states `a|b`; every known state has a source and an evidence text. The uniformity condition for genus-level states was not applied to 20 of 23; the user decided to keep them, labelled `genus` (21 November 2026), and confirmed the state definitions. For the sting of Dolichoderinae only, a subfamily-wide statement may code a state, labelled `subfamily`; the species-only matrices leave out genus- and subfamily-level states.
 - **Coding table:** `config/sting_traits.tsv` codes all 56 ants from the 60 sources in `config/trait_sources.tsv`, in three batches, each checked against its sources and corrected (`fa45f0f`…`c3560ae`). All rows are `draft` until the user reviews them.
 - **[Report](docs/reports/s10_trait_evolution/README.md):**
   - Sting: 21 species-level, 15 genus-level, 3 subfamily-level, 17 `unknown`; two two-state tips (*Linepithema humile* and *Tapinoma melanocephalum*, `reduced|lost`). Chemistry: 17 species-level, 8 genus-level, 31 `unknown`.
@@ -182,7 +199,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 - **[Report](docs/reports/s04_alignment/README.md):** MAFFT L-INS-i alignments of the 128 Ag5 and 108 PLA1 sequences, trimmed with trimAl `-gappyout` (120 and 258 columns) and `-automated1` (78 and 179). The untrimmed alignments are 74–80% gaps.
 - **Conserved cysteines:** 8 columns in Ag5 and 11 in PLA1, at occupancy ≥ 0.5 and ≥ 90% C. 30 Ag5 and 46 PLA1 sequences lack at least one.
 - **Checks:** all 17 pass.
-- **Method for Steps 4–5** ([PDR, Steps 4–5 rules](PDR.md#steps-45-rules)), with the MrBayes limits the user chose on 20 November 2026: one alignment (`gappyout`), ModelFinder's model fixed, starting trees from the perturbed ML tree, and stopping at ASDSF < 0.01 or a 3-hour cap per family set from a [timed pilot](docs/reports/s05_gene_trees/checks/mrbayes_pilot.md).
+- **Method for Steps 4–5** ([PDR, Steps 4–5 rules](PDR.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05)), with the MrBayes limits the user chose on 20 November 2026: one alignment (`gappyout`), ModelFinder's model fixed, starting trees from the perturbed ML tree, and stopping at ASDSF < 0.01 or a 3-hour cap per family set from a [timed pilot](docs/reports/s05_gene_trees/checks/mrbayes_pilot.md).
 
 ## 2026-11-20
 
@@ -244,7 +261,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
 ## 2026-11-19
 
 ### Fixed: `s03_homologs` review findings (before its first run)
-- **Truncated gene models** ([PDR](PDR.md#step-3-rules)): a protein without a signal peptide escapes the secretion filter only if it lacks the region before its BLAST match, not merely because the match starts late in the query.
+- **Truncated gene models** ([PDR](PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)): a protein without a signal peptide escapes the secretion filter only if it lacks the region before its BLAST match, not merely because the match starts late in the query.
   - Signal peptides share little sequence (von Heijne 1990), so the first rule would have exempted most homologs.
   - BLAST output gains `sstart`.
 - **Step 9 queue:** gains `refseq_surplus` (a different RefSeq assembly with more members) and `fragment_in_gaga` (a GAGA fragment beside a complete RefSeq copy). This completes the PDR rule that a copy absent or fragmented in GAGA but intact in RefSeq goes to Step 9.
@@ -264,7 +281,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - `.iqtree` byte-identity holds only through the cache.
 
 ### Added: `s03_homologs` pipeline (Step 3, #14; not yet run)
-- **[scripts/s03_homologs/](scripts/s03_homologs/README.md):** builds the Ag5 and PLA1 gene sets by the [Step 3 rules](PDR.md#step-3-rules). The steps are BLASTp per proteome, clan-aware Pfam domain calls, SignalP 6.0, one protein per gene, and family membership from the anchored clade of an exploratory MAFFT + IQ-TREE tree.
+- **[scripts/s03_homologs/](scripts/s03_homologs/README.md):** builds the Ag5 and PLA1 gene sets by the [Step 3 rules](PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03). The steps are BLASTp per proteome, clan-aware Pfam domain calls, SignalP 6.0, one protein per gene, and family membership from the anchored clade of an exploratory MAFFT + IQ-TREE tree.
   - Every BLAST hit ends in a decision log with its status and the rule that set it.
   - Members with an extra domain are counted but left out of the analysed set.
   - The GAGA vs RefSeq comparison classes each locus in the ten shared-assembly ants.
@@ -287,7 +304,7 @@ Project-level record of decisions, data work and documentation changes. Newest e
   - `s01_download/20261119T140446Z`: all 75 datasets re-verified at the merged branch's code, because rebasing the branch replaced the commit named by the download run's record.
 
 ### Decided
-- **Step 3 rules ([PDR](PDR.md#step-3-rules)).** Ag5 and PLA1 gene sets are defined by rules written in advance, with no case judged by hand, so they are reproducible.
+- **Step 3 rules ([PDR](PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)).** Ag5 and PLA1 gene sets are defined by rules written in advance, with no case judged by hand, so they are reproducible.
   - A family is the smallest group of an exploratory tree that contains its in-anchors and none of its out-anchors. Ag5: Sol i 3 and Ves v 5 in, human GLIPR1 and GAPR-1 out. PLA1: Sol i 1 and Ves v 1 in, human pancreatic lipase and lipoprotein lipase out.
   - The defining split needs ultrafast bootstrap support of at least 95%.
   - Candidates must carry the family's Pfam domain, checked against the full Pfam library, which Step 1 downloads and pins with its clan table. An extra domain is one that does not overlap the family domain and is not from the same Pfam clan. The single-domain rule is applied after the tree: an extra-domain protein inside the family is left out of the analysed set, but counted and listed for Step 9. A protein with two family domains is flagged as a possible merge of neighbouring copies.
@@ -465,9 +482,9 @@ All three group members agree on the following.
 - Analysis status: no genomes downloaded, BUSCO not run, no searches run (software environments are now set up). In the proposal's timeline, Steps 1–2 (week 1) are outstanding.
 
 ### Updated
-- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/gaga_inventory.md](docs/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and `analysis/test_run/README.md` (retired 17 Nov).
+- Documentation now says the GAGA archive is reachable: [README.md](README.md), [docs/development/gaga_inventory.md](docs/development/gaga_inventory.md) (new section on the ERDA bundles, with the download URL pattern and contents), [data/README.md](data/README.md), [data/inventory/README.md](data/inventory/README.md) and `analysis/test_run/README.md` (retired 17 Nov).
 - [PDR.md](PDR.md), [README.md](README.md), the [proposal note](docs/proposals/README.md) and [config/families.tsv](config/families.tsv) now describe the agreed scope: proposal v2, 56 ants with GAGA annotations where available, hymenopteran outgroups, and Ag5 and PLA1 as the core.
-- The test-run guide and template, the workflow plan and the archived-candidates note give updated instructions. [data/inventory/README.md](data/inventory/README.md), [data/references/README.md](data/references/README.md) and [docs/gaga_inventory.md](docs/gaga_inventory.md) get a dated scope note; their 5 Nov records of the 38-ant sample, six-ant pilot and *Drosophila* checks are kept as history.
+- The test-run guide and template, the workflow plan and the archived-candidates note give updated instructions. [data/inventory/README.md](data/inventory/README.md), [data/references/README.md](data/references/README.md) and [docs/development/gaga_inventory.md](docs/development/gaga_inventory.md) get a dated scope note; their 5 Nov records of the 38-ant sample, six-ant pilot and *Drosophila* checks are kept as history.
 - **Issue tree restructured around the proposal's Steps 1–11** (summary comment on #1):
   - #1 is now the project tracker.
   - Re-scoped: #4 (Steps 1–2 stage), #13 (Step 1, downloads), #14 (Step 3, homologs), #15 (Steps 4–5), #5 (Step 7 stage), and #16, #17 and #18 (Step 7a–c).
@@ -479,7 +496,7 @@ All three group members agree on the following.
 
 ### Added
 - Project decision record, archived initial 14-ant RefSeq candidate shortlist with wasp/bee outgroups (`38d1f98`, Rafael).
-- **GAGA inventory.** All 163 study datasets, matched to the dated reference tree and the orthology species list. Includes assembly statistics, the authors' protein BUSCO values and links to the NCBI projects. Proposed a 38-ant sample covering all 12 available subfamilies and a 6-ant pilot (`b088349`, `79b49c7`, `1a38a63`, Rafael). See [docs/gaga_inventory.md](docs/gaga_inventory.md).
+- **GAGA inventory.** All 163 study datasets, matched to the dated reference tree and the orthology species list. Includes assembly statistics, the authors' protein BUSCO values and links to the NCBI projects. Proposed a 38-ant sample covering all 12 available subfamilies and a 6-ant pilot (`b088349`, `79b49c7`, `1a38a63`, Rafael). See [docs/development/gaga_inventory.md](docs/development/gaga_inventory.md).
 - **Download-link checks.** 83 of 85 links work. Every proposed ant has a working genome download, and 13 ants plus *Drosophila* have full protein, CDS, annotation and genome downloads. The two failures are the ERDA archive links (#19).
 - **Reference proteins.** Four default search queries, one per family (Sol i 3 P35778, Sol i 1 Q68KK0, Api m 2 Q08169, Ves v 3 B1A4F7), plus four optional supporting references, with checksums and quality checks. Two incomplete or conflicting *Dinoponera* models are excluded and kept for audit (`132aa73`, Rafael). See [data/references/README.md](data/references/README.md).
 - Ad hoc pilot guide and run template; plan for a later modular Nextflow workflow (`3ed1718`, Rafael).

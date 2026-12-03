@@ -21,7 +21,7 @@ The bee and wasp sequences are reference queries, not additions to the selected 
 
 ## Anchors for Step 3
 
-Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../../PDR.md#step-3-rules)). In the exploratory tree, a family is the smallest group containing all its in-anchors and none of its out-anchors. Sol i 3 and Sol i 1 are also the default BLAST queries; the other anchors are used only in that tree. They are listed in [config/families.tsv](../../config/families.tsv) and written to [anchors/](anchors/).
+Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)). In the exploratory tree, a family is the smallest group containing all its in-anchors and none of its out-anchors. Sol i 3 and Sol i 1 are also the default BLAST queries; the other anchors are used only in that tree. They are listed in [config/families.tsv](../../config/families.tsv) and written to [anchors/](anchors/).
 
 | Family | Role | Accession | Protein | Species | Length |
 | --- | --- | --- | --- | --- | ---: |

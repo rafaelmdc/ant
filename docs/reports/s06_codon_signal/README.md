@@ -1,8 +1,10 @@
-# Step 6: protein vs nucleotide signal in Ag5 and PLA1
+# Protein or nucleotides (report step 7): protein vs nucleotide signal in Ag5 and PLA1
 
-**Run.** Produced by run `s06_codon_signal/20261122T234812Z` (commit `28c85bf`, clean working tree, status success), from the Step 3 gene sets, the Step 4 alignments, the Step 5 protein trees and the Step 7 species trees. Its provenance record is [logs/s06_codon_signal/20261122T234812Z/provenance.json](../../../logs/s06_codon_signal/20261122T234812Z/provenance.json). The run took 6 min 51 s on the 4-core laptop. An earlier run, `20261122T232436Z` (commit `aa8d6a0`), gave the same trees and counts; it lacked the count of equally parsimonious roots, which the final review asked for. That count, and the change that stops a root on a terminal branch from marking its node unsupported, were added after the earlier run's results had been seen (post hoc). Neither changed a tree, a count or the decision: the columns the two runs share are identical. Fig. 4 (`make fig-4`), the [run checks](checks/run_checks.tsv) (`make checks-s06`) and the summary tables (`make summary-s06`) were drawn from it afterwards.
+Pipeline step `s06_codon_signal` · In the report: Fig. 7 · [Guide and glossary](../../README.md#glossary)
 
-**Method and decisions:** [PDR, Step 6 rules](../../../PDR.md#step-6-rules) and the [s06 README](../../../scripts/s06_codon_signal/README.md).
+**Run.** Produced by run `s06_codon_signal/20261122T234812Z` (commit `28c85bf`, clean working tree, status success), from the gene sets of the homologue search, the alignments, the protein gene trees and the species trees. Its provenance record is [logs/s06_codon_signal/20261122T234812Z/provenance.json](../../../logs/s06_codon_signal/20261122T234812Z/provenance.json). The run took 6 min 51 s on the 4-core laptop. An earlier run, `20261122T232436Z` (commit `aa8d6a0`), gave the same trees and counts; it lacked the count of equally parsimonious roots, which the final review asked for. That count, and the change that stops a root on a terminal branch from marking its node unsupported, were added after the earlier run's results had been seen (post hoc). Neither changed a tree, a count or the decision: the columns the two runs share are identical. Pipeline Fig. 4, redrawn as Fig. 7 (`make fig-4`), the [run checks](checks/run_checks.tsv) (`make checks-s06`) and the summary tables (`make summary-s06`) were drawn from it afterwards.
+
+**Method and decisions:** [PDR, rules for protein-or-nucleotide test](../../../PDR.md#protein-or-nucleotide-rules-report-step-7-pipeline-s06) and the [s06 README](../../../scripts/s06_codon_signal/README.md).
 
 ## Summary
 
@@ -11,9 +13,9 @@
   - Between subfamilies the uncorrected distance at position 3 levels off near 0.5–0.6, and the TN93 distance is undefined for 29% of Ag5 pairs and 19% of PLA1 pairs.
   - With an outgroup it is undefined for 76% (Ag5) and 55% (PLA1).
   - Within subfamilies, only 2–3% of pairs are undefined.
-  - Positions 1+2 rise almost linearly and are never undefined (Fig. 4a).
+  - Positions 1+2 rise almost linearly and are never undefined (pipeline Fig. 4a).
 - **Protein vs nucleotide trees.** The nucleotide trees differ from the protein trees at 42% of their splits for Ag5 and 21% for PLA1. They resolve more nodes than the protein trees (Ag5 61 against 49; PLA1 65 against 55).
-- **Agreement with the species tree** (Fig. 4b), measured as the share of supported gene-tree nodes that are duplications when the gene tree is reconciled with the species tree:
+- **Agreement with the species tree** (pipeline Fig. 4b), measured as the share of supported gene-tree nodes that are duplications when the gene tree is reconciled with the species tree:
   - Ag5: amino acids 0.559, all nucleotides 0.554, positions 1+2 0.582.
   - PLA1: 0.394, 0.370 and 0.397.
   - The values are the same under the concatenated and the ASTRAL species tree. The all-nucleotide trees also imply fewer duplications and losses in total.
@@ -21,15 +23,15 @@
 
 ## Methods
 
-**Codon alignments.** Each protein of the Step 3 gene sets was matched to its own coding sequence: from the full gene set of its GAGA annotation bundle, or from the RefSeq `cds_from_genomic` file by protein ID. The CDS was translated (standard code) and compared with the protein. Step 4's MAFFT alignment of each family was back-translated onto these sequences with PAL2NAL 14.1 (Suyama et al. 2006). The codons of the alignment columns kept by trimAl 1.5.1 `-gappyout` (Capella-Gutiérrez et al. 2009) were retained, so the codon alignments match, column for column, the alignments of Step 5's main protein trees.
+**Codon alignments.** Each protein of the gene sets of the homologue search was matched to its own coding sequence: from the full gene set of its GAGA annotation bundle, or from the RefSeq `cds_from_genomic` file by protein ID. The CDS was translated (standard code) and compared with the protein. The alignment's MAFFT alignment of each family was back-translated onto these sequences with PAL2NAL 14.1 (Suyama et al. 2006). The codons of the alignment columns kept by trimAl 1.5.1 `-gappyout` (Capella-Gutiérrez et al. 2009) were retained, so the codon alignments match, column for column, the alignments of the gene-tree step's main protein trees.
 - Where a RefSeq protein differs from its genomic CDS (a model corrected by NCBI), the codons that encode another residue were set to gaps.
 - A copy whose CDS is not three times the protein length was left out of the nucleotide analysis.
 
 **Saturation.** For every pair of sequences, the uncorrected p-distance was plotted against the TN93 distance (Tamura & Nei 1993), separately for codon positions 1+2 and position 3, with ape 5.8-1 (Paradis & Schliep 2019). The pairs were classed as within one subfamily, between subfamilies, or with an outgroup. A curve that levels off while the corrected distance keeps rising indicates saturation, and an undefined TN93 distance a pair too divergent for the model.
 
-**Nucleotide trees.** For each family, IQ-TREE 2.4.0 (Minh et al. 2020) built two maximum-likelihood trees: one on all codon positions and one on positions 1 and 2 only. Each was partitioned by codon position, with a model chosen for each partition by ModelFinder (Kalyaanamoorthy et al. 2017; Chernomor et al. 2016). Support is 1,000 ultrafast bootstraps (Hoang et al. 2018) and 1,000 SH-aLRT replicates, as for the protein trees of Step 5, so a node is resolved under the same thresholds (UFBoot ≥ 95, SH-aLRT ≥ 80). The protein tree is Step 5's maximum-likelihood tree on the same columns, not rerun.
+**Nucleotide trees.** For each family, IQ-TREE 2.4.0 (Minh et al. 2020) built two maximum-likelihood trees: one on all codon positions and one on positions 1 and 2 only. Each was partitioned by codon position, with a model chosen for each partition by ModelFinder (Kalyaanamoorthy et al. 2017; Chernomor et al. 2016). Support is 1,000 ultrafast bootstraps (Hoang et al. 2018) and 1,000 SH-aLRT replicates, as for the protein trees of the gene trees, so a node is resolved under the same thresholds (UFBoot ≥ 95, SH-aLRT ≥ 80). The protein tree is the gene-tree step's maximum-likelihood tree on the same columns, not rerun.
 
-**Agreement with the species tree.** Each gene tree was reconciled with each Step 7 species tree. Each gene-tree node was mapped to the smallest species clade holding the species of its copies, and a node mapped to the same clade as one of its children is a duplication (Page 1994).
+**Agreement with the species tree.** Each gene tree was reconciled with each species tree. Each gene-tree node was mapped to the smallest species clade holding the species of its copies, and a node mapped to the same clade as one of its children is a duplication (Page 1994).
 - **Root.** Each gene tree was rooted where it implies the fewest duplications, then the fewest losses.
 - **Why duplications measure agreement.** These are multi-copy families, so a gene tree cannot be compared with the species tree directly. A gene tree that groups copies against the species tree needs extra duplications to fit it, so the share of supported nodes that are duplications measures how much the data type's tree conflicts with the species tree.
 - **Supported nodes.** A node counts as supported when both its child branches are resolved, or lead to a single copy.
@@ -51,11 +53,11 @@
 | Codon alignment | 128 copies × 360 nt | 107 copies × 774 nt |
 | Codons set to gaps in the kept columns | 5 | 2 |
 
-The per-copy outcome is in [tables/cds_match_ag5.tsv](tables/cds_match_ag5.tsv) and [tables/cds_match_pla1.tsv](tables/cds_match_pla1.tsv), and the check behind it in [checks/cds_match.md](checks/cds_match.md). All 13 run checks pass, and 4 further rows report the decisions ([checks/run_checks.tsv](checks/run_checks.tsv)). The checks include that every kept codon encodes Step 4's residue.
+The per-copy outcome is in [tables/cds_match_ag5.tsv](tables/cds_match_ag5.tsv) and [tables/cds_match_pla1.tsv](tables/cds_match_pla1.tsv), and the check behind it in [checks/cds_match.md](checks/cds_match.md). All 13 run checks pass, and 4 further rows report the decisions ([checks/run_checks.tsv](checks/run_checks.tsv)). The checks include that every kept codon encodes the alignment's residue.
 
 ### Saturation
 
-[Fig. 4a](figures/fig_4/fig_4_saturation.png); medians in [tables/saturation_summary.tsv](tables/saturation_summary.tsv).
+[pipeline Fig. 4a](figures/fig_4/fig_4_saturation.png); medians in [tables/saturation_summary.tsv](tables/saturation_summary.tsv).
 
 | Family | Positions | Pairs | Median p-distance | Median TN93 | TN93 undefined |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +66,7 @@ The per-copy outcome is in [tables/cds_match_ag5.tsv](tables/cds_match_ag5.tsv) 
 | PLA1 | 1+2 | within / between / with an outgroup | 0.33 / 0.35 / 0.42 | 0.44 / 0.48 / 0.63 | 0% / 0% / 0% |
 | PLA1 | 3 | within / between / with an outgroup | 0.47 / 0.54 / 0.68 | 0.82 / 1.14 / 1.82 | 3% / 19% / 55% |
 
-At position 3 the uncorrected distance stops rising near 0.5–0.6 while the corrected distance keeps growing (Fig. 4a). Pairs within a subfamily lie mostly on the rising part of the curve; pairs between subfamilies and with outgroups lie on the plateau. Positions 1+2 stay close to the diagonal throughout.
+At position 3 the uncorrected distance stops rising near 0.5–0.6 while the corrected distance keeps growing (pipeline Fig. 4a). Pairs within a subfamily lie mostly on the rising part of the curve; pairs between subfamilies and with outgroups lie on the plateau. Positions 1+2 stay close to the diagonal throughout.
 
 ### Trees
 
@@ -102,7 +104,7 @@ The Ag5 protein tree and the Ag5 positions-1+2 tree each have 11 equally parsimo
 
 ## Interpretation
 
-**Prediction 1, third positions saturated at the depth of the ant crown: supported.** At position 3 the distances between subfamilies and to the outgroups sit on the plateau of Fig. 4a, and the TN93 distance cannot be computed for 19% (PLA1) to 29% (Ag5) of the pairs between subfamilies. Within subfamilies, position 3 is still informative. Positions 1+2 are not saturated at any depth in this sample.
+**Prediction 1, third positions saturated at the depth of the ant crown: supported.** At position 3 the distances between subfamilies and to the outgroups sit on the plateau of pipeline Fig. 4a, and the TN93 distance cannot be computed for 19% (PLA1) to 29% (Ag5) of the pairs between subfamilies. Within subfamilies, position 3 is still informative. Positions 1+2 are not saturated at any depth in this sample.
 
 **Prediction 2, the all-nucleotide tree disagrees more with the species tree at deep nodes: not testable here.** Each tree supports only 2–7 deep nodes, with 0 or 1 duplication among them. The all-nucleotide PLA1 tree has one deep duplication where the protein tree has none. Ag5 has one in both at the reported root, and up to two in the protein tree at other equally parsimonious roots. These counts cannot distinguish the data types.
 
@@ -110,14 +112,14 @@ The Ag5 protein tree and the Ag5 positions-1+2 tree each have 11 equally parsimo
 
 **The decision.** The rule set before the run gives nucleotides for both families. For PLA1 the nucleotide tree is better by every measure in the table: a lower share, fewer duplications (48 against 55) and fewer losses (94 against 128). For Ag5 the share is lower by less than one duplication's worth. The total duplications and losses favour nucleotides (79 against 83, and 170 against 190), but the two trees agree with the species tree about equally well. That Ag5 result is a tie broken by the rule, not evidence that nucleotides are better for Ag5.
 
-**For Step 8.** By the rule, Step 8 reconciles the all-nucleotide trees. Step 5's analyses of the gene trees used the protein trees: the robust nodes, the AU tests of subfamily and venom hypotheses, and the two Ag5 roots. They do not carry over to the nucleotide trees as they are. Step 8 reconciles the nucleotide trees only, not the protein trees, since a rule agreed before a run is applied as written (user decision, 23 November 2026), Ag5's narrow margin included.
+**For reconciliation.** By the rule, reconciliation reconciles the all-nucleotide trees. The gene-tree step's analyses of the gene trees used the protein trees: the robust nodes, the AU tests of subfamily and venom hypotheses, and the two Ag5 roots. They do not carry over to the nucleotide trees as they are. Reconciliation reconciles the nucleotide trees only, not the protein trees, since a rule agreed before a run is applied as written (user decision, 23 November 2026), Ag5's narrow margin included.
 
 ### Limitations
 
 - **The share mixes two things.** Real duplications are part of every tree's share. Only the difference between data types reflects conflict with the species tree, so small differences, such as Ag5's, are within what a single misplaced copy can cause. No test of significance was made.
 - **Deep nodes are too few to compare.** Prediction 2 could not be tested with these trees.
 - **Equally parsimonious roots.** Two Ag5 trees have 11 roots each that fit the species tree equally well; their shares differ by up to 0.006. The decision does not depend on which is taken. This check was added after the first run (post hoc).
-- **Reconciliation without rearrangement.** Unsupported branches are counted in the totals of duplications and losses as they are. Step 8 rearranges weak branches before counting events. The share uses supported nodes only.
+- **Reconciliation without rearrangement.** Unsupported branches are counted in the totals of duplications and losses as they are. Reconciliation rearranges weak branches before counting events. The share uses supported nodes only.
 - **Short Ag5 alignment.** Ag5's `gappyout` alignment has 120 codons, so all three Ag5 trees rest on few sites.
 - **Position 3 in the all-nucleotide trees.** Position 3 is saturated between subfamilies, but has its own partition and model. The trees were not tested with codon models or with position 3 recoded (e.g. RY-coding).
 - **One CDS left out.** The frameshifted *Polistes* PLA1 copy is absent from the nucleotide analysis, and from the protein tree used in the comparison. Six PLA1 outgroup copies remain.
@@ -126,7 +128,7 @@ The Ag5 protein tree and the Ag5 positions-1+2 tree each have 11 equally parsimo
 
 | File | Contents |
 | --- | --- |
-| [figures/fig_4/fig_4_saturation.png](figures/fig_4/fig_4_saturation.png), [fig_4_comparison.png](figures/fig_4/fig_4_comparison.png), [fig_4.pdf](figures/fig_4/fig_4.pdf) | Fig. 4a (saturation) and Fig. 4b (agreement with the species tree), with the tables drawn from (`saturation_<family>.tsv`, `comparison.tsv`, `taxa.tsv`). |
+| [figures/fig_4/fig_4_saturation.png](figures/fig_4/fig_4_saturation.png), [fig_4_comparison.png](figures/fig_4/fig_4_comparison.png), [fig_4.pdf](figures/fig_4/fig_4.pdf) | Pipeline Fig. 4a (saturation) and pipeline Fig. 4b (agreement with the species tree), with the tables drawn from (`saturation_<family>.tsv`, `comparison.tsv`, `taxa.tsv`). |
 | [tables/cds_match_ag5.tsv](tables/cds_match_ag5.tsv), [tables/cds_match_pla1.tsv](tables/cds_match_pla1.tsv) | Each copy: whether its CDS encodes the protein exactly, the codons that differ, and whether it was kept. |
 | [tables/saturation_summary.tsv](tables/saturation_summary.tsv) | Per family, codon positions and pair class: pairs, median p and TN93 distances, pairs with TN93 undefined. |
 | [tables/tree_distances.tsv](tables/tree_distances.tsv) | Robinson–Foulds distances and resolved splits of each pair of trees. |

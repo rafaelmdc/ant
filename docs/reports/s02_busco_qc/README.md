@@ -1,4 +1,6 @@
-# Step 2: BUSCO completeness of the 73 proteomes
+# Annotation quality (report step 2): BUSCO completeness of the 73 proteomes
+
+Pipeline step `s02_busco_qc` · In the report: Tables S1, S2 · [Guide and glossary](../../README.md#glossary)
 
 Produced by four runs of `s02_busco_qc`, all from a clean working tree:
 
@@ -17,11 +19,11 @@ Method and decisions: [s02 README](../../../scripts/s02_busco_qc/README.md).
 - **Completeness** ranged from 80.7% to 99.5%. Two datasets are below the 90% flag, both Proceratiinae: *Proceratium* cf. *bruelheidei* (83.0%) and *Probolomyrmex* sp. (80.7%). The other 58 sample datasets are at 91.7% or above.
 - **Annotation method.** In the ten ants that share an assembly, RefSeq and GAGA differ by −0.1 to +0.8 points. *P. barbatus*, with a different assembly, differs by +4.5.
 - **Published values** are reproduced within 0.5 points for 43 of 50 GAGA datasets. NCBI's are reproduced within 0.1 points where NCBI used BUSCO 4.x; where it used 5.7.1, they are 0.5–0.6 points lower than here.
-- The single-copy BUSCO sequences are kept for the species tree (Step 7).
+- The single-copy BUSCO sequences are kept for the species tree (the species-tree step).
 
 ## Methods
 
-The 73 proteomes from Step 1 were used: the 50 GAGA and 10 RefSeq datasets of the sample (56 ants, 4 outgroups), and the RefSeq annotations of the 13 ants that GAGA also annotated. All raw files were first verified against `data/checksums/raw.sha256`.
+The 73 proteomes from the download were used: the 50 GAGA and 10 RefSeq datasets of the sample (56 ants, 4 outgroups), and the RefSeq annotations of the 13 ants that GAGA also annotated. All raw files were first verified against `data/checksums/raw.sha256`.
 
 Each proteome was reduced to one protein per gene, the longest; when two were equally long, the first in the file was kept. Proteins were assigned to genes as follows:
 
@@ -31,7 +33,7 @@ Each proteome was reduced to one protein per gene, the longest; when two were eq
 
 BUSCO 6.1.0 was run in protein mode against `hymenoptera_odb10` (release 2024-01-08, 5,991 genes), offline, with 8 threads. Gene set and versions:
 
-- The gene set was downloaded by Step 1 and pinned by checksum.
+- The gene set was downloaded by the download and pinned by checksum.
 - The BUSCO environment is pinned by its lock file.
 - The same BUSCO version and gene set were used for all 73 proteomes.
 
@@ -102,14 +104,14 @@ The seven GAGA datasets more than 0.5 points away are all higher here: *O. brunn
 
 ## Interpretation
 
-- **Flagged species.** For *Proceratium* (GAGA-0537) and *Probolomyrmex* (GAGA-0580), about 10% of conserved single-copy genes are missing and 8% fragmented. Under the Step 2 rule, an Ag5 or PLA1 absence in either species is unreliable until the genome search in Step 9 ([#27](https://github.com/rafaelmdc/ant/issues/27)) confirms it. Both stay in the sample. *Outcome ([Step 3](../s03_homologs/README.md)):* each has two Ag5 copies and one PLA1 copy, so neither lacks a family. They are the only two sampled Proceratiinae, and the one robust PLA1 loss on that branch ([Step 9](../s09_loss_verification/README.md): supported by both genomes) rests on them alone.
-- **The rest of the sample.** Completeness of 91.7% or more supports treating absences as informative. The lowest, *Typhlomyrmex*, *Atta cephalotes* and *Leptanilla*, are above the threshold, but absences in them deserve a check in Step 9 before they carry an argument. *Outcome ([Step 3](../s03_homologs/README.md)):* all three have copies of both families. Single copies can still be lost: the two robust PLA1 losses shared by *Atta cephalotes* and *A. colombica* are unresolved in [Step 9](../s09_loss_verification/README.md).
-- **Duplicated BUSCOs.** *T. curvispinosus*'s 6.0% duplicated BUSCOs, about twice the next highest, suggest some duplicated genes or uncollapsed haplotypes in its RefSeq annotation. Extra Ag5 or PLA1 copies in it should be checked for identical neighbouring copies before they are counted as expansions. *Outcome ([Step 9](../s09_loss_verification/README.md)):* two of its three Ag5 copies form a tandem cluster but are not sister copies in the gene tree, and its two PLA1 copies are not clustered. Identical copies were not looked for.
+- **Flagged species.** For *Proceratium* (GAGA-0537) and *Probolomyrmex* (GAGA-0580), about 10% of conserved single-copy genes are missing and 8% fragmented. Under the rule of the BUSCO check, an Ag5 or PLA1 absence in either species is unreliable until the genome search in the genome check ([#27](https://github.com/rafaelmdc/ant/issues/27)) confirms it. Both stay in the sample. *Outcome ([the homologue search](../s03_homologs/README.md)):* each has two Ag5 copies and one PLA1 copy, so neither lacks a family. They are the only two sampled Proceratiinae, and the one robust PLA1 loss on that branch ([the genome check](../s09_loss_verification/README.md): supported by both genomes) rests on them alone.
+- **The rest of the sample.** Completeness of 91.7% or more supports treating absences as informative. The lowest, *Typhlomyrmex*, *Atta cephalotes* and *Leptanilla*, are above the threshold, but absences in them deserve a check in the genome check before they carry an argument. *Outcome ([the homologue search](../s03_homologs/README.md)):* all three have copies of both families. Single copies can still be lost: the two robust PLA1 losses shared by *Atta cephalotes* and *A. colombica* are unresolved in [the genome check](../s09_loss_verification/README.md).
+- **Duplicated BUSCOs.** *T. curvispinosus*'s 6.0% duplicated BUSCOs, about twice the next highest, suggest some duplicated genes or uncollapsed haplotypes in its RefSeq annotation. Extra Ag5 or PLA1 copies in it should be checked for identical neighbouring copies before they are counted as expansions. *Outcome ([the genome check](../s09_loss_verification/README.md)):* two of its three Ag5 copies form a tandem cluster but are not sister copies in the gene tree, and its two PLA1 copies are not clustered. Identical copies were not looked for.
 - **Annotation method.** In the ten ants that share an assembly, RefSeq and GAGA differ by −0.1 to +0.8 points: at this resolution the two pipelines are about equally complete. A GAGA vs RefSeq copy-number difference in these ants is therefore unlikely to come from overall completeness, and needs a gene-level explanation.
   - **_P. barbatus_:** the 4.5-point gap matches its different, more contiguous RefSeq assembly; GAGA's set has 3.0% fragmented genes.
   - **_S. invicta_:** completeness is equal but GAGA has more duplicated BUSCOs (2.7% vs 0.8%), again with a different assembly.
 - **Reproducing published values.** GAGA's published values are reproduced to within 0.5 points for 43 of 50 datasets. The seven larger differences are all upward, by at most 1.0 point, consistent with a newer BUSCO version than the one GAGA used. NCBI's values are reproduced exactly (±0.1) where NCBI used BUSCO 4.x. Where NCBI used 5.7.1, they are 0.5–0.6 points lower than here in all nine. The cause of that consistent offset was not investigated; the BUSCO version and the gene-set release NCBI used are the likely candidates. These differences do not change which datasets are flagged.
-- **For Step 7.** The single-copy BUSCO sequences of all 73 runs are kept in `results/s02_busco_qc/busco/` for the species tree ([#16](https://github.com/rafaelmdc/ant/issues/16)).
+- **For the species trees.** The single-copy BUSCO sequences of all 73 runs are kept in `results/s02_busco_qc/busco/` for the species tree ([#16](https://github.com/rafaelmdc/ant/issues/16)).
 
 ## Files
 

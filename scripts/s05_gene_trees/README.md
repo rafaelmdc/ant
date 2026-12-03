@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Builds the Ag5 and PLA1 gene trees by maximum likelihood, Bayesian inference and neighbour-joining, as the proposal's gene trees asks ([#15](https://github.com/rafaelmdc/ant/issues/15)). It also finds the nodes that depend on alignment trimming and the nodes all three methods recover, tests hypotheses with the AU test, and roots the trees for reconciliation.
+Builds the Ag5 and PLA1 gene trees by maximum likelihood, Bayesian inference and neighbour-joining, as the proposal's gene-tree step asks ([#15](https://github.com/rafaelmdc/ant/issues/15)). It also finds the nodes that depend on alignment trimming and the nodes all three methods recover, tests hypotheses with the AU test, and roots the trees for reconciliation.
 
 ## Inputs
 

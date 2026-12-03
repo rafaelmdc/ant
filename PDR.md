@@ -334,7 +334,7 @@ Completed preparation: inventory [#2](https://github.com/rafaelmdc/ant/issues/2)
 9. Step 6 ([#24](https://github.com/rafaelmdc/ant/issues/24)) is done (`s06_codon_signal/20261122T234812Z`; [report](docs/reports/s06_codon_signal/README.md)). It took 7 minutes on the laptop.
    - Third codon positions are saturated between subfamilies, not within them; positions 1+2 are not saturated.
    - By the Step 6 rule, both families use the all-nucleotide trees downstream: PLA1 clearly, Ag5 by a margin of less than one duplication.
-   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Step 8 reconciles the nucleotide trees only (user decision, 23 November 2026; [Step 8 rules](#reconciliation-rules-report-step-8-pipeline-s08)).
+   - Step 5's robust nodes, AU tests and Ag5 roots were computed on the protein trees. Step 8 reconciles the nucleotide trees only (user decision, 23 November 2026; [reconciliation rules](#reconciliation-rules-report-step-8-pipeline-s08)).
 10. Step 8 ([#26](https://github.com/rafaelmdc/ant/issues/26)) is done (`s08_reconciliation/20261123T193704Z`; [report](docs/reports/s08_reconciliation/README.md)). It took 7 minutes on the laptop. Its losses are checked by Step 9 (item 11).
    - Robust counts (reached by both methods, under both species trees and every root; not necessarily the same events): 48 duplications and 31 losses in Ag5, 24 and 19 in PLA1. Most robust duplications are on terminal branches.
    - Post hoc, 38 of Ag5's 48 and all 24 of PLA1's robust duplications have the same copies in every analysis. Ag5's two deepest do not, so they are not established ([check](docs/reports/s08_reconciliation/checks/duplication_identity.md)).

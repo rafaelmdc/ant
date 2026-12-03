@@ -15,7 +15,7 @@ A branch of a species tree was identified by the species below it, so a branch f
 
 **Notung.** Notung 2.9.1.5 reconciled each rooted tree with each species tree, as it was and after rearrangement (`notung_costdup`, `notung_costloss`). A branch that passed both support thresholds (`s05_gene_trees.min_ufboot`, `min_alrt`) had weight 100 and any other 0, with `notung_threshold`; the root's branch always had 100. All optimal rearrangements Notung reported were kept, up to `notung_maxtrees`; the run stops above that.
 
-**GeneRax.** GeneRax 2.1.3 (build `h103dbdd_1`) corrected and reconciled each family with each species tree under `generax_rec_model`, one model for all sites (`generax_model`), SPR search of radius `generax_spr_radius`, from the protein-or-nucleotide test ML tree, seed `global.seed`. `parallel` runs went at once. The run stops if GeneRax discarded the family.
+**GeneRax.** GeneRax 2.1.3 (build `h103dbdd_1`) corrected and reconciled each family with each species tree under `generax_rec_model`, one model for all sites (`generax_model`), SPR search of radius `generax_spr_radius`, from the ML tree chosen by the protein-or-nucleotide test, seed `global.seed`. `parallel` runs went at once. The run stops if GeneRax discarded the family.
 
 **Events.** Duplications, losses and copies per branch were read from Notung's and GeneRax's own tables and combined (`events.py`). The robust count of a branch is the lowest over Notung with rearrangement and GeneRax, both species trees, every root and every optimum; a branch in only one species tree has 0. `depends_on` names why the highest count is above it.
 
@@ -34,7 +34,7 @@ In `results/s08_reconciliation/`:
 - `robust.tsv`: per family, event and branch, the robust and highest counts and what they depend on.
 - `copy_numbers.tsv`: the lowest and highest copy number at the end of each branch.
 - `totals.tsv`: totals per analysis, with the number of optima.
-- `losses_to_verify.tsv`: every inferred loss, with each species below its branch (The genome check).
+- `losses_to_verify.tsv`: every inferred loss, with each species below its branch (the genome check).
 - `<family>/roots.tsv`, `au.tsv`, `constrained.treefile`, `rooted_*.nwk`, `notung_*.nwk`, `generax_*.nwk`.
 
 ## Run

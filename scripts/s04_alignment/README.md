@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Aligns each family's gene set three ways, as the proposal's alignment asks, and checks that the conserved cysteines line up ([#15](https://github.com/rafaelmdc/ant/issues/15)). The gene trees builds its gene trees from these alignments.
+Aligns each family's gene set three ways, as the proposal's alignment asks, and checks that the conserved cysteines line up ([#15](https://github.com/rafaelmdc/ant/issues/15)). The gene-tree step builds its trees from these alignments.
 
 ## Inputs
 
@@ -19,7 +19,7 @@ A column of the untrimmed alignment was taken as a conserved cysteine when at le
 
 ## Decisions
 
-- Three alignment versions, untrimmed, `gappyout` and `automated1` — the proposal's design, so that nodes depending on trimming can be found (The gene trees).
+- Three alignment versions, untrimmed, `gappyout` and `automated1` — the proposal's design, so that nodes depending on trimming can be found (the gene-tree step).
 - MAFFT on one thread — MAFFT's multithreaded iterative refinement need not give the same alignment twice; L-INS-i on about 130 sequences takes minutes on one thread.
 - Safe taxon names — MrBayes reads NEXUS, where `-` and `.` are punctuation; the same names are used by every tool so that trees can be compared directly.
 - An occupancy bar for conserved cysteines — the untrimmed alignments are about 75–80% gaps, so without it a column where a few divergent sequences share a cysteine counted as conserved (the first run, `20261120T190850Z`, found 34 such columns per family and every sequence lacking one).
@@ -28,7 +28,7 @@ A column of the untrimmed alignment was taken as a conserved cysteine when at le
 ## Outputs
 
 - `results/s04_alignment/<family>/names.tsv`: safe name to gene-set name.
-- `results/s04_alignment/<family>/{untrimmed,gappyout,automated1}.aln`: the alignments, with safe names (The gene trees input).
+- `results/s04_alignment/<family>/{untrimmed,gappyout,automated1}.aln`: the alignments, with safe names (input of the gene-tree step).
 - `results/s04_alignment/<family>/<version>.named.aln`: the same alignments with the gene-set names.
 - `results/s04_alignment/alignment_summary.tsv`: one row per family and version.
 - `results/s04_alignment/cysteine_columns.tsv` and `cysteines.tsv`: conserved cysteine columns, and each sequence's cysteines in them.

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Proposal the species trees: the species tree of the 56 ants and 4 outgroups from BUSCO single-copy genes, built by concatenation and by ASTRAL, with concordance factors, and compared with the published GAGA tree. The analysis is the smallest one that still answers issues #16–#18 on the only machine available, a 4-core laptop. The rules and the measurements behind each choice are in the [PDR, rules for species trees](../../PDR.md#species-tree-rules-report-step-5-pipeline-s07).
+The proposal's species-tree step: the species tree of the 56 ants and 4 outgroups from BUSCO single-copy genes, built by concatenation and by ASTRAL, with concordance factors, and compared with the published GAGA tree. The analysis is the smallest one that still answers issues #16–#18 on the only machine available, a 4-core laptop. The rules and the measurements behind each choice are in the [PDR, rules for the species trees](../../PDR.md#species-tree-rules-report-step-5-pipeline-s07).
 
 ## Inputs
 
@@ -16,7 +16,7 @@ Proposal the species trees: the species tree of the 56 ants and 4 outgroups from
 `orthologs.py` took the BUSCO genes that are single-copy in every one of the 60 taxa (`min_taxon_occupancy = 1.0`). It wrote one FASTA per gene with the dataset ID as the sequence name, which is also the tip label throughout.
 
 Each gene was then processed on its own, 4 at a time (`threads = 4`, the laptop's physical cores):
-1. It was aligned with MAFFT 7.525 L-INS-i (`--localpair --maxiterate 1000`) and trimmed with trimAl 1.5.1 `-gappyout`, as in the alignment.
+1. It was aligned with MAFFT 7.525 L-INS-i (`--localpair --maxiterate 1000`) and trimmed with trimAl 1.5.1 `-gappyout`, as in the alignment step.
 2. A gene with fewer than 50 columns or fewer than 4 sequences after trimming was excluded and listed (`genes.py check`).
 3. Each remaining gene got an IQ-TREE 2.4.0 tree with one fixed model, LG+G4, and the fast search (`-fast`), one thread, seed 20261117. There was no model selection and no support values, because ASTRAL uses only the topologies.
 

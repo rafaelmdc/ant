@@ -2,14 +2,14 @@
 
 ## Purpose
 
-Proposal the protein-or-nucleotide test: whether amino acids or nucleotides suit the Ag5 and PLA1 gene trees at the depth of this sample. The step back-translates each family's protein alignment onto its coding sequences, measures saturation by codon position, builds nucleotide trees, and compares each data type's tree with the species trees. The rules are in the [PDR, rules for protein-or-nucleotide test](../../PDR.md#protein-or-nucleotide-rules-report-step-7-pipeline-s06).
+The proposal's protein-or-nucleotide test: whether amino acids or nucleotides suit the Ag5 and PLA1 gene trees at the depth of this sample. The step back-translates each family's protein alignment onto its coding sequences, measures saturation by codon position, builds nucleotide trees, and compares each data type's tree with the species trees. The rules are in the [PDR, rules for the protein-or-nucleotide test](../../PDR.md#protein-or-nucleotide-rules-report-step-7-pipeline-s06).
 
 ## Inputs
 
 - `results/s03_homologs/<family>/<family>.faa`: the gene sets of the homologue search (one chosen isoform per gene).
 - `results/s04_alignment/<family>/untrimmed.aln`, `gappyout.aln` and `names.tsv`: the alignments, in safe names, and the name table.
 - `results/s05_gene_trees/<family>/ml_gappyout.treefile`: the protein gene trees.
-- `results/s07_species_tree/rooted/` and `taxa.tsv`: the two rooted species trees and their taxa (The species trees).
+- `results/s07_species_tree/rooted/` and `taxa.tsv`: the two rooted species trees and their taxa (the species-tree step).
 - The coding sequences in `data/raw/` (The download): for GAGA bundles, `<id>_final_annotation_repfilt_addreannot.cds.fasta.gz` (the full gene set, never the `_noparpse_representative` file); for RefSeq assemblies, `*_cds_from_genomic.fna.gz`. The provenance record declares them through `data/checksums/raw.sha256` and `data/inventory/download_manifest.tsv`.
 - `config/params.toml`: `[s06_codon_signal]`, and `s03_homologs.families`.
 
@@ -17,12 +17,12 @@ Proposal the protein-or-nucleotide test: whether amino acids or nucleotides suit
 
 For each family, `codons.py prepare` took each protein's coding sequence from its own annotation: by the first header word in a GAGA CDS file, by `protein_id` in a RefSeq `cds_from_genomic` file. It removed the stop codon and compared the translation (standard code) with the protein. A protein whose CDS was not three times its length (a model NCBI corrected for a frameshift) was left out of the nucleotide analysis. Where a codon encoded another residue (a model NCBI corrected for a substitution or a stop), that residue was written as X in the alignment given to PAL2NAL. PAL2NAL stops at a residue its codon does not encode, and accepts X over any codon. Each copy's outcome is in `cds_match.tsv`.
 
-PAL2NAL 14.1 (`pal2nal_options`: FASTA output, standard code) back-translated the alignment's untrimmed MAFFT alignment onto these coding sequences. `codons.py gappyout` then:
-- replaced with gaps the codons that do not encode the alignment's residue;
-- kept the codons of the columns trimAl 1.5.1 `-gappyout` keeps in the alignment's untrimmed alignment (`-colnumbering`), so the codon alignment matches the `gappyout` alignment of the gene-tree step's main protein tree column for column;
+PAL2NAL 14.1 (`pal2nal_options`: FASTA output, standard code) back-translated the untrimmed MAFFT alignment of the alignment step onto these coding sequences. `codons.py gappyout` then:
+- replaced with gaps the codons that do not encode the residue of the protein alignment;
+- kept the codons of the columns trimAl 1.5.1 `-gappyout` keeps in the untrimmed protein alignment (`-colnumbering`), so the codon alignment matches the `gappyout` alignment of the gene-tree step's main protein tree column for column;
 - wrote the alignment of codon positions 1 and 2, and the partition files (one charset per codon position).
 
-`codons.py check` translated the codon alignment back and stopped the run if any codon encoded a residue other than the alignment's.
+`codons.py check` translated the codon alignment back and stopped the run if any codon encoded a residue other than the protein alignment's.
 
 Saturation was measured with ape 5.8-1 (`saturation.R`). For every pair of sequences it computed the uncorrected p-distance and the TN93 distance (`saturation_model`), with pairwise deletion, separately for codon positions 1+2 and for position 3. A TN93 distance is undefined (NA) when the pair is too divergent for the model.
 
@@ -31,7 +31,7 @@ IQ-TREE 2.4.0 built two nucleotide trees per family: one on all codon positions,
 `compare.py` reconciled each family's three trees (protein, all nucleotides, positions 1+2) with both the species trees. The protein tree was first pruned to the copies of the nucleotide trees.
 - Each gene-tree node was mapped to the smallest species clade holding the species of its copies (LCA mapping). A node is a duplication when one of its children maps to the same clade, and losses are counted on the species-tree branches its lineages skip.
 - Every branch of the unrooted gene tree was tried as the root. The root implying the fewest duplications was kept, then the one with fewest losses, then the one whose smaller side sorts first.
-- A node is supported when each of its child branches leads to a single copy (or is half of a terminal branch the root was placed on) or has SH-aLRT ≥ 80 and UFBoot ≥ 95 (The gene trees's `min_alrt`, `min_ufboot`). It is deep when its species clade spans more than one group (an ant subfamily; each outgroup species is its own group), and shallow otherwise.
+- A node is supported when each of its child branches leads to a single copy (or is half of a terminal branch the root was placed on) or has SH-aLRT ≥ 80 and UFBoot ≥ 95 (the gene-tree step's `min_alrt`, `min_ufboot`). It is deep when its species clade spans more than one group (an ant subfamily; each outgroup species is its own group), and shallow otherwise.
 - Several roots can tie on duplications and losses, and still count supported nodes differently, because a node's child branches change with the root. `comparison.tsv` gives the number of tied roots and the lowest and highest share over them; `make checks-s06` reports whether the decision stands at every tied root.
 - For each tree, `comparison.tsv` gives the duplications and losses, and the supported nodes and duplications, all, deep and shallow. `share` is the share of supported nodes that are duplications.
 
@@ -63,4 +63,4 @@ In `results/s06_codon_signal/`:
 
 ## Run
 
-`make s06` (rerun with `FORCE=1 make s06`). `make checks-s06` checks the last run into `docs/reports/s06_codon_signal/checks/run_checks.tsv` (`checks.py`): the codon alignments against the alignment's `gappyout` alignments, the trees' copies, and the comparison's completeness. `make summary-s06` writes the report's tables of saturation by pair class and of distances between the protein and nucleotide trees (`summary.py`). `make fig-4` draws pipeline Fig. 4 (redrawn as Fig. 7) (`figure.sh`, `figure.R`): saturation by codon position, and each data type's gene tree against the concatenated species tree.
+`make s06` (rerun with `FORCE=1 make s06`). `make checks-s06` checks the last run into `docs/reports/s06_codon_signal/checks/run_checks.tsv` (`checks.py`): the codon alignments against the `gappyout` alignments of the alignment step, the trees' copies, and the comparison's completeness. `make summary-s06` writes the report's tables of saturation by pair class and of distances between the protein and nucleotide trees (`summary.py`). `make fig-4` draws pipeline Fig. 4 (redrawn as Fig. 7) (`figure.sh`, `figure.R`): saturation by codon position, and each data type's gene tree against the concatenated species tree.

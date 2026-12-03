@@ -37,7 +37,7 @@ In `results/s10b_ancestral_states/`:
 
 - `inputs/`: the run table (`runs.tsv`), the rescaled tip matrices, the tips without one known state (`uncertain_*.txt`) and the outgroups.
 - `astral_lengths.nwk`: the ASTRAL topology with substitution lengths.
-- `<run>/` for each of the seven runs: `fits.tsv` (each model's parameters, lnL, AIC, selection and warnings), `marginal.tsv`, `map_share.tsv`, `nodes.tsv` (state, probability, tier and reconciliation branch per node), `edges.tsv` (the states along each branch in each map), `counts.tsv`, `parsimony.tsv` (total steps in its first line), `tree.nwk` and `node_keys.tsv` (the ants below each node label).
+- `<run>/` for each of the seven runs: `fits.tsv` (each model's parameters, lnL, AIC, selection and warnings), `marginal.tsv`, `map_share.tsv`, `nodes.tsv` (state, probability, tier and reconciliation's branch id per node), `edges.tsv` (the states along each branch in each map), `counts.tsv`, `parsimony.tsv` (total steps in its first line), `tree.nwk` and `node_keys.tsv` (the ants below each node label).
 - `fits.tsv`, `counts.tsv`: all runs stacked.
 - `agreement.tsv`: each check against its main run.
 

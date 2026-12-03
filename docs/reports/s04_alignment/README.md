@@ -2,7 +2,7 @@
 
 Pipeline step `s04_alignment` · In the report: Table S6 · [Guide and glossary](../../README.md#glossary)
 
-Produced by run `s04_alignment/20261120T191238Z` (commit `f725b2a`, clean working tree, status success), from the gene sets of the homologue search (`s03_homologs/20261120T150035Z`). Its provenance record is [logs/s04_alignment/20261120T191238Z/provenance.json](../../../logs/s04_alignment/20261120T191238Z/provenance.json). The earlier run `20261120T190850Z` used a cysteine check that also counted sparse columns (see Methods). Method and decisions: [PDR, rules for the alignment and gene trees](../../../PDR.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05) and the [s04 README](../../../scripts/s04_alignment/README.md).
+Produced by run `s04_alignment/20261120T191238Z` (commit `f725b2a`, clean working tree, status success), from the gene sets of the homologue search (`s03_homologs/20261120T150035Z`). Its provenance record is [logs/s04_alignment/20261120T191238Z/provenance.json](../../../logs/s04_alignment/20261120T191238Z/provenance.json). The earlier run `20261120T190850Z` used a cysteine check that also counted sparse columns (see Methods). Method and decisions: [PDR, rules for the alignment and gene trees](../../decision-record.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05) and the [s04 README](../../../scripts/s04_alignment/README.md).
 
 ## Summary
 

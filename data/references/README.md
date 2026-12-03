@@ -1,6 +1,6 @@
 # Validated protein references
 
-> **Scope update, 16 November 2026:** the project now follows proposal v2 with 56 ants (GAGA annotations where available), hymenopteran outgroups (*Drosophila* dropped), and Ag5 and PLA1 as the core families. See the [decision record](../../PDR.md). The 38-ant sample, six-ant pilot and *Drosophila* records below are kept as the 5 November working record.
+> **Scope update, 16 November 2026:** the project now follows proposal v2 with 56 ants (GAGA annotations where available), hymenopteran outgroups (*Drosophila* dropped), and Ag5 and PLA1 as the core families. See the [decision record](../../docs/decision-record.md). The 38-ant sample, six-ant pilot and *Drosophila* records below are kept as the 5 November working record.
 
 Issue #3 covers reference retrieval and validation only. No BLAST search, new domain search, signal-peptide prediction, alignment or proteomics analysis was run.
 
@@ -21,7 +21,7 @@ The bee and wasp sequences are reference queries, not additions to the selected 
 
 ## Anchors for Step 3
 
-Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)). In the exploratory tree, a family is the smallest group containing all its in-anchors and none of its out-anchors. Sol i 3 and Sol i 1 are also the default BLAST queries; the other anchors are used only in that tree. They are listed in [config/families.tsv](../../config/families.tsv) and written to [anchors/](anchors/).
+Added 19 November 2026 for the Step 3 family definition ([PDR, Step 3 rules](../../docs/decision-record.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03)). In the exploratory tree, a family is the smallest group containing all its in-anchors and none of its out-anchors. Sol i 3 and Sol i 1 are also the default BLAST queries; the other anchors are used only in that tree. They are listed in [config/families.tsv](../../config/families.tsv) and written to [anchors/](anchors/).
 
 | Family | Role | Accession | Protein | Species | Length |
 | --- | --- | --- | --- | --- | ---: |

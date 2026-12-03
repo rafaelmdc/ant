@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The proposal's species-tree step: the species tree of the 56 ants and 4 outgroups from BUSCO single-copy genes, built by concatenation and by ASTRAL, with concordance factors, and compared with the published GAGA tree. The analysis is the smallest one that still answers issues #16–#18 on the only machine available, a 4-core laptop. The rules and the measurements behind each choice are in the [PDR, rules for the species trees](../../PDR.md#species-tree-rules-report-step-5-pipeline-s07).
+The proposal's species-tree step: the species tree of the 56 ants and 4 outgroups from BUSCO single-copy genes, built by concatenation and by ASTRAL, with concordance factors, and compared with the published GAGA tree. The analysis is the smallest one that still answers issues #16–#18 on the only machine available, a 4-core laptop. The rules and the measurements behind each choice are in the [PDR, rules for the species trees](../../docs/decision-record.md#species-tree-rules-report-step-5-pipeline-s07).
 
 ## Inputs
 

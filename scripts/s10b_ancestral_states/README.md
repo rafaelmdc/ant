@@ -25,7 +25,7 @@ How many times, and where, the sting was reduced or lost in the 56 sampled ants,
 **Checks.** Each sting and chemistry main run was repeated with the species-level tips only and on the ASTRAL tree, and the sting run with the root fixed as `functional`; each refitted every model and selected by the same rule. A node agrees when the same state is strongly supported or most likely in the check; a node equivocal in the main run is not tested; a clade missing from the check's tree is "not in this tree". A count agrees when the main median lies inside the check's 95% interval.
 
 ## Decisions
-The rules and their reasons are in the [decision record](../../PDR.md#ancestral-state-rules-report-step-11-pipeline-s10b), set before the step was run. Also:
+The rules and their reasons are in the [decision record](../../docs/decision-record.md#ancestral-state-rules-report-step-11-pipeline-s10b), set before the step was run. Also:
 
 - A separate step folder, `s10b` — the user's choice; the proposal-step numbering of the folders is kept.
 - The supermatrix is rebuilt, not read from the species-tree step's `data/interim/` — a step does not read another's interim files, which a rerun of that step empties.

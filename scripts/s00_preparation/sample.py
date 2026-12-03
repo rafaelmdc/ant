@@ -8,7 +8,7 @@ import html
 import re
 from pathlib import Path
 
-# The agreed sample (PDR.md, "Sampling"): 56 ants covering all 12 subfamilies, 4 outgroups.
+# The agreed sample (docs/decision-record.md, "Sampling"): 56 ants covering all 12 subfamilies, 4 outgroups.
 ANTS = 56
 OUTGROUPS = 4
 SUBFAMILIES = 12

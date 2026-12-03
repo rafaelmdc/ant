@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The proposal's protein-or-nucleotide test: whether amino acids or nucleotides suit the Ag5 and PLA1 gene trees at the depth of this sample. The step back-translates each family's protein alignment onto its coding sequences, measures saturation by codon position, builds nucleotide trees, and compares each data type's tree with the species trees. The rules are in the [PDR, rules for the protein-or-nucleotide test](../../PDR.md#protein-or-nucleotide-rules-report-step-7-pipeline-s06).
+The proposal's protein-or-nucleotide test: whether amino acids or nucleotides suit the Ag5 and PLA1 gene trees at the depth of this sample. The step back-translates each family's protein alignment onto its coding sequences, measures saturation by codon position, builds nucleotide trees, and compares each data type's tree with the species trees. The rules are in the [PDR, rules for the protein-or-nucleotide test](../../docs/decision-record.md#protein-or-nucleotide-rules-report-step-7-pipeline-s06).
 
 ## Inputs
 

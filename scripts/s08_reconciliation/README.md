@@ -20,7 +20,7 @@ A branch of a species tree was identified by the species below it, so a branch f
 **Events.** Duplications, losses and copies per branch were read from Notung's and GeneRax's own tables and combined (`events.py`). The robust count of a branch is the lowest over Notung with rearrangement and GeneRax, both species trees, every root and every optimum; a branch in only one species tree has 0. `depends_on` names why the highest count is above it.
 
 ## Decisions
-The rules and their reasons are in the [decision record](../../PDR.md#reconciliation-rules-report-step-8-pipeline-s08). Also:
+The rules and their reasons are in the [decision record](../../docs/decision-record.md#reconciliation-rules-report-step-8-pipeline-s08). Also:
 
 - GeneRax in its own environment, with a pinned build — the build in `ant-phylo` crashes, and changing that environment's lock file would invalidate the cached trees of the homologue search and the gene trees ([check](../../docs/reports/s08_reconciliation/checks/generax_build.md)).
 - The root's branch is never rearranged — Notung otherwise moves a weakly supported root to reduce events.

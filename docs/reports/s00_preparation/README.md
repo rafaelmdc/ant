@@ -13,7 +13,7 @@ Produced by `s00_preparation/20261117T194345Z` from snapshots retrieved on 17 No
 
 ## Methods
 
-The agreed sample (56 ants, 4 outgroups; [PDR.md](../../../PDR.md#sampling)) was recorded in `config/taxa_selection.tsv`, with the annotation source of each species and a pinned RefSeq accession where RefSeq data is used. `fetch_sample_sources.py` saved three metadata snapshots to `data/sources/sample/`, each with its SHA-256 in `sources.json`:
+The agreed sample (56 ants, 4 outgroups; [PDR.md](../../decision-record.md#sampling)) was recorded in `config/taxa_selection.tsv`, with the annotation source of each species and a pinned RefSeq accession where RefSeq data is used. `fetch_sample_sources.py` saved three metadata snapshots to `data/sources/sample/`, each with its SHA-256 in `sources.json`:
 
 - the listing of the GAGA archive folder `01_Genome_and_annotations/` on ERDA (Vizueta et al. 2025; [data DOI](https://doi.org/10.17894/ucph.79f0417a-4e15-44de-91db-3f150e59a5fc)): file name, size and modification date of each bundle;
 - NCBI Datasets v2 assembly reports for the 23 pinned RefSeq accessions;

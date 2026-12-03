@@ -1,6 +1,6 @@
 # Gene-tree check: do the two MrBayes runs agree on the robust nodes?
 
-**Question** (21 November 2026): both MrBayes runs stopped at their 3-hour cap without reaching the convergence target. Final ASDSF was 0.040 for Ag5 and 0.056 for PLA1, against a target of 0.01. ASDSF averages over every split sampled at 10% or more in either run, weak ones included. Do the two runs still agree on the nodes this study interprets, the robust nodes ([PDR, rules for the alignment and gene trees](../../../../PDR.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05))?
+**Question** (21 November 2026): both MrBayes runs stopped at their 3-hour cap without reaching the convergence target. Final ASDSF was 0.040 for Ag5 and 0.056 for PLA1, against a target of 0.01. ASDSF averages over every split sampled at 10% or more in either run, weak ones included. Do the two runs still agree on the nodes this study interprets, the robust nodes ([PDR, rules for the alignment and gene trees](../../../decision-record.md#alignment-and-gene-tree-rules-report-step-6-pipeline-s04-s05))?
 
 **Answer.** Mostly, but not fully: the two runs agree on 33 of 40 robust Ag5 nodes and 51 of 53 robust PLA1 nodes.
 - **Agree:** the split-frequency standard deviation (SD) between runs is at most 0.01 (`max_split_sd`).

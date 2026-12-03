@@ -22,9 +22,10 @@ READER = [
         "scripts/*/README.md",
         "config/README.md",
         "data/README.md",
-        "workflow/README.md",
     )  # fmt: skip
     if "docs/development/" not in str(p)
+    # Historical records keep the proposal's numbering; the decision record's opening decodes it.
+    and p.name not in ("changelog.md", "decision-record.md")
 ]
 
 # Leftovers of replacing "Step N" by a step name, and figure labels that read as report numbers.
@@ -79,8 +80,8 @@ def test_no_bare_pipeline_numbers_in_reader_docs():
 def test_glossary_decodes_the_older_numbering():
     hub = HUB.read_text()
     assert "Step 10b" in hub and "pipeline Table 2" in hub
-    pdr = (ROOT / "PDR.md").read_text().split("\n## ", 1)[0]
-    assert "docs/README.md#glossary" in pdr
+    pdr = (ROOT / "docs/decision-record.md").read_text().split("\n## ", 1)[0]
+    assert "(README.md#glossary)" in pdr
 
 
 def test_each_report_names_the_same_report_items_as_its_hub_row():

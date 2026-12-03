@@ -1,7 +1,7 @@
 # s03_homologs: Homologue search and family delimitation (report steps 3–4)
 
 ## Purpose
-Builds the Ag5 and PLA1 gene sets that the later steps analyse, defined by sequence, Pfam domain and tree rather than by gene names. It also measures how much the annotation method changes the counts, using the 13 ants annotated by both GAGA and RefSeq. Implements the proposal's homologue search ([#14](https://github.com/rafaelmdc/ant/issues/14)) under the rules in [PDR § rules for the homologue search](../../PDR.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03). Every decision is made by a written rule: no case is judged by hand.
+Builds the Ag5 and PLA1 gene sets that the later steps analyse, defined by sequence, Pfam domain and tree rather than by gene names. It also measures how much the annotation method changes the counts, using the 13 ants annotated by both GAGA and RefSeq. Implements the proposal's homologue search ([#14](https://github.com/rafaelmdc/ant/issues/14)) under the rules in [PDR § rules for the homologue search](../../docs/decision-record.md#homologue-search-and-family-delimitation-rules-report-steps-34-pipeline-s03). Every decision is made by a written rule: no case is judged by hand.
 
 ## Inputs
 - `data/raw/` (from `s01_download`), verified against `data/checksums/raw.sha256` before use:

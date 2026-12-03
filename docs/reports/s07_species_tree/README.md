@@ -2,7 +2,7 @@
 
 Pipeline step `s07_species_tree` · In the report: Figs. 5, A3–A4 · [Guide and glossary](../../README.md#glossary)
 
-**Run.** Produced by run `s07_species_tree/20261122T172112Z` (commit `07ab68b`, clean working tree, status success), from the BUSCO check BUSCO runs. Its provenance record is [logs/s07_species_tree/20261122T172112Z/provenance.json](../../../logs/s07_species_tree/20261122T172112Z/provenance.json). Figs. A3–A4 (pipeline Fig. 1) was drawn from it afterwards (`make fig-1`), and so was the [tree-differences check](checks/tree_differences.md) (`make differences-s07`).
+**Run.** Produced by run `s07_species_tree/20261122T172112Z` (commit `07ab68b`, clean working tree, status success), from the BUSCO runs of the BUSCO check. Its provenance record is [logs/s07_species_tree/20261122T172112Z/provenance.json](../../../logs/s07_species_tree/20261122T172112Z/provenance.json). Figs. A3–A4 (pipeline Fig. 1) was drawn from it afterwards (`make fig-1`), and so was the [tree-differences check](checks/tree_differences.md) (`make differences-s07`).
 
 **Earlier runs.** The computing was done by run `20261122T134945Z` (commit `95dfb09`, clean, status success, 3 h 17 min). The run above repeats it entirely from the cache, so its trees are the same.
 - `20261122T171102Z` (commit `aec7933`) added the discordance columns of `conflicts.tsv`.
@@ -63,7 +63,7 @@ Under incomplete lineage sorting (ILS) alone, the two alternatives are about equ
 
 ### The trees
 
-[Figs. A3–A4](figures/fig_1/fig_1_concat.png) shows the concatenated tree with branch lengths. [Fig. A4 (pipeline Fig. 1b)](figures/fig_1/fig_1_astral.png) shows the ASTRAL topology. Its branch lengths, in coalescent units, are not drawn: ASTRAL gives the terminal branches none, and the concordance run keeps the input lengths, so every branch is drawn the same length. Both panels give support/gCF/sCF beside each node. They also give the sting state of each ant: functional, reduced, lost or unknown, as coded from the literature for the ancestral-state reconstruction of the sting ([the trait coding](../s10_trait_evolution/README.md)). Figs. A3–A4 was redrawn on 26 November 2026 with the states after the user's review; the trees are unchanged.
+[Fig. A3](figures/fig_1/fig_1_concat.png) shows the concatenated tree with branch lengths. [Fig. A4 (pipeline Fig. 1b)](figures/fig_1/fig_1_astral.png) shows the ASTRAL topology. Its branch lengths, in coalescent units, are not drawn: ASTRAL gives the terminal branches none, and the concordance run keeps the input lengths, so every branch is drawn the same length. Both panels give support/gCF/sCF beside each node. They also give the sting state of each ant: functional, reduced, lost or unknown, as coded from the literature for the ancestral-state reconstruction of the sting ([the trait coding](../s10_trait_evolution/README.md)). Figs. A3–A4 were redrawn on 26 November 2026 with the states after the user's review; the trees are unchanged.
 
 | Tree | Data | Internal branches | Weak support | gCF median (range) | Branches with gCF < 50% |
 |---|---|---|---|---|---|
@@ -112,7 +112,7 @@ The trees put *Apis* with the two vespid wasps, with weak concordance (SH-aLRT 7
 
 ## Interpretation
 
-- **The species tree is settled where it matters for most of the project.** The two trees agree on 53 of 57 branches, including the relationships among the formicoid subfamilies and the placement of Pseudomyrmecinae. Each differs from the published GAGA tree by 2 branches. For reconciling the Ag5 and PLA1 gene trees with the species tree (Reconciliation), the subfamily relationships and most genus relationships are therefore the same whichever tree is used.
+- **The species tree is settled where it matters for most of the project.** The two trees agree on 53 of 57 branches, including the relationships among the formicoid subfamilies and the placement of Pseudomyrmecinae. Each differs from the published GAGA tree by 2 branches. For reconciling the Ag5 and PLA1 gene trees with the species tree (reconciliation), the subfamily relationships and most genus relationships are therefore the same whichever tree is used.
 - **The disputed branches are weakly resolved by these data, and the data disagree on them.** Their gCF is 12–27%. In the poneroids the sites divide about equally among the three possible arrangements; at the base of Myrmicinae, genes and sites prefer different arrangements.
   - In the poneroids, the two alternatives of each disputed branch are about equally frequent among genes (gDF1 ≈ gDF2) and among sites (sDF1 ≈ sDF2). This is the pattern expected under ILS, but it is also what no information looks like. The large share of gene trees with none of the three arrangements (gDFP 55–64%) favours weak signal: single-gene trees from fast searches are noisy on short branches.
   - At the base of Myrmicinae, the alternatives are unequal: gDF1 14.1 against gDF2 22.6 at the *Myrmica* + *Pogonomyrmex* branch, and sDF1 42.6 against sDF2 28.5 at the *Cardiocondyla* + *Tetramorium* branch. ILS alone does not predict this. Gene-tree error, model misspecification (one LG+F+G4 model for 200 genes) or gene flow could each produce it, and these data cannot tell them apart.
@@ -141,7 +141,7 @@ Each choice was made for run time on the 4-core laptop (decided by the user, 22 
 
 | File | Contents |
 |---|---|
-| [figures/fig_1/fig_1_concat.png](figures/fig_1/fig_1_concat.png), [fig_1_astral.png](figures/fig_1/fig_1_astral.png), [fig_1_species_trees.pdf](figures/fig_1/fig_1_species_trees.pdf) | Figs. A3–A4 and Fig. A4. The folder also holds the labelled trees and tips table drawn from (`concat.tre`, `astral.tre`, `tips.tsv`, `panels.tsv`), and each panel's layout (`fig_1_*_layout.tsv`), from which a test checks that no node label touches a branch or another label. |
+| [figures/fig_1/fig_1_concat.png](figures/fig_1/fig_1_concat.png), [fig_1_astral.png](figures/fig_1/fig_1_astral.png), [fig_1_species_trees.pdf](figures/fig_1/fig_1_species_trees.pdf) | Fig. A3 and Fig. A4. The folder also holds the labelled trees and tips table drawn from (`concat.tre`, `astral.tre`, `tips.tsv`, `panels.tsv`), and each panel's layout (`fig_1_*_layout.tsv`), from which a test checks that no node label touches a branch or another label. |
 | [trees/concat.treefile](trees/concat.treefile), [trees/astral.tre](trees/astral.tre) | The two species trees, unrooted, with SH-aLRT or local PP. ASTRAL's lengths are in coalescent units. |
 | [trees/concat_rooted.tre](trees/concat_rooted.tre), [trees/astral_rooted.tre](trees/astral_rooted.tre) | The same trees rooted on the outgroups, for reconciliation. |
 | [trees/concat_cf.tre](trees/concat_cf.tre), [trees/astral_cf.tre](trees/astral_cf.tre) | The trees labelled `support/gCF/sCF`. |

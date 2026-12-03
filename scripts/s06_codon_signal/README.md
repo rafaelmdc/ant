@@ -10,7 +10,7 @@ The proposal's protein-or-nucleotide test: whether amino acids or nucleotides su
 - `results/s04_alignment/<family>/untrimmed.aln`, `gappyout.aln` and `names.tsv`: the alignments, in safe names, and the name table.
 - `results/s05_gene_trees/<family>/ml_gappyout.treefile`: the protein gene trees.
 - `results/s07_species_tree/rooted/` and `taxa.tsv`: the two rooted species trees and their taxa (the species-tree step).
-- The coding sequences in `data/raw/` (The download): for GAGA bundles, `<id>_final_annotation_repfilt_addreannot.cds.fasta.gz` (the full gene set, never the `_noparpse_representative` file); for RefSeq assemblies, `*_cds_from_genomic.fna.gz`. The provenance record declares them through `data/checksums/raw.sha256` and `data/inventory/download_manifest.tsv`.
+- The coding sequences in `data/raw/` (the download): for GAGA bundles, `<id>_final_annotation_repfilt_addreannot.cds.fasta.gz` (the full gene set, never the `_noparpse_representative` file); for RefSeq assemblies, `*_cds_from_genomic.fna.gz`. The provenance record declares them through `data/checksums/raw.sha256` and `data/inventory/download_manifest.tsv`.
 - `config/params.toml`: `[s06_codon_signal]`, and `s03_homologs.families`.
 
 ## Method

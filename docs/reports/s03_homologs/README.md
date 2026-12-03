@@ -88,7 +88,7 @@ In the ten shared-assembly ants, the members were also paired by genomic locus (
 | PLA1 | 22 | 16 | 5 | 1 | 0 | 0 |
 | Both | 41 | 26 (63%) | 9 | 4 | 1 | 1 |
 
-So **37% of loci (15 of 41) differ between the two annotations of the same genome.** Most of these are a copy that only one annotation has: 9 in RefSeq only and 4 in GAGA only. Equal counts can hide this: an ant can have the same count in both annotations with different loci. As decided, GAGA remains the annotation analysed for all 13 ants ([PDR](../../../PDR.md#data-and-annotation)). The RefSeq-only loci (9) and the RefSeq surplus in the different-assembly ants (8 PLA1 members) are queued for the genome check genome search.
+So **37% of loci (15 of 41) differ between the two annotations of the same genome.** Most of these are a copy that only one annotation has: 9 in RefSeq only and 4 in GAGA only. Equal counts can hide this: an ant can have the same count in both annotations with different loci. As decided, GAGA remains the annotation analysed for all 13 ants ([PDR](../../../PDR.md#data-and-annotation)). The RefSeq-only loci (9) and the RefSeq surplus in the different-assembly ants (8 PLA1 members) are queued for the genome search of the genome check.
 
 The *S. invicta* checks confirm the isoform rule. In both annotations, the venom references' own genes were kept with full-length models: Sol i 3 as `Sinv_g12585_i2` and NP_001291520.1 (234 aa), and Sol i 1 as `Sinv_g04017_i3` and NP_001291510.1 (346 aa). GAGA's representative-protein file would have given a 198-aa Ag5 and a 577-aa PLA1 model ([checks](checks/run_checks.tsv)).
 
@@ -134,11 +134,11 @@ RefSeq product names, crossed with family membership ([names_vs_homology.tsv](ta
 
 "Absent" counts a dataset without members, including the RefSeq annotations of the comparison ants (for example the three formicines among the 13). The repeated-domain items include those in the comparison annotations.
 
-### Supplementary Figs. A1–A2 (pipeline Fig. S1)
+### Appendix Figs. A1–A2 (pipeline Fig. S1)
 
-![Fig. S1A. Ag5 exploratory tree](figures/fig_s1/fig_s1a_ag5.png)
+![Fig. A1. Ag5 exploratory tree](figures/fig_s1/fig_s1a_ag5.png)
 
-![Fig. S1B. PLA1 exploratory tree](figures/fig_s1/fig_s1b_pla1.png)
+![Fig. A2. PLA1 exploratory tree](figures/fig_s1/fig_s1b_pla1.png)
 
 **Figs. A1–A2. The exploratory trees that define the Ag5 and PLA1 families.**
 

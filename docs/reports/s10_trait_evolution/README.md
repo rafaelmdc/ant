@@ -2,7 +2,7 @@
 
 Pipeline step `s10_trait_evolution` · In the report: Table S8 · [Guide and glossary](../../README.md#glossary)
 
-**Run.** Produced by run `s10_trait_evolution/20261126T010413Z` (commit `9a27e28`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv` after the user's review. Its provenance record is [logs/s10_trait_evolution/20261126T010413Z/provenance.json](../../../logs/s10_trait_evolution/20261126T010413Z/provenance.json). This is part 1 of the trait coding: the tip states. The ancestral-state reconstruction (part 2) comes next.
+**Run.** Produced by run `s10_trait_evolution/20261126T010413Z` (commit `9a27e28`, clean working tree, status success), from the coding table `config/sting_traits.tsv` and its sources `config/trait_sources.tsv` after the user's review. Its provenance record is [logs/s10_trait_evolution/20261126T010413Z/provenance.json](../../../logs/s10_trait_evolution/20261126T010413Z/provenance.json). In the proposal this was part 1 of its trait-evolution step: the tip states. The report treats it as step 10, and the ancestral-state reconstruction as step 11 ([report](../s10b_ancestral_states/README.md)).
 
 **Earlier runs.**
 - `20261126T004940Z` (commit `23ce89a`, status success) produced the five tables with 2 rows still `draft`; its [provenance record](../../../logs/s10_trait_evolution/20261126T004940Z/provenance.json) stays committed.

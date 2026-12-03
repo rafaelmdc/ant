@@ -5,6 +5,8 @@ Status: Scope agreed by all three group members. Professor review pending.
 
 The plan is the [project proposal v2](docs/proposals/Ag5_ants_proposal_v2.pdf) with the changes recorded below. Where this record and the PDF differ, this record applies. The [changelog](CHANGELOG.md) records when and why each decision was made. A rule in this record does not by itself mean that its analysis has been run; what has been run is in [Next steps](#next-steps).
 
+This record was kept while the work ran and uses the proposal's numbering: "Step N" is pipeline step `sNN` ("Step 10b" is `s10b`), and "Fig. 1–4" and "Fig. S1–S7" are pipeline figure labels. The section headings give the report's step names, and the [glossary of the guide](docs/README.md#glossary) maps both numberings to the report's.
+
 ## Changes to the proposal
 
 | Topic | Proposal v2 | Agreed |

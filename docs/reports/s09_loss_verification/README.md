@@ -145,7 +145,7 @@ Added after the results were seen (user decisions); no rule, class or verdict ch
 - **One-defect pseudogenes** (35 of 44 broken Ag5 loci, 5 of 12 in PLA1) may be sequencing errors or alignment errors.
 - **Fragmented assemblies.** Incomplete loci near scaffold ends are unresolved rather than absent, and limit the gene positions.
 - **A recovered copy shares any coding sequence** with a model; the control does not ask that the whole gene be recovered.
-- **Incomplete proteomes.** The supported PLA1 loss of Proceratiinae rests on the two sample datasets below the BUSCO check BUSCO bar (*Proceratium* 83.0% and *Probolomyrmex* 80.7% complete). Both genomes were searched and hold no locus of the lost lineage.
+- **Incomplete proteomes.** The supported PLA1 loss of Proceratiinae rests on the two sample datasets below the BUSCO bar of the BUSCO check (*Proceratium* 83.0% and *Probolomyrmex* 80.7% complete). Both genomes were searched and hold no locus of the lost lineage.
 - **Three comparison ants** differ in assembly as well as annotation, so their surplus copies mix the two.
 - **The rerun** was one run from one starting tree per family, as planned, and its losses were not checked.
 - ***Polistes*.** Figs. A7–A10 counts the copies in the gene trees and leaves out one *Polistes* PLA1 copy; Figs. A11–A14 counts the gene set, so it shows 5 against 4.

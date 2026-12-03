@@ -88,4 +88,4 @@ The per-gene jobs took about 40% longer than extrapolated, for two reasons:
 
 The run reported, `20261122T172112Z`, is the same analysis rerun from commit `07ab68b`, entirely from the cache, so its trees are those of `20261122T134945Z`. A first such rerun took 4 min 32 s.
 
-The provenance record of `20261122T134945Z` lists every file of the BUSCO check's BUSCO folder, about 420,000 of them in 85 MB, so it is kept locally but not committed. The species trees now declares the BUSCO check's checksum manifest instead.
+The provenance record of `20261122T134945Z` lists every file of the BUSCO folder of the BUSCO check, about 420,000 of them in 85 MB, so it is kept locally but not committed. The species-tree step now declares the BUSCO check's checksum manifest instead.

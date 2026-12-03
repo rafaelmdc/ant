@@ -19,7 +19,7 @@ Method and decisions: [s02 README](../../../scripts/s02_busco_qc/README.md).
 - **Completeness** ranged from 80.7% to 99.5%. Two datasets are below the 90% flag, both Proceratiinae: *Proceratium* cf. *bruelheidei* (83.0%) and *Probolomyrmex* sp. (80.7%). The other 58 sample datasets are at 91.7% or above.
 - **Annotation method.** In the ten ants that share an assembly, RefSeq and GAGA differ by −0.1 to +0.8 points. *P. barbatus*, with a different assembly, differs by +4.5.
 - **Published values** are reproduced within 0.5 points for 43 of 50 GAGA datasets. NCBI's are reproduced within 0.1 points where NCBI used BUSCO 4.x; where it used 5.7.1, they are 0.5–0.6 points lower than here.
-- The single-copy BUSCO sequences are kept for the species tree (The species trees).
+- The single-copy BUSCO sequences are kept for the species tree (the species-tree step).
 
 ## Methods
 
